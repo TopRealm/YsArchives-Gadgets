@@ -21,6 +21,7 @@
 "use strict";
 
 // dist/Mainpage_JS/Mainpage.js
+//! src/Mainpage_JS/modules/util/animateNumber.ts
 function asyncGeneratorStep(n, t, e, r, o, a, c) {
   try {
     var i = n[a](c), u = i.value;
@@ -87,7 +88,6 @@ function _arrayLikeToArray(r, a) {
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
 }
-//! src/Mainpage_JS/modules/util/animateNumber.ts
 var animateNumber = function(start, end, duration, element) {
   let startTime = null;
   let firstFrameRendered = false;

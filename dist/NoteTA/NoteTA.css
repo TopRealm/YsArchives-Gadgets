@@ -1,0 +1,38 @@
+/**
+ * SPDX-License-Identifier: CC-BY-SA-4.0
+ * _addText: '{{Gadget Header|license=CC-BY-SA-4.0}}'
+ *
+ * @base {@link https://zh.wikipedia.org/wiki/MediaWiki:Gadget-noteTA.js}
+ * @source {@link https://github.com/TopRealm/YsArchives-Gadgets/tree/master/src/NoteTA}
+ * @license CC-BY-SA-4.0 {@link https://youshou.wiki/wiki/H:CC-BY-SA-4.0}
+ */
+/**
+ * +------------------------------------------------------------+
+ * |            === WARNING: GLOBAL GADGET FILE ===             |
+ * +------------------------------------------------------------+
+ * |       All changes should be made in the repository,        |
+ * |                otherwise they will be lost.                |
+ * +------------------------------------------------------------+
+ * |        Changes to this page may affect many users.         |
+ * | Please discuss changes by opening an issue before editing. |
+ * +------------------------------------------------------------+
+ */
+/* <nowiki> */
+
+/* sfc-style:E:\ghRepo\YsArchives-Gadgets\src\NoteTA\modules\ViewerDialog.vue?type=style&index=0 */
+.x-noteTA-viewer-output[data-v-76b996d0] details {
+  margin: 0.5em 0;
+}
+.x-noteTA-viewer-output[data-v-76b996d0] summary dl,
+.x-noteTA-viewer-output[data-v-76b996d0] summary dt {
+  display: inline;
+}
+.x-noteTA-viewer-output .error[data-v-76b996d0] {
+  color: #b32424;
+  font-size: 1.2em;
+  font-weight: bold;
+}
+
+/* </nowiki> */
+
+/*# sourceMappingURL=data:application/json;base64,ewogICJ2ZXJzaW9uIjogMywKICAic291cmNlcyI6IFsic2ZjLXN0eWxlOkU6XFxnaFJlcG9cXFlzQXJjaGl2ZXMtR2FkZ2V0c1xcc3JjXFxOb3RlVEFcXG1vZHVsZXNcXFZpZXdlckRpYWxvZy52dWU/dHlwZT1zdHlsZSZpbmRleD0wIl0sCiAgInNvdXJjZXNDb250ZW50IjogWyIueC1ub3RlVEEtdmlld2VyLW91dHB1dFtkYXRhLXYtNzZiOTk2ZDBdIGRldGFpbHMge1xuICBtYXJnaW46IDAuNWVtIDA7XG59XG4ueC1ub3RlVEEtdmlld2VyLW91dHB1dFtkYXRhLXYtNzZiOTk2ZDBdIHN1bW1hcnkgZGwsXG4ueC1ub3RlVEEtdmlld2VyLW91dHB1dFtkYXRhLXYtNzZiOTk2ZDBdIHN1bW1hcnkgZHQge1xuICBkaXNwbGF5OiBpbmxpbmU7XG59XG4ueC1ub3RlVEEtdmlld2VyLW91dHB1dCAuZXJyb3JbZGF0YS12LTc2Yjk5NmQwXSB7XG4gIGNvbG9yOiAjYjMyNDI0O1xuICBmb250LXNpemU6IDEuMmVtO1xuICBmb250LXdlaWdodDogYm9sZDtcbn1cbiJdLAogICJtYXBwaW5ncyI6ICI7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7QUFBQSxDQUFDLHNCQUFzQixDQUFDLGlCQUFpQjtBQUN2QyxVQUFRLE1BQU07QUFDaEI7QUFDQSxDQUhDLHNCQUdzQixDQUFDLGlCQUFpQixRQUFRO0FBQ2pELENBSkMsc0JBSXNCLENBQUMsaUJBQWlCLFFBQVE7QUFDL0MsV0FBUztBQUNYO0FBQ0EsQ0FQQyx1QkFPdUIsQ0FBQyxLQUFLLENBQUM7QUFDN0IsU0FBTztBQUNQLGFBQVc7QUFDWCxlQUFhO0FBQ2Y7IiwKICAibmFtZXMiOiBbXQp9Cg== */

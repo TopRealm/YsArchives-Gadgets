@@ -1,12 +1,12 @@
 import {
-	checkThisPage,
-	rewriteAnchors,
 	applyURLVariant,
-	showVariantPrompt,
+	checkThisPage,
 	isEligibleForRewriting,
+	rewriteAnchors,
+	showVariantPrompt,
 } from './modules/controller';
 import {calculatePreferredVariant, getPageVariant, isOptOuted, setLocalVariant} from './modules/model';
-import {isLoggedIn, isLangChinese, isWikitextPage, isViewingPage, isReferrerSelf} from './modules/utils';
+import {isLangChinese, isLoggedIn, isReferrerSelf, isViewingPage, isWikitextPage} from './modules/utils';
 
 function main() {
 	// Manually opt outed users

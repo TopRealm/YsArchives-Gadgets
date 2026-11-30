@@ -1,6 +1,5 @@
 import './UserLinkAvatar.less';
 
-/* eslint-disable unicorn/no-array-for-each */
 document.querySelectorAll('.mw-userlink').forEach((item) => {
 	const userName = item.textContent;
 	const img = document.createElement('img');

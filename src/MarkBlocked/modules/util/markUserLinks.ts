@@ -17,8 +17,7 @@ const markBlockedUserLinks = (userLinks: Record<string, JQuery[]>) => {
 		let processed = false;
 
 		const cached = mw.storage.getObject(OPTIONS.storageKeyBlocked + user) as
-			| QueryLocalAndGlobalBlocksResponse
-			| undefined;
+			QueryLocalAndGlobalBlocksResponse | undefined;
 
 		if (cached && cached['query']?.blocks) {
 			markLocalBlocks({response: cached, userLinks});
@@ -100,8 +99,7 @@ const markBlockedIPLinks = (userLinks: Record<string, JQuery[]>) => {
 			}
 
 			const cached = mw.storage.getObject(OPTIONS.storageKeyBlocked + bkip) as
-				| QueryLocalAndGlobalBlocksResponse
-				| undefined;
+				QueryLocalAndGlobalBlocksResponse | undefined;
 			if (cached) {
 				if (cached['query']?.blocks) {
 					markLocalBlocks({response: cached, userLinks});

@@ -13,7 +13,6 @@ type GetWpTextbox1Content = import('./wpTextbox1Content').GetWpTextbox1Content;
 type InitMwApi = import('./initMwApi').InitMwApi;
 type IsValidKey = import('./isValidKey').IsValidKey;
 type ClassMwUri = import('./mwUri').ClassMwUri;
-type OouiConfirmWithStyle = import('./oouiConfirmWithStyle').OouiConfirmWithStyle;
 type QueryGlobalUserGroups = import('./queryGlobalUserGroups').QueryGlobalUserGroups;
 type QueryUserGroups = import('./queryUserGroups').QueryUserGroups;
 type ScrollTop = import('./scrollTop').ScrollTop;
@@ -21,6 +20,7 @@ type SetWpSummaryContent = import('./wpSummaryContent').SetWpSummaryContent;
 type SetWpTextbox1Content = import('./wpTextbox1Content').SetWpTextbox1Content;
 type UserIsInGroup = import('./userIsInGroup').UserIsInGroup;
 type UniqueArray = import('./uniqueArray').UniqueArray;
+type UnwrapSections = import('./unwrapSections').UnwrapSections;
 
 declare module 'ext.gadget.Util' {
 	export const addEventListenerWithRemover: AddEventListenerWithRemover;
@@ -37,7 +37,6 @@ declare module 'ext.gadget.Util' {
 	export const initMwApi: InitMwApi;
 	export const isValidKey: IsValidKey;
 	export const MwUri: ClassMwUri;
-	export const oouiConfirmWithStyle: OouiConfirmWithStyle;
 	export const queryGlobalUserGroups: QueryGlobalUserGroups;
 	export const queryUserGroups: QueryUserGroups;
 	export const scrollTop: ScrollTop;
@@ -45,4 +44,5 @@ declare module 'ext.gadget.Util' {
 	export const setWpTextbox1Content: SetWpTextbox1Content;
 	export const userIsInGroup: UserIsInGroup;
 	export const uniqueArray: UniqueArray;
+	export const unwrapSections: UnwrapSections;
 }

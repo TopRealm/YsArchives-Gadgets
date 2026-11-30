@@ -21,6 +21,7 @@
 "use strict";
 
 // dist/ButtonFlair/ButtonFlair.js
+//! src/ButtonFlair/ButtonFlair.ts
 function _createForOfIteratorHelper(r, e) {
   var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
   if (!t) {
@@ -64,7 +65,6 @@ function _arrayLikeToArray(r, a) {
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
 }
-//! src/ButtonFlair/ButtonFlair.ts
 (() => {
   const navigationItems = document.querySelectorAll(".button-flair");
   const navigationItemsbg = document.querySelectorAll(".button-flair-bg");

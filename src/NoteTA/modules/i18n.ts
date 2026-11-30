@@ -7,6 +7,21 @@ const getI18nMessages = () => {
 			'zh-hans': 'Api 调用连续失败 $1 次，$1 次调用的错误分别为：',
 			'zh-hant': 'Api 調用連續失敗 $1 次，$1 次調用的錯誤分別為：',
 		}),
+		Close: localize({
+			en: 'Close',
+			'zh-hans': '关闭',
+			'zh-hant': '關閉',
+		}),
+		Retry: localize({
+			en: 'Retry',
+			'zh-hans': '重试',
+			'zh-hant': '重試',
+		}),
+		ExpandCollapse: localize({
+			en: 'Show or hide content',
+			'zh-hans': '显示/隐藏内容',
+			'zh-hant': '顯示/隱藏內容',
+		}),
 		Loading: localize({
 			en: 'Loading...',
 			'zh-hans': '正在加载……',

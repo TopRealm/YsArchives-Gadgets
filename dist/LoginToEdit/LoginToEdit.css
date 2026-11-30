@@ -1,0 +1,36 @@
+/**
+ * SPDX-License-Identifier: CC-BY-SA-4.0
+ * _addText: '{{Gadget Header|license=CC-BY-SA-4.0}}'
+ *
+ * @source {@link https://github.com/TopRealm/YsArchives-Gadgets/tree/master/src/LoginToEdit}
+ * @license CC-BY-SA-4.0 {@link https://youshou.wiki/wiki/H:CC-BY-SA-4.0}
+ */
+/**
+ * +------------------------------------------------------------+
+ * |            === WARNING: GLOBAL GADGET FILE ===             |
+ * +------------------------------------------------------------+
+ * |       All changes should be made in the repository,        |
+ * |                otherwise they will be lost.                |
+ * +------------------------------------------------------------+
+ * |        Changes to this page may affect many users.         |
+ * | Please discuss changes by opening an issue before editing. |
+ * +------------------------------------------------------------+
+ */
+/* <nowiki> */
+
+/* sfc-style:E:\ghRepo\YsArchives-Gadgets\src\LoginToEdit\App.vue?type=style&index=0 */
+.login-to-edit__actions[data-v-cb4aa3cd] {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 1em;
+  margin-top: 0.75rem;
+  align-content: space-between;
+  justify-content: center;
+  align-content: space-between;
+  justify-content: center;
+  place-content: space-between center;
+}
+
+/* </nowiki> */
+
+/*# sourceMappingURL=data:application/json;base64,ewogICJ2ZXJzaW9uIjogMywKICAic291cmNlcyI6IFsic2ZjLXN0eWxlOkU6XFxnaFJlcG9cXFlzQXJjaGl2ZXMtR2FkZ2V0c1xcc3JjXFxMb2dpblRvRWRpdFxcQXBwLnZ1ZT90eXBlPXN0eWxlJmluZGV4PTAiXSwKICAic291cmNlc0NvbnRlbnQiOiBbIi5sb2dpbi10by1lZGl0X19hY3Rpb25zW2RhdGEtdi1jYjRhYTNjZF0ge1xuICBkaXNwbGF5OiBmbGV4O1xuICBmbGV4LWZsb3c6IHJvdyB3cmFwO1xuICBnYXA6IDFlbTtcbiAgbWFyZ2luLXRvcDogMC43NXJlbTtcbiAgYWxpZ24tY29udGVudDogc3BhY2UtYmV0d2VlbjtcbiAganVzdGlmeS1jb250ZW50OiBjZW50ZXI7XG4gIGFsaWduLWNvbnRlbnQ6IHNwYWNlLWJldHdlZW47XG4gIGp1c3RpZnktY29udGVudDogY2VudGVyO1xuICBwbGFjZS1jb250ZW50OiBzcGFjZS1iZXR3ZWVuIGNlbnRlcjtcbn1cbiJdLAogICJtYXBwaW5ncyI6ICI7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7OztBQUFBLENBQUMsc0JBQXNCLENBQUM7QUFDdEIsV0FBUztBQUNULGFBQVcsSUFBSTtBQUNmLE9BQUs7QUFDTCxjQUFZO0FBQ1osaUJBQWU7QUFDZixtQkFBaUI7QUFDakIsaUJBQWU7QUFDZixtQkFBaUI7QUFDakIsaUJBQWUsY0FBYztBQUMvQjsiLAogICJuYW1lcyI6IFtdCn0K */

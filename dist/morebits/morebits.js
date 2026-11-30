@@ -24,6 +24,7 @@
 "use strict";
 
 // dist/morebits/morebits.js
+//! src/morebits/morebits.js
 var _templateObject;
 var _templateObject2;
 function _taggedTemplateLiteral(e, t) {
@@ -72,7 +73,6 @@ function _arrayLikeToArray(r, a) {
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
 }
-//! src/morebits/morebits.js
 var import_ext_gadget = require("ext.gadget.Util");
 /*! Twinkle.js - morebits.js */
 (function morebits($) {

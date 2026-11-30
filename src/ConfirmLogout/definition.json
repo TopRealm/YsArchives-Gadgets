@@ -8,9 +8,9 @@
 		"ext.gadget.i18n",
 		"ext.gadget.Toastify",
 		"ext.gadget.Util",
+		"ext.gadget.UtilDialog",
 		"mediawiki.api",
-		"mediawiki.util",
-		"oojs-ui-windows"
+		"mediawiki.util"
 	],
 	"rights": ["edit"]
 }

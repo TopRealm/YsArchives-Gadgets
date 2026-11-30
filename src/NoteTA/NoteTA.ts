@@ -2,17 +2,9 @@ import {getViewer, resetAllViewer} from './modules/viewer';
 import {initGlobalMethods, portletId} from './modules/initGlobalMethods';
 import {checkA11yConfirmKey} from 'ext.gadget.Util';
 import {generatePortletLink} from './modules/util/generatePortletLink';
-import {windowManager} from './modules/initWindowManager';
-
-let isInit: boolean = false;
 
 mw.hook('wikipage.content').add(function noteTA($content): void {
 	const $body: JQuery<HTMLBodyElement> = $content.parents('body');
-
-	if (!isInit) {
-		isInit = true;
-		windowManager.$element.appendTo($body);
-	}
 
 	resetAllViewer();
 

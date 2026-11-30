@@ -2,7 +2,6 @@ import * as OPTIONS from './options.json';
 import {checkA11yConfirmKey, getBody} from 'ext.gadget.Util';
 import {addListener} from './modules/addListener';
 import {ajaxLogin} from './modules/core';
-import {windowManager} from './modules/initWindowManager';
 
 void getBody().then(function initAutoLogin($body: JQuery<HTMLBodyElement>): void {
 	const {wgUserName} = mw.config.get();
@@ -15,8 +14,6 @@ void getBody().then(function initAutoLogin($body: JQuery<HTMLBodyElement>): void
 	if (!$loginElement.length) {
 		return;
 	}
-
-	windowManager.$element.appendTo($body);
 
 	const fakeToastifyInstance: ToastifyInstance = {
 		hideToast: () => {},

@@ -1,4 +1,7 @@
 import * as OPTIONS from '~/Editform_AiAssisted/options.json';
+import AssistedCheckbox from './AssistedCheckbox.vue';
+import {createApp} from 'vue';
+import {generateChangeTags} from './generateChangeTags';
 import {getMessage} from './i18n';
 
 const processVisualEditor = (): void => {
@@ -17,34 +20,25 @@ const processVisualEditor = (): void => {
 	// Set guard
 	mw.config.set(OPTIONS.configKeyVe, true);
 
-	const checkbox: OO.ui.CheckboxInputWidget = new OO.ui.CheckboxInputWidget({
-		selected: false,
-	});
-
-	checkbox.setInputId(OPTIONS.inputId);
-
-	checkbox.on('change', (): void => {
-		const changeTag: string = OPTIONS.changeTag;
-		const generateChangeTags = (originChangeTags: string): string => {
-			return checkbox.isSelected()
-				? `${originChangeTags},${changeTag}`
-				: originChangeTags.replace(`,${changeTag}`, '');
-		};
-
-		let changeTags: string = '';
-		changeTags = generateChangeTags(saveFields.wpChangeTags?.() ?? '');
+	const onChange = (selected: boolean): void => {
+		const originalChangeTags: string = saveFields.wpChangeTags?.() ?? '';
 		saveFields.wpChangeTags = (): string => {
-			return changeTags;
+			return generateChangeTags({
+				selected,
+				originalChangeTags,
+				changeTag: OPTIONS.changeTag,
+			});
 		};
-	});
-
-	const checkboxLayout: OO.ui.FieldLayout<OO.ui.CheckboxInputWidget> = new OO.ui.FieldLayout(checkbox, {
-		align: 'inline',
-		label: getMessage('AiAssisted'),
-	});
+	};
 
 	if (!saveDialog.$element.find(`#${OPTIONS.inputId}`).length) {
-		$saveCheckboxes.append(checkboxLayout.$element);
+		const root = document.createElement('div');
+		root.id = OPTIONS.inputId;
+		$saveCheckboxes.append(root);
+		createApp(AssistedCheckbox, {
+			label: getMessage('AiAssisted'),
+			onChange,
+		}).mount(root);
 	}
 
 	// Reinitialization is required for switching between VisualEditor and New Wikitext Editor (2017)

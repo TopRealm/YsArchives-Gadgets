@@ -23,6 +23,7 @@
 "use strict";
 
 // dist/GeoLocation/GeoLocation.js
+//! src/GeoLocation/modules/constant.ts
 function asyncGeneratorStep(n, t, e, r, o, a, c) {
   try {
     var i = n[a](c), u = i.value;
@@ -46,7 +47,6 @@ function _asyncToGenerator(n) {
     });
   };
 }
-//! src/GeoLocation/modules/constant.ts
 var SYSTEM_SCRIPT_LIST = ["滥用过滤器", "Example", "External contributors", "Maintenance script", "MediaWiki default", "MediaWiki message delivery", "New user page"];
 var WEBMASTER_LIST = ["WebMaster", "Qiuwen"];
 //! src/GeoLocation/GeoLocation.ts

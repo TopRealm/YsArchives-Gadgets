@@ -5,7 +5,6 @@ const clearOldKeys = (): void => {
 
 	for (const key in localStorage) {
 		if (Object.hasOwn(localStorage, key)) {
-			// eslint-disable-next-line unicorn/no-lonely-if
 			if (
 				key.startsWith('ext.gadget.MarkBlocked_isLocked-') ||
 				key.startsWith('_EXPIRY_ext.gadget.MarkBlocked_isLocked-')

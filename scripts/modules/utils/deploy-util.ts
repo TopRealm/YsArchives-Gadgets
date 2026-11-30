@@ -27,6 +27,7 @@ import alphaSort from 'alpha-sort';
 import {apiQueue} from '../deploy';
 import chalk from 'chalk';
 import {globSync} from 'glob';
+import globals from 'globals';
 import path from 'node:path';
 import {setTimeout} from 'node:timers/promises';
 
@@ -40,16 +41,14 @@ const deployPages: Record<string, string[]> = {};
  */
 const eslintOnlyAllowES5 = new ESLint({
 	overrideConfig: {
-		plugins: ['eslint-plugin-es5'],
-		extends: ['plugin:es5/no-es2015', 'plugin:es5/no-es2016'],
-		env: {
-			browser: true,
-		},
-		parserOptions: {
+		languageOptions: {
+			globals: globals.browser,
 			ecmaVersion: 5,
 		},
+		rules: {
+			'prettier/prettier': 'off',
+		},
 	},
-	useEslintrc: false,
 });
 
 /**
@@ -262,7 +261,7 @@ async function checkConfig(
 		isSkipAsk?: boolean;
 	}
 ): Promise<void>;
-// eslint-disable-next-line func-style
+
 async function checkConfig(
 	config: ReturnType<typeof loadConfig>,
 	{
@@ -369,7 +368,7 @@ async function makeEditSummary(
 		fallbackEditSummary?: string;
 	}
 ): Promise<string>;
-// eslint-disable-next-line func-style
+
 async function makeEditSummary(
 	isSkipAsk?: boolean,
 	{
