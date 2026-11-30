@@ -142,6 +142,10 @@ html.client-darkmode {
 		background-color: rgba(255, 255, 255, 0.9);
 		box-sizing: border-box;
 		position: relative;
+
+		section {
+			display: flex;
+		}
 	}
 
 	// 主页主体部分背景渐变
@@ -217,7 +221,8 @@ html.client-darkmode {
 	}
 
 	@media screen and (max-width: 768px) {
-		.mw-parser-output {
+		.mw-parser-output,
+		.mw-parser-output section {
 			flex-direction: column-reverse;
 			margin: 0;
 			border-radius: 0;
