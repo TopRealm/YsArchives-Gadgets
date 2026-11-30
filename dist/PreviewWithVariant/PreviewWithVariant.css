@@ -45,15 +45,29 @@
 /* <nowiki> */
 
 /* src/PreviewWithVariant/modules/processWikiEditor.less */
-#pwv-area {
-  display: inline-flex;
-  flex-direction: row;
-  align-items: center;
+#mw-editpage-pwv {
+  flex: 100%;
 }
-#pwv-area .oo-ui-fieldLayout {
-  margin-top: 0;
+
+/* sfc-style:E:\ghRepo\YsArchives-Gadgets\src\PreviewWithVariant\modules\VariantControls.vue?type=style&index=0 */
+#pwv-area[data-v-f153747f] {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: baseline;
+  gap: 0.75em;
+}
+#pwv-area .pwv-variant-switch[data-v-f153747f],
+#pwv-area .pwv-variant-select[data-v-f153747f] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  flex-basis: content;
+  margin: 0;
+}
+#pwv-area .cdx-checkbox[data-v-f153747f] {
+  margin-bottom: 0;
 }
 
 /* </nowiki> */
 
-/*# sourceMappingURL=data:application/json;base64,ewogICJ2ZXJzaW9uIjogMywKICAic291cmNlcyI6IFsiLi4vLi4vc3JjL1ByZXZpZXdXaXRoVmFyaWFudC9tb2R1bGVzL3Byb2Nlc3NXaWtpRWRpdG9yLmxlc3MiXSwKICAic291cmNlc0NvbnRlbnQiOiBbIiNwd3YtYXJlYSB7XG4gIGRpc3BsYXk6IGlubGluZS1mbGV4O1xuICBmbGV4LWRpcmVjdGlvbjogcm93O1xuICBhbGlnbi1pdGVtczogY2VudGVyO1xufVxuI3B3di1hcmVhIC5vby11aS1maWVsZExheW91dCB7XG4gIG1hcmdpbi10b3A6IDA7XG59XG4iXSwKICAibWFwcGluZ3MiOiAiOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7OztBQUFBLENBQUM7QUFDQyxXQUFTO0FBQ1Qsa0JBQWdCO0FBQ2hCLGVBQWE7QUFDZjtBQUNBLENBTEMsU0FLUyxDQUFDO0FBQ1QsY0FBWTtBQUNkOyIsCiAgIm5hbWVzIjogW10KfQo= */
+/*# sourceMappingURL=data:application/json;base64,ewogICJ2ZXJzaW9uIjogMywKICAic291cmNlcyI6IFsiLi4vLi4vc3JjL1ByZXZpZXdXaXRoVmFyaWFudC9tb2R1bGVzL3Byb2Nlc3NXaWtpRWRpdG9yLmxlc3MiLCAic2ZjLXN0eWxlOkU6XFxnaFJlcG9cXFlzQXJjaGl2ZXMtR2FkZ2V0c1xcc3JjXFxQcmV2aWV3V2l0aFZhcmlhbnRcXG1vZHVsZXNcXFZhcmlhbnRDb250cm9scy52dWU/dHlwZT1zdHlsZSZpbmRleD0wIl0sCiAgInNvdXJjZXNDb250ZW50IjogWyIjbXctZWRpdHBhZ2UtcHd2IHtcbiAgZmxleDogMTAwJTtcbn1cbiIsICIjcHd2LWFyZWFbZGF0YS12LWYxNTM3NDdmXSB7XG4gIGRpc3BsYXk6IGZsZXg7XG4gIGZsZXgtZmxvdzogcm93IHdyYXA7XG4gIGFsaWduLWl0ZW1zOiBiYXNlbGluZTtcbiAgZ2FwOiAwLjc1ZW07XG59XG4jcHd2LWFyZWEgLnB3di12YXJpYW50LXN3aXRjaFtkYXRhLXYtZjE1Mzc0N2ZdLFxuI3B3di1hcmVhIC5wd3YtdmFyaWFudC1zZWxlY3RbZGF0YS12LWYxNTM3NDdmXSB7XG4gIGRpc3BsYXk6IGZsZXg7XG4gIGZsZXgtd3JhcDogd3JhcDtcbiAgYWxpZ24taXRlbXM6IGJhc2VsaW5lO1xuICBmbGV4LWJhc2lzOiBjb250ZW50O1xuICBtYXJnaW46IDA7XG59XG4jcHd2LWFyZWEgLmNkeC1jaGVja2JveFtkYXRhLXYtZjE1Mzc0N2ZdIHtcbiAgbWFyZ2luLWJvdHRvbTogMDtcbn1cbiJdLAogICJtYXBwaW5ncyI6ICI7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7O0FBQUEsQ0FBQztBQUNDLFFBQU07QUFDUjs7O0FDRkEsQ0FBQyxRQUFRLENBQUM7QUFDUixXQUFTO0FBQ1QsYUFBVyxJQUFJO0FBQ2YsZUFBYTtBQUNiLE9BQUs7QUFDUDtBQUNBLENBTkMsU0FNUyxDQUFDLGtCQUFrQixDQUFDO0FBQzlCLENBUEMsU0FPUyxDQUFDLGtCQUFrQixDQUFDO0FBQzVCLFdBQVM7QUFDVCxhQUFXO0FBQ1gsZUFBYTtBQUNiLGNBQVk7QUFDWixVQUFRO0FBQ1Y7QUFDQSxDQWRDLFNBY1MsQ0FBQyxZQUFZLENBQUM7QUFDdEIsaUJBQWU7QUFDakI7IiwKICAibmFtZXMiOiBbXQp9Cg== */

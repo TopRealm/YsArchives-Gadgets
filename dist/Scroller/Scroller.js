@@ -23,6 +23,7 @@
 "use strict";
 
 // dist/Scroller/Scroller.js
+//! src/Scroller/Scroller.ts
 function _createForOfIteratorHelper(r, e) {
   var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
   if (!t) {
@@ -66,7 +67,6 @@ function _arrayLikeToArray(r, a) {
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
 }
-//! src/Scroller/Scroller.ts
 var Scroller = function(element) {
   const wheelHandler = function(e) {
     if (e.deltaY && !e.deltaX) {

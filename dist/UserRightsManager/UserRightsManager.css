@@ -1,0 +1,37 @@
+/**
+ * SPDX-License-Identifier: CC-BY-SA-4.0
+ * _addText: '{{Gadget Header|license=CC-BY-SA-4.0}}'
+ *
+ * @base {@link https://zh.wikipedia.org/wiki/User:Xiplus/js/userRightsManager.js}
+ * @base {@link https://en.wikipedia.org/wiki/User:MusikAnimal/userRightsManager.js}
+ * @source {@link https://github.com/TopRealm/YsArchives-Gadgets/src/branch/master/src/UserRightsManager}
+ * @license CC-BY-SA-4.0 {@link https://youshou.wiki/wiki/H:CC-BY-SA-4.0}
+ */
+/**
+ * +------------------------------------------------------------+
+ * |            === WARNING: GLOBAL GADGET FILE ===             |
+ * +------------------------------------------------------------+
+ * |       All changes should be made in the repository,        |
+ * |                otherwise they will be lost.                |
+ * +------------------------------------------------------------+
+ * |        Changes to this page may affect many users.         |
+ * | Please discuss changes by opening an issue before editing. |
+ * +------------------------------------------------------------+
+ */
+/* <nowiki> */
+
+/* sfc-style:E:\ghRepo\YsArchives-Gadgets\src\UserRightsManager\App.vue?type=style&index=0 */
+.user-rights-manager__body[data-v-e1cb351c] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: min(85vw, 25rem);
+}
+.user-rights-manager__log[data-v-e1cb351c],
+.user-rights-manager__status[data-v-e1cb351c] {
+  margin: 0;
+}
+
+/* </nowiki> */
+
+/*# sourceMappingURL=data:application/json;base64,ewogICJ2ZXJzaW9uIjogMywKICAic291cmNlcyI6IFsic2ZjLXN0eWxlOkU6XFxnaFJlcG9cXFlzQXJjaGl2ZXMtR2FkZ2V0c1xcc3JjXFxVc2VyUmlnaHRzTWFuYWdlclxcQXBwLnZ1ZT90eXBlPXN0eWxlJmluZGV4PTAiXSwKICAic291cmNlc0NvbnRlbnQiOiBbIi51c2VyLXJpZ2h0cy1tYW5hZ2VyX19ib2R5W2RhdGEtdi1lMWNiMzUxY10ge1xuICBkaXNwbGF5OiBmbGV4O1xuICBmbGV4LWRpcmVjdGlvbjogY29sdW1uO1xuICBnYXA6IDAuNzVyZW07XG4gIG1pbi13aWR0aDogbWluKDg1dncsIDI1cmVtKTtcbn1cbi51c2VyLXJpZ2h0cy1tYW5hZ2VyX19sb2dbZGF0YS12LWUxY2IzNTFjXSxcbi51c2VyLXJpZ2h0cy1tYW5hZ2VyX19zdGF0dXNbZGF0YS12LWUxY2IzNTFjXSB7XG4gIG1hcmdpbjogMDtcbn1cbiJdLAogICJtYXBwaW5ncyI6ICI7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7O0FBQUEsQ0FBQyx5QkFBeUIsQ0FBQztBQUN6QixXQUFTO0FBQ1Qsa0JBQWdCO0FBQ2hCLE9BQUs7QUFDTCxhQUFXLElBQUksSUFBSSxFQUFFO0FBQ3ZCO0FBQ0EsQ0FBQyx3QkFBd0IsQ0FBQztBQUMxQixDQUFDLDJCQUEyQixDQUFDO0FBQzNCLFVBQVE7QUFDVjsiLAogICJuYW1lcyI6IFtdCn0K */

@@ -21,6 +21,7 @@
 "use strict";
 
 // dist/ConsolePrintWordartLogo/ConsolePrintWordartLogo.js
+//! src/ConsolePrintWordartLogo/ConsolePrintWordartLogo.ts
 function asyncGeneratorStep(n, t, e, r, o, a, c) {
   try {
     var i = n[a](c), u = i.value;
@@ -44,7 +45,6 @@ function _asyncToGenerator(n) {
     });
   };
 }
-//! src/ConsolePrintWordartLogo/ConsolePrintWordartLogo.ts
 _asyncToGenerator(function* () {
   const consoleTUrl = "".concat(mw.config.get("wgServer"), "/api.php?action=query&meta=siteinfo&formatversion=2&format=json");
   const generatordata = yield fetch(consoleTUrl);
