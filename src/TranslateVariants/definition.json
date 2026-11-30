@@ -10,5 +10,6 @@
 		"mediawiki.diff.styles",
 		"mediawiki.util"
 	],
+	"namespaces": [8],
 	"rights": ["editinterface"]
 }
