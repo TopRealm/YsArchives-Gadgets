@@ -530,9 +530,10 @@ const saltingTooltip = uls(
 								:id="`tw-speedy-${subgroup.name}`"
 								:selected="getSubgroupValue(subgroup.name)"
 								:menu-items="
-									(subgroup.list ?? []).map(
-										(item): MenuItemData => ({value: item.value, label: item.label})
-									)
+									(subgroup.list ?? []).map((item): MenuItemData => ({
+										value: item.value,
+										label: item.label,
+									}))
 								"
 								@update:selected="setSubgroupValue(subgroup.name, $event)"
 							/>

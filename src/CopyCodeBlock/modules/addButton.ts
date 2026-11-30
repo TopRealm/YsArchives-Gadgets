@@ -1,33 +1,32 @@
 import {button, codeBlock} from './CopyCodeBlock.module.less';
-import {addCopyListener} from './addCopyListener';
+import App from '../App.vue';
+import {createApp} from 'vue';
 import {getMessage} from './i18n';
 import {tippy} from 'ext.gadget.Tippy';
 
 const addButton = ($pres: JQuery<HTMLPreElement>): void => {
-	// The following classes are used here:
-	// * see constant.ts
-	// * for more information
-	const copyButton: OO.ui.ButtonWidget = new OO.ui.ButtonWidget({
-		classes: [button as string],
-		framed: false,
-		icon: 'copy',
-	});
-	const $copyButton: JQuery = copyButton.$element;
+	for (const pre of $pres) {
+		pre.classList.add(codeBlock as string);
 
-	$copyButton.attr('aria-label', getMessage('Copy'));
+		if (pre.querySelector(`.${button}`)) {
+			continue;
+		}
 
-	// The following classes are used here:
-	// * see constant.ts
-	// * for more information
-	$pres.addClass(codeBlock as string).append($copyButton);
+		const wrapper: HTMLSpanElement = document.createElement('span');
+		wrapper.className = button as string;
+		pre.append(wrapper);
 
-	tippy($copyButton.get(0) as HTMLSpanElement, {
-		arrow: true,
-		content: $copyButton.attr('aria-label') as string,
-		placement: 'bottom',
-	});
+		const app = createApp(App, {
+			text: pre.textContent ?? '',
+		});
+		app.mount(wrapper);
 
-	addCopyListener($pres);
+		tippy(wrapper, {
+			arrow: true,
+			content: getMessage('Copy'),
+			placement: 'bottom',
+		});
+	}
 };
 
 export {addButton};

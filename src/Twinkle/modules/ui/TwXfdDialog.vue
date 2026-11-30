@@ -176,7 +176,7 @@ watch(open, (value) => {
 		<cdx-checkbox v-model="notify" :disabled="submitting">
 			{{ uls('如可能，通知页面创建者', '如可能，通知頁面建立者') }}
 		</cdx-checkbox>
-		<cdx-field is-fieldset v-if="showXfdcat">
+		<cdx-field v-if="showXfdcat" is-fieldset>
 			<template #label>{{ uls('页面存废讨论', '頁面存廢討論') }}</template>
 			<cdx-checkbox v-if="showNoincludeField" v-model="noinclude" :disabled="submitting || noincludeDisabled">
 				{{ noincludeLabel }}
@@ -198,7 +198,7 @@ watch(open, (value) => {
 				<cdx-text-area v-model="fwdcsdreason" :disabled="submitting" />
 			</cdx-field>
 		</cdx-field>
-		<cdx-field is-fieldset v-else>
+		<cdx-field v-else is-fieldset>
 			<template #label>{{ uls('文件存废讨论', '檔案存廢討論') }}</template>
 			<cdx-field>
 				<template #label>{{ uls('提删理由：', '提刪理由：') }}</template>

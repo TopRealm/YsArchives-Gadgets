@@ -36,7 +36,7 @@ import {resizeJQueryUI} from './modules/resizeJQueryUI';
 		removeTitleFromPermalink($body);
 		openSearchInNewTab($body);
 		titleCleanUp($body);
-		void unihanPopup($body);
+		unihanPopup($body);
 		toggleLink($body);
 		resizeJQueryUI($body);
 

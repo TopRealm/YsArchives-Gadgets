@@ -46,12 +46,11 @@ import {mwApi} from './api';
 	};
 	// Remove "check categories" when using HotCat
 	// Only executed on first submit
-	// eslint-disable-next-line no-jquery/no-global-selector
 	$('body').one('submit.checkCatListener', '#hotcatCommitForm', function (e) {
 		if (storageItem === 'disabled') {
 			return true;
 		}
-		// eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+
 		const self = this;
 
 		const newVal = (self.wpTextbox1 as HTMLTextAreaElement).value?.replace(checkCategoriesRegExp, '');
@@ -189,7 +188,6 @@ import {mwApi} from './api';
 				width: 450,
 				buttons: dlgButtons,
 				close: () => {
-					// eslint-disable-next-line no-jquery/no-global-selector
 					const $body = $('body');
 					$body.find('#hotcatCommitForm').trigger('submit');
 				},
@@ -265,7 +263,6 @@ import {mwApi} from './api';
 				} else {
 					$el.text('Edit Done.');
 				}
-				// eslint-disable-next-line no-jquery/no-global-selector
 				const $body = $('body');
 				$body.find('.checkcategories').fadeOut();
 			};
@@ -289,7 +286,6 @@ import {mwApi} from './api';
 		});
 	});
 	$(function loadHotCatCheck() {
-		// eslint-disable-next-line no-jquery/no-global-selector
 		const $body = $('body');
 		$body.find('#catlinks').find('ul:first').append($('<li>').append($okLink));
 	});

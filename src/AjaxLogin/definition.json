@@ -4,17 +4,14 @@
 	"section": "browser",
 	"default": true,
 	"dependencies": [
+		"@wikimedia/codex",
 		"ext.gadget.FilterAlteredClicks",
 		"ext.gadget.i18n",
-		"ext.gadget.JSX",
 		"ext.gadget.Toastify",
 		"ext.gadget.Util",
 		"mediawiki.api",
 		"mediawiki.util",
-		"oojs-ui-core",
-		"oojs-ui-windows",
-		"oojs-ui.styles.icons-interactions",
-		"oojs-ui.styles.icons-user"
+		"vue"
 	],
 	"hidden": true
 }

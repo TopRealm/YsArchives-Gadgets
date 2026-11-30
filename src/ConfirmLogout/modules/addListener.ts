@@ -1,6 +1,6 @@
 import * as OPTIONS from '../options.json';
 import {getMessage} from './i18n';
-import {oouiConfirmWithStyle} from 'ext.gadget.Util';
+import {oouiConfirmWithStyle} from 'ext.gadget.UtilDialog';
 import {refreshEventListener} from './util/refreshEventListener';
 import {toastify} from 'ext.gadget.Toastify';
 import {tryLogout} from './tryLogout';

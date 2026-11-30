@@ -1,3 +1,4 @@
+import {confirmContentModel} from './confirmContentModel';
 import {getObject} from '@bhsd/browser';
 
 const {wgPageName: page, wgNamespaceNumber: ns, wgPageContentModel: contentmodel} = mw.config.get();
@@ -79,11 +80,8 @@ const getPageMode = async (value: string): Promise<[string, (number | undefined)
 	if ((ns !== 274 && contentmodel !== 'Scribunto') || page.endsWith('/doc')) {
 		return [CONTENTMODELS[contentmodel] ?? contentmodel, contentmodel === 'javascript' ? ns : undefined];
 	}
-	await mw.loader.using('oojs-ui-windows');
 	if (
-		await OO.ui.confirm(mw.message('cm-mw-contentmodel').parse(), {
-			actions: [{label: ns === 274 ? 'Widget' : 'Lua'}, {label: 'Wikitext', action: 'accept'}],
-		})
+		await confirmContentModel(mw.message('cm-mw-contentmodel').parse(), 'Wikitext', ns === 274 ? 'Widget' : 'Lua')
 	) {
 		return ['mediawiki'];
 	}
@@ -124,10 +122,9 @@ export const renderEditor = async (target: HTMLTextAreaElement, setting: boolean
 	if (!setting) {
 		// 普通Wikiplus编辑区
 		if (cm.editor) {
-			/* eslint-disable no-bitwise */
 			cm.editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyS, submit);
 			cm.editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyMod.Shift | monaco.KeyCode.KeyS, submitMinor);
-			/* eslint-enable no-bitwise */
+
 			cm.editor.addCommand(monaco.KeyCode.Escape, escapeEdit);
 		} else {
 			cm.extraKeys([
