@@ -3,14 +3,9 @@ const generateUserLinks = ($content: JQuery): Record<string, JQuery<HTMLAnchorEl
 	const $elements = $content.find<HTMLAnchorElement>('a.mw-userlink:not(.mw-anonuserlink)');
 
 	for (const element of $elements) {
-		const parentLi: HTMLLIElement | null = element.closest('li');
-		if (parentLi?.querySelector('.gadgets-markrights')) {
-			continue;
-		}
-		if (
-			element.nextElementSibling?.classList.contains('gadgets-markrights') ||
-			element.previousElementSibling?.classList.contains('gadgets-markrights')
-		) {
+		// Only skip the link when it already owns a mark container: a container may hold several
+		// user links (e.g. grouped RecentChanges rows), and a sibling span belongs to that anchor only.
+		if (element.nextElementSibling?.classList.contains('gadgets-markrights')) {
 			continue;
 		}
 

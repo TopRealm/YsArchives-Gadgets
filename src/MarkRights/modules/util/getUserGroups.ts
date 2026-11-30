@@ -29,6 +29,10 @@ const getLocalUserGroups = async (ususers: string[]): Promise<Record<string, str
 	});
 
 	try {
+		if (ususers.length === 0) {
+			return userGroups;
+		}
+
 		const response = await queryUserGroups(ususers);
 		const {users: queryUsers} = response['query'] as {
 			users: {groups: string[]; implicitgroups: string[]; name: string}[];
