@@ -11,6 +11,7 @@
 		"mediawiki.storage",
 		"mediawiki.util"
 	],
+	"namespaces": [-1, 14],
 	"peers": ["Cat-a-lot-pagestyles"],
 	"rights": ["skipcaptcha"]
 }

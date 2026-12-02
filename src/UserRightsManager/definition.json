@@ -11,5 +11,6 @@
 		"mediawiki.util",
 		"vue"
 	],
+	"namespaces": [5],
 	"rights": ["protect"]
 }

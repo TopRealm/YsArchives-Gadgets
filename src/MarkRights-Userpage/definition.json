@@ -11,5 +11,6 @@
 		"mediawiki.Title",
 		"mediawiki.util"
 	],
+	"namespaces": [2, 3],
 	"peers": ["MarkRights-Userpage-pagestyles"]
 }

@@ -25,7 +25,7 @@ const markBlockedUserLinks = (userLinks: Record<string, JQuery[]>) => {
 		}
 
 		if (!processed) {
-			usersToQuery.push(user);
+			usersToQuery[usersToQuery.length] = user; // Replace Array#push to avoid core-js polyfilling
 		}
 	}
 	users = usersToQuery;
@@ -50,7 +50,10 @@ const markBlockedUserLinks = (userLinks: Record<string, JQuery[]>) => {
 
 					for (const block of response['query'].blocks) {
 						if (block.user) {
-							blockRecords[block.user]?.query.blocks!.push(block);
+							const blocks = blockRecords[block.user]?.query.blocks;
+							if (blocks) {
+								blocks[blocks.length] = block; // Replace Array#push to avoid core-js polyfilling
+							}
 						}
 					}
 				}
