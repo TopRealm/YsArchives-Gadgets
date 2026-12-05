@@ -140,6 +140,19 @@ const GLOBAL_REQUIRES_ES6 = true satisfies boolean;
 const MAX_CONCURRENCY = 6 satisfies number;
 
 /**
+ * 部署时是否使用代理，默认为系统代理
+ *
+ * 可通过`--proxy`参数临时启用、通过`--proxy=http://127.0.0.1:7890`指定代理地址；
+ * 也可将本项设置为代理地址以固定使用该代理
+ *
+ * Whether to use a proxy during deployment, the system proxy by default
+ *
+ * It can be enabled temporarily with the `--proxy` flag, or a proxy address can be given with `--proxy=http://127.0.0.1:7890`;
+ * this option can also be set to a proxy address to always use that proxy
+ */
+const DEPLOY_USE_PROXY = false satisfies boolean | string;
+
+/**
  * 启用此选项会为全部小工具生成内联源映射
  *
  * 注意：需要在网址中追加`debug=1`参数方可在浏览器控制台调试时有实际作用。因为内联源映射相当于一种注释，而 MediaWiki 的 JavaScript 压缩器默认会删除注释
@@ -156,6 +169,7 @@ export {
 	DEFAULT_DEFINITION,
 	DEFINITION_SECTION_MAP,
 	DEPLOY_USER_AGENT,
+	DEPLOY_USE_PROXY,
 	CONVERT_VARIANT,
 	VARIANTS,
 	GLOBAL_REQUIRES_ES6,

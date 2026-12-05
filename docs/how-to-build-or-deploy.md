@@ -103,6 +103,27 @@
 
 5. 运行`pnpm run deploy`以检查语法、格式化代码、编译源码、并向网站部署<br>Run `pnpm run deploy` to check syntax, format code, compile the source code, and deploy to the website
 
+##### 通过代理部署 / Deploying through a proxy
+
+若无法直接访问目标站点，可在部署时追加`--proxy`参数，使全部部署请求经由系统代理发出<br>If the target site cannot be reached directly, append the `--proxy` flag when deploying to send all deployment requests through the system proxy
+
+```bash
+# 使用系统代理 / Use the system proxy
+pnpm run deploy --proxy
+# 使用系统代理且不再询问 / Use the system proxy without asking
+pnpm run deploy:directly --proxy
+```
+
+- Windows（读取 Internet 选项中的代理设置）与 macOS（读取`scutil --proxy`）可直接读取系统代理；其他平台回退至`HTTPS_PROXY`、`HTTP_PROXY`、`ALL_PROXY`环境变量<br>Windows (reads the proxy settings in Internet Options) and macOS (reads `scutil --proxy`) can read the system proxy directly; other platforms fall back to the `HTTPS_PROXY`, `HTTP_PROXY` and `ALL_PROXY` environment variables
+- 也可直接指定代理地址，支持`http://user:password@host:port`形式的认证信息<br>A proxy address can also be given directly, with credentials in the form of `http://user:password@host:port`
+
+```bash
+pnpm run deploy --proxy=http://127.0.0.1:7890
+```
+
+- `NO_PROXY`环境变量（Windows 上为“请勿对以下列条目开头的地址使用代理服务器”）中的地址仍会直接连接<br>Hosts in the `NO_PROXY` environment variable (or in "Bypass proxy server for addresses beginning with" on Windows) are still connected directly
+- 如需固定使用代理，可将`scripts/constant.ts`中的`DEPLOY_USE_PROXY`设置为`true`（使用系统代理）或代理地址<br>To always use a proxy, set `DEPLOY_USE_PROXY` in `scripts/constant.ts` to `true` (use the system proxy) or to a proxy address
+
 ##### 直接部署 MediaWiki:Common.js 等 MediaWiki 命名空间下的脚本或样式
 
 1. 在`src`文件夹下新建`global.json`文件，如下所示<br>Create a `global.json` file in the `src` directory, as shown below:

@@ -8,6 +8,7 @@ const {
 	build: isBuild,
 	deploy: isDeploy,
 	'format-json': isFormatJSON,
+	proxy: isProxy,
 	'skip-ask': isSkipAsk,
 	test: isTest,
 	...rest
@@ -15,6 +16,7 @@ const {
 	build?: boolean;
 	deploy?: boolean;
 	'format-json'?: boolean;
+	proxy?: boolean | string;
 	'skip-ask'?: boolean;
 	test: boolean;
 }>(argv.slice(2));
@@ -24,7 +26,7 @@ if (isBuild) {
 }
 
 if (isDeploy) {
-	await deploy(isSkipAsk, isTest);
+	await deploy(isSkipAsk, isTest, isProxy);
 }
 
 if (isFormatJSON) {
