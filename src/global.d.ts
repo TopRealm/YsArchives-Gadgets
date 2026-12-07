@@ -1,5 +1,4 @@
 /// <reference types="jqueryui" />
-/// <reference types="less" />
 
 /**
  * @summary For import styles in TypeScript
