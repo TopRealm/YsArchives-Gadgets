@@ -10,22 +10,25 @@
 
 @media (min-width: 1440px) {
 	.ns-0 .mw-body-content .mw-parser-output {
-		& > *:not(@{not_figure_selector}) {
-			margin-right: 0;
-		}
-
-		& > div,
-		& > table,
-		& > figure {
-			&.tleft,
-			&.floatleft,
-			&.mw-halign-left {
-				margin-right: 1.25rem !important;
+		&,
+		section {
+			& > *:not(@{not_figure_selector}) {
+				margin-right: 0;
 			}
-		}
 
-		& > table:not(@{not_infobox_selector}) {
-			margin: 0 auto !important;
+			& > div,
+			& > table,
+			& > figure {
+				&.tleft,
+				&.floatleft,
+				&.mw-halign-left {
+					margin-right: 1.25rem !important;
+				}
+			}
+
+			& > table:not(@{not_infobox_selector}) {
+				margin: 0 auto !important;
+			}
 		}
 	}
 }
