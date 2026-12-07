@@ -2,6 +2,11 @@ import {generateArray, uniqueArray} from 'ext.gadget.Util';
 import {api} from 'ext.gadget.QuickImport';
 import {toastify} from 'ext.gadget.Toastify';
 
+/**
+ * The maximum number of titles the API accepts per request
+ */
+const BATCH_SIZE = 25;
+
 let toastifyInstance: ToastifyInstance = {
 	hideToast: () => {},
 };
@@ -22,10 +27,10 @@ const parse = async (page: string) => {
 };
 
 const getElements = (element: Document | HTMLElement) => {
-	return [
-		...element.querySelectorAll<HTMLAnchorElement>("a[href^='/wiki/File:']"),
-		...element.querySelectorAll<HTMLAnchorElement>("a[href*='title=File:']"),
-	];
+	// Parsoid emits relative wikilinks (`./File:…`, `./../File:…`) instead of the
+	// legacy `/wiki/File:…` form, so match by the namespace prefix rather than by
+	// the article path. `getImagesFromElements()` below still validates each href.
+	return [...element.querySelectorAll<HTMLAnchorElement>("a[href*='File:']")];
 };
 
 const getElementsFromParse = async (titles: string[]) => {
@@ -45,7 +50,12 @@ const getElementsFromParse = async (titles: string[]) => {
 				for (const {title: titleName} of response['parse'].links as {title: string}[]) {
 					if (regex.test(titleName)) {
 						const match: RegExpExecArray = regex.exec(titleName) as RegExpExecArray;
-						let [fileName] = match;
+						let [fileName] = match as string[];
+
+						if (!fileName || typeof fileName !== 'string') {
+							continue;
+						}
+
 						fileName = decodeURIComponent(fileName).replace(/((File|Image):)((File|Image):)?/i, 'File:');
 						fileNamesFromParse[fileNamesFromParse.length] = fileName;
 						if (fileName.includes('+')) {
@@ -77,6 +87,7 @@ const queryImages = async (titles: string | string[]) => {
 		formatversion: '2',
 		prop: 'images',
 		imlimit: 5000,
+		redirects: true,
 	};
 	const response = await api.get(params);
 
@@ -105,7 +116,10 @@ const getImagesFromElements = (fileLinkElements: HTMLAnchorElement[]) => {
 		let fileName: string | undefined;
 		if (articleRegex.test(href)) {
 			const match: RegExpExecArray = articleRegex.exec(href) as RegExpExecArray;
-			fileName = match[1] as string;
+			fileName = match[1];
+			if (!fileName || typeof fileName !== 'string') {
+				continue;
+			}
 			fileName = decodeURIComponent(fileName).replace(/((File|Image):)((File|Image):)?/i, 'File:');
 			fileNames[fileNames.length] = fileName;
 			if (fileName.includes('+')) {
@@ -115,7 +129,10 @@ const getImagesFromElements = (fileLinkElements: HTMLAnchorElement[]) => {
 
 		if (scriptRegex.test(href)) {
 			const match: RegExpExecArray = scriptRegex.exec(href) as RegExpExecArray;
-			fileName = match[1] as string;
+			fileName = match[1];
+			if (!fileName || typeof fileName !== 'string') {
+				continue;
+			}
 			fileName = decodeURIComponent(fileName).replace(/((File|Image):)((File|Image):)?/i, 'File:');
 			fileNames[fileNames.length] = fileName;
 			if (fileName.includes('+')) {
@@ -131,11 +148,8 @@ const getImages = async (titles: string | string[]) => {
 	const fileNames: string[] = [];
 	titles = uniqueArray(generateArray(titles));
 
-	for (let i = 0; i < titles.length; i++) {
-		const querytitles = titles.splice(0, 25);
-		if (!querytitles.length) {
-			continue;
-		}
+	for (let i = 0; i < titles.length; i += BATCH_SIZE) {
+		const querytitles = titles.slice(i, i + BATCH_SIZE);
 
 		try {
 			const response = await queryImages(querytitles);

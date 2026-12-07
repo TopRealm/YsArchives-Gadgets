@@ -1,51 +1,53 @@
-const initShims = (i18nMethods: typeof import('ext.gadget.i18n')): void => {
-	const wgUXS = (
-		hans: unknown,
-		hant: unknown,
-		cn: unknown,
-		tw: unknown,
-		hk: unknown,
-		sg: unknown,
-		zh: unknown,
-		mo: unknown,
-		my: unknown,
-		en: unknown,
-		method: 'content' | 'localize' | 'vary'
-	): string => {
-		zh = String(zh ?? hans ?? hant ?? cn ?? tw ?? hk ?? sg ?? mo ?? my ?? en);
-		hans = String(hans ?? cn ?? sg ?? my ?? zh);
-		hant = String(hant ?? tw ?? hk ?? mo ?? zh);
-		cn = String(cn ?? hans);
-		sg = String(sg ?? hans);
-		tw = String(tw ?? hant);
-		hk = String(hk ?? hant);
-		mo = String(mo ?? hant);
-		my = String(my ?? hant);
-		en = String(en ?? zh);
+import type {I18nCandidates, I18nMethods, I18nShimMethods, WgUXS, WgUXSCandicates, WgUXSCandidate} from './types';
 
-		return i18nMethods[method]({
-			en: en as string,
-			zh: zh as string,
-			'zh-hans': hans as string,
-			'zh-hant': hant as string,
-			'zh-cn': cn as string,
-			'zh-tw': tw as string,
-			'zh-hk': hk as string,
-			'zh-sg': sg as string,
-			'zh-mo': mo as string,
-			'zh-my': my as string,
-		});
-	};
+type I18nMethodName = keyof I18nMethods;
 
-	window.wgUCS = (hans, hant, cn, tw, hk, sg, zh, mo, my, en) => {
-		return wgUXS(hans, hant, cn, tw, hk, sg, zh, mo, my, en, 'content');
+/**
+ * 将旧的 10 位置参数转换为候选表；未提供的位置按简繁关系补默认值。
+ */
+const toCandidates = (candidates: readonly WgUXSCandidate[]): I18nCandidates => {
+	const [rawHans, rawHant, rawCn, rawTw, rawHk, rawSg, rawZh, rawMo, rawMy, rawEn] = candidates;
+	const zh = String(rawZh ?? rawHans ?? rawHant ?? rawCn ?? rawTw ?? rawHk ?? rawSg ?? rawMo ?? rawMy ?? rawEn);
+	const hans = String(rawHans ?? rawCn ?? rawSg ?? rawMy ?? zh);
+	const hant = String(rawHant ?? rawTw ?? rawHk ?? rawMo ?? zh);
+	const cn = String(rawCn ?? hans);
+	const sg = String(rawSg ?? hans);
+	const tw = String(rawTw ?? hant);
+	const hk = String(rawHk ?? hant);
+	const mo = String(rawMo ?? hant);
+	const my = String(rawMy ?? hant);
+	const en = String(rawEn ?? zh);
+
+	return {
+		en,
+		zh,
+		'zh-hans': hans,
+		'zh-hant': hant,
+		'zh-cn': cn,
+		'zh-tw': tw,
+		'zh-hk': hk,
+		'zh-sg': sg,
+		'zh-mo': mo,
+		'zh-my': my,
 	};
-	window.wgULS = (hans, hant, cn, tw, hk, sg, zh, mo, my, en) => {
-		return wgUXS(hans, hant, cn, tw, hk, sg, zh, mo, my, en, 'localize');
-	};
-	window.wgUVS = (hans, hant, cn, tw, hk, sg, zh, mo, my, en) => {
-		return wgUXS(hans, hant, cn, tw, hk, sg, zh, mo, my, en, 'vary');
-	};
+};
+
+const initShims = (i18nMethods: I18nMethods): I18nShimMethods => {
+	const createShim =
+		(method: I18nMethodName): WgUXS =>
+		(...candidates: WgUXSCandicates) => {
+			return i18nMethods[method](toCandidates(candidates));
+		};
+
+	const wgUCS = createShim('content');
+	const wgULS = createShim('localize');
+	const wgUVS = createShim('vary');
+
+	mw.log.deprecate(window, 'wgUCS', wgUCS, 'Please use content() instead.', 'window.wgUCS');
+	mw.log.deprecate(window, 'wgULS', wgULS, 'Please use localize() instead.', 'window.wgULS');
+	mw.log.deprecate(window, 'wgUVS', wgUVS, 'Please use vary() instead.', 'window.wgUVS');
+
+	return {wgUCS, wgULS, wgUVS};
 };
 
 export {initShims};

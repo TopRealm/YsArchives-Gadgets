@@ -14,7 +14,7 @@ export default defineConfig([
 		'**/*.{json,yml,yaml}',
 		'**/select2/select2.js',
 		// Vendored third-party gadgets kept as ES5 .js (@ts-nocheck); not migrated to TS in this fork
-		'**/{DisamAssist,Edittools-refToolbar,HotCat,Navigation_popups,PreviewWithVariant2017,ToolsRedirect,Twinkle,Wikiplus,morebits}/**/*.js',
+		'**/{Navigation_popups,Twinkle,Wikiplus,morebits}/**/*.js',
 	]),
 	{
 		plugins: {

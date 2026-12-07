@@ -2,6 +2,12 @@
 	"enable": true,
 	"description": "<span id=\"Gadget-Util\"></span> 工具函数库",
 	"section": "compatibility",
-	"dependencies": ["jquery.textSelection", "mediawiki.storage"],
+	"dependencies": [
+		"jquery.textSelection",
+		"mediawiki.api",
+		"mediawiki.ForeignApi",
+		"mediawiki.storage",
+		"user.options"
+	],
 	"hidden": true
 }

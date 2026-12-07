@@ -3,6 +3,7 @@ import {checkNeedPreview} from './util/checkNeedPreview';
 import {luaCheck} from './lua/luaCheck';
 import {mwAddLuaText} from './mw/mwAddText';
 import {noticeLoadingElement} from './notice';
+import {unwrapSections} from 'ext.gadget.Util';
 
 const {wgPageName} = mw.config.get();
 
@@ -28,9 +29,8 @@ const wikitextPreviewTestcase = async (isPreview: boolean): Promise<void> => {
 		code: string;
 	}[] = [];
 
-	let i: number = 0;
-	for (i = 0; i < testcaseList.length; ++i) {
-		const element: HTMLElement | undefined = testcaseList[i];
+	for (const testcaseItem of testcaseList) {
+		const element: HTMLElement | undefined = testcaseItem;
 		if (!element) {
 			continue;
 		}
@@ -58,7 +58,7 @@ const wikitextPreviewTestcase = async (isPreview: boolean): Promise<void> => {
 
 	// 整理页面中的Testcase预览元素，并放置“[载入中]”消息
 	let packageWikitext: string = '';
-	for (const testcaseItem of Object.values(testcaseDataList)) {
+	for (const [i, testcaseItem] of Object.entries(testcaseDataList)) {
 		const {code, element, lang} = testcaseItem;
 
 		if (!code) {
@@ -112,7 +112,10 @@ const wikitextPreviewTestcase = async (isPreview: boolean): Promise<void> => {
 
 			const parsedWikitext: string = (data['parse'].text as string).trim();
 			if (parsedWikitext) {
-				const $parsedElement: JQuery = $(parsedWikitext);
+				// 剥离 Parsoid 的 <section> 包装，避免破坏下方的直接子元素选择器
+				const $container: JQuery = $('<div>').html(parsedWikitext);
+				unwrapSections($container[0]!);
+				const $parsedElement: JQuery = $container.contents() as JQuery<HTMLElement>;
 				for (const [key, testcaseItem] of Object.entries(testcaseDataList)) {
 					const {element, lang} = testcaseItem;
 

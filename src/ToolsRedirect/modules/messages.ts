@@ -29,6 +29,15 @@ const setMessages = (): void => {
 		'toolsredirect-createsummary': '编辑工具：自动创建重定向到[[$1]]',
 		'toolsredirect-errcycleredirect': '无法自动修复：发现循环重定向',
 		'toolsredirect-refresh': '刷新',
+		'toolsredirect-progresstitle': '重定向创建进度',
+		'toolsredirect-progresswaiting': '正在准备创建重定向……',
+		'toolsredirect-progresscreating': '正在创建第$1个重定向（共$2个）',
+		'toolsredirect-progressinterrupted': '创建过程中断，请稍后重试。',
+		'toolsredirect-progresscurrent': '当前页面：$1',
+		'toolsredirect-progressdone': '已创建$1个重定向。',
+		'toolsredirect-progressfailed': '共$1个重定向，其中$2个创建失败。',
+		'toolsredirect-progressfailedlist': '创建失败：$1',
+		'toolsredirect-progressclose': '关闭',
 	} satisfies Record<MessageKey, string>;
 	const DEFAULT_MESSAGES_HANT = {
 		'toolsredirect-btntitle': '重新導向',
@@ -56,6 +65,15 @@ const setMessages = (): void => {
 		'toolsredirect-createsummary': '編輯工具：自動創建重新導向到[[$1]]',
 		'toolsredirect-errcycleredirect': '無法自動修復：發現循環重新導向',
 		'toolsredirect-refresh': '刷新',
+		'toolsredirect-progresstitle': '重新導向創建進度',
+		'toolsredirect-progresswaiting': '正在準備創建重新導向……',
+		'toolsredirect-progresscreating': '正在創建第$1個重新導向（共$2個）',
+		'toolsredirect-progressinterrupted': '創建過程中斷，請稍後重試。',
+		'toolsredirect-progresscurrent': '當前頁面：$1',
+		'toolsredirect-progressdone': '已創建$1個重新導向。',
+		'toolsredirect-progressfailed': '共$1個重新導向，其中$2個創建失敗。',
+		'toolsredirect-progressfailedlist': '創建失敗：$1',
+		'toolsredirect-progressclose': '關閉',
 	} satisfies Record<MessageKey, string>;
 
 	if (['zh-hant', 'zh-hk', 'zh-mo', 'zh-tw'].includes(wgUserLanguage)) {

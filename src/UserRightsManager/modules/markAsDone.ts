@@ -1,5 +1,6 @@
 import * as OPTIONS from '../options.json';
 import {api} from './api';
+import {getHeadingEditSection} from 'ext.gadget.Util';
 const tagLine = OPTIONS.userRightsManagerSummary;
 
 const queryRevisions = async (titles: string | string[], rvsection: string) => {
@@ -20,19 +21,23 @@ const queryRevisions = async (titles: string | string[], rvsection: string) => {
 
 const markAsDone = ({userName, index, closingRemarks}: {userName: string; index: string; closingRemarks: string}) => {
 	const {wgPageName, wgUserName} = mw.config.get();
-
 	const sectionNode = document.getElementById(
 		`User:${userName.replace(/"/g, '.22').replace(/ /g, '_')}${index ?? ''}`
 	);
+	if (!sectionNode) {
+		throw new Error('markAsDone: unable to locate the section heading');
+	}
 
-	const sectionNumber = (
-		(
-			$(sectionNode as HTMLElement)
-				.siblings('.mw-editsection')
-				.find('a:not(.mw-editsection-visualeditor)[href*=edit]')
-				.prop('href') as string
-		).match(/section=(\d+)/) as RegExpMatchArray
-	)[1] as string;
+	// Works with all heading markups: the `.mw-editsection` block sits inside the
+	// heading element itself (legacy output) or next to it within its `.mw-heading`
+	// wrapper / Parsoid `<section>` container (MediaWiki ≥1.42 / Parsoid output)
+	const sectionEditLink = getHeadingEditSection(sectionNode)?.querySelector<HTMLAnchorElement>(
+		'a:not(.mw-editsection-visualeditor)[href*="section="]'
+	);
+	const sectionNumber = sectionEditLink?.href.match(/section=(\d+)/)?.[1];
+	if (!sectionNumber) {
+		throw new Error('markAsDone: unable to locate the section edit link');
+	}
 
 	let basetimestamp: string;
 	let curtimestamp: string;

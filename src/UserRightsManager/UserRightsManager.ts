@@ -1,4 +1,4 @@
-import {getBody} from 'ext.gadget.Util';
+import {getBody, getHeadingId, getNearestPrecedingHeading} from 'ext.gadget.Util';
 import {getPagePermissions} from './modules/getPagePermissions';
 import {showDialog} from './modules/showDialog';
 
@@ -17,7 +17,11 @@ void getBody().then(($body: JQuery<HTMLBodyElement>): void => {
 			return;
 		}
 
-		const sectionId: string = $element.parents('dl').prev('h4').find('.mw-headline').attr('id') ?? '';
+		// The section heading precedes the request `<dl>`, possibly across `<section>`
+		// wrappers in Parsoid output; look it up structurally instead of `prev('h4')`
+		const requestList = $element.parents('dl')[0];
+		const heading = requestList ? getNearestPrecedingHeading(requestList) : null;
+		const sectionId: string = heading ? getHeadingId(heading) : '';
 		const index: string =
 			sectionId === `User:${userName}` || sectionId === `User:${userName}`.replace(/"/g, '.22').replace(/ /g, '_')
 				? ''

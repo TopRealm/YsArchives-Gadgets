@@ -2,16 +2,9 @@
 	"enable": true,
 	"description": "<sup><abbr title=\"默认为所有确认用户启用\">C</abbr></sup><span id=\"Gadget-HotCat\"></span> [[Help:HotCat|HotCat]] <small>帮助用户增加、移除及修改分类</small>",
 	"section": "edit",
+	"excludeSites": ["loginwiki"],
 	"actions": ["submit", "view"],
 	"default": true,
-	"dependencies": [
-		"ext.gadget.i18n",
-		"ext.gadget.Util",
-		"jquery.ui",
-		"mediawiki.jqueryMsg",
-		"mediawiki.storage",
-		"mediawiki.user",
-		"mediawiki.util"
-	],
+	"dependencies": ["ext.gadget.Util", "mediawiki.api", "mediawiki.jqueryMsg", "mediawiki.storage", "mediawiki.user"],
 	"rights": ["skipcaptcha"]
 }

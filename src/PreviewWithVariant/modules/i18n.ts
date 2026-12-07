@@ -9,8 +9,8 @@ const getI18nMessages = () => {
 		}),
 		'Preview using this variant: ': localize({
 			en: 'Preview using this variant: ',
-			'zh-hans': '使用该语言变体显示预览：',
-			'zh-hant': '使用該語言變體顯示預覽：',
+			'zh-hans': '使用该变体显示预览：',
+			'zh-hant': '使用該變體顯示預覽：',
 		}),
 	};
 };
