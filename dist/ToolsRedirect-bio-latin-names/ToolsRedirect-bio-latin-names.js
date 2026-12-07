@@ -25,63 +25,20 @@
 
 // dist/ToolsRedirect-bio-latin-names/ToolsRedirect-bio-latin-names.js
 //! src/ToolsRedirect-bio-latin-names/ToolsRedirect-bio-latin-names.ts
-function _createForOfIteratorHelper(r, e) {
-  var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) {
-      t && (r = t);
-      var n = 0, F = function() {
-      };
-      return { s: F, n: function() {
-        return n >= r.length ? { done: true } : { done: false, value: r[n++] };
-      }, e: function(r2) {
-        throw r2;
-      }, f: F };
-    }
-    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  var o, a = true, u = false;
-  return { s: function() {
-    t = t.call(r);
-  }, n: function() {
-    var r2 = t.next();
-    return a = r2.done, r2;
-  }, e: function(r2) {
-    u = true, o = r2;
-  }, f: function() {
-    try {
-      a || null == t.return || t.return();
-    } finally {
-      if (u) throw o;
-    }
-  } };
-}
-function _unsupportedIterableToArray(r, a) {
-  if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
-  }
-}
-function _arrayLikeToArray(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
-var import_ext_gadget3 = require("ext.gadget.Util");
+var import_ext_gadget2 = require("ext.gadget.Util");
 //! src/ToolsRedirect-bio-latin-names/modules/bio-latin-names.ts
 var import_ext_gadget = require("ext.gadget.ToolsRedirect");
-var import_ext_gadget2 = require("ext.gadget.Util");
 var checkRedirect = () => {
   const REGEX_PREFIX = /[学學]名\s*[:：]?\s*$/;
   const REGEX_COLON = /^\s*[:：]?\s*$/;
   (0, import_ext_gadget.findRedirectCallback)((_pageName, $content) => {
     const titles = [];
-    var _iterator = _createForOfIteratorHelper($content.find('> p > [lang="la"], > p > i')), _step;
-    try {
-      for (_iterator.s(); !(_step = _iterator.n()).done; ) {
+    (0, import_ext_gadget.forEachTopLevelParagraph)($content, (paragraph) => {
+      for (let element = paragraph.firstElementChild; element; element = element.nextElementSibling) {
         var _previousNode$textCon, _previousNode$textCon2;
-        const element = _step.value;
+        if (!element.matches('[lang="la"], i')) {
+          continue;
+        }
         const {
           textContent
         } = element;
@@ -100,17 +57,13 @@ var checkRedirect = () => {
           (0, import_ext_gadget.setRedirectTextSuffix)(title, "{{学名重定向}}");
         }
       }
-    } catch (err) {
-      _iterator.e(err);
-    } finally {
-      _iterator.f();
-    }
-    return (0, import_ext_gadget2.uniqueArray)(titles);
+    });
+    return [...new Set(titles)];
   });
 };
 //! src/ToolsRedirect-bio-latin-names/ToolsRedirect-bio-latin-names.ts
 (function toolsRedirectBioLatinNames() {
-  void (0, import_ext_gadget3.checkDependencies)("ToolsRedirect").then(checkRedirect);
+  void (0, import_ext_gadget2.checkDependencies)("ToolsRedirect").then(checkRedirect);
 })();
 
 })();

@@ -41,91 +41,13 @@ function _toPrimitive(t, e) {
   }
   return ("string" === e ? String : Number)(t);
 }
-function _createForOfIteratorHelper(r, e) {
-  var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) {
-      t && (r = t);
-      var n = 0, F = function() {
-      };
-      return { s: F, n: function() {
-        return n >= r.length ? { done: true } : { done: false, value: r[n++] };
-      }, e: function(r2) {
-        throw r2;
-      }, f: F };
-    }
-    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  var o, a = true, u = false;
-  return { s: function() {
-    t = t.call(r);
-  }, n: function() {
-    var r2 = t.next();
-    return a = r2.done, r2;
-  }, e: function(r2) {
-    u = true, o = r2;
-  }, f: function() {
-    try {
-      a || null == t.return || t.return();
-    } finally {
-      if (u) throw o;
-    }
-  } };
-}
-function _unsupportedIterableToArray(r, a) {
-  if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
-  }
-}
-function _arrayLikeToArray(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
-var __create = Object.create;
 var __defProp = Object.defineProperty;
-var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
-var __getOwnPropNames = Object.getOwnPropertyNames;
-var __getProtoOf = Object.getPrototypeOf;
-var __hasOwnProp = Object.prototype.hasOwnProperty;
 var __export = (target, all) => {
   for (var name in all) __defProp(target, name, {
     get: all[name],
     enumerable: true
   });
 };
-var __copyProps = (to, from, except, desc) => {
-  if (from && typeof from === "object" || typeof from === "function") {
-    var _iterator = _createForOfIteratorHelper(__getOwnPropNames(from)), _step;
-    try {
-      for (_iterator.s(); !(_step = _iterator.n()).done; ) {
-        let key = _step.value;
-        if (!__hasOwnProp.call(to, key) && key !== except) __defProp(to, key, {
-          get: () => from[key],
-          enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
-        });
-      }
-    } catch (err) {
-      _iterator.e(err);
-    } finally {
-      _iterator.f();
-    }
-  }
-  return to;
-};
-var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
-  // If the importer is in node compatibility mode or this is not an ESM
-  // file that has been converted to a CommonJS file using a Babel-
-  // compatible transform (i.e. "__esModule" has not been set), then set
-  // "default" to the CommonJS "module.exports" for node compatibility.
-  isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", {
-    value: mod,
-    enumerable: true
-  }) : target,
-  mod
-));
 //! src/LogFilter/options.json
 var options_exports = {};
 __export(options_exports, {
@@ -136,6 +58,225 @@ var configKey = "gadget-LogFilter__Initialized";
 var options_default = {
   configKey
 };
+var import_vue = require("vue");
+var import_codex = require("@wikimedia/codex");
+var import_vue2 = require("vue");
+var App_default = /* @__PURE__ */ (0, import_vue.defineComponent)({
+  __name: "App",
+  props: {
+    rightsLogOnly: {
+      type: Boolean,
+      required: true
+    },
+    instructions: {
+      type: String,
+      required: true
+    },
+    initialOptions: {
+      type: Object,
+      required: true
+    },
+    filterAtStartup: {
+      type: Boolean,
+      required: true
+    },
+    highlightAtStartup: {
+      type: Boolean,
+      required: true
+    },
+    onFilter: {
+      type: Function,
+      required: true
+    }
+  },
+  setup(__props, {
+    expose: __expose
+  }) {
+    __expose();
+    const props = __props;
+    const type = (0, import_vue2.ref)(props.initialOptions.type);
+    const invert = (0, import_vue2.ref)(props.initialOptions.invert);
+    const search = (0, import_vue2.ref)(props.initialOptions.search);
+    const caseSensitive = (0, import_vue2.ref)(props.initialOptions.caseSensitive);
+    const lastClickedHighlight = (0, import_vue2.ref)(false);
+    const typeItems = [{
+      value: "0",
+      label: mw.message("filter-option-added").plain()
+    }, {
+      value: "1",
+      label: mw.message("filter-option-removed").plain()
+    }, {
+      value: "2",
+      label: mw.message("filter-option-added-or-removed").plain()
+    }, {
+      value: "3",
+      label: mw.message("filter-option-added-removed-static").plain()
+    }];
+    const msg = (key) => mw.message(`filter-${key}`).plain();
+    const filter = (highlight) => {
+      var _type$value;
+      props.onFilter({
+        type: (_type$value = type.value) !== null && _type$value !== void 0 ? _type$value : "0",
+        invert: invert.value,
+        search: search.value,
+        caseSensitive: caseSensitive.value
+      }, !!(highlight || lastClickedHighlight.value));
+    };
+    const chooseHighlight = (highlight) => {
+      lastClickedHighlight.value = highlight;
+      filter();
+    };
+    (0, import_vue2.onMounted)(() => {
+      var _document$getElementB;
+      (_document$getElementB = document.getElementById("log-filter__regex")) === null || _document$getElementB === void 0 || _document$getElementB.focus();
+      if (props.filterAtStartup) {
+        filter(props.highlightAtStartup);
+      }
+    });
+    const __returned__ = {
+      props,
+      type,
+      invert,
+      search,
+      caseSensitive,
+      lastClickedHighlight,
+      typeItems,
+      msg,
+      filter,
+      chooseHighlight,
+      get CdxButton() {
+        return import_codex.CdxButton;
+      },
+      get CdxCheckbox() {
+        return import_codex.CdxCheckbox;
+      },
+      get CdxField() {
+        return import_codex.CdxField;
+      },
+      get CdxSelect() {
+        return import_codex.CdxSelect;
+      },
+      get CdxTextInput() {
+        return import_codex.CdxTextInput;
+      }
+    };
+    Object.defineProperty(__returned__, "__isScriptSetup", {
+      enumerable: false,
+      value: true
+    });
+    return __returned__;
+  }
+});
+var import_vue3 = require("vue");
+var _hoisted_1 = {
+  id: "rightsFilter",
+  class: "log-filter"
+};
+var _hoisted_2 = {
+  class: "log-filter__instructions"
+};
+var _hoisted_3 = {
+  class: "log-filter__checkboxes"
+};
+var _hoisted_4 = {
+  class: "log-filter__buttons"
+};
+function render(_ctx, _cache, $props, $setup, $data, $options) {
+  return (0, import_vue3.openBlock)(), (0, import_vue3.createElementBlock)("fieldset", _hoisted_1, [(0, import_vue3.createElementVNode)(
+    "legend",
+    null,
+    (0, import_vue3.toDisplayString)($setup.msg("legend")),
+    1
+    /* TEXT */
+  ), (0, import_vue3.createElementVNode)(
+    "div",
+    _hoisted_2,
+    (0, import_vue3.toDisplayString)($props.instructions),
+    1
+    /* TEXT */
+  ), $props.rightsLogOnly ? ((0, import_vue3.openBlock)(), (0, import_vue3.createBlock)($setup["CdxField"], {
+    key: 0,
+    class: "log-filter__select"
+  }, {
+    default: (0, import_vue3.withCtx)(() => [(0, import_vue3.createVNode)($setup["CdxSelect"], {
+      id: "log-filter__select",
+      selected: $setup.type,
+      "onUpdate:selected": [_cache[0] || (_cache[0] = ($event) => $setup.type = $event), _cache[1] || (_cache[1] = ($event) => $setup.filter())],
+      "aria-label": $setup.msg("legend"),
+      "menu-items": $setup.typeItems
+    }, null, 8, ["selected", "aria-label"])]),
+    _: 1
+    /* STABLE */
+  })) : (0, import_vue3.createCommentVNode)("v-if", true), (0, import_vue3.createVNode)($setup["CdxField"], {
+    class: "log-filter__regex"
+  }, {
+    label: (0, import_vue3.withCtx)(() => [(0, import_vue3.createTextVNode)(
+      (0, import_vue3.toDisplayString)($setup.msg("regex-label")),
+      1
+      /* TEXT */
+    )]),
+    default: (0, import_vue3.withCtx)(() => [(0, import_vue3.createVNode)($setup["CdxTextInput"], {
+      id: "log-filter__regex",
+      modelValue: $setup.search,
+      "onUpdate:modelValue": [_cache[2] || (_cache[2] = ($event) => $setup.search = $event), _cache[3] || (_cache[3] = ($event) => $setup.filter())]
+    }, null, 8, ["modelValue"])]),
+    _: 1
+    /* STABLE */
+  }), (0, import_vue3.createElementVNode)("div", _hoisted_3, [(0, import_vue3.createVNode)($setup["CdxCheckbox"], {
+    id: "log-filter__invert",
+    modelValue: $setup.invert,
+    "onUpdate:modelValue": [_cache[4] || (_cache[4] = ($event) => $setup.invert = $event), _cache[5] || (_cache[5] = ($event) => $setup.filter())]
+  }, {
+    default: (0, import_vue3.withCtx)(() => [(0, import_vue3.createTextVNode)(
+      (0, import_vue3.toDisplayString)($setup.msg("invert-label")),
+      1
+      /* TEXT */
+    )]),
+    _: 1
+    /* STABLE */
+  }, 8, ["modelValue"]), (0, import_vue3.createVNode)($setup["CdxCheckbox"], {
+    id: "log-filter__case",
+    modelValue: $setup.caseSensitive,
+    "onUpdate:modelValue": [_cache[6] || (_cache[6] = ($event) => $setup.caseSensitive = $event), _cache[7] || (_cache[7] = ($event) => $setup.filter())]
+  }, {
+    default: (0, import_vue3.withCtx)(() => [(0, import_vue3.createTextVNode)(
+      (0, import_vue3.toDisplayString)($setup.msg("case-label")),
+      1
+      /* TEXT */
+    )]),
+    _: 1
+    /* STABLE */
+  }, 8, ["modelValue"])]), (0, import_vue3.createElementVNode)("div", _hoisted_4, [(0, import_vue3.createVNode)($setup["CdxButton"], {
+    action: "progressive",
+    weight: "primary",
+    onClick: _cache[8] || (_cache[8] = ($event) => $setup.chooseHighlight(false))
+  }, {
+    default: (0, import_vue3.withCtx)(() => [(0, import_vue3.createTextVNode)(
+      (0, import_vue3.toDisplayString)($setup.msg("filter-button")),
+      1
+      /* TEXT */
+    )]),
+    _: 1
+    /* STABLE */
+  }), (0, import_vue3.createVNode)($setup["CdxButton"], {
+    action: "progressive",
+    weight: "primary",
+    onClick: _cache[9] || (_cache[9] = ($event) => $setup.chooseHighlight(true))
+  }, {
+    default: (0, import_vue3.withCtx)(() => [(0, import_vue3.createTextVNode)(
+      (0, import_vue3.toDisplayString)($setup.msg("highlight-button")),
+      1
+      /* TEXT */
+    )]),
+    _: 1
+    /* STABLE */
+  })])]);
+}
+//! src/LogFilter/modules/App.vue
+App_default.render = render;
+App_default.__file = "src\\LogFilter\\modules\\App.vue";
+App_default.__scopeId = "data-v-b766a4bd";
+var App_default2 = App_default;
 //! src/LogFilter/modules/messages.ts
 var MESSAGES = {
   "filter-portlet-text": "过滤",
@@ -154,20 +295,20 @@ var MESSAGES = {
   "filter-filter-button": "过滤",
   "filter-highlight-button": "高亮"
 };
-//! src/LogFilter/modules/core.tsx
-var import_ext_gadget = __toESM(require("ext.gadget.JSX"), 1);
-//! src/LogFilter/LogFilter.module.less
-var rightsFilter = "LogFilter-module__rightsFilter_kXTJ9W__4100";
-//! src/LogFilter/modules/core.tsx
+//! src/LogFilter/modules/core.ts
+var import_vue4 = require("vue");
 var URL_LIFILTER = mw.util.getParamValue("lifilter");
 var URL_LIFILTER_CASE = mw.util.getParamValue("lifiltercase");
 var URL_LIFILTER_EXPR = mw.util.getParamValue("lifilterexpr");
 var URL_LIFILTER_HILIGHT = mw.util.getParamValue("lifilterhilight");
 var URL_LIFILTER_INV = mw.util.getParamValue("lifilterinv");
+var {
+  wgCanonicalNamespace,
+  wgCanonicalSpecialPageName
+} = mw.config.get();
 var LogFilter = class _LogFilter {
   constructor($body) {
-    _defineProperty(this, "rightsLogOnly", location.href.includes("type=rights") || location.href.includes("Log/rights"));
-    _defineProperty(this, "lastClicked", false);
+    _defineProperty(this, "rightsLogOnly", wgCanonicalNamespace === "Special" && wgCanonicalSpecialPageName === "Log" && (location.href.includes("type=rights") || location.href.includes("/rights")));
     _defineProperty(this, "$body", void 0);
     this.$body = $body;
     mw.messages.set(MESSAGES);
@@ -175,8 +316,7 @@ var LogFilter = class _LogFilter {
   addPortletLink() {
     const portletLink = mw.util.addPortletLink(this.$body.find("#p-cactions").length ? "p-cactions" : "p-tb", "#", _LogFilter.msg("portlet-text"), "ca-rxfilter", _LogFilter.msg("portlet-description"));
     if (portletLink) {
-      const $portletLink = $(portletLink);
-      $portletLink.find("a").on("click", (event) => {
+      $(portletLink).find("a").on("click", (event) => {
         event.preventDefault();
         this.buildForm();
       });
@@ -190,93 +330,37 @@ var LogFilter = class _LogFilter {
     if (!$pageTop.length) {
       return;
     }
-    let oldInput = "";
-    const instructions = this.rightsLogOnly ? _LogFilter.msg("rights-list-instructions") : _LogFilter.msg("other-list-instructions");
     this.$body.find("#ca-rxfilter").hide();
-    const casing = URL_LIFILTER_CASE === "1";
-    const hilight = URL_LIFILTER_HILIGHT === "1";
-    const inverted = URL_LIFILTER_INV === "1";
-    const $fieldSet = $("<fieldset>").attr("id", "rightsFilter").addClass(rightsFilter).text(instructions);
-    const $legend = $("<legend>").text(_LogFilter.msg("legend"));
-    $fieldSet.append($legend);
-    let rfSelect = /* @__PURE__ */ import_ext_gadget.default.createElement(import_ext_gadget.default.Fragment, null);
-    if (this.rightsLogOnly) {
-      rfSelect = /* @__PURE__ */ import_ext_gadget.default.createElement("select", {
-        id: "gadget-log_filter__select"
-      }, /* @__PURE__ */ import_ext_gadget.default.createElement("option", null, mw.html.escape(_LogFilter.msg("option-added"))), /* @__PURE__ */ import_ext_gadget.default.createElement("option", null, mw.html.escape(_LogFilter.msg("option-removed"))), /* @__PURE__ */ import_ext_gadget.default.createElement("option", null, mw.html.escape(_LogFilter.msg("option-added-or-removed"))), /* @__PURE__ */ import_ext_gadget.default.createElement("option", null, mw.html.escape(_LogFilter.msg("option-added-removed-static"))));
-    }
-    const fieldSetInner = /* @__PURE__ */ import_ext_gadget.default.createElement(import_ext_gadget.default.Fragment, null, /* @__PURE__ */ import_ext_gadget.default.createElement("div", {
-      className: "gadget-log_filter__regex"
-    }, /* @__PURE__ */ import_ext_gadget.default.createElement("label", {
-      htmlFor: "gadget-log_filter__regex"
-    }, mw.html.escape(_LogFilter.msg("regex-label"))), /* @__PURE__ */ import_ext_gadget.default.createElement("input", {
-      id: "gadget-log_filter__regex"
-    })), /* @__PURE__ */ import_ext_gadget.default.createElement("div", {
-      className: "gadget-log_filter__checkboxes"
-    }, /* @__PURE__ */ import_ext_gadget.default.createElement("div", {
-      className: "gadget-log_filter__invert"
-    }, /* @__PURE__ */ import_ext_gadget.default.createElement("input", {
-      id: "gadget-log_filter__invert",
-      type: "checkbox"
-    }), /* @__PURE__ */ import_ext_gadget.default.createElement("label", {
-      htmlFor: "gadget-log_filter__invert"
-    }, mw.html.escape(_LogFilter.msg("invert-label")))), /* @__PURE__ */ import_ext_gadget.default.createElement("div", {
-      className: "gadget-log_filter__case"
-    }, /* @__PURE__ */ import_ext_gadget.default.createElement("input", {
-      id: "gadget-log_filter__case",
-      type: "checkbox"
-    }), /* @__PURE__ */ import_ext_gadget.default.createElement("label", {
-      htmlFor: "gadget-log_filter__case"
-    }, mw.html.escape(_LogFilter.msg("case-label"))))), /* @__PURE__ */ import_ext_gadget.default.createElement("div", {
-      className: "gadget-log_filter__buttons"
-    }, /* @__PURE__ */ import_ext_gadget.default.createElement("button", {
-      className: ["cdx-button cdx-button--action-progressive", "cdx-button--weight-primary"],
-      value: "0"
-    }, mw.html.escape(_LogFilter.msg("filter-button"))), /* @__PURE__ */ import_ext_gadget.default.createElement("button", {
-      className: ["cdx-button cdx-button--action-progressive", "cdx-button--weight-primary"],
-      value: "1"
-    }, mw.html.escape(_LogFilter.msg("highlight-button")))));
-    $fieldSet.append(rfSelect, fieldSetInner);
-    $pageTop.after($fieldSet);
-    this.$body.find("#gadget-log_filter__regex").val(URL_LIFILTER_EXPR !== null && URL_LIFILTER_EXPR !== void 0 ? URL_LIFILTER_EXPR : "");
-    this.$body.find("#gadget-log_filter__case").prop("checked", !casing);
-    this.$body.find("#gadget-log_filter__invert").prop("checked", inverted);
-    this.$body.find("#gadget-log_filter__regex").trigger("focus");
-    this.$body.find("#rightsFilter").find("input").on("keyup change", (event) => {
-      const $element = $(event.currentTarget);
-      if ($element.attr("id") !== "gadget-log_filter__regex") {
-        this.filterLi();
-        return;
+    const root = document.createElement("div");
+    $pageTop.after(root);
+    const initialOptions = {
+      type: "0",
+      invert: URL_LIFILTER_INV === "1",
+      search: URL_LIFILTER_EXPR !== null && URL_LIFILTER_EXPR !== void 0 ? URL_LIFILTER_EXPR : "",
+      caseSensitive: URL_LIFILTER_CASE !== "1"
+    };
+    (0, import_vue4.createApp)(App_default2, {
+      rightsLogOnly: this.rightsLogOnly,
+      instructions: _LogFilter.msg(this.rightsLogOnly ? "rights-list-instructions" : "other-list-instructions"),
+      initialOptions,
+      filterAtStartup: !!URL_LIFILTER_EXPR,
+      highlightAtStartup: URL_LIFILTER_HILIGHT === "1",
+      onFilter: (options, highlight) => {
+        this.filterLi(options, highlight);
       }
-      const curInput = $element.val();
-      if (oldInput !== curInput) {
-        oldInput = curInput;
-        this.filterLi();
-      }
-    });
-    $fieldSet.find("button").on("click", (event) => {
-      const $element = $(event.currentTarget);
-      this.lastClicked = !!$element.val();
-      this.filterLi();
-    });
-    if (URL_LIFILTER_EXPR) {
-      this.filterLi(hilight);
-    }
+    }).mount(root);
   }
-  filterLi(hilight) {
-    var _this$$body$find$val$, _this$$body$find$val;
+  filterLi(options, highlight) {
     const $listItems = this.$body.find("#bodyContent").find("li");
     if (!$listItems.length) {
       return;
     }
-    hilight = !!(hilight || this.lastClicked.toString() === "1");
-    let type;
-    if (this.rightsLogOnly) {
-      type = this.$body.find("#gadget-log_filter__select").attr("selectedIndex");
-    }
-    const invert = this.$body.find("#gadget-log_filter__invert").prop("checked");
-    const search = (_this$$body$find$val$ = (_this$$body$find$val = this.$body.find("#gadget-log_filter__regex").val()) === null || _this$$body$find$val === void 0 ? void 0 : _this$$body$find$val.toString()) !== null && _this$$body$find$val$ !== void 0 ? _this$$body$find$val$ : "";
-    const flags = this.$body.find("#gadget-log_filter__case").prop("checked") ? "ig" : "g";
+    const {
+      type,
+      invert,
+      search
+    } = options;
+    const flags = options.caseSensitive ? "g" : "ig";
     let regexRf;
     try {
       regexRf = new RegExp(search, flags);
@@ -284,85 +368,77 @@ var LogFilter = class _LogFilter {
       console.log(error);
     }
     const REGEX_RIGHT = /^.*?user:.*?\sfrom\s(.*?)\sto\s(.*?)\s\u200E.*?$/i;
-    var _iterator2 = _createForOfIteratorHelper($listItems), _step2;
-    try {
-      for (_iterator2.s(); !(_step2 = _iterator2.n()).done; ) {
-        const element = _step2.value;
-        const $element = $(element);
-        let look = "";
-        if (this.rightsLogOnly) {
-          const oldr = $element.text().replace(REGEX_RIGHT, "$1");
-          const newr = $element.text().replace(REGEX_RIGHT, "$2");
-          const oldrl = oldr.split(", ");
-          const newrl = newr.split(", ");
-          for (let i = 0; i < oldrl.length; i++) {
-            for (let j = 0; j < newrl.length; j++) {
-              if (oldrl[i] === newrl[j]) {
-                oldrl[i] = "";
-                newrl[j] = "";
-              }
+    for (const element of $listItems) {
+      const $element = $(element);
+      let look = "";
+      if (this.rightsLogOnly) {
+        const oldr = $element.text().replace(REGEX_RIGHT, "$1");
+        const newr = $element.text().replace(REGEX_RIGHT, "$2");
+        const oldrl = oldr.split(", ");
+        const newrl = newr.split(", ");
+        for (let i = 0; i < oldrl.length; i++) {
+          for (let j = 0; j < newrl.length; j++) {
+            if (oldrl[i] === newrl[j]) {
+              oldrl[i] = "";
+              newrl[j] = "";
             }
           }
-          const remr = oldrl.join(",");
-          const addr = newrl.join(",");
-          switch (type) {
-            case "0":
-              look = addr;
-              break;
-            case "1":
-              look = remr;
-              break;
-            case "2":
-              look = "".concat(remr, " ").concat(addr);
-              break;
-            case "3":
-              look = "".concat(oldr, " ").concat(newr);
-              break;
-          }
-        } else {
-          look = $element.text();
         }
-        $element.css("background-color", "");
-        $element.show();
-        if (regexRf && ((look === null || look === void 0 ? void 0 : look.search(regexRf)) === -1 && invert || (look === null || look === void 0 ? void 0 : look.search(regexRf)) !== -1 && !invert)) {
-          if (hilight) {
-            $element.css("background-color", "#ffff99");
-          }
-        } else if (!hilight) {
-          $element.hide();
+        const remr = oldrl.join(",");
+        const addr = newrl.join(",");
+        switch (type) {
+          case "0":
+            look = addr;
+            break;
+          case "1":
+            look = remr;
+            break;
+          case "2":
+            look = `${remr} ${addr}`;
+            break;
+          case "3":
+            look = `${oldr} ${newr}`;
+            break;
         }
+      } else {
+        look = $element.text();
       }
-    } catch (err) {
-      _iterator2.e(err);
-    } finally {
-      _iterator2.f();
+      $element.css("background-color", "");
+      $element.show();
+      if (regexRf && (look.search(regexRf) === -1 && invert || look.search(regexRf) !== -1 && !invert)) {
+        if (highlight) {
+          $element.css("background-color", "#ffff99");
+        }
+      } else if (!highlight) {
+        $element.hide();
+      }
     }
   }
   static msg(key) {
-    key = "filter-".concat(key);
+    key = `filter-${key}`;
     return mw.message(key).plain();
   }
 };
 //! src/LogFilter/modules/constant.ts
 var REGEX_TARGET_PAGE = /^(?:activeusers|checkuser|contributions|ipblocklist|linksearch|log|search|(?:uncategoriz|unus|want)ed(?:categori|templat)es|wantedfiles|(?:short|long|ancient|uncategorized|unwatched|wanted|protected|deadend|lonely|new)pages|fewestrevisions|withoutinterwiki|(?:double|broken)redirects|protectedtitles|crossnamespacelinks|recentchanges|categories|disambiguations|listredirects|globalusers|globalblocklist|listusers|watchlist|most(?:linked|revisions|categories)|nuke|whatlinkshere)$/i;
 //! src/LogFilter/LogFilter.ts
-var import_ext_gadget2 = require("ext.gadget.Util");
+var import_ext_gadget = require("ext.gadget.Util");
 (function logFilter() {
   const {
     configKey: configKey2
   } = options_exports;
   const {
     wgAction,
-    wgCanonicalSpecialPageName
+    wgCanonicalSpecialPageName: wgCanonicalSpecialPageName2
   } = mw.config.get();
   if (mw.config.get(configKey2)) {
     return;
   }
   mw.config.set(configKey2, true);
-  if (wgAction !== "history" && !mw.util.getParamValue("lifilter") && !REGEX_TARGET_PAGE.test(wgCanonicalSpecialPageName || "")) {
+  if (wgAction !== "history" && !mw.util.getParamValue("lifilter") && !REGEX_TARGET_PAGE.test(wgCanonicalSpecialPageName2 || "")) {
     return;
   }
-  void (0, import_ext_gadget2.getBody)().then(($body) => {
+  void (0, import_ext_gadget.getBody)().then(($body) => {
     new LogFilter($body).addPortletLink();
   });
 })();

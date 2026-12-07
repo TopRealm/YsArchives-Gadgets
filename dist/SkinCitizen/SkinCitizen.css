@@ -195,21 +195,32 @@ body {
   background-color: rgba(240, 248, 255, 0.85);
 }
 @media (min-width: 1440px) {
-  .ns-0 .mw-body-content .mw-parser-output > *:not(figure):not(.mbox):not(.mw-halign-left):not(.mw-halign-none):not(.mw-halign-center) {
+  .ns-0 .mw-body-content .mw-parser-output > *:not(figure):not(.mbox):not(.mw-halign-left):not(.mw-halign-none):not(.mw-halign-center),
+  .ns-0 .mw-body-content .mw-parser-output section > *:not(figure):not(.mbox):not(.mw-halign-left):not(.mw-halign-none):not(.mw-halign-center) {
     margin-right: 0;
   }
   .ns-0 .mw-body-content .mw-parser-output > div.tleft,
+  .ns-0 .mw-body-content .mw-parser-output section > div.tleft,
   .ns-0 .mw-body-content .mw-parser-output > table.tleft,
+  .ns-0 .mw-body-content .mw-parser-output section > table.tleft,
   .ns-0 .mw-body-content .mw-parser-output > figure.tleft,
+  .ns-0 .mw-body-content .mw-parser-output section > figure.tleft,
   .ns-0 .mw-body-content .mw-parser-output > div.floatleft,
+  .ns-0 .mw-body-content .mw-parser-output section > div.floatleft,
   .ns-0 .mw-body-content .mw-parser-output > table.floatleft,
+  .ns-0 .mw-body-content .mw-parser-output section > table.floatleft,
   .ns-0 .mw-body-content .mw-parser-output > figure.floatleft,
+  .ns-0 .mw-body-content .mw-parser-output section > figure.floatleft,
   .ns-0 .mw-body-content .mw-parser-output > div.mw-halign-left,
+  .ns-0 .mw-body-content .mw-parser-output section > div.mw-halign-left,
   .ns-0 .mw-body-content .mw-parser-output > table.mw-halign-left,
-  .ns-0 .mw-body-content .mw-parser-output > figure.mw-halign-left {
+  .ns-0 .mw-body-content .mw-parser-output section > table.mw-halign-left,
+  .ns-0 .mw-body-content .mw-parser-output > figure.mw-halign-left,
+  .ns-0 .mw-body-content .mw-parser-output section > figure.mw-halign-left {
     margin-right: 1.25rem !important;
   }
-  .ns-0 .mw-body-content .mw-parser-output > table:not(.metadata):not(.infobox):not(.sidebar):not(.vertical-navbox) {
+  .ns-0 .mw-body-content .mw-parser-output > table:not(.metadata):not(.infobox):not(.sidebar):not(.vertical-navbox),
+  .ns-0 .mw-body-content .mw-parser-output section > table:not(.metadata):not(.infobox):not(.sidebar):not(.vertical-navbox) {
     margin: 0 auto !important;
   }
 }

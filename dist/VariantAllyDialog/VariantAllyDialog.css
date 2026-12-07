@@ -37,7 +37,7 @@
  */
 /* <nowiki> */
 
-/* sfc-style:E:\ghRepo\YsArchives-Gadgets\src\VariantAllyDialog\components\VAButton.vue?type=style&index=0 */
+/* sfc-style:~/src/VariantAllyDialog/components/VAButton.vue?type=style&index=0 */
 .va-button[data-v-bb7734b1] {
   -webkit-appearance: none;
   -moz-appearance: none;
@@ -64,8 +64,11 @@
   transition-duration: 100ms;
   transition-timing-function: ease-out;
   background-color: #f8f9fa;
+  background-color: var(--background-color-interactive-subtle, #f8f9fa);
   color: #202122;
+  color: var(--color-base, #202122);
   border-color: #a2a9b1;
+  border-color: var(--border-color-base, #a2a9b1);
   padding-top: 7px;
   padding-bottom: 7px;
   text-align: left;
@@ -75,51 +78,73 @@
 }
 .va-button[data-v-bb7734b1]:hover {
   background-color: #fff;
+  background-color: var(--background-color-base, #fff);
 }
 .va-button[data-v-bb7734b1]:active {
-  color: #000;
+  color: #101418;
+  color: var(--color-emphasized, #101418);
   background-color: #eaecf0;
+  background-color: var(--background-color-interactive, #eaecf0);
   border-color: #72777d;
+  border-color: var(--border-color-interactive, #72777d);
 }
 .va-button[data-v-bb7734b1]:focus {
   outline: 1px solid transparent;
 }
 .va-button[data-v-bb7734b1]:focus:not(:active) {
   border-color: #36c;
+  border-color: var(--border-color-progressive--focus, #36c);
   box-shadow: inset 0 0 0 1px #36c;
+  box-shadow: inset 0 0 0 1px var(--box-shadow-color-progressive--focus, #36c);
 }
 .va-button--weight-quiet[data-v-bb7734b1] {
   background-color: rgba(255, 255, 255, 0);
+  background-color: var(--background-color-transparent, rgba(255, 255, 255, 0));
   border-color: transparent;
+  border-color: var(--border-color-transparent, transparent);
 }
 .va-button--weight-quiet[data-v-bb7734b1]:hover {
   background-color: rgba(0, 24, 73, 0.027);
+  background-color: var(--background-color-button-quiet--hover, rgba(0, 24, 73, 0.027));
 }
 .va-button--weight-quiet[data-v-bb7734b1]:active {
   background-color: rgba(0, 24, 73, 0.082);
+  background-color: var(--background-color-button-quiet--active, rgba(0, 24, 73, 0.082));
 }
 .va-button--action-progressive[data-v-bb7734b1] {
   color: #36c;
+  color: var(--color-progressive, #36c);
 }
 .va-button--action-progressive[data-v-bb7734b1]:hover {
-  color: #447ff5;
-  background-color: #eaf3ff;
+  color: #3056a9;
+  color: var(--color-progressive--hover, #3056a9);
+  background-color: #f1f4fd;
+  background-color: var(--background-color-progressive-subtle, #f1f4fd);
   border-color: #36c;
+  border-color: var(--border-color-progressive, #36c);
 }
 .va-button--action-progressive[data-v-bb7734b1]:active {
   color: #fff;
-  background-color: #2a4b8d;
-  border-color: #2a4b8d;
+  color: var(--color-inverted, #fff);
+  background-color: #233566;
+  background-color: var(--background-color-progressive--active, #233566);
+  border-color: #233566;
+  border-color: var(--border-color-progressive--active, #233566);
 }
 .va-button[data-v-bb7734b1]:disabled {
-  background-color: #c8ccd1;
+  background-color: #dadde3;
+  background-color: var(--background-color-disabled, #dadde3);
   color: #fff;
+  color: var(--color-inverted, #fff);
   border-color: transparent;
+  border-color: var(--border-color-transparent, transparent);
   cursor: not-allowed;
 }
 .va-button--weight-quiet[data-v-bb7734b1]:disabled {
   background-color: rgba(255, 255, 255, 0);
-  color: #72777d;
+  background-color: var(--background-color-transparent, rgba(255, 255, 255, 0));
+  color: #a2a9b1;
+  color: var(--color-disabled, #a2a9b1);
 }
 .va-button__text[data-v-bb7734b1] {
   flex: 1;
@@ -131,7 +156,7 @@
   fill: currentColor;
 }
 
-/* sfc-style:E:\ghRepo\YsArchives-Gadgets\src\VariantAllyDialog\components\VAFadeTransition.vue?type=style&index=0 */
+/* sfc-style:~/src/VariantAllyDialog/components/VAFadeTransition.vue?type=style&index=0 */
 .va-fade-enter-active[data-v-bb9c5751],
 .va-fade-leave-active[data-v-bb9c5751] {
   transition-property: opacity;
@@ -143,7 +168,7 @@
   opacity: 0;
 }
 
-/* sfc-style:E:\ghRepo\YsArchives-Gadgets\src\VariantAllyDialog\components\VAVariantPrompt.vue?type=style&index=0 */
+/* sfc-style:~/src/VariantAllyDialog/components/VAVariantPrompt.vue?type=style&index=0 */
 .va-title[data-v-5a44cc75] {
   border: 0;
   padding: 0;
@@ -152,15 +177,18 @@
   font-weight: 700;
   margin: 8px 0;
   color: #202122;
+  color: var(--color-base, #202122);
 }
 .va-para[data-v-5a44cc75] {
   word-wrap: break-word;
   margin-top: 8px;
   margin-bottom: 8px;
   color: #202122;
+  color: var(--color-base, #202122);
 }
 .va-para--subtle[data-v-5a44cc75] {
   color: #54595d;
+  color: var(--color-subtle, #54595d);
   font-size: 0.75em;
   margin-bottom: 6px;
 }
@@ -177,7 +205,9 @@
   overflow: auto;
   overscroll-behavior: none;
   background-color: #fff;
+  background-color: var(--background-color-base, #fff);
   border: 1px solid #a2a9b1;
+  border: 1px solid var(--border-color-base, #a2a9b1);
   border-radius: 2px;
   box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.2);
   font-family:
@@ -200,6 +230,7 @@
 }
 .va-variant-prompt__title__variant[data-v-5a44cc75] {
   color: #36c;
+  color: var(--color-progressive, #36c);
 }
 .va-variant-prompt__options[data-v-5a44cc75] {
   display: flex;
@@ -207,20 +238,25 @@
   overflow: hidden;
   margin: 12px 0;
   border: 1px solid #a2a9b1;
+  border: 1px solid var(--border-color-base, #a2a9b1);
   border-radius: 2px;
 }
 .va-variant-prompt__options__button[data-v-5a44cc75] {
   font-size: 0.875em;
   color: #202122;
+  color: var(--color-base, #202122);
   background-color: #f8f9fa;
+  background-color: var(--background-color-interactive-subtle, #f8f9fa);
   border-radius: 0;
 }
 .va-variant-prompt__options__button--primary[data-v-5a44cc75] {
   color: #36c;
+  color: var(--color-progressive, #36c);
 }
 .va-variant-prompt__options__button[data-v-5a44cc75]:hover,
 .va-variant-prompt__options__button[data-v-5a44cc75]:active {
   border-color: transparent;
+  border-color: var(--border-color-transparent, transparent);
 }
 .va-variant-prompt-enter-active[data-v-5a44cc75],
 .va-variant-prompt-leave-active[data-v-5a44cc75] {
@@ -233,17 +269,14 @@
   opacity: 0;
 }
 
-/* sfc-style:E:\ghRepo\YsArchives-Gadgets\src\VariantAllyDialog\components\VASelect.vue?type=style&index=0 */
+/* sfc-style:~/src/VariantAllyDialog/components/VASelect.vue?type=style&index=0 */
 .va-select[data-v-c9b46460] {
   box-sizing: border-box;
   min-height: 32px;
   border-width: 1px;
   border-style: solid;
   border-radius: 2px;
-  padding-top: 4px;
-  padding-bottom: 4px;
-  padding-left: 12px;
-  padding-right: calc(8px + 8px + 1.25em);
+  padding: 4px calc(8px + 8px + 1.25em) 4px 12px;
   font: inherit;
   touch-action: manipulation;
   line-height: 1.4285714;
@@ -257,16 +290,22 @@
 }
 .va-select[data-v-c9b46460]:disabled {
   background-color: #eaecf0;
-  color: #72777d;
+  background-color: var(--background-color-disabled-subtle, #eaecf0);
+  color: #a2a9b1;
+  color: var(--color-disabled, #a2a9b1);
   border-color: #c8ccd1;
+  border-color: var(--border-color-disabled, #c8ccd1);
   background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="20" height="20" viewBox="0 0 20 20" fill="%2372777d"><path d="m17.5 4.75-7.5 7.5-7.5-7.5L1 6.25l9 9 9-9z"/></svg>');
   opacity: 1;
   cursor: not-allowed;
 }
 .va-select[data-v-c9b46460]:enabled {
   background-color: #f8f9fa;
+  background-color: var(--background-color-interactive-subtle, #f8f9fa);
   color: #202122;
+  color: var(--color-base, #202122);
   border-color: #a2a9b1;
+  border-color: var(--border-color-base, #a2a9b1);
   transition-property:
     background-color,
     color,
@@ -276,21 +315,28 @@
 }
 .va-select[data-v-c9b46460]:enabled:hover {
   background-color: #fff;
+  background-color: var(--background-color-base, #fff);
   color: #404244;
+  color: var(--color-base--hover, #404244);
   border-color: #a2a9b1;
+  border-color: var(--border-color-base, #a2a9b1);
   cursor: hover;
 }
 .va-select[data-v-c9b46460]:enabled:focus {
   border-color: #36c;
+  border-color: var(--border-color-progressive--focus, #36c);
   box-shadow: inset 0 0 0 1px #36c;
+  box-shadow: inset 0 0 0 1px var(--box-shadow-color-progressive--focus, #36c);
   outline: 1px solid transparent;
 }
 .va-select[data-v-c9b46460]:enabled:active {
-  color: #000;
+  color: #101418;
+  color: var(--color-emphasized, #101418);
   border-color: #72777d;
+  border-color: var(--border-color-interactive, #72777d);
 }
 
-/* sfc-style:E:\ghRepo\YsArchives-Gadgets\src\VariantAllyDialog\components\VAVariantPromptMobile.vue?type=style&index=0 */
+/* sfc-style:~/src/VariantAllyDialog/components/VAVariantPromptMobile.vue?type=style&index=0 */
 .va-title[data-v-5cc7865b] {
   border: 0;
   padding: 0;
@@ -299,14 +345,17 @@
   font-weight: 700;
   margin: 8px 0;
   color: #202122;
+  color: var(--color-base, #202122);
 }
 .va-para[data-v-5cc7865b] {
   word-wrap: break-word;
   margin-top: 8px;
   color: #202122;
+  color: var(--color-base, #202122);
 }
 .va-para--subtle[data-v-5cc7865b] {
   color: #54595d;
+  color: var(--color-subtle, #54595d);
   font-size: 0.75em;
   margin-bottom: 6px;
 }
@@ -325,7 +374,9 @@
   overflow: auto;
   overscroll-behavior: none;
   background-color: #fff;
+  background-color: var(--background-color-base, #fff);
   border: 1px solid #a2a9b1;
+  border: 1px solid var(--border-color-base, #a2a9b1);
   border-radius: 2px;
   box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.2);
   font-family:
@@ -379,11 +430,11 @@
   transform: translateY(100%);
 }
 
-/* sfc-style:E:\ghRepo\YsArchives-Gadgets\src\VariantAllyDialog\App.vue?type=style&index=0 */
+/* sfc-style:~/src/VariantAllyDialog/App.vue?type=style&index=0 */
 .skin-vector-2022 .va-variant-prompt {
   max-height: calc(100% - 1em - 66px);
 }
-@media screen and (min-width: 1000px) and (max-width: 1200px) {
+@media screen and (min-width: 1120px) and (max-width: 1680px) {
   .vector-toc-available.vector-feature-toc-pinned-clientpref-1 .skin-vector-2022 .va-variant-prompt,
   .vector-feature-main-menu-pinned-enabled .skin-vector-2022 .va-variant-prompt {
     left: auto;
@@ -393,7 +444,7 @@
     padding: 16px;
   }
 }
-@media screen and (min-width: 1200px) {
+@media screen and (min-width: 1680px) {
   .skin-vector-2022 .va-variant-prompt {
     left: auto;
     left: initial;

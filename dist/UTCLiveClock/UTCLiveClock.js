@@ -41,7 +41,7 @@ var import_ext_gadget2 = require("ext.gadget.PurgePageCache");
 var defaultTimeZone = "Asia/Shanghai";
 //! src/UTCLiveClock/modules/util/padWithZeroes.ts
 var padWithZeroes = (number) => {
-  return number < 10 ? "0".concat(number.toString()) : number.toString();
+  return number < 10 ? `0${number.toString()}` : number.toString();
 };
 //! src/UTCLiveClock/modules/showTime.ts
 var showTime = ($element) => {
@@ -62,7 +62,7 @@ var showTime = ($element) => {
     ss = date.getSeconds();
   } catch {
     timezone = "UTC";
-    console.log("[UTCLiveClock]: Error creating `Date` object with timezone '".concat(timezone, "'"));
+    console.log(`[UTCLiveClock]: Error creating \`Date\` object with timezone '${timezone}'`);
   }
   if (timezone === "UTC") {
     hh = now.getUTCHours();
@@ -73,7 +73,7 @@ var showTime = ($element) => {
     mm = now.getMinutes();
     ss = now.getSeconds();
   }
-  $element.text("".concat(padWithZeroes(hh), ":").concat(padWithZeroes(mm), ":").concat(padWithZeroes(ss)));
+  $element.text(`${padWithZeroes(hh)}:${padWithZeroes(mm)}:${padWithZeroes(ss)}`);
   const ms = now.getUTCMilliseconds();
   setTimeout(() => {
     showTime($element);

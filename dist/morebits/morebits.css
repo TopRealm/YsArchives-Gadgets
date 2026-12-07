@@ -102,8 +102,15 @@ form.quickform .morebits-tooltipButton {
   font-weight: bold;
 }
 .morebits-ui-tooltip {
+  position: fixed;
+  z-index: 99999;
+  max-width: 300px;
   padding: 4px 6px;
+  border: 1px solid #a2a9b1;
+  background-color: #f8f9fa;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.25);
   font-size: 1em;
+  white-space: normal;
 }
 div.morebits-scrollbox {
   overflow: auto;
@@ -141,54 +148,98 @@ div.morebits-usertext {
   background-color: #f8f9fa;
   font-size: 95%;
 }
-.morebits-dialog {
+div.morebits-dialog {
+  position: fixed;
+  z-index: 200;
+  box-sizing: border-box;
   border: 1px #666 solid;
   background-color: #f0f8ff;
   background-image: none;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.35);
   font-family: sans-serif;
   font-family: var(--fonts-sans, sans-serif);
 }
-.skin-vector .morebits-dialog {
+.skin-vector div.morebits-dialog {
   font-size: 75%;
 }
-.skin-gongbi .morebits-dialog {
+.skin-gongbi div.morebits-dialog {
   font-size: 79%;
 }
-body .ui-dialog.morebits-dialog .ui-dialog-titlebar {
+div.morebits-dialog-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 199;
+  background: #666;
+  opacity: 0.4;
+}
+div.morebits-dialog-titlebar {
   overflow: hidden;
-  padding: 0.4em 0.3em 0.5em !important;
-  background-color: #bccadf !important;
-  background-image: none !important;
+  padding: 0.4em 0.3em 0.5em;
+  background-color: #bccadf;
+  background-image: none;
   font: bold 108% sans-serif;
   font: bold 108% var(--fonts-sans, sans-serif);
   white-space: nowrap;
+  cursor: move;
+}
+.morebits-dialog-title {
+  display: block;
+  overflow: hidden;
+  padding-right: 2em;
+  text-overflow: ellipsis;
 }
 .morebits-dialog-scriptname {
   font-weight: normal;
 }
-.ui-dialog.morebits-dialog .ui-dialog-titlebar-close {
-  top: auto;
+button.morebits-dialog-close {
+  position: absolute;
+  top: 0;
   right: 0;
   width: 2em;
   height: 100%;
-  margin: -0.5em -0.15em 0;
-}
-.ui-dialog.morebits-dialog .ui-dialog-titlebar-close span {
-  margin: 0.33em;
-}
-.ui-dialog.morebits-dialog .morebits-dialog-content {
   padding: 0;
+  border: 0;
+  margin: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  line-height: inherit;
 }
-body .ui-dialog.morebits-dialog .ui-dialog-buttonpane {
+button.morebits-dialog-close:hover {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+.morebits-dialog-content {
+  position: relative;
+  padding: 0;
+  overflow: auto;
+}
+.morebits-dialog-buttonpane {
   min-height: 0.5em;
-  padding-left: 1.2em !important;
+  padding-left: 1.2em;
   margin: 0;
   background-color: #bccadf;
+  text-align: left;
 }
-body .ui-dialog.morebits-dialog .ui-dialog-buttonpane button {
+.morebits-dialog-buttonpane button {
+  padding: 0.2em 0.6em;
+  border: 1px solid #a2a9b1;
+  border-radius: 2px;
   margin: 0.2em 0 -0.1em;
-  cursor: auto;
+  background: #f8f9fa;
+  color: #222;
+  cursor: pointer;
   float: none;
+}
+.morebits-dialog-buttonpane button:hover {
+  background: #e9edf1;
+}
+.morebits-dialog-buttonpane button:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 .morebits-dialog-buttons {
   font-size: 108%;
@@ -198,17 +249,11 @@ body .ui-dialog.morebits-dialog .ui-dialog-buttonpane button {
   float: right;
   font-size: 97%;
 }
-body .ui-dialog.morebits-dialog .morebits-dialog-footerlinks a {
+div.morebits-dialog .morebits-dialog-footerlinks a {
   color: #3062ad;
 }
 .morebits-dialog-buttons[data-empty] + .morebits-dialog-footerlinks {
   margin: 0.1em 0.4em -0.2em 0;
-}
-.ui-icon {
-  vertical-align: -3px;
-}
-.ui-icon-inline {
-  display: inline-block;
 }
 table.morebits-ombox {
   box-sizing: border-box;

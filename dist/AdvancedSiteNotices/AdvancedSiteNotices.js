@@ -110,120 +110,18 @@ var require_broadcastchannel_polyfill = __commonJS({
 });
 
 // dist/AdvancedSiteNotices/AdvancedSiteNotices.js
-require_broadcastchannel_polyfill();
-function asyncGeneratorStep(n, t, e, r, o, a, c) {
-  try {
-    var i = n[a](c), u = i.value;
-  } catch (n2) {
-    return void e(n2);
-  }
-  i.done ? t(u) : Promise.resolve(u).then(r, o);
-}
-function _asyncToGenerator(n) {
-  return function() {
-    var t = this, e = arguments;
-    return new Promise(function(r, o) {
-      var a = n.apply(t, e);
-      function _next(n2) {
-        asyncGeneratorStep(a, r, o, _next, _throw, "next", n2);
-      }
-      function _throw(n2) {
-        asyncGeneratorStep(a, r, o, _next, _throw, "throw", n2);
-      }
-      _next(void 0);
-    });
-  };
-}
-function _createForOfIteratorHelper(r, e) {
-  var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) {
-      t && (r = t);
-      var n = 0, F = function() {
-      };
-      return { s: F, n: function() {
-        return n >= r.length ? { done: true } : { done: false, value: r[n++] };
-      }, e: function(r2) {
-        throw r2;
-      }, f: F };
-    }
-    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  var o, a = true, u = false;
-  return { s: function() {
-    t = t.call(r);
-  }, n: function() {
-    var r2 = t.next();
-    return a = r2.done, r2;
-  }, e: function(r2) {
-    u = true, o = r2;
-  }, f: function() {
-    try {
-      a || null == t.return || t.return();
-    } finally {
-      if (u) throw o;
-    }
-  } };
-}
-function _unsupportedIterableToArray(r, a) {
-  if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
-  }
-}
-function _arrayLikeToArray(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
-var __create = Object.create;
-var __defProp = Object.defineProperty;
-var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
-var __getOwnPropNames2 = Object.getOwnPropertyNames;
-var __getProtoOf = Object.getPrototypeOf;
-var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __copyProps = (to, from, except, desc) => {
-  if (from && typeof from === "object" || typeof from === "function") {
-    var _iterator = _createForOfIteratorHelper(__getOwnPropNames2(from)), _step;
-    try {
-      for (_iterator.s(); !(_step = _iterator.n()).done; ) {
-        let key = _step.value;
-        if (!__hasOwnProp.call(to, key) && key !== except) __defProp(to, key, {
-          get: () => from[key],
-          enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
-        });
-      }
-    } catch (err) {
-      _iterator.e(err);
-    } finally {
-      _iterator.f();
-    }
-  }
-  return to;
-};
-var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
-  // If the importer is in node compatibility mode or this is not an ESM
-  // file that has been converted to a CommonJS file using a Babel-
-  // compatible transform (i.e. "__esModule" has not been set), then set
-  // "default" to the CommonJS "module.exports" for node compatibility.
-  isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", {
-    value: mod,
-    enumerable: true
-  }) : target,
-  mod
-));
 //! src/AdvancedSiteNotices/options.json
+require_broadcastchannel_polyfill();
 var ajaxPageTitle = "Template:AdvancedSiteNotices/ajax";
 var mountPointSelector = "#siteNotice";
 var storageKey = "ext.gadget.AdvancedSiteNotices_dismissASN";
 var cacheKey = "ext.gadget.AdvancedSiteNotices_cache";
 var version = "4.0";
 //! src/AdvancedSiteNotices/AdvancedSiteNotices.ts
-var import_ext_gadget7 = require("ext.gadget.Util");
+var import_ext_gadget4 = require("ext.gadget.Util");
 //! src/AdvancedSiteNotices/modules/api.ts
 var import_ext_gadget = require("ext.gadget.Util");
-var api = (0, import_ext_gadget.initMwApi)("AdvancedSiteNotices/".concat(version));
+var api = (0, import_ext_gadget.initMwApi)(`AdvancedSiteNotices/${version}`);
 //! src/AdvancedSiteNotices/modules/util/queryApi.ts
 var {
   wgUserLanguage
@@ -239,63 +137,47 @@ var parameters = {
   smaxage: 600,
   maxage: 600
 };
-var queryApi = /* @__PURE__ */ (function() {
-  var _ref = _asyncToGenerator(function* () {
-    try {
-      let response;
-      if (mw.storage.getObject(cacheKey)) {
-        response = mw.storage.getObject(cacheKey);
-      } else {
-        response = yield api.get(parameters);
-        mw.storage.setObject(cacheKey, response, 60 * 10);
-      }
-      return response;
-    } catch (error) {
-      console.error("[AdvancedSiteNotices] Ajax error:", error);
-      return {};
+var queryApi = async () => {
+  try {
+    let response;
+    if (mw.storage.getObject(cacheKey)) {
+      response = mw.storage.getObject(cacheKey);
+    } else {
+      response = await api.get(parameters);
+      mw.storage.setObject(cacheKey, response, 60 * 10);
     }
-  });
-  return function queryApi2() {
-    return _ref.apply(this, arguments);
+    return response;
+  } catch (error) {
+    console.error("[AdvancedSiteNotices] Ajax error:", error);
+    return {};
+  }
+};
+//! src/AdvancedSiteNotices/modules/loadRemoteNotices.ts
+var import_ext_gadget2 = require("ext.gadget.Util");
+var loadRemoteNotices = async () => {
+  const response = await queryApi();
+  const responseParse = response["parse"];
+  if (!(responseParse !== null && responseParse !== void 0 && responseParse.text)) {
+    return {};
+  }
+  const $container = $("<div>").html(responseParse.text);
+  (0, import_ext_gadget2.unwrapSections)($container[0]);
+  const $remoteNotice = $container.find("ul.sitents");
+  if (!$remoteNotice) {
+    return {};
+  }
+  const $remoteNotices = $remoteNotice;
+  const $notices2 = $remoteNotices.find("li");
+  const remoteNoticesVersion = $remoteNotices.data("asn-version").toString();
+  return {
+    $notices: $notices2,
+    version: remoteNoticesVersion
   };
-})();
-//! src/AdvancedSiteNotices/modules/loadRemoteNotices.tsx
-var import_ext_gadget2 = __toESM(require("ext.gadget.JSX"), 1);
-var loadRemoteNotices = /* @__PURE__ */ (function() {
-  var _ref2 = _asyncToGenerator(function* () {
-    const response = yield queryApi();
-    const responseParse = response["parse"];
-    if (!(responseParse !== null && responseParse !== void 0 && responseParse.text)) {
-      return {};
-    }
-    const remoteNotice = (/* @__PURE__ */ import_ext_gadget2.default.createElement("div", {
-      innerHTML: responseParse.text
-    })).querySelector("ul.sitents");
-    if (!remoteNotice) {
-      return {};
-    }
-    const $remoteNotices = $(remoteNotice);
-    const $notices2 = $remoteNotices.find("li");
-    const remoteNoticesVersion = $remoteNotices.data("asn-version").toString();
-    return {
-      $notices: $notices2,
-      version: remoteNoticesVersion
-    };
-  });
-  return function loadRemoteNotices2() {
-    return _ref2.apply(this, arguments);
-  };
-})();
-//! src/AdvancedSiteNotices/modules/constant.ts
-var CLASS_NAME = "gadget-advanced_site_notices";
-var CLASS_NAME_DISMISS = "".concat(CLASS_NAME, "__dismiss");
-var CLASS_NAME_NOTICE = "".concat(CLASS_NAME, "__notice");
-var CLASS_NAME_NOTICE_CONTENT = "".concat(CLASS_NAME_NOTICE, "__content");
-var CLASS_NAME_TITLE = "".concat(CLASS_NAME, "__title");
-//! src/AdvancedSiteNotices/modules/showNotice.tsx
-var import_ext_gadget5 = __toESM(require("ext.gadget.JSX"), 1);
-//! src/AdvancedSiteNotices/modules/util/generateArea.tsx
-var import_ext_gadget4 = __toESM(require("ext.gadget.JSX"), 1);
+};
+//! src/AdvancedSiteNotices/modules/showNotice.ts
+var import_vue3 = require("vue");
+var import_vue = require("vue");
+var import_codex = require("@wikimedia/codex");
 //! src/AdvancedSiteNotices/modules/i18n.ts
 var import_ext_gadget3 = require("ext.gadget.i18n");
 var getI18nMessages = () => {
@@ -306,11 +188,17 @@ var getI18nMessages = () => {
       "zh-hans": "关闭公告",
       "zh-hant": "關閉公告"
     }),
+    DismissNoticeTitle: (0, import_ext_gadget3.localize)({
+      en: "You have chosen to turn off Advanced Site Notices for the next 30 days.",
+      ja: "今後30日間、ASNをオフにすることを選択しました。",
+      "zh-hans": "您已选择在接下来30日内关闭“高级站点通告”。",
+      "zh-hant": "您已選擇在接下來30日內關閉「高級站點通告」。"
+    }),
     DismissNotice: (0, import_ext_gadget3.localize)({
-      en: "You have chosen to turn off Advanced Site Notices for the next 30 days. <br>If the site-wide announcement is not updated within the next 30 days, it will no longer be displayed; however, if the site-wide announcement is updated, it will be displayed again.",
-      ja: "今後30日間、ASNをオフにすることを選択しました。<br>サイト全体の通知が今後30日以内に更新されない場合、表示されなくなります。ただし、サイト全体の通知が更新される場合は、再び表示されます。",
-      "zh-hans": "您已选择在接下来30日内关闭“高级站点通告”。<br>若接下来30日内全站公告未有更新，则不再显示；但是，若全站公告内容更新，则将重新显示。",
-      "zh-hant": "您已選擇在接下來30日內關閉「高級站點通告」。<br>若接下來30日內全站公告未有更新，則不再顯示；但是，若全站公告內容更新，則將重新顯示。"
+      en: "If the site-wide announcement is not updated within the next 30 days, it will no longer be displayed; however, if the site-wide announcement is updated, it will be displayed again.",
+      ja: "サイト全体の通知が今後30日以内に更新されない場合、表示されなくなります。ただし、サイト全体の通知が更新される場合は、再び表示されます。",
+      "zh-hans": "若接下来30日内全站公告未有更新，则不再显示；但是，若全站公告内容更新，则将重新显示。",
+      "zh-hant": "若接下來30日內全站公告未有更新，則不再顯示；但是，若全站公告內容更新，則將重新顯示。"
     }),
     Title: (0, import_ext_gadget3.localize)({
       en: "Announcement",
@@ -323,24 +211,101 @@ var i18nMessages = getI18nMessages();
 var getMessage = (key) => {
   return i18nMessages[key] || key;
 };
-//! src/AdvancedSiteNotices/modules/util/generateArea.tsx
-var generateArea = () => {
-  const area = /* @__PURE__ */ import_ext_gadget4.default.createElement("div", {
-    className: [CLASS_NAME, "noprint"]
-  }, /* @__PURE__ */ import_ext_gadget4.default.createElement("div", {
-    className: CLASS_NAME_TITLE
-  }, getMessage("Title")), /* @__PURE__ */ import_ext_gadget4.default.createElement("div", {
-    className: CLASS_NAME_NOTICE
-  }, /* @__PURE__ */ import_ext_gadget4.default.createElement("div", {
-    className: [CLASS_NAME_NOTICE_CONTENT, "center"]
-  })), /* @__PURE__ */ import_ext_gadget4.default.createElement("div", {
-    className: CLASS_NAME_DISMISS
-  }, /* @__PURE__ */ import_ext_gadget4.default.createElement("a", {
-    role: "button",
-    "aria-label": getMessage("Dismiss")
-  })));
-  return $(area);
+var NoticeArea_default = /* @__PURE__ */ (0, import_vue.defineComponent)({
+  __name: "NoticeArea",
+  props: {
+    state: {
+      type: Object,
+      required: true
+    },
+    onDismiss: {
+      type: Function,
+      required: true
+    },
+    onNoticeHidden: {
+      type: Function,
+      required: true
+    }
+  },
+  setup(__props, {
+    expose: __expose
+  }) {
+    __expose();
+    const cdxIconClose = {
+      path: "M16.707 4.707 11.414 10l5.293 5.293-1.414 1.414L10 11.414l-5.293 5.293-1.414-1.414L8.586 10 3.293 4.707l1.414-1.414L10 8.586l5.293-5.293z"
+    };
+    const __returned__ = {
+      cdxIconClose,
+      get CdxButton() {
+        return import_codex.CdxButton;
+      },
+      get CdxIcon() {
+        return import_codex.CdxIcon;
+      },
+      get getMessage() {
+        return getMessage;
+      }
+    };
+    Object.defineProperty(__returned__, "__isScriptSetup", {
+      enumerable: false,
+      value: true
+    });
+    return __returned__;
+  }
+});
+var import_vue2 = require("vue");
+var _hoisted_1 = {
+  class: "gadget-advanced_site_notices noprint"
 };
+var _hoisted_2 = {
+  class: "gadget-advanced_site_notices__title"
+};
+var _hoisted_3 = {
+  class: "gadget-advanced_site_notices__notice"
+};
+var _hoisted_4 = ["innerHTML"];
+var _hoisted_5 = {
+  class: "gadget-advanced_site_notices__dismiss"
+};
+function render(_ctx, _cache, $props, $setup, $data, $options) {
+  return (0, import_vue2.openBlock)(), (0, import_vue2.createElementBlock)("div", _hoisted_1, [(0, import_vue2.createElementVNode)(
+    "div",
+    _hoisted_2,
+    (0, import_vue2.toDisplayString)($setup.getMessage("Title")),
+    1
+    /* TEXT */
+  ), (0, import_vue2.createElementVNode)("div", _hoisted_3, [(0, import_vue2.createVNode)(import_vue2.Transition, {
+    name: "asn-notice",
+    mode: "out-in",
+    appear: "",
+    onAfterLeave: $props.onNoticeHidden
+  }, {
+    default: (0, import_vue2.withCtx)(() => [$props.state.visible ? ((0, import_vue2.openBlock)(), (0, import_vue2.createElementBlock)("div", {
+      key: $props.state.key,
+      class: "gadget-advanced_site_notices__notice__content center",
+      innerHTML: $props.state.html
+    }, null, 8, _hoisted_4)) : (0, import_vue2.createCommentVNode)("v-if", true)]),
+    _: 1
+    /* STABLE */
+  }, 8, ["onAfterLeave"])]), (0, import_vue2.createElementVNode)("div", _hoisted_5, [(0, import_vue2.createVNode)($setup["CdxButton"], {
+    weight: "quiet",
+    type: "button",
+    "aria-label": $setup.getMessage("Dismiss"),
+    title: $setup.getMessage("Dismiss"),
+    onClick: $props.onDismiss
+  }, {
+    default: (0, import_vue2.withCtx)(() => [(0, import_vue2.createVNode)($setup["CdxIcon"], {
+      icon: $setup.cdxIconClose
+    })]),
+    _: 1
+    /* STABLE */
+  }, 8, ["aria-label", "title", "onClick"])])]);
+}
+//! src/AdvancedSiteNotices/modules/NoticeArea.vue
+NoticeArea_default.render = render;
+NoticeArea_default.__file = "src\\AdvancedSiteNotices\\modules\\NoticeArea.vue";
+NoticeArea_default.__scopeId = "data-v-c30bf60e";
+var NoticeArea_default2 = NoticeArea_default;
 //! src/AdvancedSiteNotices/modules/util/matchCriteria.ts
 var {
   wgUserGroups,
@@ -377,7 +342,7 @@ var matchCriteria = ($notice) => {
   } else if ($notice.attr("class")) {
     let criteria;
     if ($notice.hasClass("only_sysop")) {
-      criteria || (criteria = in_group("sysop") || in_group("steward"));
+      criteria || (criteria = in_group("sysop") || in_group("steward") || in_group("qiuwen"));
     }
     if ($notice.hasClass("only_logged")) {
       criteria || (criteria = in_group("user"));
@@ -413,40 +378,75 @@ var matchCriteria = ($notice) => {
   $notice.data("asn-cache", result);
   return result;
 };
-//! src/AdvancedSiteNotices/modules/showNotice.tsx
-var import_ext_gadget6 = require("ext.gadget.Tippy");
+//! src/AdvancedSiteNotices/modules/showNotice.ts
 var broadcastChannel = new BroadcastChannel(storageKey);
 var currentVersion = "0";
 var localVersion = mw.storage.get(storageKey);
 var timer;
-var $area = generateArea();
-var $currentNotice = $area.find(".".concat(CLASS_NAME_NOTICE_CONTENT));
-var $dismiss = $area.find(".".concat(CLASS_NAME_DISMISS)).find("a");
-var closeNotices = () => {
-  broadcastChannel.postMessage("close");
-  broadcastChannel.close();
-  clearTimeout(timer);
-  $area.remove();
-  mw.storage.set(storageKey, currentVersion, 60 * 60 * 24 * 30);
-};
-broadcastChannel.addEventListener("message", closeNotices);
-$dismiss.on("click", () => {
-  closeNotices();
-  void mw.notify($(/* @__PURE__ */ import_ext_gadget5.default.createElement("span", {
-    innerHTML: getMessage("DismissNotice")
-  })), {
-    tag: "AdvancedSiteNotices"
-  });
-});
-(0, import_ext_gadget6.tippy)($dismiss.get(0), {
-  arrow: true,
-  content: $dismiss.attr("aria-label"),
-  placement: "bottom"
-});
+var closed = false;
+var noticeApp;
+var noticeRoot;
+var noticeState;
+var pendingNotice;
+var activeStyleId = -1;
 var $notices;
 var noticeStyles = [];
+var updateNoticeStyle = (styleId) => {
+  if (activeStyleId === styleId) {
+    return;
+  }
+  for (const style of noticeStyles) {
+    style.disabled = true;
+  }
+  const noticeStyle = noticeStyles[styleId];
+  if (noticeStyle) {
+    noticeStyle.disabled = false;
+  }
+  activeStyleId = styleId;
+};
+var scheduleNextNotice = ($mountPoint, nextIndex) => {
+  timer = setTimeout(() => {
+    showNotices($mountPoint, nextIndex);
+  }, 7 * 1e3);
+};
+var showPendingNotice = ($mountPoint) => {
+  if (!pendingNotice || !noticeState) {
+    return;
+  }
+  const nextNotice = pendingNotice;
+  pendingNotice = void 0;
+  updateNoticeStyle(nextNotice.styleId);
+  noticeState.html = nextNotice.html;
+  noticeState.key = nextNotice.key;
+  noticeState.visible = true;
+  scheduleNextNotice($mountPoint, nextNotice.nextIndex);
+};
+function closeNotices() {
+  if (closed) {
+    return;
+  }
+  closed = true;
+  broadcastChannel.postMessage("close");
+  broadcastChannel.close();
+  if (timer) {
+    clearTimeout(timer);
+  }
+  noticeApp === null || noticeApp === void 0 || noticeApp.unmount();
+  noticeRoot === null || noticeRoot === void 0 || noticeRoot.remove();
+  mw.storage.set(storageKey, currentVersion, 60 * 60 * 24 * 30);
+}
+function dismissNotice() {
+  closeNotices();
+  void mw.notify(getMessage("DismissNotice"), {
+    title: getMessage("DismissNoticeTitle"),
+    tag: "AdvancedSiteNotices"
+  });
+}
 var showNotices = ($mountPoint, index, remoteNotices) => {
-  var _remoteNotices$versio;
+  var _remoteNotices$versio, _$notice$data2;
+  if (closed) {
+    return;
+  }
   currentVersion = (_remoteNotices$versio = remoteNotices === null || remoteNotices === void 0 ? void 0 : remoteNotices.version) !== null && _remoteNotices$versio !== void 0 ? _remoteNotices$versio : currentVersion;
   if (currentVersion === localVersion) {
     return;
@@ -457,17 +457,21 @@ var showNotices = ($mountPoint, index, remoteNotices) => {
     } = remoteNotices);
   }
   const noticesLength = $notices.length;
-  const nextNoticeIndex = (index + 1) % noticesLength;
+  let selectedIndex = -1;
   let $notice = $();
-  let i = 0;
-  while (i++ < noticesLength) {
-    $notice = $notices.eq(index);
-    if (!matchCriteria($notice)) {
-      showNotices($mountPoint, nextNoticeIndex);
-      return;
+  for (let offset = 0; offset < noticesLength; offset++) {
+    const candidateIndex = (index + offset) % noticesLength;
+    const candidateNotice = $notices.eq(candidateIndex);
+    if (matchCriteria(candidateNotice)) {
+      $notice = candidateNotice;
+      selectedIndex = candidateIndex;
+      break;
     }
-    index = index++ % noticesLength;
   }
+  if (selectedIndex < 0) {
+    return;
+  }
+  const nextNoticeIndex = (selectedIndex + 1) % noticesLength;
   if (typeof $notice.data("asn-html") === "string") {
     $notice.data("asn-html-raw", decodeURIComponent($notice.data("asn-html").replace(/\+/g, "%20")));
     $notice.data("asn-html", null);
@@ -480,57 +484,61 @@ var showNotices = ($mountPoint, index, remoteNotices) => {
     $notice.data("asn-style", null);
   }
   const noticeHtml = $notice.data("asn-html-raw") || $notice.html();
-  const noticeStyleId = $notice.data("asn-style-id");
-  const currentNoticeHtml = $currentNotice.html();
-  if (currentNoticeHtml && currentNoticeHtml !== noticeHtml) {
-    $currentNotice.stop().fadeOut(() => {
-      for (var _i = 0, _noticeStyles = noticeStyles; _i < _noticeStyles.length; _i++) {
-        const style = _noticeStyles[_i];
-        style.disabled = true;
-      }
-      const noticeStyle = noticeStyles[noticeStyleId];
-      if (noticeStyle) {
-        noticeStyle.disabled = false;
-      }
-      $currentNotice.html(noticeHtml);
-      try {
-        $currentNotice.fadeIn();
-      } catch {
-      }
+  const noticeStyleId = (_$notice$data2 = $notice.data("asn-style-id")) !== null && _$notice$data2 !== void 0 ? _$notice$data2 : -1;
+  if (!noticeRoot) {
+    noticeRoot = document.createElement("div");
+    $mountPoint.append(noticeRoot);
+    noticeState = (0, import_vue3.reactive)({
+      html: noticeHtml,
+      key: selectedIndex,
+      visible: true
     });
-  } else if (!currentNoticeHtml) {
-    $mountPoint.append($area);
-    const noticeStyle = noticeStyles[noticeStyleId];
-    if (noticeStyle) {
-      noticeStyle.disabled = false;
-    }
-    $currentNotice.html(noticeHtml).fadeIn();
+    noticeApp = (0, import_vue3.createApp)(NoticeArea_default2, {
+      state: noticeState,
+      onDismiss: dismissNotice,
+      onNoticeHidden: () => showPendingNotice($mountPoint)
+    });
+    noticeApp.mount(noticeRoot);
+    updateNoticeStyle(noticeStyleId);
+    scheduleNextNotice($mountPoint, nextNoticeIndex);
+    return;
   }
-  timer = setTimeout(() => {
-    showNotices($mountPoint, nextNoticeIndex);
-  }, 7 * 1e3);
+  if (!noticeState || noticeState.html === noticeHtml && activeStyleId === noticeStyleId) {
+    scheduleNextNotice($mountPoint, nextNoticeIndex);
+    return;
+  }
+  if (timer) {
+    clearTimeout(timer);
+  }
+  if (noticeState.html === noticeHtml) {
+    updateNoticeStyle(noticeStyleId);
+    scheduleNextNotice($mountPoint, nextNoticeIndex);
+    return;
+  }
+  pendingNotice = {
+    html: noticeHtml,
+    key: selectedIndex,
+    styleId: noticeStyleId,
+    nextIndex: nextNoticeIndex
+  };
+  noticeState.visible = false;
 };
+broadcastChannel.addEventListener("message", closeNotices);
 //! src/AdvancedSiteNotices/AdvancedSiteNotices.ts
-(function() {
-  var _advancedSiteNotices = _asyncToGenerator(function* () {
-    var _remoteNotices$$notic;
-    const $body = yield (0, import_ext_gadget7.getBody)();
-    const $mountPoint = $body.find(mountPointSelector);
-    if (!$mountPoint.length) {
-      return;
-    }
-    const remoteNotices = yield loadRemoteNotices();
-    if (!((_remoteNotices$$notic = remoteNotices.$notices) !== null && _remoteNotices$$notic !== void 0 && _remoteNotices$$notic.length)) {
-      return;
-    }
-    const randomIndex = Math.floor(Math.random() * remoteNotices.$notices.length);
-    showNotices($mountPoint, randomIndex, remoteNotices);
-  });
-  function advancedSiteNotices() {
-    return _advancedSiteNotices.apply(this, arguments);
+(async function advancedSiteNotices() {
+  var _remoteNotices$$notic;
+  const $body = await (0, import_ext_gadget4.getBody)();
+  const $mountPoint = $body.find(mountPointSelector);
+  if (!$mountPoint.length) {
+    return;
   }
-  return advancedSiteNotices;
-})()();
+  const remoteNotices = await loadRemoteNotices();
+  if (!((_remoteNotices$$notic = remoteNotices.$notices) !== null && _remoteNotices$$notic !== void 0 && _remoteNotices$$notic.length)) {
+    return;
+  }
+  const randomIndex = Math.floor(Math.random() * remoteNotices.$notices.length);
+  showNotices($mountPoint, randomIndex, remoteNotices);
+})();
 
 })();
 

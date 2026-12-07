@@ -544,10 +544,13 @@
     U+31FD7,
     U+320BB;
 }
+:root,
 html,
+:root:lang(zh),
 html:lang(zh),
+:root:lang(zh-hans),
 html:lang(zh-hans) {
-  --fonts-sans:
+  --fonts-sans-nospz:
     "-apple-system",
     "BlinkMacSystemFont",
     "Helvetica Neue",
@@ -576,7 +579,7 @@ html:lang(zh-hans) {
     "文泉驿等宽正黑",
     "unifont",
     sans-serif;
-  --fonts-serif:
+  --fonts-serif-nospz:
     "Source Serif 4",
     "DejaVu Serif",
     "Liberation Serif",
@@ -611,7 +614,7 @@ html:lang(zh-hans) {
     "unifont",
     "NospzGothic",
     serif;
-  --fonts-monospace:
+  --fonts-monospace-nospz:
     "Source Han Mono SC",
     "Source Han Mono",
     "Source Code Pro",
@@ -667,10 +670,11 @@ html:lang(zh-hans) {
     "文泉驿等宽正黑",
     "unifont",
     sans-serif;
-  font-family: var(--fonts-sans, sans-serif);
+  font-family: var(--fonts-sans-nospz, sans-serif);
 }
+:root:lang(zh-hant),
 html:lang(zh-hant) {
-  --fonts-sans:
+  --fonts-sans-nospz:
     "-apple-system",
     "BlinkMacSystemFont",
     "Helvetica Neue",
@@ -699,7 +703,7 @@ html:lang(zh-hant) {
     "文泉驿等宽正黑",
     "unifont",
     sans-serif;
-  --fonts-serif:
+  --fonts-serif-nospz:
     "Source Serif 4",
     "DejaVu Serif",
     "Liberation Serif",
@@ -734,7 +738,7 @@ html:lang(zh-hant) {
     "unifont",
     "NospzGothic",
     serif;
-  --fonts-monospace:
+  --fonts-monospace-nospz:
     "Source Han Mono TC",
     "Source Han Mono",
     "Source Code Pro",
@@ -790,24 +794,67 @@ html:lang(zh-hant) {
     "文泉驿等宽正黑",
     "unifont",
     sans-serif;
-  font-family: var(--fonts-sans, sans-serif);
+  font-family: var(--fonts-sans-nospz, sans-serif);
 }
+:root i span[lang=ja],
+:root i span[lang=Ja],
+:root i span[lang=jA],
+:root i span[lang=JA],
 html i span[lang=ja],
 html i span[lang=Ja],
 html i span[lang=jA],
 html i span[lang=JA],
+:root [style*=italic] span[lang=ja],
+:root [style*=italic] span[lang=Ja],
+:root [style*=italic] span[lang=jA],
+:root [style*=italic] span[lang=JA],
 html [style*=italic] span[lang=ja],
 html [style*=italic] span[lang=Ja],
 html [style*=italic] span[lang=jA],
 html [style*=italic] span[lang=JA],
+:root span[lang=ja] i,
+:root span[lang=Ja] i,
+:root span[lang=jA] i,
+:root span[lang=JA] i,
 html span[lang=ja] i,
 html span[lang=Ja] i,
 html span[lang=jA] i,
 html span[lang=JA] i,
+:root span[lang=ja] [style*=italic],
+:root span[lang=Ja] [style*=italic],
+:root span[lang=jA] [style*=italic],
+:root span[lang=JA] [style*=italic],
 html span[lang=ja] [style*=italic],
 html span[lang=Ja] [style*=italic],
 html span[lang=jA] [style*=italic],
 html span[lang=JA] [style*=italic] {
+  --fonts-sans-nospz-ja:
+    "-apple-system",
+    "BlinkMacSystemFont",
+    "Helvetica Neue",
+    "Source Sans Pro",
+    "Source Sans 3",
+    "DejaVu Sans",
+    "Liberation Sans",
+    "Helvetica",
+    "Roboto",
+    "Inter",
+    "Arial",
+    "SFProDisplay-Regular",
+    "Source Han Sans JP",
+    "Noto Sans CJK JP",
+    "Meiryo",
+    "Apple Color Emoji",
+    "Segoe UI Emoji",
+    "Segoe UI Symbol",
+    emoji,
+    "NospzGothic",
+    "Arial Unicode MS",
+    "Plangothic P1",
+    "Plangothic P2",
+    "文泉驿等宽正黑",
+    "unifont",
+    sans-serif;
   font-family:
     "-apple-system",
     "BlinkMacSystemFont",
@@ -835,6 +882,7 @@ html span[lang=JA] [style*=italic] {
     "文泉驿等宽正黑",
     "unifont",
     sans-serif;
+  font-family: var(--fonts-sans-nospz-ja, sans-serif);
 }
 
 /* </nowiki> */

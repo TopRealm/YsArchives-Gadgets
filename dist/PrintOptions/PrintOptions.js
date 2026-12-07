@@ -52,49 +52,6 @@
 
 // dist/PrintOptions/PrintOptions.js
 //! src/PrintOptions/PrintOptions.ts
-function _createForOfIteratorHelper(r, e) {
-  var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) {
-      t && (r = t);
-      var n = 0, F = function() {
-      };
-      return { s: F, n: function() {
-        return n >= r.length ? { done: true } : { done: false, value: r[n++] };
-      }, e: function(r2) {
-        throw r2;
-      }, f: F };
-    }
-    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  var o, a = true, u = false;
-  return { s: function() {
-    t = t.call(r);
-  }, n: function() {
-    var r2 = t.next();
-    return a = r2.done, r2;
-  }, e: function(r2) {
-    u = true, o = r2;
-  }, f: function() {
-    try {
-      a || null == t.return || t.return();
-    } finally {
-      if (u) throw o;
-    }
-  } };
-}
-function _unsupportedIterableToArray(r, a) {
-  if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
-  }
-}
-function _arrayLikeToArray(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
 var import_ext_gadget2 = require("ext.gadget.Util");
 //! src/PrintOptions/modules/installPrintOptions.ts
 var import_vue4 = require("vue");
@@ -323,61 +280,53 @@ var applyPrintStyles = ({
   blacktext
 }) => {
   if (!enhanced) {
-    var _iterator = _createForOfIteratorHelper(document.styleSheets), _step;
-    try {
-      for (_iterator.s(); !(_step = _iterator.n()).done; ) {
-        const stylesheet = _step.value;
-        const {
-          media
-        } = stylesheet;
-        if (!media) {
-          continue;
+    for (const stylesheet of document.styleSheets) {
+      const {
+        media
+      } = stylesheet;
+      if (!media) {
+        continue;
+      }
+      if (media.mediaText && media.mediaText.includes("print")) {
+        if (!media.mediaText.includes("screen")) {
+          stylesheet.disabled = true;
         }
-        if (media.mediaText && media.mediaText.includes("print")) {
-          if (!media.mediaText.includes("screen")) {
-            stylesheet.disabled = true;
-          }
-        } else if (media.mediaText && media.mediaText.includes("screen") && !media.mediaText.includes("print")) {
-          try {
-            media.appendMedium("print");
-          } catch {
-            media.mediaText += ",print";
-          }
-        }
-        let rules;
+      } else if (media.mediaText && media.mediaText.includes("screen") && !media.mediaText.includes("print")) {
         try {
-          rules = stylesheet.cssRules;
+          media.appendMedium("print");
         } catch {
-          mw.log.warn("Not possible to correct stylesheet due to cross origin restrictions.");
+          media.mediaText += ",print";
+        }
+      }
+      let rules;
+      try {
+        rules = stylesheet.cssRules;
+      } catch {
+        mw.log.warn("Not possible to correct stylesheet due to cross origin restrictions.");
+        continue;
+      }
+      if (!rules) {
+        continue;
+      }
+      for (let index = 0; index < rules.length; index++) {
+        const rule = rules[index];
+        if (!rule || rule.type !== CSSRule.MEDIA_RULE) {
           continue;
         }
-        if (!rules) {
-          continue;
-        }
-        for (let index = 0; index < rules.length; index++) {
-          const rule = rules[index];
-          if (!rule || rule.type !== CSSRule.MEDIA_RULE) {
-            continue;
-          }
-          const mediaRule = rule;
-          const hasPrint = Array.from(mediaRule.media).includes("print");
-          const hasScreen = Array.from(mediaRule.media).includes("screen");
-          if (hasPrint && !hasScreen) {
-            stylesheet.deleteRule(index);
-            index--;
-          } else if (hasScreen && !hasPrint) {
-            try {
-              mediaRule.media.appendMedium("print");
-            } catch {
-              mediaRule.media.mediaText += ",print";
-            }
+        const mediaRule = rule;
+        const hasPrint = Array.from(mediaRule.media).includes("print");
+        const hasScreen = Array.from(mediaRule.media).includes("screen");
+        if (hasPrint && !hasScreen) {
+          stylesheet.deleteRule(index);
+          index--;
+        } else if (hasScreen && !hasPrint) {
+          try {
+            mediaRule.media.appendMedium("print");
+          } catch {
+            mediaRule.media.mediaText += ",print";
           }
         }
       }
-    } catch (err) {
-      _iterator.e(err);
-    } finally {
-      _iterator.f();
     }
   }
   let printStyle = "";

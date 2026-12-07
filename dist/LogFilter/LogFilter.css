@@ -19,18 +19,35 @@
  */
 /* <nowiki> */
 
-/* esbuild-css-modules-plugin-ns-css:src/LogFilter/LogFilter.module.less */
-.LogFilter-module__rightsFilter_kXTJ9W__4100 {
-  flex-flow: wrap;
-  align-items: center;
-  gap: .25em;
+/* sfc-style:~/src/LogFilter/modules/App.vue?type=style&index=0 */
+.log-filter[data-v-b766a4bd] {
   display: flex;
+  flex-flow: row wrap;
+  align-items: baseline;
+  flex: 1 1 auto;
+  justify-content: space-evenly;
+  gap: 0.25em;
 }
-.LogFilter-module__rightsFilter_kXTJ9W__4100 > * {
-  flex-flow: wrap;
-  align-items: center;
-  gap: .25em;
+.log-filter__select[data-v-b766a4bd] {
   display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 0.25em;
+}
+.log-filter__select[data-v-b766a4bd] .cdx-select {
+  margin-top: 0;
+}
+.log-filter__instructions[data-v-b766a4bd],
+.log-filter__regex[data-v-b766a4bd],
+.log-filter__checkboxes[data-v-b766a4bd],
+.log-filter__buttons[data-v-b766a4bd] {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: flex-start;
+  gap: 0.25em;
+}
+.log-filter__checkboxes[data-v-b766a4bd] .cdx-checkbox {
+  margin-bottom: 0;
 }
 
 /* </nowiki> */

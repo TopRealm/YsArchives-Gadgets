@@ -30,8 +30,8 @@ document.querySelectorAll(".mw-userlink").forEach((item) => {
   const img = document.createElement("img");
   img.classList.add("userlink-avatar");
   img.loading = "lazy";
-  img.src = "".concat(mw.config.get("wgScriptPath"), "/extensions/Avatar/avatar.php?user=").concat(userName);
-  img.alt = "用户".concat(userName, "的头像");
+  img.src = `${mw.config.get("wgScriptPath")}/extensions/Avatar/avatar.php?user=${userName}`;
+  img.alt = `用户${userName}的头像`;
   item.prepend(img);
 });
 

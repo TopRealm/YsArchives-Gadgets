@@ -42,68 +42,15 @@
 
 // dist/ConfirmLogout/ConfirmLogout.js
 //! src/ConfirmLogout/options.json
-function asyncGeneratorStep(n, t, e, r, o, a, c) {
-  try {
-    var i = n[a](c), u = i.value;
-  } catch (n2) {
-    return void e(n2);
-  }
-  i.done ? t(u) : Promise.resolve(u).then(r, o);
-}
-function _asyncToGenerator(n) {
-  return function() {
-    var t = this, e = arguments;
-    return new Promise(function(r, o) {
-      var a = n.apply(t, e);
-      function _next(n2) {
-        asyncGeneratorStep(a, r, o, _next, _throw, "next", n2);
-      }
-      function _throw(n2) {
-        asyncGeneratorStep(a, r, o, _next, _throw, "throw", n2);
-      }
-      _next(void 0);
-    });
-  };
-}
 var logoutElementSelector = '#ca-cb-logout>a,#topbar>a[href*="UserLogout"],#pt-logout>a';
 var logoutElementSelectorOfVector2022StickyHeader = "#pt-logout-sticky-header>a";
 var version = "3.0";
-//! src/ConfirmLogout/modules/i18n.ts
-var import_ext_gadget = require("ext.gadget.i18n");
-var getI18nMessages = () => {
-  return {
-    "Network error": (0, import_ext_gadget.localize)({
-      en: "Network error",
-      ja: "ネットワークエラー",
-      "zh-hans": "网络异常",
-      "zh-hant": "網路異常"
-    }),
-    Confirm: (0, import_ext_gadget.localize)({
-      en: "Confirm logout?",
-      ja: "ログアウトしますか？",
-      "zh-hans": "您确定要退出吗？",
-      "zh-hant": "您確定要登出嗎？"
-    }),
-    Succeed: (0, import_ext_gadget.localize)({
-      en: "Logout succeed. Refreshing...",
-      ja: "ログアウトに成功しました。再読み込みします...",
-      "zh-hans": "退出成功，即将刷新页面……",
-      "zh-hant": "登出成功，即將重新載入……"
-    })
-  };
-};
-var i18nMessages = getI18nMessages();
-var getMessage = (key) => {
-  return i18nMessages[key] || key;
-};
-//! src/ConfirmLogout/modules/addListener.ts
-var import_ext_gadget6 = require("ext.gadget.UtilDialog");
 //! src/ConfirmLogout/modules/util/refreshEventListener.ts
-var import_ext_gadget2 = require("ext.gadget.FilterAlteredClicks");
+var import_ext_gadget = require("ext.gadget.FilterAlteredClicks");
 var refreshEventListener = ($element, clickListener2) => {
   const hoverListener = () => {
     $element.off("click");
-    $element.on("click", (0, import_ext_gadget2.filterAlteredClicks)(clickListener2));
+    $element.on("click", (0, import_ext_gadget.filterAlteredClicks)(clickListener2));
   };
   const hoverListenerWithDebounce = mw.util.debounce(hoverListener, 200, true);
   $element.on("mouseover touchstart", {
@@ -111,74 +58,17 @@ var refreshEventListener = ($element, clickListener2) => {
   }, hoverListenerWithDebounce);
 };
 //! src/ConfirmLogout/modules/addListener.ts
-var import_ext_gadget7 = require("ext.gadget.Toastify");
-//! src/ConfirmLogout/modules/api.ts
-var import_ext_gadget3 = require("ext.gadget.Util");
-var api = (0, import_ext_gadget3.initMwApi)("ConfirmLogout/".concat(version));
-//! src/ConfirmLogout/modules/util/logout.ts
-var import_ext_gadget4 = require("ext.gadget.Toastify");
-var logout = /* @__PURE__ */ (function() {
-  var _ref = _asyncToGenerator(function* (toastifyInstance) {
-    yield api.postWithEditToken({
-      action: "logout"
-    });
-    toastifyInstance.hideToast();
-    (0, import_ext_gadget4.toastify)({
-      text: getMessage("Succeed")
-    }, "success");
-    location.reload();
-  });
-  return function logout2(_x) {
-    return _ref.apply(this, arguments);
-  };
-})();
-//! src/ConfirmLogout/modules/util/showError.ts
-var import_ext_gadget5 = require("ext.gadget.Toastify");
-var showError = (error, toastifyInstance) => {
-  console.error("[ConfirmLogout] Ajax error:", error);
-  toastifyInstance.hideToast();
-  (0, import_ext_gadget5.toastify)({
-    text: getMessage("Network error")
-  }, "error");
-};
-//! src/ConfirmLogout/modules/tryLogout.ts
-var tryLogout = /* @__PURE__ */ (function() {
-  var _ref2 = _asyncToGenerator(function* (toastifyInstance) {
-    try {
-      yield logout(toastifyInstance);
-    } catch (error) {
-      showError(error, toastifyInstance);
-    }
-  });
-  return function tryLogout2(_x2) {
-    return _ref2.apply(this, arguments);
-  };
-})();
-//! src/ConfirmLogout/modules/addListener.ts
 var {
   skin
 } = mw.config.get();
-var clickListener = /* @__PURE__ */ (function() {
-  var _ref3 = _asyncToGenerator(function* (event) {
-    event.preventDefault();
-    const isConfirm = yield (0, import_ext_gadget6.oouiConfirmWithStyle)(getMessage("Confirm"));
-    if (!isConfirm) {
-      return;
-    }
-    const toastifyInstance = (0, import_ext_gadget7.toastify)({
-      text: mw.message("logging-out-notify").parse(),
-      duration: -1
-    }, "info");
-    void tryLogout(toastifyInstance);
-  });
-  return function clickListener2(_x3) {
-    return _ref3.apply(this, arguments);
-  };
-})();
-var addListener = ($element) => {
+var clickListener = (openConfirmDialog, event) => {
+  event.preventDefault();
+  openConfirmDialog();
+};
+var addListener = ($element, openConfirmDialog) => {
   var _$body$get;
   refreshEventListener($element, (event) => {
-    void clickListener(event);
+    clickListener(openConfirmDialog, event);
   });
   if (skin !== "vector-2022") {
     return;
@@ -196,7 +86,7 @@ var addListener = ($element) => {
     const elementClone = element.cloneNode(true);
     element.replaceWith(elementClone);
     refreshEventListener($body.find(SELECTOR), (event) => {
-      void clickListener(event);
+      clickListener(openConfirmDialog, event);
     });
     observer.disconnect();
   };
@@ -207,11 +97,100 @@ var addListener = ($element) => {
   });
 };
 //! src/ConfirmLogout/ConfirmLogout.ts
-var import_ext_gadget8 = require("ext.gadget.Util");
+var import_ext_gadget6 = require("ext.gadget.Util");
+//! src/ConfirmLogout/modules/i18n.ts
+var import_ext_gadget2 = require("ext.gadget.i18n");
+var getI18nMessages = () => {
+  return {
+    "Network error": (0, import_ext_gadget2.localize)({
+      en: "Network error",
+      ja: "ネットワークエラー",
+      "zh-hans": "网络异常",
+      "zh-hant": "網路異常"
+    }),
+    Confirm: (0, import_ext_gadget2.localize)({
+      en: "Confirm logout?",
+      ja: "ログアウトしますか？",
+      "zh-hans": "您确定要退出吗？",
+      "zh-hant": "您確定要登出嗎？"
+    }),
+    ConfirmAction: (0, import_ext_gadget2.localize)({
+      en: "Confirm",
+      ja: "確認",
+      "zh-hans": "确认",
+      "zh-hant": "確認"
+    }),
+    Cancel: (0, import_ext_gadget2.localize)({
+      en: "Cancel",
+      ja: "キャンセル",
+      "zh-hans": "取消",
+      "zh-hant": "取消"
+    }),
+    Succeed: (0, import_ext_gadget2.localize)({
+      en: "Logout succeed. Refreshing...",
+      ja: "ログアウトに成功しました。再読み込みします...",
+      "zh-hans": "退出成功，即将刷新页面……",
+      "zh-hant": "登出成功，即將重新載入……"
+    })
+  };
+};
+var i18nMessages = getI18nMessages();
+var getMessage = (key) => {
+  return i18nMessages[key] || key;
+};
+//! src/ConfirmLogout/modules/dialog.ts
+var oouiConfirmWithStyle = async (message) => {
+  try {
+    const moduleName = "ext.gadget.UtilDialog";
+    const require2 = await mw.loader.using(moduleName);
+    const {
+      oouiConfirmWithStyle: confirm
+    } = require2(moduleName);
+    return confirm(message);
+  } catch (error) {
+    mw.log.warn("[Gadget] ext.gadget.UtilDialog is unavailable; falling back to window.confirm.", error);
+    return window.confirm(message);
+  }
+};
+//! src/ConfirmLogout/ConfirmLogout.ts
+var import_ext_gadget7 = require("ext.gadget.Toastify");
+//! src/ConfirmLogout/modules/api.ts
+var import_ext_gadget3 = require("ext.gadget.Util");
+var api = (0, import_ext_gadget3.initMwApi)(`ConfirmLogout/${version}`);
+//! src/ConfirmLogout/modules/util/logout.ts
+var import_ext_gadget4 = require("ext.gadget.Toastify");
+var logout = async (toastifyInstance) => {
+  await api.postWithEditToken({
+    action: "logout"
+  });
+  toastifyInstance.hideToast();
+  (0, import_ext_gadget4.toastify)({
+    text: getMessage("Succeed")
+  }, "success");
+  location.reload();
+};
+//! src/ConfirmLogout/modules/util/showError.ts
+var import_ext_gadget5 = require("ext.gadget.Toastify");
+var showError = (error, toastifyInstance) => {
+  console.error("[ConfirmLogout] Ajax error:", error);
+  toastifyInstance.hideToast();
+  (0, import_ext_gadget5.toastify)({
+    text: getMessage("Network error")
+  }, "error");
+};
+//! src/ConfirmLogout/modules/tryLogout.ts
+var tryLogout = async (toastifyInstance) => {
+  try {
+    await logout(toastifyInstance);
+  } catch (error) {
+    showError(error, toastifyInstance);
+  }
+};
+//! src/ConfirmLogout/ConfirmLogout.ts
 var {
   wgUserName
 } = mw.config.get();
-void (0, import_ext_gadget8.getBody)().then(function confirmLogout($body) {
+void (0, import_ext_gadget6.getBody)().then(function confirmLogout($body) {
   if (!wgUserName) {
     return;
   }
@@ -219,7 +198,18 @@ void (0, import_ext_gadget8.getBody)().then(function confirmLogout($body) {
   if (!$element.length) {
     return;
   }
-  addListener($element);
+  const openConfirmDialog = async () => {
+    const isConfirm = await oouiConfirmWithStyle(getMessage("Confirm"));
+    if (!isConfirm) {
+      return;
+    }
+    const toastifyInstance = (0, import_ext_gadget7.toastify)({
+      text: mw.message("logging-out-notify").parse(),
+      duration: -1
+    }, "info");
+    void tryLogout(toastifyInstance);
+  };
+  addListener($element, openConfirmDialog);
 });
 
 })();

@@ -1,0 +1,82 @@
+/**
+ * SPDX-License-Identifier: CC-BY-SA-4.0
+ * _addText: '{{Gadget Header|license=CC-BY-SA-4.0}}'
+ *
+ * @base {@link https://zh.wikipedia.org/wiki/MediaWiki:Gadget-AdvancedSiteNotices.js}
+ * @source {@link https://github.com/TopRealm/YsArchives-Gadgets/tree/master/src/AdvancedSiteNotices}
+ * @license CC-BY-SA-4.0 {@link https://youshou.wiki/wiki/H:CC-BY-SA-4.0}
+ */
+/**
+ * +------------------------------------------------------------+
+ * |            === WARNING: GLOBAL GADGET FILE ===             |
+ * +------------------------------------------------------------+
+ * |       All changes should be made in the repository,        |
+ * |                otherwise they will be lost.                |
+ * +------------------------------------------------------------+
+ * |        Changes to this page may affect many users.         |
+ * | Please discuss changes by opening an issue before editing. |
+ * +------------------------------------------------------------+
+ */
+/* <nowiki> */
+
+/* sfc-style:~/src/AdvancedSiteNotices/modules/NoticeArea.vue?type=style&index=0 */
+.gadget-advanced_site_notices[data-v-c30bf60e] {
+  display: flex;
+  min-height: 4em;
+  align-items: center;
+  padding: 0 0.5em;
+  border: 1px solid #e6e6e6;
+  box-shadow: 0 0.5px 0 rgba(51, 140, 96, 0.25);
+  background-color: rgba(255, 255, 255, 0.75);
+  color: #191919;
+  line-height: 1;
+  overflow-y: hidden;
+  text-align: center;
+}
+.client-darkmode .gadget-advanced_site_notices[data-v-c30bf60e] {
+  background: #d9d9d9;
+}
+.gadget-advanced_site_notices[data-v-c30bf60e] .asn-notice-enter-from,
+.gadget-advanced_site_notices[data-v-c30bf60e] .asn-notice-appear-from,
+.gadget-advanced_site_notices[data-v-c30bf60e] .asn-notice-leave-to {
+  opacity: 0;
+}
+.gadget-advanced_site_notices[data-v-c30bf60e] .asn-notice-enter-active,
+.gadget-advanced_site_notices[data-v-c30bf60e] .asn-notice-appear-active,
+.gadget-advanced_site_notices[data-v-c30bf60e] .asn-notice-leave-active {
+  transition: opacity 0.4s ease-in-out;
+}
+.ve-activated .gadget-advanced_site_notices[data-v-c30bf60e] {
+  display: none !important;
+}
+.gadget-advanced_site_notices__title[data-v-c30bf60e] {
+  order: 1;
+  padding: 0.2em 0.4em;
+  border-radius: 0.25em;
+  background: #338c60;
+  color: #fff;
+  white-space: nowrap;
+}
+.gadget-advanced_site_notices__notice[data-v-c30bf60e] {
+  width: 100%;
+  order: 2;
+  margin: 0.5em;
+}
+.gadget-advanced_site_notices__notice__content[data-v-c30bf60e] {
+  word-break: break-word;
+  will-change: opacity;
+}
+.gadget-advanced_site_notices__dismiss[data-v-c30bf60e] {
+  min-width: 2em;
+  order: 3;
+}
+.gadget-advanced_site_notices__dismiss[data-v-c30bf60e] .cdx-button {
+  display: block;
+  padding: 0.25em;
+}
+.gadget-advanced_site_notices__dismiss[data-v-c30bf60e] .cdx-button:hover .cdx-icon svg {
+  fill: #36c;
+}
+
+/* </nowiki> */
+

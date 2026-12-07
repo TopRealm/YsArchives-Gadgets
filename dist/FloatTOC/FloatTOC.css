@@ -37,51 +37,62 @@
 /* <nowiki> */
 
 /* src/FloatTOC/FloatTOC.less */
-#floatTOC {
+.float-toc-fade-enter-active,
+.float-toc-fade-leave-active {
+  transition: opacity 0.4s ease-in-out;
+}
+.float-toc-fade-enter-from,
+.float-toc-fade-leave-to {
+  opacity: 0;
+}
+.float-toc {
+  position: fixed;
+  z-index: 13;
+  top: 1rem;
+  left: 1rem;
+  max-width: 20em;
   padding: 0.5rem;
+  border: 1px solid #e6e6e6;
+  border-radius: 0.25rem;
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 0 2px 2px rgba(0, 0, 0, 0.1);
   cursor: auto;
 }
-#floatTOC .toc {
+.float-toc .toc {
   max-height: 80vh;
   padding-top: 0;
   margin: 0 auto;
 }
-.skin-vector-legacy #floatTOC .toc {
+.skin-vector-legacy .float-toc .toc {
   display: block;
   max-height: 90vh;
   padding-top: 1em;
   font-size: 1em;
   word-break: normal;
 }
-#floatTOC .toc > ul {
+.float-toc .toc > ul {
   overflow: auto;
   max-height: 70vh;
   border-bottom: 1px solid #e6e6e6;
 }
-#floatTOC ul {
+.float-toc ul {
   padding-right: 1rem;
 }
-#floatTOC #close {
-  position: relative;
-  top: 1em;
-  width: 1rem;
-  height: 1rem;
-  cursor: pointer;
-  float: right;
+.float-toc .float-toc__close {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
 }
-#floatTOC #close:hover {
+.float-toc .float-toc__close:hover {
   filter: drop-shadow(0 0 1px #000);
 }
-.skin-vector-legacy #floatTOC #close {
-  top: 0;
-}
-.mw-mmv-lightbox-open #floatTOC {
+.mw-mmv-lightbox-open .float-toc {
   display: none !important;
 }
-.ve-activated #floatTOC {
+.ve-activated .float-toc {
   display: none !important;
 }
-#floatToc-opener {
+.float-toc__opener {
   position: fixed;
   z-index: 13;
   top: 12.5vh;
@@ -103,32 +114,35 @@
   font-size: 0.5rem;
 }
 @media screen and (max-width: 720px), screen and (max-height: 800px) {
-  .citizen-body-header--sticky #floatToc-opener {
+  .citizen-body-header--sticky .float-toc__opener {
     top: 21vh;
     right: 1rem;
   }
 }
-#floatToc-opener:active {
+.float-toc__opener:active {
   box-shadow: inset 0 0 2px 2px rgba(0, 0, 0, 0.1);
 }
-#floatToc-opener:hover {
+.float-toc__opener:hover {
   box-shadow: 0 0 4px 4px rgba(0, 0, 0, 0.1);
 }
-#floatToc-opener span {
+.float-toc__opener .cdx-icon {
+  position: relative;
   display: block;
   margin: auto;
+  width: 2.5em;
+  height: 2.5em;
   opacity: 0.6;
   text-align: center;
 }
-#floatToc-opener span:first-child {
-  position: relative;
-  width: 2.5em;
-  height: 2.5em;
-}
-#floatToc-opener span:last-child {
+.float-toc__opener .float-toc__opener-text {
+  display: block;
+  margin: auto;
+  text-indent: -9999px;
   color: #000;
+  opacity: 0.6;
+  text-align: center;
 }
-.ve-activated #floatToc-opener {
+.ve-activated .float-toc__opener {
   display: none !important;
 }
 .skin-citizen #toc .toctitle {
@@ -139,11 +153,19 @@
 .skin-citizen #toc .toctitle h2 {
   flex: 1;
 }
-.skin-citizen #toc .toctitle .oo-ui-indicatorElement-indicator {
+.skin-citizen #toc .toctitle .float-toc__toggler {
   position: relative;
+  display: inline-block;
+  width: 1em;
+  height: 1em;
   margin-left: -1.125rem;
 }
-.skin-citizen #toc .toctitle .oo-ui-indicatorElement-indicator.collapse {
+.skin-citizen #toc .toctitle .float-toc__toggler svg {
+  width: 100%;
+  height: 100%;
+  fill: currentcolor;
+}
+.skin-citizen #toc .toctitle .float-toc__toggler.collapse {
   transform: rotate(180deg);
 }
 

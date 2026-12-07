@@ -55,16 +55,7 @@
 "use strict";
 
 // dist/HotCat/HotCat.js
-//! src/HotCat/modules/check.module.less
-var _templateObject;
-var _templateObject2;
-var _templateObject3;
-var _templateObject4;
-var _templateObject5;
-var _templateObject6;
-var _templateObject7;
-var _templateObject8;
-var _templateObject9;
+//! src/HotCat/modules/check.ts
 function _defineProperty(e, r, t) {
   return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: true, configurable: true, writable: true }) : e[r] = t, e;
 }
@@ -82,60 +73,22 @@ function _toPrimitive(t, e) {
   }
   return ("string" === e ? String : Number)(t);
 }
-function _createForOfIteratorHelper(r, e) {
-  var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) {
-      t && (r = t);
-      var n = 0, F = function() {
-      };
-      return { s: F, n: function() {
-        return n >= r.length ? { done: true } : { done: false, value: r[n++] };
-      }, e: function(r2) {
-        throw r2;
-      }, f: F };
-    }
-    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  var o, a = true, u = false;
-  return { s: function() {
-    t = t.call(r);
-  }, n: function() {
-    var r2 = t.next();
-    return a = r2.done, r2;
-  }, e: function(r2) {
-    u = true, o = r2;
-  }, f: function() {
-    try {
-      a || null == t.return || t.return();
-    } finally {
-      if (u) throw o;
-    }
-  } };
-}
-function _unsupportedIterableToArray(r, a) {
-  if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
-  }
-}
-function _arrayLikeToArray(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
-function _taggedTemplateLiteral(e, t) {
-  return t || (t = e.slice(0)), Object.freeze(Object.defineProperties(e, { raw: { value: Object.freeze(t) } }));
-}
-var catcheckInlineIcon = "check-module__catcheckInlineIcon_mJ5NDq__4100";
+var import_ext_gadget2 = require("ext.gadget.Util");
 //! src/HotCat/modules/api.ts
 var import_ext_gadget = require("ext.gadget.Util");
 var mwApi = (userAgent) => {
   return (0, import_ext_gadget.initMwApi)(userAgent);
 };
 //! src/HotCat/modules/check.ts
-(function hotCatCheck() {
+/*!
+ * CheckCategories HotCat Extension –
+ * removes the template when categorizing (prompts before) with HotCat and
+ * adds a link "Categories are OK" to the category-section
+ *
+ * @rev 2 (2014-03-20)
+ * @author Rillke, 2012
+ */
+void (0, import_ext_gadget2.getBody)().then(function hotCatCheck($body) {
   if (mw.config.get("wgNamespaceNumber") !== 6 || window.HotCatAutoRemoveCheckCatOptOut || !document.querySelector(".checkcategories")) {
     return;
   }
@@ -145,61 +98,58 @@ var mwApi = (userAgent) => {
   const storageItemName = "checkCat";
   const storageItem = mw.storage.get(storageItemName);
   const createjIcon = (iconClass) => {
-    return $("<span>").attr("class", "ui-icon ".concat(iconClass, " ").concat(catcheckInlineIcon)).text(" ");
+    return $("<span>").attr("class", `hotcat-check-icon ${iconClass}`).text(" ");
   };
   const createNotifyArea = (textNode, icon, state) => {
-    return $("<div>").addClass("ui-widget").append($("<div>").attr("class", "".concat(state, " ui-corner-all")).css({
+    return $("<div>").addClass("hotcat-check-notice").append($("<div>").attr("class", `hotcat-check-notice-content ${state}`).css({
       "margin-top": "20px",
       padding: "0.7em"
     }).append($("<p>").append(createjIcon(icon).css("marginRight", "0.3em"), textNode)));
   };
-  $("body").one("submit.checkCatListener", "#hotcatCommitForm", function(e) {
+  $body.one("submit.checkCatListener", "#hotcatCommitForm", function(e) {
     var _self$wpTextbox1$valu;
     if (storageItem === "disabled") {
       return true;
     }
     const self = this;
     const newVal = (_self$wpTextbox1$valu = self.wpTextbox1.value) === null || _self$wpTextbox1$valu === void 0 ? void 0 : _self$wpTextbox1$valu.replace(checkCategoriesRegExp, "");
-    const dlgButtons = {};
     let $dialogCheckStorage;
     let $permaSaveHint;
     let $textHintNode;
     let $dialog;
+    let $overlay;
     const doRemove = () => {
-      self.wpSummary.value = "Removing [[Template:Check categories|{{Check categories}}]] ".concat(self.wpSummary.value);
+      self.wpSummary.value = `Removing [[Template:Check categories|{{Check categories}}]] ${self.wpSummary.value}`;
       self.wpTextbox1.value = newVal;
     };
     const writeStorage = (val) => {
       mw.storage.set(storageItemName, val, 60 * 60 * 24 * 7);
     };
-    dlgButtons["Yes, Remove"] = function() {
-      var _$dialogCheckStorage$;
-      doRemove();
-      if ((_$dialogCheckStorage$ = $dialogCheckStorage[0]) !== null && _$dialogCheckStorage$ !== void 0 && _$dialogCheckStorage$.checked) {
-        writeStorage("auto");
-      }
-      $(this).dialog("close");
+    const closeDialog = () => {
+      $(document).off("keydown.hotcatCheck");
+      $overlay === null || $overlay === void 0 || $overlay.remove();
+      $body.find("#hotcatCommitForm").trigger("submit");
     };
-    dlgButtons["No, keep it"] = function() {
-      var _$dialogCheckStorage$2;
-      if ((_$dialogCheckStorage$2 = $dialogCheckStorage[0]) !== null && _$dialogCheckStorage$2 !== void 0 && _$dialogCheckStorage$2.checked) {
-        writeStorage("disabled");
+    const finishDialog = (storageValue) => {
+      var _$dialogCheckStorage$;
+      if (storageValue && (_$dialogCheckStorage$ = $dialogCheckStorage[0]) !== null && _$dialogCheckStorage$ !== void 0 && _$dialogCheckStorage$.checked) {
+        writeStorage(storageValue);
       }
-      $(this).dialog("close");
+      closeDialog();
     };
     const _addToJS = function(_e) {
       _e.preventDefault();
-      if ($permaSaveHint.hasClass("ui-state-disabled")) {
+      if ($permaSaveHint.hasClass("hotcat-check-disabled")) {
         return;
       }
       const $el = $(this);
       $el.off("click").text("Please wait.");
-      $permaSaveHint.addClass("ui-state-disabled");
+      $permaSaveHint.addClass("hotcat-check-disabled");
       const params = {
         action: "edit",
         format: "json",
-        title: "User:".concat(mw.config.get("wgUserName"), "/common.js"),
-        summary: "".concat(selfName, "Saving HotCat configuration."),
+        title: `User:${mw.config.get("wgUserName")}/common.js`,
+        summary: `${selfName}Saving HotCat configuration.`,
         appendtext: $el.data("addText")
       };
       const editDone = (editStat) => {
@@ -207,14 +157,16 @@ var mwApi = (userAgent) => {
           return;
         }
         if (editStat.error) {
-          void mw.notify("Unable to save to your common.js using the API\n".concat(editStat.error.code, "\n").concat(editStat.error.info), {
+          void mw.notify(`Unable to save to your common.js using the API
+${editStat.error.code}
+${editStat.error.info}`, {
             tag: "hotCatCheck",
             type: "error"
           });
           $el.text("Edit-Error!");
         } else {
           $el.text("Done.");
-          $permaSaveHint.fadeOut();
+          $permaSaveHint.hide();
         }
       };
       void api.postWithToken("csrf", params).then(editDone);
@@ -225,15 +177,15 @@ var mwApi = (userAgent) => {
         id: "hotCatAutoRemoveCheckCatStorage"
       }).on("change", function() {
         if (this.checked) {
-          $permaSaveHint.fadeIn();
+          $permaSaveHint.show();
         } else {
-          $permaSaveHint.fadeOut();
+          $permaSaveHint.hide();
         }
       });
       $textHintNode = $("<ul>");
       $("<li>").append($("<a>").attr("href", "#").text("Disable this feature.").data("addText", "\nwindow.HotCatAutoRemoveCheckCatOptOut = true;").on("click", _addToJS)).appendTo($textHintNode);
       $("<li>").append($("<a>").attr("href", "#").text("Remove {{check categories}} when editing using HotCat without prompting.").data("addText", "\nwindow.HotCatAutoRemoveCheckCat = true;").on("click", _addToJS)).appendTo($textHintNode);
-      $permaSaveHint = createNotifyArea($("<span>").text("Save these setting in your common.js: ").append($textHintNode), "ui-icon-info", "ui-state-highlight");
+      $permaSaveHint = createNotifyArea($("<span>").text("Save these setting in your common.js: ").append($textHintNode), "hotcat-check-icon-info", "hotcat-check-highlight");
       $dialog = $("<div>").append($("<span>").css({
         "font-size": "2em",
         "line-height": "1.8em"
@@ -242,28 +194,28 @@ var mwApi = (userAgent) => {
         "text-decoration": "line-through !important",
         display: "inline-block"
       }), $("<span>").text(" ?"))).append("<br>", $dialogCheckStorage, $("<label>").attr("for", "hotCatAutoRemoveCheckCatStorage").text("Don't ask again"), "<br>").append(mw.user.isAnon() ? "" : $permaSaveHint.hide());
-      $dialog.dialog({
-        modal: true,
-        closeOnEscape: true,
-        title: "{{check categories}} (−)?",
-        width: 450,
-        buttons: dlgButtons,
-        close: () => {
-          const $body = $("body");
-          $body.find("#hotcatCommitForm").trigger("submit");
-        },
-        open() {
-          const $buttons = $(this).parent().find(".ui-dialog-buttonpane button");
-          $buttons.eq(0).button({
-            icons: {
-              primary: "ui-icon-circle-check"
-            }
-          });
-          $buttons.eq(1).button({
-            icons: {
-              primary: "ui-icon-cancel"
-            }
-          });
+      $overlay = $("<div>").addClass("hotcat-check-overlay").attr("role", "presentation");
+      $dialog = $("<div>").addClass("hotcat-check-dialog").attr({
+        role: "dialog",
+        "aria-modal": "true",
+        "aria-labelledby": "hotcat-check-dialog-title"
+      }).prepend($("<h2>").attr("id", "hotcat-check-dialog-title").text("{{check categories}} (−)?")).append($dialog).append($("<div>").addClass("hotcat-check-dialog-buttons").append($("<button>").attr("type", "button").text("Yes, Remove").on("click", () => {
+        doRemove();
+        finishDialog("auto");
+      }), $("<button>").attr("type", "button").text("No, keep it").on("click", () => {
+        finishDialog("disabled");
+      })));
+      $overlay.append($dialog).appendTo("body");
+      $dialog.find("button").first().trigger("focus");
+      $overlay.on("click", (event) => {
+        if (event.target === $overlay[0]) {
+          closeDialog();
+        }
+      });
+      $(document).on("keydown.hotcatCheck", (event) => {
+        if (event.key === "Escape") {
+          $(document).off("keydown.hotcatCheck");
+          closeDialog();
         }
       });
     };
@@ -300,7 +252,7 @@ var mwApi = (userAgent) => {
         action: "edit",
         format: "json",
         title: mw.config.get("wgPageName"),
-        summary: "".concat(selfName, "Categories are checked and OK. You can help [[Category:Media needing category review|reviewing]]!"),
+        summary: `${selfName}Categories are checked and OK. You can help [[Category:Media needing category review|reviewing]]!`,
         nocreate: true
       };
       const editDone = (editStat) => {
@@ -308,7 +260,9 @@ var mwApi = (userAgent) => {
           return;
         }
         if (editStat.error) {
-          void mw.notify('Unable to remove "Check categories" with the API\n'.concat(editStat.error.code, "\n").concat(editStat.error.info), {
+          void mw.notify(`Unable to remove "Check categories" with the API
+${editStat.error.code}
+${editStat.error.info}`, {
             tag: "hotCatCheck",
             type: "error"
           });
@@ -316,8 +270,7 @@ var mwApi = (userAgent) => {
         } else {
           $el.text("Edit Done.");
         }
-        const $body = $("body");
-        $body.find(".checkcategories").fadeOut();
+        $body.find(".checkcategories").hide();
       };
       $el.text("Doing..");
       void api.postWithToken("csrf", params).then(editDone);
@@ -338,20 +291,10 @@ var mwApi = (userAgent) => {
       cache: false
     });
   });
-  $(function loadHotCatCheck() {
-    const $body = $("body");
-    $body.find("#catlinks").find("ul:first").append($("<li>").append($okLink));
-  });
-})();
-//! src/HotCat/HotCat.js
-var import_ext_gadget2 = require("ext.gadget.Util");
-//! src/HotCat/modules/getMessage.ts
-var getMessage = (key, ...args) => {
-  key = "hotcat-".concat(key);
-  return mw.message(key, ...args).plain();
-};
+  $body.find("#catlinks").find("ul:first").append($("<li>").append($okLink));
+});
 //! src/HotCat/modules/messages.ts
-var hotCatMessages = () => {
+(function hotCatMessages() {
   const {
     wgUserLanguage
   } = mw.config.get();
@@ -487,275 +430,31 @@ var hotCatMessages = () => {
       "hotcat-multi_tooltip": "修改多个分类"
     });
   }
+})();
+//! src/HotCat/modules/getMessage.ts
+var getMessage = (key, ...args) => {
+  key = `hotcat-${key}`;
+  return mw.message(key, ...args).plain();
 };
-//! src/HotCat/images/P_no.png
-var P_no_default = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAASCAYAAABb0P4QAAAABmJLR0QA/wD/AP+gvaeTAAADOUlEQVQ4jY2SXUzbZRjFf/9/y1fsKEGQQaDbmEKZzrmL6Qg6RzQQso9ELcm6i043zURJTPy40IQF9WqJmZpdaEIWIyH76EzwZsZEs6spc2TSJgjFhQEZUrqh2RAK9P++7+ONLbVs6pOcq+e853lzzrH4n3PtmhTny0qZyRMzOVk43dxsqbvxrH8XcRot0YcEaw9QnbVaBC4JcrKurvDCfwqOjCw/ZIucxKI1d6e1Jh6/QWVlNS6XG4GzKafw5W3brEUAO/dBNLoQPHGia/hYd2frTHwGpSWDocggzc/U8WxLA/1fn8ZRBq3lgMu19IWIWGsEoz8vhMTQt6Vhe374/Ck6OwPM/zmPUoapqet0vPYcN2/OEHjhMMXFpcTjv6GUQTmmPRJJ7v+H4ODgnccdI6eUFnvX0/tob3+FkdEhurpeZSWlePe9I9y+/Tu7d++j6ck2Nmz0U3p/Zeb3xuijGQ/DYXH5fPPDgD99wBhNR8ceotEB/P7HiMUi1NRsprPzQ2pqaqmtbch1a27nTm+5DVBdfed5rcWvtZCGiM3x42eoqKgmFovgdrsJBI7i8ZTg89WTzf0b6wDcAI6jg3cLvKiomKqqjSQS04hAMrnIpk0Po7UAkkv/I+Oh0jRlp5nGwMD3DA1dwuPxImLo7f2I8euja3hKC46WH1cFlSlVypANx1H09HwAQEtrkJbWIEtLi7zf/RK3biXI5SutzmQEtTbzuZ5cvNjP+Pgw6ys3sPWRJg4efIfGxjbm5uJ88vGbOI5a5SsZvvzDA/0ZQUeZwdyL5859CsCOHS0UFHrweit46+3P8fnquXLlO8ZiEZQyaGUcY9SL3d2WWf2hWJ9l+zExEWNqcpSiIg8NW56grNyHNmC78uk6dpqSknJmE9OkHGWUMof37q26mk7GAhAR6/xX8TCWBABSqWVm4xNMTP5CibeMrY8+hW27MnGurCQZG7uarHtw+5FQqP5sdtSZrvT2zt7nLnB6wAqmi+04KWzbRV5efk5DrG8dWX7j0IHNv+Z2Z035+vputAm8jmV2gbUuizoF8o3Y1pehYM1Pue/uKZiecFhcC3qmCqPy3LogEQqtX7wXN3v+ApHw44zjlQ7KAAAAAElFTkSuQmCC";
-//! src/HotCat/images/P_yes.png
-var P_yes_default = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAASCAYAAABb0P4QAAAABmJLR0QA/wD/AP+gvaeTAAADAElEQVQ4jY2S32vbZRSHnzffdMvWJVmWtJamnUXWbnZgHKuTMSnOm1GcCJ3iil0qcyBDUIbzYl5N8K43SileFDc60h/0RlR0/gE6JkVpIQy0DLo4pavbsEvTtP2+7zlezKRZ2joPnJv3fM7DOef9GP5nzMxoZIuuJKRGZXY2dPvoUWM30pn/hviHjbo+xbwMNFWUCsAPig60tYW+fSzwxo3l1oDqAIZjj5tcYXzVD51JpUwBIFgtyGaXToqTIYEdGwHy+QUyI4P8cfsWZ89eIJlsOel5RU9V3zDG6CPA6V8W09aXy0BgI9jdu3OcfvsYudxNUqnnmZ+fIxpNEAptf31qamkE+KrcODm5cMgX/cI6DVinVOfKqs8H53vJ5W6yZ89+envfxzoIeFuwThFx75RXnphQz7kHwyDrTlCKwcGPmZ6+TjS6i1OnzrFzZ4K9ew8gYhARgOfKwKamhW7n2LcZbGrqGpnMZwB0d58hGo3T2vosqgbntCQLl4G+73o2c5Dvr9Lffw5VpaPjRdraDtDS0o4xQayVSun9MtA6joCuVe7PE4vVYYxhdHSA2dlfqa2N0NXVSzzRSDiSwK5NBoDCNfj3N62VXdYKvu/45uth+tKHGBn5lHv3/mJs7OGqnZ2vsm17hGSyFWtlfTo7VgY6Jw+cU5aXV7h6NcPSUp7Llz6hL91BsbhILFbPwYMv0dDwFMYEcU4fTavZ6z/Wf1kG+lYmrRUCgRoufHSJaDQOQLG4CMCRF14htC1MPN64bjJnxRexb128aGRtQjWfl/wWiT7B+Q+HCAQeWjQUquXp9sPU17fgxFT7U6yV08ePN/5cuqUHMD7a/1s2m98vqu0iSiLRhOcFsb7PM6lOdjfvY/eT7agaRLSUeXWSPnEiOV75OWWvXLkyVxvc6g+B6Sm9zd/JUSj8zY5wjLq65sq279WT9958rXmm2mbrzJfJ/N6l8C5GOsGEK6S3QL/TgBlO9zT/VN23KbAUExPqLbo/GxFbE3Rb76TTDYXNtJXxD+yujTqqNmcnAAAAAElFTkSuQmCC";
-//! src/HotCat/HotCat.js
-hotCatMessages();
-(function hotCat() {
-  const conf = mw.config.values;
-  if (window.HotCat && !window.HotCat.nodeName || conf.wgAction === "edit") {
-    return;
-  }
-  const api = mwApi("HotCat/3.0");
-  window.HotCat = {
-    // The little modification links displayed after category names. U+2212 is a minus sign; U+2193 and U+2191 are
-    // downward and upward pointing arrows. Do not use ↓ and ↑ in the code!
-    links: {
-      change: "(±)",
-      remove: "(−)",
-      add: "(+)",
-      restore: "(×)",
-      undo: "(×)",
-      down: "(↓)",
-      up: "(↑)"
-    },
-    changeTag: "HotCat",
-    // The HTML content of the "enter multi-mode" link at the front.
-    addmulti: "<span>+<sup>+</sup></span>",
-    // Return true to disable HotCat.
-    disable: () => {
-      const ns = conf.wgNamespaceNumber;
-      const nsIds = conf.wgNamespaceIds;
-      return ns < 0 || // Special pages; Special:Upload is handled differently
-      ns === 10 || // Templates
-      ns === 828 || // Module (Lua)
-      ns === 8 || // MediaWiki
-      ns === 6 && !conf.wgArticleId || // Non-existing file pages
-      ns === 2 && /\.(js|css)$/.test(conf.wgTitle) || // User scripts
-      nsIds && (ns === nsIds.creator || ns === nsIds.timedtext || ns === nsIds.institution);
-    },
-    // A regexp matching a templates used to mark uncategorized pages, if your wiki does have that.
-    // If not, set it to null.
-    uncat_regexp: /{{\s*[Uu]ncategorized\s*[^}]*}}\s*(<!--.*?-->\s*)?/g,
-    // The images used for the little indication icon. Should not need changing.
-    existsYes: P_yes_default,
-    existsNo: P_no_default,
-    // a list of categories which can be removed by removing a template
-    // key: the category without namespace
-    // value: A regexp matching the template name, again without namespace
-    // If you don't have this at your wiki, or don't want this, set it to an empty object {}.
-    template_categories: {},
-    // Override the decision of whether HotCat should help users by automatically
-    // capitalising the title in the user input text if the wiki has case-sensitive page names.
-    // Basically, this will make an API query to check the MediaWiki configuration and HotCat then sets
-    // this to true for most wikis, and to false on Wiktionary.
-    //
-    // You can set this directly if there is a problem with it. For example, Georgian Wikipedia (kawiki),
-    // is known to have different capitalisation logic between MediaWiki PHP and JavaScript. As such, automatic
-    // case changes in JavaScript by HotCat would be wrong.
-    capitalizePageNames: null,
-    // If upload_disabled is true, HotCat will not be used on the Upload form.
-    upload_disabled: false,
-    // Single regular expression matching blacklisted categories that cannot be changed or
-    // added using HotCat. For instance /\bstubs?$/ (any category ending with the word "stub"
-    // or "stubs"), or /(\bstubs?$)|\bmaintenance\b/ (stub categories and any category with the
-    // word "maintenance" in its title.
-    blacklist: null,
-    // Stuff changeable by users:
-    // Background for changed categories in multi-edit mode. Default is a very light salmon pink.
-    bg_changed: "#FCA",
-    // If true, HotCat will never automatically submit changes. HotCat will only open an edit page with
-    // the changes; users must always save explicitly.
-    no_autocommit: false,
-    // If true, the "category deletion" link "(-)" will never save automatically but always show an
-    // edit page where the user has to save the edit manually. Is false by default because that's the
-    // traditional behavior. This setting overrides no_autocommit for "(-)" links.
-    del_needs_diff: false,
-    // Time, in milliseconds, that HotCat waits after a keystroke before making a request to the
-    // server to get suggestions.
-    suggest_delay: 1e3,
-    // Default width, in characters, of the text input field.
-    editbox_width: 40,
-    // One of the engine_names above, to be used as the default suggestion engine.
-    suggestions: "combined",
-    // If true, always use the default engine, and never display a selector.
-    fixed_search: false,
-    // If false, do not display the "up" and "down" links
-    use_up_down: true,
-    // Default list size
-    listSize: 10,
-    // If true, single category changes are marked as minor edits. If false, they're not.
-    single_minor: true,
-    // If true, never add a page to the user's watchlist. If false, pages get added to the watchlist if
-    // the user has the "Add pages I edit to my watchlist" or the "Add pages I create to my watchlist"
-    // options in his or her preferences set.
-    dont_add_to_watchlist: false,
-    shortcuts: null,
-    addShortcuts: (map) => {
-      var _window$HotCat;
-      if (!map) {
-        return;
-      }
-      (_window$HotCat = window.HotCat).shortcuts || (_window$HotCat.shortcuts = {});
-      for (let k in map) {
-        if (!Object.hasOwn(map, k) || typeof k !== "string") {
-          continue;
-        }
-        let v = map[k];
-        if (typeof v !== "string") {
-          continue;
-        }
-        k = k.trim();
-        v = v.trim();
-        if (k.length === 0 || v.length === 0) {
-          continue;
-        }
-        window.HotCat.shortcuts[k] = v;
-      }
-    }
-  };
-  const HC = window.HotCat;
-  const ua = navigator.userAgent.toLowerCase();
-  const is_webkit = /applewebkit\/\d+/.test(ua) && !ua.includes("spoofer");
-  let cat_prefix = null;
-  let noSuggestions = false;
-  const wikiTextBlank = String.raw(_templateObject || (_templateObject = _taggedTemplateLiteral(["[	 _  ᠎ - \u2028\u2029  　]+"], ["[\\t _\\xA0\\u1680\\u180E\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]+"])));
-  const wikiTextBlankRE = new RegExp(wikiTextBlank, "g");
-  const wikiTextBlankOrBidi = String.raw(_templateObject2 || (_templateObject2 = _taggedTemplateLiteral(["[	 _  ᠎ -​‎‏\u2028-  　]*"], ["[\\t _\\xA0\\u1680\\u180E\\u2000-\\u200B\\u200E\\u200F\\u2028-\\u202F\\u205F\\u3000]*"])));
-  const formattedNamespaces = conf.wgFormattedNamespaces;
-  const namespaceIds = conf.wgNamespaceIds;
-  const autoLocalize = (namespaceNumber, fallback) => {
-    const createRegexpStr = (name) => {
-      if (!name || name.length === 0) {
-        return;
-      }
-      let regex_name = "";
-      for (let i = 0; i < name.length; i++) {
-        const initial = name.charAt(i);
-        const ll = initial.toLowerCase();
-        const ul = initial.toUpperCase();
-        regex_name += ll === ul ? initial : "[".concat(ll).concat(ul, "]");
-      }
-      return regex_name.replace(/([$()*+.?\\^])/g, String.raw(_templateObject3 || (_templateObject3 = _taggedTemplateLiteral(["$1"], ["\\$1"])))).replace(wikiTextBlankRE, wikiTextBlank);
-    };
-    fallback = fallback.toLowerCase();
-    const canonical = formattedNamespaces[String(namespaceNumber)].toLowerCase();
-    let regexp = createRegexpStr(canonical);
-    if (fallback && canonical !== fallback) {
-      regexp += "|".concat(createRegexpStr(fallback));
-    }
-    if (namespaceIds) {
-      for (const cat_name in namespaceIds) {
-        if (typeof cat_name === "string" && cat_name.toLowerCase() !== canonical && cat_name.toLowerCase() !== fallback && namespaceIds[cat_name] === namespaceNumber) {
-          regexp += "|".concat(createRegexpStr(cat_name));
-        }
-      }
-    }
-    return regexp;
-  };
-  HC.category_canonical = formattedNamespaces["14"];
-  HC.category_regexp = autoLocalize(14, "category");
-  if (formattedNamespaces["10"]) {
-    HC.template_regexp = autoLocalize(10, "template");
-  }
-  const make = (arg, literal) => {
-    if (!arg) {
-      return null;
-    }
-    return literal ? document.createTextNode(arg) : document.createElement(arg);
-  };
-  const param = (name, uri) => {
-    uri || (uri = document.location.href);
-    const re = new RegExp("[&?]".concat(name, "=([^&#]*)"));
-    const m = re.exec(uri);
-    if (m && m.length > 1) {
-      return decodeURIComponent(m[1]);
-    }
-    return null;
-  };
-  const title = (href) => {
-    if (!href) {
-      return null;
-    }
-    const script = "".concat(conf.wgScript, "?");
-    if (href.indexOf(script) === 0 || href.indexOf(conf.wgServer + script) === 0 || conf.wgServer.slice(0, 2) === "//" && href.indexOf(document.location.protocol + conf.wgServer + script) === 0) {
-      return param("title", href);
-    }
-    let prefix = conf.wgArticlePath.replace("$1", "");
-    if (href.indexOf(prefix)) {
-      prefix = conf.wgServer + prefix;
-    }
-    if (href.indexOf(prefix) && prefix.slice(0, 2) === "//") {
-      prefix = document.location.protocol + prefix;
-    }
-    if (href.indexOf(prefix) === 0) {
-      return decodeURIComponent(href.slice(prefix.length));
-    }
-    return null;
-  };
-  const hasClass = ({
-    className
-  }, name) => {
-    return " ".concat(className, " ").includes(" ".concat(name, " "));
-  };
-  const capitalize = (str) => {
-    if (!str || str.length === 0) {
-      return str;
-    }
-    return str.slice(0, 1).toUpperCase() + str.slice(1);
-  };
-  const wikiPagePath = (pageName) => {
-    return conf.wgArticlePath.replace("$1", encodeURIComponent(pageName).replace(/%3A/g, ":").replace(/%2F/g, "/"));
-  };
-  const escapeRE = (str) => {
-    return str.replace(/([$()*+.?[\\\]^])/g, String.raw(_templateObject4 || (_templateObject4 = _taggedTemplateLiteral(["$1"], ["\\$1"]))));
-  };
-  const substituteFactory = (options) => {
-    options || (options = {});
-    const lead = options.indicator || "$";
-    const indicator = escapeRE(lead);
-    const lbrace = escapeRE(options.lbrace || "{");
-    const rbrace = escapeRE(options.rbrace || "}");
-    const re = new RegExp(
-      // $$
-      "(?:".concat(indicator, "(").concat(indicator, "))|(?:").concat(indicator, "(\\d+))|(?:").concat(indicator, "(?:").concat(lbrace, "([^").concat(lbrace).concat(rbrace, "]+)").concat(rbrace, "))|(?:").concat(indicator, "(?!(?:[").concat(indicator).concat(lbrace, "]|\\d))(\\S+?)\\b)"),
-      "g"
-    );
-    return (str, map) => {
-      if (!map) {
-        return str;
-      }
-      return str.replace(re, (match, prefix, idx, key, alpha) => {
-        if (prefix === lead) {
-          return lead;
-        }
-        const k = alpha || key || idx;
-        const replacement = typeof map[k] === "function" ? map[k](match, k) : map[k];
-        return typeof replacement === "string" ? replacement : replacement || match;
-      });
-    };
-  };
-  const replaceShortcuts = (() => {
-    const replaceHash = substituteFactory({
-      indicator: "#",
-      lbrace: "[",
-      rbrace: "]"
-    });
-    return (str, map) => {
-      const s = replaceHash(str, map);
-      return HC.capitalizePageNames ? capitalize(s) : s;
-    };
-  })();
-  const findCatsRE = new RegExp("\\[\\[".concat(wikiTextBlankOrBidi, "(?:").concat(HC.category_regexp, ")").concat(wikiTextBlankOrBidi, ":[^\\]]+\\]\\]"), "g");
+//! src/HotCat/modules/categoryText.ts
+var createCategoryTextTools = (HC, wikiTextBlank, wikiTextBlankRE, wikiTextBlankOrBidi, escapeRE, getInterlanguageRE) => {
+  const findCatsRE = new RegExp(`\\[\\[${wikiTextBlankOrBidi}(?:${HC.category_regexp})${wikiTextBlankOrBidi}:[^\\]]+\\]\\]`, "g");
   const replaceByBlanks = (match) => {
     return match.replace(/(\s|\S)/g, " ");
   };
   const find_category = (wikitext, category, once) => {
-    let cat_regex = null;
+    let cat_regex;
     if (HC.template_categories[category]) {
-      cat_regex = new RegExp("\\{\\{".concat(wikiTextBlankOrBidi, "(").concat(HC.template_regexp, "(?=").concat(wikiTextBlankOrBidi, ":))?").concat(wikiTextBlankOrBidi, "(?:").concat(HC.template_categories[category], ")").concat(wikiTextBlankOrBidi, "(\\|.*?)?\\}\\}"), "g");
+      cat_regex = new RegExp(`\\{\\{${wikiTextBlankOrBidi}(${HC.template_regexp}(?=${wikiTextBlankOrBidi}:))?${wikiTextBlankOrBidi}(?:${HC.template_categories[category]})${wikiTextBlankOrBidi}(\\|.*?)?\\}\\}`, "g");
     } else {
       const cat_name = escapeRE(category);
       const initial = cat_name.slice(0, 1);
-      cat_regex = new RegExp("\\[\\[".concat(wikiTextBlankOrBidi, "(").concat(HC.category_regexp, ")").concat(wikiTextBlankOrBidi, ":").concat(wikiTextBlankOrBidi).concat(initial === "\\" || !HC.capitalizePageNames ? initial : "[".concat(initial.toUpperCase()).concat(initial.toLowerCase(), "]")).concat(cat_name.slice(1).replace(wikiTextBlankRE, wikiTextBlank)).concat(wikiTextBlankOrBidi, "(\\|.*?)?\\]\\]"), "g");
+      cat_regex = new RegExp(`\\[\\[${wikiTextBlankOrBidi}(${HC.category_regexp})${wikiTextBlankOrBidi}:${wikiTextBlankOrBidi}${initial === "\\" || !HC.capitalizePageNames ? initial : `[${initial.toUpperCase()}${initial.toLowerCase()}]`}${cat_name.slice(1).replace(wikiTextBlankRE, wikiTextBlank)}${wikiTextBlankOrBidi}(\\|.*?)?\\]\\]`, "g");
     }
     if (once) {
       return cat_regex.exec(wikitext);
     }
-    const nowikiRegex = new RegExp("<no".concat("wiki>", String.raw(_templateObject5 || (_templateObject5 = _taggedTemplateLiteral(["(s|S)*?</no"], ["(\\s|\\S)*?</no"]))), "wiki", ">"), "g");
+    const nowikiRegex = new RegExp("<no".concat("wiki>", String.raw`(\s|\S)*?</no`, "wiki", ">"), "g");
     const copiedtext = wikitext.replace(/<!--(\s|\S)*?-->/g, replaceByBlanks).replace(nowikiRegex, replaceByBlanks);
     const result = [];
     let curr_match = null;
@@ -767,10 +466,21 @@ hotCatMessages();
     result.re = cat_regex;
     return result;
   };
-  let interlanguageRE = null;
+  const list_categorys = (wikitext) => {
+    const cat_regex = new RegExp(`\\[\\[${wikiTextBlankOrBidi}(${HC.category_regexp})${wikiTextBlankOrBidi}:${wikiTextBlankOrBidi}([^\\[\\]]+?)${wikiTextBlankOrBidi}(\\|.*?)?\\]\\]`, "g");
+    const result = [];
+    let curr_match = null;
+    while ((curr_match = cat_regex.exec(wikitext)) !== null) {
+      result[result.length] = {
+        match: curr_match
+      };
+    }
+    result.re = cat_regex;
+    return result;
+  };
   const change_category = (wikitext, toRemove, toAdd, key, is_hidden) => {
     const find_insertionpoint = (_wikitext) => {
-      const nowikiRegex = new RegExp("<no".concat("wiki>", String.raw(_templateObject6 || (_templateObject6 = _taggedTemplateLiteral(["(s|S)*?</no"], ["(\\s|\\S)*?</no"]))), "wiki", ">"), "g");
+      const nowikiRegex = new RegExp("<no".concat("wiki>", String.raw`(\s|\S)*?</no`, "wiki", ">"), "g");
       const copiedtext = _wikitext.replace(/<!--(\s|\S)*?-->/g, replaceByBlanks).replace(nowikiRegex, replaceByBlanks);
       let index = -1;
       findCatsRE.lastIndex = 0;
@@ -779,15 +489,14 @@ hotCatMessages();
       }
       if (index < 0) {
         let match = null;
+        const interlanguageRE = getInterlanguageRE();
         if (interlanguageRE) {
           match = interlanguageRE.exec(copiedtext);
         } else {
           match = /((^|\n\r?)(\[\[\s*(([a-z]{2,3}(-[a-z]+)*)|simple|tokipona)\s*:[^\]]+]]\s*))+$/.exec(copiedtext);
         }
         if (match) {
-          ({
-            index
-          } = match);
+          index = match.index;
         }
         return {
           idx: index,
@@ -804,7 +513,7 @@ hotCatMessages();
     const keyChange = toRemove && toAdd && toRemove === toAdd && toAdd.length > 0;
     let matches;
     let cat_point = -1;
-    key && (key = "|".concat(key));
+    key && (key = `|${key}`);
     if (toRemove && toRemove.length > 0) {
       matches = find_category(wikitext, toRemove);
       if (!matches || matches.length === 0) {
@@ -814,15 +523,17 @@ hotCatMessages();
           error: getMessage("messages-cat_notFound", toRemove)
         };
       }
-      let before = wikitext.slice(0, Math.max(0, matches[0].match.index));
-      let after = wikitext.slice(Math.max(0, matches[0].match.index + matches[0].match[0].length));
-      if (matches.length > 1) {
-        matches.re.lastIndex = 0;
-        after = after.replace(matches.re, "");
+      const matchesArray = matches;
+      const firstMatch = matchesArray[0].match;
+      let before = wikitext.slice(0, Math.max(0, firstMatch.index));
+      let after = wikitext.slice(Math.max(0, firstMatch.index + firstMatch[0].length));
+      if (matchesArray.length > 1) {
+        matchesArray.re.lastIndex = 0;
+        after = after.replace(matchesArray.re, "");
       }
-      if (toAdd && // nameSpace = matches[ 0 ].match[ 1 ] || nameSpace; Canonical namespace should be always preferred
-      key === null) {
-        [, , key] = matches[0].match;
+      if (toAdd && key === null) {
+        var _firstMatch$;
+        key = (_firstMatch$ = firstMatch[2]) !== null && _firstMatch$ !== void 0 ? _firstMatch$ : null;
       }
       let i = before.length - 1;
       while (i >= 0 && before.charAt(i) !== "\n" && before.slice(i, i + 1).search(/\s/) >= 0) {
@@ -872,11 +583,12 @@ hotCatMessages();
       } else {
         onCat = true;
       }
-      const newcatstring = "[[".concat(nameSpace, ":").concat(toAdd).concat(key || "", "]]");
+      const newcatstring = `[[${nameSpace}:${toAdd}${key || ""}]]`;
       if (cat_point >= 0) {
         const suffix = wikitext.slice(Math.max(0, cat_point));
         wikitext = wikitext.slice(0, Math.max(0, cat_point)) + (cat_point > 0 ? "\n" : "") + newcatstring + (onCat ? "" : "\n");
-        wikitext += suffix.length > 0 && suffix.slice(0, 1) !== "\n" ? "\n".concat(suffix) : suffix;
+        wikitext += suffix.length > 0 && suffix.slice(0, 1) !== "\n" ? `
+${suffix}` : suffix;
       } else {
         if (wikitext.length > 0 && wikitext.slice(-1, wikitext.length - 1 + 1) !== "\n") {
           wikitext += "\n";
@@ -906,11 +618,444 @@ hotCatMessages();
       error: null
     };
   };
-  const evtKeys = ({
-    ctrlKey,
-    metaKey,
-    shiftKey
-  }) => {
+  return {
+    find_category,
+    change_category,
+    list_categorys
+  };
+};
+//! src/HotCat/images/P_no.svg
+var P_no_default = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="25" height="22.5"><defs><linearGradient xlink:href="#a" id="b" x1="92.604" x2="263.83" y1="304.51" y2="26.29" gradientTransform="rotate(-31.61 15.21 6.403)scale(.05544)" gradientUnits="userSpaceOnUse"/><linearGradient id="a"><stop offset="0" stop-color="#a0a3e1"/><stop offset="1" stop-color="#dedcfa"/></linearGradient></defs><path fill="url(#b)" d="M21.471 6.034A8.427 10.534 58.39 1 1 3.528 17.077 8.427 10.534 58.39 1 1 21.471 6.034"/><use xlink:href="#c" width="400" height="360" opacity=".3" transform="translate(1.109 1.109)"/><path id="c" fill="#000" fill-opacity="1" fill-rule="nonzero" stroke="none" stroke-linecap="butt" stroke-linejoin="miter" stroke-opacity="1" stroke-width=".055" d="M7.771 17.276h2.164c.905-2.767 4.427-9.374 7.446-11.688.626-.804-.946-1.136-2.214-.604-1.91.802-7.9 11.135-7.396 12.292M9.073 5.31H6.856c-.196.335 7.045 8.697 9.36 11.716.803.626 1.135-.946.603-2.214-.802-1.91-6.793-7.71-7.746-9.502"/></svg>';
+//! src/HotCat/images/P_yes.svg
+var P_yes_default = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="25" height="22.5"><defs><linearGradient xlink:href="#a" id="b" x1="92.604" x2="263.83" y1="304.51" y2="26.29" gradientTransform="rotate(-31.61 15.21 6.403)scale(.05544)" gradientUnits="userSpaceOnUse"/><linearGradient id="a"><stop offset="0" stop-color="#a0a3e1"/><stop offset="1" stop-color="#dedcfa"/></linearGradient></defs><path fill="url(#b)" d="M21.472 6.034A8.428 10.534 58.391 1 1 3.528 17.077 8.428 10.534 58.391 1 1 21.472 6.034"/><use xlink:href="#c" width="400" height="360" opacity=".3" transform="translate(1.109 1.109)"/><path id="c" fill="#000" fill-opacity="1" fill-rule="evenodd" stroke="none" stroke-linecap="butt" stroke-linejoin="miter" stroke-opacity="1" stroke-width=".055" d="M5.64 13.84s2.515 2.833 3.018 3.99h2.164c.905-2.767 4.427-9.373 7.446-11.688.626-.804-.945-1.136-2.213-.603-1.912.802-5.516 6.928-6.19 8.402-.955.252-1.962-1.61-1.962-1.61Z"/></svg>';
+//! src/HotCat/modules/images.ts
+var existsNo = `data:image/svg+xml,${encodeURIComponent(P_no_default)}`;
+var existsYes = `data:image/svg+xml,${encodeURIComponent(P_yes_default)}`;
+//! src/HotCat/modules/configuration.ts
+var createHotCatConfig = (conf) => {
+  const HC = {
+    // U+2212 is a minus sign; U+2193 and U+2191 are arrows.
+    links: {
+      change: "(±)",
+      remove: "(−)",
+      add: "(+)",
+      restore: "(×)",
+      undo: "(×)",
+      down: "(↓)",
+      up: "(↑)"
+    },
+    changeTag: "HotCat",
+    // HTML content of the multi-mode link.
+    addmulti: "<span>+<sup>+</sup></span>",
+    // Return true to disable HotCat.
+    disable: () => {
+      const ns = conf.wgNamespaceNumber;
+      const nsIds = conf.wgNamespaceIds;
+      return ns < 0 || ns === 10 || ns === 828 || ns === 8 || ns === 6 && !conf.wgArticleId || ns === 2 && /\.(js|css)$/.test(conf.wgTitle) || nsIds && (ns === nsIds["creator"] || ns === nsIds["timedtext"] || ns === nsIds["institution"]) || false;
+    },
+    // Templates matching this expression mark pages as uncategorized.
+    uncat_regexp: /{{\s*[Uu]ncategorized\s*[^}]*}}\s*(<!--.*?-->\s*)?/g,
+    // Images used by the category existence indicator.
+    existsYes,
+    existsNo,
+    // Category names mapped to template-name regular expressions.
+    template_categories: {},
+    // Set from siteinfo unless explicitly configured.
+    capitalizePageNames: null,
+    upload_disabled: false,
+    blacklist: null,
+    // Background for changed categories in multi-edit mode.
+    bg_changed: "#FCA",
+    // When enabled, changes open an edit page instead of being submitted automatically.
+    no_autocommit: false,
+    del_needs_diff: false,
+    // Delay before requesting suggestions after input.
+    suggest_delay: 1e3,
+    editbox_width: 40,
+    suggestions: "combined",
+    fixed_search: false,
+    use_up_down: true,
+    listSize: 10,
+    single_minor: true,
+    dont_add_to_watchlist: false,
+    shortcuts: null,
+    addShortcuts: (map) => {
+      if (!map) {
+        return;
+      }
+      HC.shortcuts || (HC.shortcuts = {});
+      for (let k in map) {
+        if (!Object.hasOwn(map, k)) {
+          continue;
+        }
+        let v = map[k];
+        if (typeof v !== "string") {
+          continue;
+        }
+        k = k.trim();
+        v = v.trim();
+        if (k.length === 0 || v.length === 0) {
+          continue;
+        }
+        HC.shortcuts[k] = v;
+      }
+    },
+    // Filled in from localized MediaWiki namespaces.
+    category_canonical: "",
+    category_regexp: "",
+    template_regexp: ""
+  };
+  return HC;
+};
+//! src/HotCat/modules/utilities.ts
+var createHotCatUtilities = (conf, HC) => {
+  var _conf$wgFormattedName2;
+  const wikiTextBlank = String.raw`[\t _\xA0\u1680\u180E\u2000-\u200A\u2028\u2029\u202F\u205F\u3000]+`;
+  const wikiTextBlankRE = new RegExp(wikiTextBlank, "g");
+  const wikiTextBlankOrBidi = String.raw`[\t _\xA0\u1680\u180E\u2000-\u200B\u200E\u200F\u2028-\u202F\u205F\u3000]*`;
+  const autoLocalize = (namespaceNumber, fallback) => {
+    var _conf$wgFormattedName;
+    const createRegexpStr = (name) => {
+      if (!name || name.length === 0) {
+        return "";
+      }
+      let regex_name = "";
+      for (let i = 0; i < name.length; i++) {
+        const initial = name.charAt(i);
+        const ll = initial.toLowerCase();
+        const ul = initial.toUpperCase();
+        regex_name += ll === ul ? initial : `[${ll}${ul}]`;
+      }
+      return regex_name.replace(/([$()*+.?\\^])/g, String.raw`\$1`).replace(wikiTextBlankRE, wikiTextBlank);
+    };
+    fallback = fallback.toLowerCase();
+    const canonical = ((_conf$wgFormattedName = conf.wgFormattedNamespaces[String(namespaceNumber)]) !== null && _conf$wgFormattedName !== void 0 ? _conf$wgFormattedName : "").toLowerCase();
+    let regexp = createRegexpStr(canonical);
+    if (fallback && canonical !== fallback) {
+      regexp += `|${createRegexpStr(fallback)}`;
+    }
+    for (const cat_name in conf.wgNamespaceIds) {
+      if (typeof cat_name === "string" && cat_name.toLowerCase() !== canonical && cat_name.toLowerCase() !== fallback && conf.wgNamespaceIds[cat_name] === namespaceNumber) {
+        regexp += `|${createRegexpStr(cat_name)}`;
+      }
+    }
+    return regexp;
+  };
+  HC.category_canonical = (_conf$wgFormattedName2 = conf.wgFormattedNamespaces["14"]) !== null && _conf$wgFormattedName2 !== void 0 ? _conf$wgFormattedName2 : "";
+  HC.category_regexp = autoLocalize(14, "category");
+  if (conf.wgFormattedNamespaces["10"]) {
+    HC.template_regexp = autoLocalize(10, "template");
+  }
+  const make = (arg, literal) => {
+    if (!arg) {
+      return null;
+    }
+    return literal ? document.createTextNode(arg) : document.createElement(arg);
+  };
+  const param = (name, uri) => {
+    uri || (uri = document.location.href);
+    const re = new RegExp(`[&?]${name}=([^&#]*)`);
+    const m = re.exec(uri);
+    if (m && m.length > 1) {
+      return decodeURIComponent(m[1]);
+    }
+    return null;
+  };
+  const title = (href) => {
+    if (!href) {
+      return null;
+    }
+    const script = `${conf.wgScript}?`;
+    if (href.indexOf(script) === 0 || href.indexOf(conf.wgServer + script) === 0 || conf.wgServer.slice(0, 2) === "//" && href.indexOf(document.location.protocol + conf.wgServer + script) === 0) {
+      return param("title", href);
+    }
+    let prefix = conf.wgArticlePath.replace("$1", "");
+    if (href.indexOf(prefix)) {
+      prefix = conf.wgServer + prefix;
+    }
+    if (href.indexOf(prefix) && prefix.slice(0, 2) === "//") {
+      prefix = document.location.protocol + prefix;
+    }
+    if (href.indexOf(prefix) === 0) {
+      return decodeURIComponent(href.slice(prefix.length));
+    }
+    return null;
+  };
+  const hasClass = ({
+    className
+  }, name) => {
+    return ` ${className} `.includes(` ${name} `);
+  };
+  const setStyleProperty = (element, property, value) => {
+    element.style[property] = value;
+  };
+  const capitalize = (str) => {
+    if (!str || str.length === 0) {
+      return "";
+    }
+    return str.slice(0, 1).toUpperCase() + str.slice(1);
+  };
+  const wikiPagePath = (pageName) => {
+    return conf.wgArticlePath.replace("$1", encodeURIComponent(pageName).replace(/%3A/g, ":").replace(/%2F/g, "/"));
+  };
+  const escapeRE = (str) => {
+    return str.replace(/([$()*+.?[\\\]^])/g, String.raw`\$1`);
+  };
+  const substituteFactory = (options) => {
+    options || (options = {});
+    const lead = options.indicator || "$";
+    const indicator = escapeRE(lead);
+    const lbrace = escapeRE(options.lbrace || "{");
+    const rbrace = escapeRE(options.rbrace || "}");
+    const re = new RegExp(
+      // $$, $0/$1, ${key}, and $key
+      `(?:${indicator}(${indicator}))|(?:${indicator}(\\d+))|(?:${indicator}(?:${lbrace}([^${lbrace}${rbrace}]+)${rbrace}))|(?:${indicator}(?!(?:[${indicator}${lbrace}]|\\d))(\\S+?)\\b)`,
+      "g"
+    );
+    return (str, map) => {
+      if (!map) {
+        return str;
+      }
+      return str.replace(re, (match, prefix, idx, key, alpha) => {
+        if (prefix === lead) {
+          return lead;
+        }
+        const k = alpha || key || idx;
+        const replacement = typeof map[k] === "function" ? map[k](match, k) : map[k];
+        return typeof replacement === "string" ? replacement : replacement || match;
+      });
+    };
+  };
+  const replaceShortcuts = (() => {
+    const replaceHash = substituteFactory({
+      indicator: "#",
+      lbrace: "[",
+      rbrace: "]"
+    });
+    return (str, map) => {
+      const s = replaceHash(str, map !== null && map !== void 0 ? map : void 0);
+      return HC.capitalizePageNames ? capitalize(s) : s;
+    };
+  })();
+  return {
+    wikiTextBlank,
+    wikiTextBlankRE,
+    wikiTextBlankOrBidi,
+    make,
+    param,
+    title,
+    hasClass,
+    setStyleProperty,
+    capitalize,
+    wikiPagePath,
+    escapeRE,
+    replaceShortcuts
+  };
+};
+//! src/HotCat/modules/suggestions.ts
+var createSuggestionData = (HC) => {
+  let catPrefix = null;
+  const toCategoryTitles = (members) => {
+    return members.map((member) => {
+      return member.title.slice(Math.max(0, member.title.indexOf(":") + 1));
+    });
+  };
+  const suggestionEngines = {
+    opensearch: {
+      uri: `${mw.config.get("wgScriptPath")}/api.php?format=json&action=opensearch&namespace=14&limit=30&search=Category:$1`,
+      // $1 = search term
+      // Function to convert result of uri into an array of category names
+      handler: (queryResult, queryKey) => {
+        const result = queryResult;
+        if (result && result.length >= 2) {
+          const key = String(result[0]).slice(Math.max(0, String(result[0]).indexOf(":") + 1));
+          const titles = result[1];
+          let exists = false;
+          catPrefix || (catPrefix = new RegExp(`^(${HC.category_regexp}):`));
+          for (let i = 0; i < titles.length; i++) {
+            catPrefix.lastIndex = 0;
+            const match = catPrefix.exec(titles[i]);
+            if (match && match.length > 1) {
+              titles[i] = titles[i].slice(Math.max(0, titles[i].indexOf(":") + 1));
+              if (key === titles[i]) {
+                exists = true;
+              }
+            } else {
+              titles.splice(i, 1);
+              i--;
+            }
+          }
+          titles.exists = exists;
+          if (queryKey !== key) {
+            titles.normalized = key;
+          }
+          return titles;
+        }
+        return null;
+      }
+    },
+    internalsearch: {
+      uri: `${mw.config.get("wgScriptPath")}/api.php?format=json&action=query&list=allpages&apnamespace=14&aplimit=30&apfrom=$1&apprefix=$1`,
+      handler: (queryResult) => {
+        var _queryResult$query;
+        const allpages = queryResult === null || queryResult === void 0 || (_queryResult$query = queryResult.query) === null || _queryResult$query === void 0 ? void 0 : _queryResult$query.allpages;
+        return allpages ? toCategoryTitles(allpages) : null;
+      }
+    },
+    exists: {
+      uri: `${mw.config.get("wgScriptPath")}/api.php?format=json&action=query&prop=info&titles=Category:$1`,
+      handler: (queryResult, queryKey) => {
+        var _queryResult$query2;
+        const {
+          pages
+        } = (_queryResult$query2 = queryResult === null || queryResult === void 0 ? void 0 : queryResult.query) !== null && _queryResult$query2 !== void 0 ? _queryResult$query2 : {};
+        if (!pages || pages["-1"]) {
+          return null;
+        }
+        for (const p in pages) {
+          if (!Object.hasOwn(pages, p)) {
+            continue;
+          }
+          let title = pages[p].title;
+          title = title.slice(Math.max(0, title.indexOf(":") + 1));
+          const titles = [title];
+          titles.exists = true;
+          if (queryKey !== title) {
+            titles.normalized = title;
+          }
+          return titles;
+        }
+        return null;
+      }
+    },
+    subcategories: {
+      uri: `${mw.config.get("wgScriptPath")}/api.php?format=json&action=query&list=categorymembers&cmtype=subcat&cmlimit=max&cmtitle=Category:$1`,
+      handler: (queryResult) => {
+        var _queryResult$query3;
+        const categorymembers = queryResult === null || queryResult === void 0 || (_queryResult$query3 = queryResult.query) === null || _queryResult$query3 === void 0 ? void 0 : _queryResult$query3.categorymembers;
+        return categorymembers ? toCategoryTitles(categorymembers) : null;
+      }
+    },
+    parentcategories: {
+      uri: `${mw.config.get("wgScriptPath")}/api.php?format=json&action=query&prop=categories&titles=Category:$1&cllimit=max`,
+      handler: (queryResult) => {
+        var _queryResult$query4;
+        const {
+          pages
+        } = (_queryResult$query4 = queryResult === null || queryResult === void 0 ? void 0 : queryResult.query) !== null && _queryResult$query4 !== void 0 ? _queryResult$query4 : {};
+        if (!pages) {
+          return null;
+        }
+        for (const p in pages) {
+          if (!Object.hasOwn(pages, p)) {
+            continue;
+          }
+          const {
+            categories
+          } = pages[p];
+          if (categories) {
+            return toCategoryTitles(categories);
+          }
+        }
+        return null;
+      }
+    }
+  };
+  const suggestionConfigs = {
+    searchindex: {
+      name: "Search index",
+      engines: ["opensearch"],
+      cache: {},
+      show: true,
+      temp: false,
+      noCompletion: false
+    },
+    pagelist: {
+      name: "Page list",
+      engines: ["internalsearch", "exists"],
+      cache: {},
+      show: true,
+      temp: false,
+      noCompletion: false
+    },
+    combined: {
+      name: "Combined search",
+      engines: ["opensearch", "internalsearch"],
+      cache: {},
+      show: true,
+      temp: false,
+      noCompletion: false
+    },
+    subcat: {
+      name: "Subcategories",
+      engines: ["subcategories"],
+      cache: {},
+      show: true,
+      temp: true,
+      noCompletion: true
+    },
+    parentcat: {
+      name: "Parent categories",
+      engines: ["parentcategories"],
+      cache: {},
+      show: true,
+      temp: true,
+      noCompletion: true
+    }
+  };
+  return {
+    suggestionEngines,
+    suggestionConfigs
+  };
+};
+//! src/HotCat/HotCat.ts
+var import_ext_gadget3 = require("ext.gadget.Util");
+/*!
+ * @description Ajax-based simple Category manager. Allows adding/removing/changing categories on a page view.
+ * Supports multiple category changes, as well as redirect and disambiguation resolution. Also
+ * plugs into the upload form. Search engines to use for the suggestion list are configurable, and
+ * can be selected interactively.
+ *
+ * @see {@link https://commons.wikimedia.org/wiki/Help:Gadget-HotCat}
+ * @author authors <https://commons.wikimedia.org/wiki/Help:Gadget-HotCat/Version_history>
+ */
+void (0, import_ext_gadget3.getBody)().then(function hotCat($body) {
+  const conf = mw.config["values"];
+  if (window.HotCat && !window.HotCat.nodeName || conf.wgAction === "edit") {
+    return;
+  }
+  const api = mwApi("HotCat/3.0");
+  const HC = createHotCatConfig(conf);
+  window.HotCat = HC;
+  const ua = navigator.userAgent.toLowerCase();
+  const is_webkit = /applewebkit\/\d+/.test(ua) && !ua.includes("spoofer");
+  let noSuggestions = false;
+  const {
+    wikiTextBlank,
+    wikiTextBlankRE,
+    wikiTextBlankOrBidi,
+    make,
+    param,
+    title,
+    hasClass,
+    setStyleProperty,
+    capitalize,
+    wikiPagePath,
+    escapeRE,
+    replaceShortcuts
+  } = createHotCatUtilities(conf, HC);
+  let interlanguageRE = null;
+  const {
+    find_category,
+    change_category,
+    list_categorys
+  } = createCategoryTextTools(HC, wikiTextBlank, wikiTextBlankRE, wikiTextBlankOrBidi, escapeRE, () => interlanguageRE);
+  const evtKeys = (event) => {
+    const {
+      ctrlKey,
+      metaKey,
+      shiftKey
+    } = event !== null && event !== void 0 ? event : {};
     let code = 0;
     if (ctrlKey) {
       if (ctrlKey || metaKey) {
@@ -922,12 +1067,13 @@ hotCatMessages();
     }
     return code;
   };
-  const evtKill = (e) => {
-    if (e.preventDefault) {
-      e.preventDefault();
-      e.stopPropagation();
-    } else {
-      e.cancelBubble = true;
+  const evtKill = (event) => {
+    if (event !== null && event !== void 0 && event.preventDefault) {
+      var _event$stopPropagatio;
+      event.preventDefault();
+      (_event$stopPropagatio = event.stopPropagation) === null || _event$stopPropagatio === void 0 || _event$stopPropagatio.call(event);
+    } else if (event) {
+      event.cancelBubble = true;
     }
     return false;
   };
@@ -958,19 +1104,22 @@ hotCatMessages();
   const setPage = (data) => {
     let startTime = null;
     if (data && data.query) {
+      var _data$query$userinfo;
       if (data.query.pages) {
         const [page] = data.query.pages;
         if (page) {
           if (page.revisions && page.revisions.length > 0) {
-            pageText = page.revisions[0].slots.main.content;
-            if (page.revisions[0].timestamp) {
-              pageTime = page.revisions[0].timestamp.replace(/\D/g, "");
+            const [latestRevision, conflictingRevision] = page.revisions;
+            pageText = latestRevision.slots.main.content;
+            if (latestRevision.timestamp) {
+              pageTime = latestRevision.timestamp.replace(/\D/g, "");
             }
-            if (page.revisions[0].revid) {
-              pageTextRevId = page.revisions[0].revid;
+            if (latestRevision.revid) {
+              pageTextRevId = latestRevision.revid;
             }
-            if (page.revisions.length > 1) {
-              conflictingUser = page.revisions[1].user;
+            if (page.revisions.length > 1 && conflictingRevision) {
+              var _conflictingRevision$;
+              conflictingUser = (_conflictingRevision$ = conflictingRevision.user) !== null && _conflictingRevision$ !== void 0 ? _conflictingRevision$ : null;
             }
           }
           if (page.lastrevid) {
@@ -985,11 +1134,11 @@ hotCatMessages();
           }
           if (page.langlinks && (!data["query-continue"] || !data["query-continue"].langlinks)) {
             let re = "";
-            for (let i = 0; i < page.langlinks.length; i++) {
-              re += (i > 0 ? "|" : "") + page.langlinks[i].lang.replace(/([$()*+.?\\^])/g, String.raw(_templateObject7 || (_templateObject7 = _taggedTemplateLiteral(["$1"], ["\\$1"]))));
+            for (const langlink of page.langlinks) {
+              re += (re.length > 0 ? "|" : "") + langlink.lang.replace(/([$()*+.?\\^])/g, String.raw`\$1`);
             }
             if (re.length > 0) {
-              interlanguageRE = new RegExp("((^|\\n\\r?)(\\[\\[\\s*(".concat(re, ")\\s*:[^\\]]+\\]\\]\\s*))+$"));
+              interlanguageRE = new RegExp(`((^|\\n\\r?)(\\[\\[\\s*(${re})\\s*:[^\\]]+\\]\\]\\s*))+$`);
             }
           }
         }
@@ -1003,10 +1152,13 @@ hotCatMessages();
         }
       }
       serverTime = startTime;
-      if (data.query.userinfo && data.query.userinfo.options) {
-        watchCreate = !HC.dont_add_to_watchlist && data.query.userinfo.options.watchcreations === "1";
-        watchEdit = !HC.dont_add_to_watchlist && data.query.userinfo.options.watchdefault === "1";
-        minorEdits = data.query.userinfo.options.minordefault === 1;
+      const {
+        options
+      } = (_data$query$userinfo = data.query.userinfo) !== null && _data$query$userinfo !== void 0 ? _data$query$userinfo : {};
+      if (options) {
+        watchCreate = !HC.dont_add_to_watchlist && options.watchcreations === "1";
+        watchEdit = !HC.dont_add_to_watchlist && options.watchdefault === "1";
+        minorEdits = options.minordefault === 1;
         if (minorEdits) {
           HC.single_minor = true;
         }
@@ -1024,12 +1176,12 @@ hotCatMessages();
       oldButtonState = commitButton.disabled;
       commitButton.disabled = true;
     }
-    const fail = function(...args) {
+    const fail = (message) => {
       saveInProgress = false;
       if (commitButton) {
-        commitButton.disabled = oldButtonState;
+        commitButton.disabled = oldButtonState !== null && oldButtonState !== void 0 ? oldButtonState : false;
       }
-      failure.apply(this, args);
+      failure(message);
     };
     const params = {
       action: "query",
@@ -1052,11 +1204,12 @@ hotCatMessages();
     api.get(params).done((data) => {
       setPage(data);
       doEdit(fail);
-    }).fail(({
-      status,
-      statusText
-    }) => {
-      fail("".concat(status, " ").concat(statusText));
+    }).fail((error) => {
+      const {
+        status,
+        statusText
+      } = error !== null && error !== void 0 ? error : {};
+      fail(`${status !== null && status !== void 0 ? status : ""} ${statusText !== null && statusText !== void 0 ? statusText : ""}`);
     });
   };
   const multiChangeMsg = (count) => {
@@ -1068,7 +1221,7 @@ hotCatMessages();
     const two = (s) => {
       return s.slice(-2);
     };
-    ts += two("0".concat(now.getUTCMonth() + 1)) + two("0".concat(now.getUTCDate())) + two("00".concat(now.getUTCHours())) + two("00".concat(now.getUTCMinutes())) + two("00".concat(now.getUTCSeconds()));
+    ts += two(`0${now.getUTCMonth() + 1}`) + two(`0${now.getUTCDate()}`) + two(`00${now.getUTCHours()}`) + two(`00${now.getUTCMinutes()}`) + two(`00${now.getUTCSeconds()}`);
     return ts;
   };
   const performChanges = (failure, singleEditor) => {
@@ -1077,7 +1230,7 @@ hotCatMessages();
       return;
     }
     let action;
-    const selfEditConflict = (lastRevId !== null && lastRevId !== conf.wgCurRevisionId || pageTextRevId !== null && pageTextRevId !== conf.wgCurRevisionId) && conflictingUser && conflictingUser === conf.wgUserName;
+    const selfEditConflict = !!((lastRevId !== null && lastRevId !== conf.wgCurRevisionId || pageTextRevId !== null && pageTextRevId !== conf.wgCurRevisionId) && conflictingUser && conflictingUser === conf.wgUserName);
     if (singleEditor && !singleEditor.noCommit && !HC.no_autocommit && editToken && !selfEditConflict) {
       commitForm.wpEditToken.value = editToken;
       action = commitForm.wpDiff;
@@ -1093,18 +1246,17 @@ hotCatMessages();
       }
     }
     let result = {
-      text: pageText
+      text: pageText,
+      summary: [],
+      error: null
     };
     const changed = [];
     const added = [];
     const deleted = [];
     const toEdit = singleEditor ? [singleEditor] : editors;
-    let edit;
-    let i;
     let error = null;
     let changes = 0;
-    for (i = 0; i < toEdit.length; i++) {
-      edit = toEdit[i];
+    for (const edit of toEdit) {
       if (edit.state === CHANGED) {
         result = change_category(result.text, edit.originalCategory, edit.currentCategory, edit.currentKey, edit.currentHidden);
         if (!result.error) {
@@ -1157,47 +1309,46 @@ hotCatMessages();
         }
         commitForm.wpMinoredit.checked = HC.single_minor || minorEdits;
       } else if (changes) {
-        let summary = [];
+        const summary = [];
         const shortSummary = [];
-        for (i = 0; i < deleted.length; i++) {
-          summary[summary.length] = "−".concat(getMessage("messages-short_catchange", deleted[i]));
+        for (const del of deleted) {
+          summary[summary.length] = `−${getMessage("messages-short_catchange", del)}`;
         }
         if (deleted.length === 1) {
-          shortSummary[shortSummary.length] = "−".concat(getMessage("messages-short_catchange", deleted[0]));
+          shortSummary[shortSummary.length] = `−${getMessage("messages-short_catchange", deleted[0])}`;
         } else if (deleted.length > 0) {
-          shortSummary[shortSummary.length] = "− ".concat(multiChangeMsg(deleted.length));
+          shortSummary[shortSummary.length] = `− ${multiChangeMsg(deleted.length)}`;
         }
-        for (i = 0; i < added.length; i++) {
-          summary[summary.length] = "+".concat(getMessage("messages-short_catchange", added[i]));
+        for (const add of added) {
+          summary[summary.length] = `+${getMessage("messages-short_catchange", add)}`;
         }
         if (added.length === 1) {
-          shortSummary[shortSummary.length] = "+".concat(getMessage("messages-short_catchange", added[0]));
+          shortSummary[shortSummary.length] = `+${getMessage("messages-short_catchange", added[0])}`;
         } else if (added.length > 0) {
-          shortSummary[shortSummary.length] = "+ ".concat(multiChangeMsg(added.length));
+          shortSummary[shortSummary.length] = `+ ${multiChangeMsg(added.length)}`;
         }
         const arrow = is_rtl ? "←" : "→";
-        for (i = 0; i < changed.length; i++) {
-          if (changed[i].from === changed[i].to) {
-            summary[summary.length] = "±".concat(getMessage("messages-short_catchange", changed[i].from));
+        for (const change of changed) {
+          if (change.from === change.to) {
+            summary[summary.length] = `±${getMessage("messages-short_catchange", change.from)}`;
           } else {
-            summary[summary.length] = "±".concat(getMessage("messages-short_catchange", changed[i].from)).concat(arrow).concat(getMessage("messages-short_catchange", changed[i].to));
+            summary[summary.length] = `±${getMessage("messages-short_catchange", change.from)}${arrow}${getMessage("messages-short_catchange", change.to)}`;
           }
         }
         if (changed.length === 1) {
-          if (changed[0].from === changed[0].to) {
-            shortSummary[shortSummary.length] = "±".concat(getMessage("messages-short_catchange", changed[0].from));
+          const change = changed[0];
+          if (change.from === change.to) {
+            shortSummary[shortSummary.length] = `±${getMessage("messages-short_catchange", change.from)}`;
           } else {
-            shortSummary[shortSummary.length] = "±".concat(getMessage("messages-short_catchange", changed[0].from)).concat(arrow).concat(getMessage("messages-short_catchange", changed[0].to));
+            shortSummary[shortSummary.length] = `±${getMessage("messages-short_catchange", change.from)}${arrow}${getMessage("messages-short_catchange", change.to)}`;
           }
         } else if (changed.length > 0) {
-          shortSummary[shortSummary.length] = "± ".concat(multiChangeMsg(changed.length));
+          shortSummary[shortSummary.length] = `± ${multiChangeMsg(changed.length)}`;
         }
         if (summary.length > 0) {
-          summary = summary.join(getMessage("messages-separator"));
-          if (summary.length > 200 - (HC.changeTag ? "" : getMessage("messages-prefix")).length - (HC.changeTag ? "" : getMessage("messages-using")).length) {
-            summary = shortSummary.join(getMessage("messages-separator"));
-          }
-          commitForm.wpSummary.value = (HC.changeTag ? "" : getMessage("messages-prefix")) + summary + (HC.changeTag ? "" : getMessage("messages-using"));
+          const joinedSummary = summary.join(getMessage("messages-separator"));
+          const finalSummary = joinedSummary.length > 200 - (HC.changeTag ? "" : getMessage("messages-prefix")).length - (HC.changeTag ? "" : getMessage("messages-using")).length ? shortSummary.join(getMessage("messages-separator")) : joinedSummary;
+          commitForm.wpSummary.value = (HC.changeTag ? "" : getMessage("messages-prefix")) + finalSummary + (HC.changeTag ? "" : getMessage("messages-using"));
         }
       }
     }
@@ -1219,38 +1370,31 @@ hotCatMessages();
     let i;
     const is_hidden = page.categoryinfo && typeof page.categoryinfo.hidden === "string";
     const is_missing = typeof page.missing === "string";
-    for (i = 0; i < toResolve.length; i++) {
-      if (i && toResolve[i].dabInputCleaned !== page.title.slice(Math.max(0, page.title.indexOf(":") + 1))) {
+    const pageTitle = page.title.slice(Math.max(0, page.title.indexOf(":") + 1));
+    for (const editor of toResolve) {
+      if (editor.dabInputCleaned !== pageTitle) {
         continue;
       }
-      toResolve[i].currentHidden = is_hidden;
-      toResolve[i].inputExists = !is_missing;
-      toResolve[i].icon.src = is_missing ? HC.existsNo : HC.existsYes;
+      editor.currentHidden = is_hidden;
+      editor.inputExists = !is_missing;
+      editor.icon.src = is_missing ? HC.existsNo : HC.existsYes;
     }
     if (is_missing) {
       return;
     }
     if (!is_redir && cats && (getMessage("disambig_category") || getMessage("redir_category"))) {
-      var _iterator = _createForOfIteratorHelper(cats), _step;
-      try {
-        for (_iterator.s(); !(_step = _iterator.n()).done; ) {
-          const cat_ = _step.value;
-          let cat = cat_.title;
-          if (cat) {
-            cat = cat.slice(Math.max(0, cat.indexOf(":") + 1)).replace(/_/g, " ");
-            if (cat === getMessage("disambig_category")) {
-              is_dab = true;
-              break;
-            } else if (cat === getMessage("redir_category")) {
-              is_redir = true;
-              break;
-            }
+      for (const cat_ of cats) {
+        let cat = cat_.title;
+        if (cat) {
+          cat = cat.slice(Math.max(0, cat.indexOf(":") + 1)).replace(/_/g, " ");
+          if (cat === getMessage("disambig_category")) {
+            is_dab = true;
+            break;
+          } else if (cat === getMessage("redir_category")) {
+            is_redir = true;
+            break;
           }
         }
-      } catch (err) {
-        _iterator.e(err);
-      } finally {
-        _iterator.f();
       }
     }
     if (!is_redir && !is_dab) {
@@ -1260,14 +1404,13 @@ hotCatMessages();
       return;
     }
     const titles = [];
-    for (i = 0; i < links.length; i++) {
+    for (const link of links) {
       if (
         // Category namespace -- always true since we ask only for the category links
-        links[i].ns === 14 && // Name not empty
-        links[i].title && links[i].title.length > 0
+        link.ns === 14 && // Name not empty
+        link.title && link.title.length > 0
       ) {
-        let match = links[i].title;
-        match = match.slice(Math.max(0, match.indexOf(":") + 1));
+        const match = link.title.slice(Math.max(0, link.title.indexOf(":") + 1));
         if (!HC.blacklist || !HC.blacklist.test(match)) {
           titles[titles.length] = match;
         }
@@ -1277,15 +1420,16 @@ hotCatMessages();
       return;
     }
     for (i = 0; i < toResolve.length; i++) {
-      if (i && toResolve[i].dabInputCleaned !== page.title.slice(Math.max(0, page.title.indexOf(":") + 1))) {
+      const editor = toResolve[i];
+      if (i && editor.dabInputCleaned !== pageTitle) {
         continue;
       }
-      toResolve[i].inputExists = true;
-      toResolve[i].icon.src = HC.existsYes;
+      editor.inputExists = true;
+      editor.icon.src = HC.existsYes;
       if (titles.length > 1) {
-        toResolve[i].dab = titles;
+        editor.dab = titles;
       } else {
-        toResolve[i].text.value = titles[0] + (toResolve[i].currentKey === null ? "" : "|".concat(toResolve[i].currentKey));
+        editor.text.value = titles[0] + (editor.currentKey === null ? "" : `|${editor.currentKey}`);
       }
     }
   };
@@ -1293,18 +1437,22 @@ hotCatMessages();
     if (!params || !params.query || !params.query.pages) {
       return;
     }
-    for (const p in params.query.pages) {
-      if (!Object.hasOwn(params.query.pages, p)) {
+    const {
+      pages
+    } = params.query;
+    for (const p in pages) {
+      if (!Object.hasOwn(pages, p)) {
         continue;
       }
-      resolveOne(params.query.pages[p], toResolve);
+      resolveOne(pages[p], toResolve);
     }
   };
   const resolveMulti = (toResolve, callback) => {
     let i;
     for (i = 0; i < toResolve.length; i++) {
-      toResolve[i].dab = null;
-      toResolve[i].dabInput = toResolve[i].lastInput;
+      const editor = toResolve[i];
+      editor.dab = null;
+      editor.dabInput = editor.lastInput;
     }
     if (noSuggestions) {
       callback(toResolve);
@@ -1315,15 +1463,14 @@ hotCatMessages();
       format: "json",
       prop: "info|links|categories|categoryinfo",
       plnamespace: "14",
-      pllimit: toResolve.length * 10,
-      cllimit: toResolve.length * 10
+      pllimit: String(toResolve.length * 10),
+      cllimit: String(toResolve.length * 10)
     };
     const titles = [];
-    for (i = 0; i < toResolve.length; i++) {
-      let v = toResolve[i].dabInput;
-      v = replaceShortcuts(v, HC.shortcuts);
-      toResolve[i].dabInputCleaned = v;
-      titles[titles.length] = "Category:".concat(v);
+    for (const editor of toResolve) {
+      const v = replaceShortcuts(editor.dabInput, HC.shortcuts);
+      editor.dabInputCleaned = v;
+      titles[titles.length] = `Category:${v}`;
     }
     params.titles = titles.join("|");
     api.get(params).done((json) => {
@@ -1340,8 +1487,7 @@ hotCatMessages();
     if (which.is_active) {
       return;
     }
-    for (var _i = 0, _editors = editors; _i < _editors.length; _i++) {
-      const editor = _editors[_i];
+    for (const editor of editors) {
       if (editor !== which) {
         editor.inactivate();
       }
@@ -1358,7 +1504,7 @@ hotCatMessages();
         [which.lastInput] = v;
         which.lastRealInput = which.lastInput;
         if (v.length > 1) {
-          [, which.currentKey] = v;
+          which.currentKey = v[1];
         }
         which.lastSelection && (which.lastSelection = {
           start: v[0].length,
@@ -1369,8 +1515,11 @@ hotCatMessages();
         which.displayList();
       }
       if (which.lastSelection) {
+        const {
+          lastSelection
+        } = which;
         setTimeout(() => {
-          which.setSelection(which.lastSelection.start, which.lastSelection.end);
+          which.setSelection(lastSelection.start, lastSelection.end);
         }, 0);
       }
     }
@@ -1385,8 +1534,7 @@ hotCatMessages();
   };
   const multiSubmit = () => {
     const toResolve = [];
-    for (var _i2 = 0, _editors2 = editors; _i2 < _editors2.length; _i2++) {
-      const editor = _editors2[_i2];
+    for (const editor of editors) {
       if (editor.state === CHANGE_PENDING || editor.state === OPEN) {
         toResolve[toResolve.length] = editor;
       }
@@ -1404,24 +1552,16 @@ hotCatMessages();
     resolveMulti(toResolve, (resolved) => {
       let firstDab = null;
       let dontChange = false;
-      var _iterator2 = _createForOfIteratorHelper(resolved), _step2;
-      try {
-        for (_iterator2.s(); !(_step2 = _iterator2.n()).done; ) {
-          const element = _step2.value;
-          if (element.lastInput === element.dabInput) {
-            if (element.dab) {
-              firstDab || (firstDab = element);
-            } else if (element.acceptCheck(true)) {
-              element.commit();
-            }
-          } else {
-            dontChange = true;
+      for (const element of resolved) {
+        if (element.lastInput === element.dabInput) {
+          if (element.dab) {
+            firstDab || (firstDab = element);
+          } else if (element.acceptCheck(true)) {
+            element.commit();
           }
+        } else {
+          dontChange = true;
         }
-      } catch (err) {
-        _iterator2.e(err);
-      } finally {
-        _iterator2.f();
       }
       if (firstDab) {
         showDab(firstDab);
@@ -1455,8 +1595,7 @@ hotCatMessages();
       return;
     }
     let hasChanges = false;
-    for (var _i3 = 0, _editors3 = editors; _i3 < _editors3.length; _i3++) {
-      const editor = _editors3[_i3];
+    for (const editor of editors) {
       if (editor.state !== UNCHANGED) {
         hasChanges = true;
         break;
@@ -1464,146 +1603,10 @@ hotCatMessages();
     }
     commitButton.disabled = !hasChanges;
   };
-  const suggestionEngines = {
-    opensearch: {
-      uri: "".concat(mw.config.get("wgScriptPath"), "/api.php?format=json&action=opensearch&namespace=14&limit=30&search=Category:$1"),
-      // $1 = search term
-      // Function to convert result of uri into an array of category names
-      handler: (queryResult, queryKey) => {
-        if (queryResult && queryResult.length >= 2) {
-          const key = queryResult[0].slice(Math.max(0, queryResult[0].indexOf(":") + 1));
-          const [, titles] = queryResult;
-          let exists = false;
-          cat_prefix || (cat_prefix = new RegExp("^(".concat(HC.category_regexp, "):")));
-          for (let i = 0; i < titles.length; i++) {
-            cat_prefix.lastIndex = 0;
-            const m = cat_prefix.exec(titles[i]);
-            if (m && m.length > 1) {
-              titles[i] = titles[i].slice(Math.max(0, titles[i].indexOf(":") + 1));
-              if (key === titles[i]) {
-                exists = true;
-              }
-            } else {
-              titles.splice(i, 1);
-              i--;
-            }
-          }
-          titles.exists = exists;
-          if (queryKey !== key) {
-            titles.normalized = key;
-          }
-          return titles;
-        }
-        return null;
-      }
-    },
-    internalsearch: {
-      uri: "".concat(mw.config.get("wgScriptPath"), "/api.php?format=json&action=query&list=allpages&apnamespace=14&aplimit=30&apfrom=$1&apprefix=$1"),
-      handler: (queryResult) => {
-        if (queryResult && queryResult.query && queryResult.query.allpages) {
-          const titles = queryResult.query.allpages;
-          for (let i = 0; i < titles.length; i++) {
-            titles[i] = titles[i].title.slice(Math.max(0, titles[i].title.indexOf(":") + 1));
-          }
-          return titles;
-        }
-        return null;
-      }
-    },
-    exists: {
-      uri: "".concat(mw.config.get("wgScriptPath"), "/api.php?format=json&action=query&prop=info&titles=Category:$1"),
-      handler: (queryResult, queryKey) => {
-        if (queryResult && queryResult.query && queryResult.query.pages && !queryResult.query.pages[-1]) {
-          for (const p in queryResult.query.pages) {
-            if (!Object.hasOwn(queryResult.query.pages, p)) {
-              continue;
-            }
-            let _title = queryResult.query.pages[p].title;
-            _title = _title.slice(Math.max(0, _title.indexOf(":") + 1));
-            const titles = [_title];
-            titles.exists = true;
-            if (queryKey !== _title) {
-              titles.normalized = _title;
-            }
-            return titles;
-          }
-        }
-        return null;
-      }
-    },
-    subcategories: {
-      uri: "".concat(mw.config.get("wgScriptPath"), "/api.php?format=json&action=query&list=categorymembers&cmtype=subcat&cmlimit=max&cmtitle=Category:$1"),
-      handler: (queryResult) => {
-        if (queryResult && queryResult.query && queryResult.query.categorymembers) {
-          const titles = queryResult.query.categorymembers;
-          for (let i = 0; i < titles.length; i++) {
-            titles[i] = titles[i].title.slice(Math.max(0, titles[i].title.indexOf(":") + 1));
-          }
-          return titles;
-        }
-        return null;
-      }
-    },
-    parentcategories: {
-      uri: "".concat(mw.config.get("wgScriptPath"), "/api.php?format=json&action=query&prop=categories&titles=Category:$1&cllimit=max"),
-      handler: (queryResult) => {
-        if (queryResult && queryResult.query && queryResult.query.pages) {
-          for (const p in queryResult.query.pages) {
-            if (queryResult.query.pages[p].categories) {
-              const titles = queryResult.query.pages[p].categories;
-              for (let i = 0; i < titles.length; i++) {
-                titles[i] = titles[i].title.slice(Math.max(0, titles[i].title.indexOf(":") + 1));
-              }
-              return titles;
-            }
-          }
-        }
-        return null;
-      }
-    }
-  };
-  const suggestionConfigs = {
-    searchindex: {
-      name: "Search index",
-      engines: ["opensearch"],
-      cache: {},
-      show: true,
-      temp: false,
-      noCompletion: false
-    },
-    pagelist: {
-      name: "Page list",
-      engines: ["internalsearch", "exists"],
-      cache: {},
-      show: true,
-      temp: false,
-      noCompletion: false
-    },
-    combined: {
-      name: "Combined search",
-      engines: ["opensearch", "internalsearch"],
-      cache: {},
-      show: true,
-      temp: false,
-      noCompletion: false
-    },
-    subcat: {
-      name: "Subcategories",
-      engines: ["subcategories"],
-      cache: {},
-      show: true,
-      temp: true,
-      noCompletion: true
-    },
-    parentcat: {
-      name: "Parent categories",
-      engines: ["parentcategories"],
-      cache: {},
-      show: true,
-      temp: true,
-      noCompletion: true
-    }
-  };
+  const {
+    suggestionEngines,
+    suggestionConfigs
+  } = createSuggestionData(HC);
   const BS = 8;
   const TAB = 9;
   const RET = 13;
@@ -1616,20 +1619,70 @@ hotCatMessages();
   const DEL = 46;
   const IME = 229;
   class CategoryEditor {
-    constructor(...args) {
+    constructor(line, span, after, key, is_hidden) {
       _defineProperty(this, "isCompositionStart", false);
+      _defineProperty(this, "isAddCategory", false);
+      _defineProperty(this, "catLink", null);
+      _defineProperty(this, "originalCategory", "");
+      _defineProperty(this, "originalKey", null);
+      _defineProperty(this, "originalExists", false);
+      _defineProperty(this, "originalHidden", void 0);
+      _defineProperty(this, "originalState", UNCHANGED);
+      _defineProperty(this, "linkSpan", void 0);
+      _defineProperty(this, "normalLinks", null);
+      _defineProperty(this, "undelLink", null);
+      _defineProperty(this, "upDownLinks", void 0);
+      _defineProperty(this, "undoLink", null);
+      _defineProperty(this, "line", null);
+      _defineProperty(this, "span", void 0);
+      _defineProperty(this, "engine", "");
+      _defineProperty(this, "engineName", null);
+      _defineProperty(this, "engineSelector", void 0);
+      _defineProperty(this, "form", void 0);
+      _defineProperty(this, "text", void 0);
+      _defineProperty(this, "icon", void 0);
+      _defineProperty(this, "list", null);
+      _defineProperty(this, "ok", void 0);
+      _defineProperty(this, "cancelButton", void 0);
+      _defineProperty(this, "currentCategory", "");
+      _defineProperty(this, "currentExists", false);
+      _defineProperty(this, "currentHidden", void 0);
+      _defineProperty(this, "currentKey", null);
+      _defineProperty(this, "state", UNCHANGED);
+      _defineProperty(this, "lastSavedState", UNCHANGED);
+      _defineProperty(this, "lastSavedCategory", "");
+      _defineProperty(this, "lastSavedKey", null);
+      _defineProperty(this, "lastSavedExists", false);
+      _defineProperty(this, "lastSavedHidden", void 0);
+      _defineProperty(this, "lastInput", "");
+      _defineProperty(this, "lastRealInput", "");
+      _defineProperty(this, "lastSelection", void 0);
+      _defineProperty(this, "lastQuery", null);
+      _defineProperty(this, "showsList", false);
+      _defineProperty(this, "inputExists", false);
+      _defineProperty(this, "ime", false);
+      _defineProperty(this, "usesComposition", false);
+      _defineProperty(this, "lastKey", 0);
+      _defineProperty(this, "keyCount", 0);
+      _defineProperty(this, "dab", null);
+      _defineProperty(this, "dabInput", void 0);
+      _defineProperty(this, "dabInputCleaned", void 0);
       _defineProperty(this, "callbackObj", null);
-      this.initialize(...args);
+      _defineProperty(this, "is_active", false);
+      _defineProperty(this, "noCommit", false);
+      this.initialize(line, span, after, key, is_hidden);
     }
     initialize(line, span, after, key, is_hidden) {
+      var _after$2;
       if (span) {
+        var _after$;
         if (is_rtl) {
           span.dir = "rtl";
         }
         this.isAddCategory = false;
         this.catLink = span.firstChild;
-        this.originalCategory = after;
-        this.originalKey = key && key.length > 1 ? key.slice(1) : null;
+        this.originalCategory = Array.isArray(after) ? (_after$ = after[0]) !== null && _after$ !== void 0 ? _after$ : "" : after !== null && after !== void 0 ? after : "";
+        this.originalKey = typeof key === "string" && key.length > 1 ? key.slice(1) : null;
         this.originalExists = !hasClass(this.catLink, "new");
         this.makeLinkSpan();
         if (!this.originalExists && this.upDownLinks) {
@@ -1641,20 +1694,21 @@ hotCatMessages();
         this.originalCategory = "";
         this.originalKey = null;
         this.originalExists = false;
+        let afterElement = after;
         if (!newDOM) {
-          span = make("span");
-          span.className = "noprint";
+          const addSpan = make("span");
+          addSpan.className = "noprint";
           if (key) {
-            span.append(make(" | ", true));
-            if (after) {
-              after.parentNode.insertBefore(span, after.nextSibling);
-              after = after.nextSibling;
+            addSpan.append(make(" | ", true));
+            if (afterElement) {
+              afterElement.parentNode.insertBefore(addSpan, afterElement.nextSibling);
+              afterElement = afterElement.nextSibling;
             } else if (line) {
-              line.append(span);
+              line.append(addSpan);
             }
           } else if (line && line.firstChild) {
-            span.append(make(" ", true));
-            line.append(span);
+            addSpan.append(make(" ", true));
+            line.append(addSpan);
           }
         }
         this.linkSpan = make("span");
@@ -1665,17 +1719,18 @@ hotCatMessages();
         link.append(make(HC.links.add, true));
         link.title = getMessage("tooltips-add");
         this.linkSpan.append(link);
-        span = make(newDOM ? "li" : "span");
-        span.className = "noprint";
+        const outerSpan = make(newDOM ? "li" : "span");
+        outerSpan.className = "noprint";
         if (is_rtl) {
-          span.dir = "rtl";
+          outerSpan.dir = "rtl";
         }
-        span.append(this.linkSpan);
-        if (after) {
-          after.parentNode.insertBefore(span, after.nextSibling);
+        outerSpan.append(this.linkSpan);
+        if (afterElement) {
+          afterElement.parentNode.insertBefore(outerSpan, afterElement.nextSibling);
         } else if (line) {
-          line.append(span);
+          line.append(outerSpan);
         }
+        span = outerSpan;
         this.normalLinks = null;
         this.undelLink = null;
         this.catLink = null;
@@ -1684,13 +1739,13 @@ hotCatMessages();
       this.line = line;
       this.engine = HC.suggestions;
       this.span = span;
-      this.currentCategory = this.originalCategory;
+      this.currentCategory = Array.isArray(after) ? (_after$2 = after[1]) !== null && _after$2 !== void 0 ? _after$2 : this.originalCategory : this.originalCategory;
       this.currentExists = this.originalExists;
       this.currentHidden = this.originalHidden;
       this.currentKey = this.originalKey;
       this.state = UNCHANGED;
       this.lastSavedState = UNCHANGED;
-      this.lastSavedCategory = this.originalCategory;
+      this.lastSavedCategory = this.currentCategory;
       this.lastSavedKey = this.originalKey;
       this.lastSavedExists = this.originalExists;
       this.lastSavedHidden = this.originalHidden;
@@ -1803,7 +1858,7 @@ hotCatMessages();
           self.keyCount = 0;
           if (!self.ime && key === IME && !self.usesComposition) {
             self.ime = true;
-          } else if (self.ime && key !== IME && !(key >= 16 && key <= 20 || key >= 91 && key <= 93 || key === 144)) {
+          } else if (self.ime && key !== IME && !(Number(key) >= 16 && Number(key) <= 20 || Number(key) >= 91 && Number(key) <= 93 || key === 144)) {
             self.ime = false;
           }
           if (self.ime) {
@@ -1869,13 +1924,14 @@ hotCatMessages();
           self.text.focus();
         });
         list.addEventListener("keyup", (event) => {
-          if (event.key === ESC) {
+          const key = event.key || 0;
+          if (key === ESC) {
             self.resetKeySelection();
             self.text.focus();
             setTimeout(() => {
               self.textchange(true);
             }, HC.suggest_delay);
-          } else if (event.key === RET) {
+          } else if (key === RET) {
             self.accept(event);
           }
         });
@@ -1901,21 +1957,14 @@ hotCatMessages();
         }
       }
       this.list = list;
-      const button_label = (_id, defaultText) => {
-        const label = null;
-        if (!label || !label.data) {
-          return defaultText;
-        }
-        return label.data;
-      };
       const OK = make("input");
       OK.type = "button";
-      OK.value = button_label("wpOkUploadLbl", getMessage("messages-ok"));
+      OK.value = getMessage("messages-ok");
       OK.addEventListener("click", this.accept.bind(this));
       this.ok = OK;
       const cancel = make("input");
       cancel.type = "button";
-      cancel.value = button_label("wpCancelUploadLbl", getMessage("messages-cancel"));
+      cancel.value = getMessage("messages-cancel");
       cancel.addEventListener("click", this.cancel.bind(this));
       this.cancelButton = cancel;
       const span = make("span");
@@ -1943,8 +1992,7 @@ hotCatMessages();
         new CategoryEditor(this.line, null, this.span, true);
       }
       if (!commitButton && !onUpload) {
-        for (var _i4 = 0, _editors4 = editors; _i4 < _editors4.length; _i4++) {
-          const editor = _editors4[_i4];
+        for (const editor of editors) {
           if (editor.state !== UNCHANGED) {
             setMultiInput();
             break;
@@ -1965,7 +2013,7 @@ hotCatMessages();
       this.currentHidden = this.lastSavedHidden;
       this.currentKey = this.lastSavedKey;
       this.icon.src = this.currentExists ? HC.existsYes : HC.existsNo;
-      this.text.value = this.currentCategory + (this.currentKey === null ? "" : "|".concat(this.currentKey));
+      this.text.value = this.currentCategory + (this.currentKey === null ? "" : `|${this.currentKey}`);
       this.originalState = this.state;
       this.lastInput = this.currentCategory;
       this.inputExists = this.currentExists;
@@ -1994,7 +2042,7 @@ hotCatMessages();
         return result;
       }
       this.text.readOnly = !!readOnly;
-      this.engine = engine;
+      this.engine = engine !== null && engine !== void 0 ? engine : "";
       this.textchange(false, true);
       return result;
     }
@@ -2073,7 +2121,7 @@ hotCatMessages();
       } else {
         this.catLink.firstChild.remove();
         this.catLink.append(make(this.currentCategory, true));
-        this.catLink.href = wikiPagePath("".concat(HC.category_canonical, ":").concat(this.currentCategory));
+        this.catLink.href = wikiPagePath(`${HC.category_canonical}:${this.currentCategory}`);
         this.catLink.title = this.currentKey || "";
         this.catLink.className = this.currentExists ? "" : "new";
         this.catLink.style.backgroundColor = "transparent";
@@ -2098,7 +2146,7 @@ hotCatMessages();
       const value = this.text.value.split("|");
       let key = null;
       if (value.length > 1) {
-        [, key] = value;
+        key = value[1];
       }
       let v = value[0].replace(/_/g, " ").trim();
       if (HC.capitalizePageNames) {
@@ -2124,12 +2172,12 @@ hotCatMessages();
       const result = evtKill(event);
       if (this.acceptCheck()) {
         const toResolve = [this];
-        const original = this.currentCategory;
         resolveMulti(toResolve, (resolved) => {
-          if (resolved[0].dab) {
-            showDab(resolved[0]);
-          } else if (resolved[0].acceptCheck(true)) {
-            resolved[0].commit(resolved[0].currentCategory === original ? null : getMessage("messages-cat_resolved", original));
+          const editor = resolved[0];
+          if (editor.dab) {
+            showDab(editor);
+          } else if (editor.acceptCheck(true)) {
+            editor.commit();
           }
         });
       }
@@ -2144,7 +2192,7 @@ hotCatMessages();
       }
       this.catLink.firstChild.remove();
       this.catLink.append(make(this.currentCategory, true));
-      this.catLink.href = wikiPagePath("".concat(HC.category_canonical, ":").concat(this.currentCategory));
+      this.catLink.href = wikiPagePath(`${HC.category_canonical}:${this.currentCategory}`);
       this.catLink.className = this.currentExists ? "" : "new";
       this.lastSavedCategory = this.currentCategory;
       this.lastSavedKey = this.currentKey;
@@ -2189,7 +2237,9 @@ hotCatMessages();
       checkMultiInput();
     }
     commit() {
-      if (this.currentCategory === this.originalCategory && (this.currentKey === this.originalKey || this.currentKey === null && this.originalKey.length === 0) || conf.wgNamespaceNumber === 14 && this.currentCategory === conf.wgTitle || HC.blacklist && HC.blacklist.test(this.currentCategory)) {
+      const sameKey = (a, b) => a === b || a === null && b !== null && b.length === 0;
+      const unchanged = this.currentCategory === this.originalCategory && sameKey(this.currentKey, this.originalKey) || this.currentCategory === this.lastSavedCategory && sameKey(this.currentKey, this.lastSavedKey);
+      if (unchanged || conf.wgNamespaceNumber === 14 && this.currentCategory === conf.wgTitle || HC.blacklist && HC.blacklist.test(this.currentCategory)) {
         this.cancel();
         return;
       }
@@ -2215,8 +2265,7 @@ hotCatMessages();
         return;
       }
       if (!commitButton && !onUpload) {
-        for (var _i5 = 0, _editors5 = editors; _i5 < _editors5.length; _i5++) {
-          const editor = _editors5[_i5];
+        for (const editor of editors) {
           if (editor.state !== UNCHANGED) {
             setMultiInput();
             break;
@@ -2240,7 +2289,7 @@ hotCatMessages();
       } else {
         this.originalState = this.state;
         this.state = DELETED;
-        this.noCommit = noCommit || HC.del_needs_diff;
+        this.noCommit = !!noCommit || HC.del_needs_diff;
         const self = this;
         initiateEdit((failure) => {
           performChanges(failure, self);
@@ -2281,7 +2330,7 @@ hotCatMessages();
     sanitizeInput() {
       let v = this.text.value || "";
       v = v.replace(/^(\s|_)+/, "");
-      const re = new RegExp("^(".concat(HC.category_regexp, "):"));
+      const re = new RegExp(`^(${HC.category_regexp}):`);
       if (re.test(v)) {
         v = v.slice(Math.max(0, v.indexOf(":") + 1)).replace(/^(\s|_)+/, "");
       }
@@ -2308,8 +2357,9 @@ hotCatMessages();
           if (cb.normalized) {
             cb.allTitles.normalized = cb.normalized;
           }
-          if (!cb.dontCache && !suggestionConfigs[cb.engineName].cache[z]) {
-            suggestionConfigs[cb.engineName].cache[z] = cb.allTitles;
+          const suggestionConfig = suggestionConfigs[cb.engineName];
+          if (!cb.dontCache && !suggestionConfig.cache[z]) {
+            suggestionConfig.cache[z] = cb.allTitles;
           }
           self.text.readOnly = false;
           if (!cb.cancelled) {
@@ -2318,13 +2368,13 @@ hotCatMessages();
           if (cb === self.callbackObj) {
             self.callbackObj = null;
           }
-          cb = void 0;
+          cb = null;
         }
       };
       $.getJSON(url, (json) => {
         const titles = e.handler(json, z);
         if (titles && titles.length > 0) {
-          cb.allTitles = cb.allTitles === null ? titles : [...cb.allTitles, ...(0, import_ext_gadget2.generateArray)(titles)];
+          cb.allTitles = cb.allTitles === null ? titles : [...cb.allTitles].concat(titles);
           if (titles.exists) {
             cb.exists = true;
           }
@@ -2343,6 +2393,9 @@ hotCatMessages();
     }
     textchange(dont_autocomplete, force) {
       makeActive(this);
+      if (this.isCompositionStart) {
+        return;
+      }
       this.sanitizeInput();
       let v = this.text.value;
       const pipe = v.indexOf("|");
@@ -2360,7 +2413,7 @@ hotCatMessages();
       }
       this.lastInput = v;
       this.lastRealInput = v;
-      this.ok.disabled = v.length > 0 && HC.blacklist && HC.blacklist.test(v);
+      this.ok.disabled = v.length > 0 && !!HC.blacklist && HC.blacklist.test(v);
       if (noSuggestions) {
         if (this.list) {
           this.list.style.display = "none";
@@ -2389,8 +2442,9 @@ hotCatMessages();
       }
       const engineName = suggestionConfigs[this.engine] ? this.engine : "combined";
       dont_autocomplete || (dont_autocomplete = suggestionConfigs[engineName].noCompletion);
-      if (suggestionConfigs[engineName].cache[cleanKey]) {
-        this.showSuggestions(suggestionConfigs[engineName].cache[cleanKey], dont_autocomplete, v, engineName);
+      const cachedTitles = suggestionConfigs[engineName].cache[cleanKey];
+      if (cachedTitles) {
+        this.showSuggestions(cachedTitles, dont_autocomplete, v, engineName);
         return;
       }
       const {
@@ -2406,18 +2460,10 @@ hotCatMessages();
       this.makeCalls(engines, this.callbackObj, v, cleanKey);
     }
     makeCalls(engines, cb, v, cleanKey) {
-      var _iterator3 = _createForOfIteratorHelper(engines), _step3;
-      try {
-        for (_iterator3.s(); !(_step3 = _iterator3.n()).done; ) {
-          const engine_ = _step3.value;
-          const engine = suggestionEngines[engine_];
-          const url = conf.wgScriptPath + engine.uri.replace(/\$1/g, encodeURIComponent(cleanKey));
-          this.makeCall(url, cb, engine, v, cleanKey);
-        }
-      } catch (err) {
-        _iterator3.e(err);
-      } finally {
-        _iterator3.f();
+      for (const engine_ of engines) {
+        const engine = suggestionEngines[engine_];
+        const url = conf.wgScriptPath + engine.uri.replace(/\$1/g, encodeURIComponent(cleanKey));
+        this.makeCall(url, cb, engine, v, cleanKey);
       }
     }
     showSuggestions(titles, dontAutocomplete, queryKey, engineName) {
@@ -2440,7 +2486,7 @@ hotCatMessages();
         this.inputExists = true;
         return;
       }
-      this.engineName = engineName;
+      this.engineName = engineName !== null && engineName !== void 0 ? engineName : null;
       if (engineName) {
         if (!this.engineSelector) {
           this.engineName = null;
@@ -2448,24 +2494,25 @@ hotCatMessages();
       } else if (this.engineSelector) {
         this.engineSelector.style.display = "none";
       }
+      const inputValue = this.lastInput;
       if (queryKey) {
-        if (this.lastInput.indexOf(queryKey)) {
+        if (inputValue.indexOf(queryKey)) {
           return;
         }
-        if (this.lastQuery && this.lastInput.indexOf(this.lastQuery) === 0 && this.lastQuery.length > queryKey.length) {
+        if (this.lastQuery && inputValue.indexOf(this.lastQuery) === 0 && this.lastQuery.length > queryKey.length) {
           return;
         }
       }
       this.lastQuery = queryKey;
-      let v = this.text.value.split("|");
-      const key = v.length > 1 ? "|".concat(v[1]) : "";
-      v = HC.capitalizePageNames ? capitalize(v[0]) : v[0];
-      let vNormalized = v;
+      const v = this.text.value.split("|");
+      const key = v.length > 1 ? `|${v[1]}` : "";
+      const categoryName = HC.capitalizePageNames ? capitalize(v[0]) : v[0];
+      let vNormalized = categoryName;
       const knownToExist = titles && titles.exists;
       let i;
       if (titles) {
-        if (titles.normalized && v.indexOf(queryKey) === 0) {
-          vNormalized = titles.normalized + v.slice(queryKey.length);
+        if (titles.normalized && categoryName.indexOf(queryKey !== null && queryKey !== void 0 ? queryKey : "") === 0) {
+          vNormalized = titles.normalized + categoryName.slice((queryKey !== null && queryKey !== void 0 ? queryKey : "").length);
         }
         const vLow = vNormalized.toLowerCase();
         if (HC.blacklist) {
@@ -2529,11 +2576,11 @@ hotCatMessages();
         return;
       }
       const [firstTitle] = titles;
-      const completed = this.autoComplete(firstTitle, v, vNormalized, key, dontAutocomplete);
-      const existing = completed || knownToExist || firstTitle === replaceShortcuts(v, HC.shortcuts);
+      const completed = this.autoComplete(firstTitle, categoryName, vNormalized, key, dontAutocomplete);
+      const existing = completed || knownToExist || firstTitle === replaceShortcuts(categoryName, HC.shortcuts);
       if (engineName && suggestionConfigs[engineName] && !suggestionConfigs[engineName].temp) {
         this.icon.src = existing ? HC.existsYes : HC.existsNo;
-        this.inputExists = existing;
+        this.inputExists = !!existing;
       }
       if (completed) {
         this.lastInput = firstTitle;
@@ -2570,13 +2617,13 @@ hotCatMessages();
         nofItems = 2;
       }
       this.list.size = nofItems;
-      this.list.style.align = is_rtl ? "right" : "left";
-      this.list.style.zIndex = 5;
+      setStyleProperty(this.list, "align", is_rtl ? "right" : "left");
+      this.list.style.zIndex = "5";
       this.list.style.position = "absolute";
       const anchor = is_rtl ? "right" : "left";
       let listh = 0;
       if (this.list.style.display === "none") {
-        this.list.style.top = "".concat(this.text.offsetTop, "px");
+        this.list.style.top = `${this.text.offsetTop}px`;
         this.list.style[anchor] = "-10000px";
         this.list.style.display = "";
         listh = this.list.offsetHeight;
@@ -2589,11 +2636,11 @@ hotCatMessages();
         maxListHeight = listh / nofItems * HC.listSize;
       }
       const viewport = (what) => {
-        const s = "client".concat(what);
+        const s = `client${what}`;
         return document.documentElement ? document.documentElement[s] : 0;
       };
       const scroll_offset = (what) => {
-        const s = "scroll".concat(what);
+        const s = `scroll${what}`;
         let result = document.documentElement ? document.documentElement[s] : 0;
         if (is_rtl && what === "Left") {
           if (result < 0) {
@@ -2606,23 +2653,10 @@ hotCatMessages();
         return result;
       };
       const position = (node) => {
-        if (node.getBoundingClientRect) {
-          const box = node.getBoundingClientRect();
-          return {
-            x: Math.round(box.left + scroll_offset("Left")),
-            y: Math.round(box.top + scroll_offset("Top"))
-          };
-        }
-        let t = 0;
-        let l = 0;
-        do {
-          t += node.offsetTop || 0;
-          l += node.offsetLeft || 0;
-          node = node.offsetParent;
-        } while (node);
+        const box = node.getBoundingClientRect();
         return {
-          x: l,
-          y: t
+          x: Math.round(box.left + scroll_offset("Left")),
+          y: Math.round(box.top + scroll_offset("Top"))
         };
       };
       const textPos = position(this.text);
@@ -2631,9 +2665,9 @@ hotCatMessages();
       let offset = 0;
       const textBoxWidth = this.text.offsetWidth || this.text.clientWidth;
       if (this.engineName) {
-        this.engineSelector.style.zIndex = 5;
+        this.engineSelector.style.zIndex = "5";
         this.engineSelector.style.position = "absolute";
-        this.engineSelector.style.width = "".concat(textBoxWidth, "px");
+        this.engineSelector.style.width = `${textBoxWidth}px`;
         if (this.engineSelector.style.display === "none") {
           this.engineSelector.style[anchor] = "-10000px";
           this.engineSelector.style.top = "0";
@@ -2643,29 +2677,29 @@ hotCatMessages();
         } else {
           offset = this.engineSelector.offsetHeight;
         }
-        this.engineSelector.style[anchor] = "".concat(nl, "px");
+        this.engineSelector.style[anchor] = `${nl}px`;
       }
       if (textPos.y < maxListHeight + offset + 1) {
         nt = this.text.offsetHeight + offset + 1;
         if (this.engineName) {
-          this.engineSelector.style.top = "".concat(this.text.offsetHeight, "px");
+          this.engineSelector.style.top = `${this.text.offsetHeight}px`;
         }
       } else {
         nt = -listh - offset - 1;
         if (this.engineName) {
-          this.engineSelector.style.top = "".concat(-(offset + 1), "px");
+          this.engineSelector.style.top = `${-(offset + 1)}px`;
         }
       }
-      this.list.style.top = "".concat(nt, "px");
+      this.list.style.top = `${nt}px`;
       this.list.style.width = "";
-      this.list.style[anchor] = "".concat(nl, "px");
+      this.list.style[anchor] = `${nl}px`;
       if (this.engineName) {
         this.selectEngine(this.engineName);
         this.engineSelector.style.display = "";
       }
       this.list.style.display = "block";
       if (this.list.offsetWidth < textBoxWidth) {
-        this.list.style.width = "".concat(textBoxWidth, "px");
+        this.list.style.width = `${textBoxWidth}px`;
         return;
       }
       const scroll = scroll_offset("Left");
@@ -2677,7 +2711,7 @@ hotCatMessages();
       if (left < scroll || right > scroll + view_w) {
         if (w > view_w) {
           w = view_w;
-          this.list.style.width = "".concat(w, "px");
+          this.list.style.width = `${w}px`;
           if (is_rtl) {
             left = right - w;
           } else {
@@ -2694,7 +2728,7 @@ hotCatMessages();
           relative_offset = -relative_offset;
         }
         if (relative_offset) {
-          this.list.style[anchor] = "".concat(nl + relative_offset, "px");
+          this.list.style[anchor] = `${nl + relative_offset}px`;
         }
       }
     }
@@ -2721,31 +2755,22 @@ hotCatMessages();
       return true;
     }
     canSelect() {
-      return this.text.setSelectionRange || this.text.selectionStart !== void 0 && this.text.selectionEnd !== void 0;
+      return !!this.text.setSelectionRange || this.text.selectionStart !== null;
     }
     setSelection(from, to) {
       if (!this.text.value) {
         return;
       }
-      if (this.text.setSelectionRange) {
-        this.text.setSelectionRange(from, to);
-      } else if (this.text.selectionStart !== void 0) {
-        if (from > this.text.selectionStart) {
-          this.text.selectionEnd = to;
-          this.text.selectionStart = from;
-        } else {
-          this.text.selectionStart = from;
-          this.text.selectionEnd = to;
-        }
-      }
+      this.text.setSelectionRange(from, to);
     }
     getSelection() {
       let from = 0;
       let to = 0;
       if (!this.text.value) {
-      } else if (this.text.selectionStart !== void 0) {
+      } else if (this.text.selectionStart !== null) {
+        var _this$text$selectionE;
         from = this.text.selectionStart;
-        to = this.text.selectionEnd;
+        to = (_this$text$selectionE = this.text.selectionEnd) !== null && _this$text$selectionE !== void 0 ? _this$text$selectionE : to;
       }
       return {
         start: from,
@@ -2807,15 +2832,16 @@ hotCatMessages();
         }
         this.list.options[tgt].selected = true;
         const v = this.text.value.split("|");
-        const key = v.length > 1 ? "|".concat(v[1]) : "";
-        const completed = this.autoComplete(this.list.options[tgt].text, this.lastRealInput, null, key, false);
-        if (!completed || this.list.options[tgt].text === this.lastRealInput) {
-          this.text.value = this.list.options[tgt].text + key;
+        const key = v.length > 1 ? `|${v[1]}` : "";
+        const optionText = this.list.options[tgt].text;
+        const completed = this.autoComplete(optionText, this.lastRealInput, null, key, false);
+        if (!completed || optionText === this.lastRealInput) {
+          this.text.value = optionText + key;
           if (this.canSelect()) {
-            this.setSelection(this.list.options[tgt].text.length, this.list.options[tgt].text.length);
+            this.setSelection(optionText.length, optionText.length);
           }
         }
-        this.lastInput = this.list.options[tgt].text;
+        this.lastInput = optionText;
         this.inputExists = true;
         if (this.icon) {
           this.icon.src = HC.existsYes;
@@ -2832,7 +2858,7 @@ hotCatMessages();
       if (curr >= 0 && curr < this.list.options.length) {
         this.list.options[curr].selected = false;
         const v = this.text.value.split("|");
-        const key = v.length > 1 ? "|".concat(v[1]) : "";
+        const key = v.length > 1 ? `|${v[1]}` : "";
         let result = v[0] !== this.lastInput;
         if (v[0] !== this.lastRealInput) {
           this.text.value = this.lastRealInput + key;
@@ -2863,70 +2889,63 @@ hotCatMessages();
     HC.changeTag = config.HotCatChangeTag || "";
     if (HC.changeTag) {
       const eForm = document.editform;
-      const catRegExp = new RegExp("^\\[\\[(".concat(HC.category_regexp, "):"));
-      let oldTxt;
+      const catRegExp = new RegExp(`^\\[\\[(${HC.category_regexp}):`);
+      let oldTxt = "";
       const isMinorChange = () => {
-        let newTxt = eForm.wpTextbox1;
-        if (!newTxt) {
+        var _oldTxt$match, _newTxt$match;
+        const textbox = eForm === null || eForm === void 0 ? void 0 : eForm.wpTextbox1;
+        if (!textbox) {
           return;
         }
-        newTxt = newTxt.value;
-        const oldLines = oldTxt.match(/^.*$/gm);
-        const newLines = newTxt.match(/^.*$/gm);
-        let cArr;
+        const newTxt = textbox.value;
+        const oldLines = (_oldTxt$match = oldTxt.match(/^.*$/gm)) !== null && _oldTxt$match !== void 0 ? _oldTxt$match : [];
+        const newLines = (_newTxt$match = newTxt.match(/^.*$/gm)) !== null && _newTxt$match !== void 0 ? _newTxt$match : [];
         const except = (aArr, bArr) => {
           const result = [];
           let lArr;
           let sArr;
           if (aArr.length < bArr.length) {
             lArr = bArr;
-            sArr = aArr;
+            sArr = [...aArr];
           } else {
             lArr = aArr;
-            sArr = bArr;
+            sArr = [...bArr];
           }
-          var _iterator4 = _createForOfIteratorHelper(lArr), _step4;
-          try {
-            for (_iterator4.s(); !(_step4 = _iterator4.n()).done; ) {
-              const item = _step4.value;
-              const ind = sArr.indexOf(item);
-              if (ind === -1) {
-                result[result.length] = item;
-              } else {
-                sArr.splice(ind, 1);
-              }
+          for (const item of lArr) {
+            const ind = sArr.indexOf(item);
+            if (ind === -1) {
+              result[result.length] = item;
+            } else {
+              sArr.splice(ind, 1);
             }
-          } catch (err) {
-            _iterator4.e(err);
-          } finally {
-            _iterator4.f();
           }
           return [...result, ...sArr];
         };
-        cArr = except(oldLines, newLines);
+        let cArr = except(oldLines, newLines);
         if (cArr.length > 0) {
           cArr = cArr.filter((c) => {
-            c = c.trim();
-            return c && !catRegExp.test(c);
+            const trimmed = c.trim();
+            return !!trimmed && !catRegExp.test(trimmed);
           });
         }
         if (cArr.length === 0) {
           oldTxt = newTxt;
           return true;
         }
+        return void 0;
       };
       if (conf.wgAction === "submit" && conf.wgArticleId && eForm && eForm.wpSummary && document.querySelector("#wikiDiff")) {
         const sum = eForm.wpSummary;
         const sumA = eForm.wpAutoSummary;
-        if (sum.value && sumA.value === HC.changeTag) {
+        if (sum.value && sumA && sumA.value === HC.changeTag) {
+          var _eForm$wpTextbox1$val, _eForm$wpTextbox;
           sumA.value = sumA.value.replace(HC.changeTag, "d41d8cd98f00b204e9800998ecf8427e");
           const $ct = $("<input>").attr({
             type: "hidden",
             name: "wpChangeTags"
           }).val(HC.changeTag);
           $(eForm).append($ct);
-          oldTxt = eForm.wpTextbox1.value;
-          const $body = $("body");
+          oldTxt = (_eForm$wpTextbox1$val = (_eForm$wpTextbox = eForm.wpTextbox1) === null || _eForm$wpTextbox === void 0 ? void 0 : _eForm$wpTextbox.value) !== null && _eForm$wpTextbox1$val !== void 0 ? _eForm$wpTextbox1$val : "";
           $body.find("input[name=wpSave]").one("click", () => {
             if ($ct.val()) {
               sum.value = sum.value.replace(getMessage("messages-using") || getMessage("messages-prefix"), "");
@@ -2947,37 +2966,38 @@ hotCatMessages();
         }
       }
     }
-    HC.listSize = Number.parseInt(HC.listSize, 10);
+    HC.listSize = Number.parseInt(String(HC.listSize), 10);
     if (Number.isNaN(HC.listSize) || HC.listSize < 5) {
       HC.listSize = 5;
     }
     HC.listSize = Math.min(HC.listSize, 30);
-    for (var _i6 = 0, _Object$entries = Object.entries(suggestionConfigs); _i6 < _Object$entries.length; _i6++) {
-      const [key, suggestionConfig] = _Object$entries[_i6];
+    for (const [key, suggestionConfig] of Object.entries(suggestionConfigs)) {
       try {
-        if (key && getMessage("engine_names-".concat(key))) {
-          suggestionConfig.name = getMessage("engine_names-".concat(key));
+        if (key && getMessage(`engine_names-${key}`)) {
+          suggestionConfig.name = getMessage(`engine_names-${key}`);
         }
       } catch {
         continue;
       }
     }
-    is_rtl = hasClass(document.querySelector("body"), "rtl");
+    const body = document.querySelector("body");
+    is_rtl = hasClass(body, "rtl");
     if (!is_rtl) {
-      if (document.defaultView && document.defaultView.getComputedStyle) {
-        is_rtl = document.defaultView.getComputedStyle(document.querySelector("body"), null).getPropertyValue("direction");
-      } else {
-        is_rtl = $("body")[0].style.direction;
-      }
-      is_rtl = is_rtl === "rtl";
+      const direction = document.defaultView ? (
+        // Gecko etc.
+        document.defaultView.getComputedStyle(body, null).getPropertyValue("direction")
+      ) : (
+        // Not exactly right, but best effort
+        document.dir
+      );
+      is_rtl = direction === "rtl";
     }
   };
   const can_edit = () => {
     return document.querySelector("#ca-edit") !== null;
   };
-  const closeForm = function() {
-    for (var _i7 = 0, _editors6 = editors; _i7 < _editors6.length; _i7++) {
-      const edit = _editors6[_i7];
+  const closeForm = () => {
+    for (const edit of editors) {
       if (edit.state === OPEN) {
         edit.cancel();
       } else if (edit.state === CHANGE_PENDING) {
@@ -2985,7 +3005,7 @@ hotCatMessages();
         const value = edit.text.value.split("|");
         let key = null;
         if (value.length > 1) {
-          [, key] = value;
+          key = value[1];
         }
         const v = value[0].replace(/_/g, " ").trim();
         if (v.length === 0) {
@@ -2993,15 +3013,16 @@ hotCatMessages();
         } else {
           edit.currentCategory = v;
           edit.currentKey = key;
-          edit.currentExists = this.inputExists;
+          edit.currentExists = edit.inputExists;
           edit.close();
         }
       }
     }
   };
   const setup_upload = () => {
+    var _document$querySelect, _document$querySelect2;
     onUpload = true;
-    let ip = document.querySelector("#mw-htmlform-description") || document.querySelector("input[name=wpDestFile]");
+    let ip = (_document$querySelect = document.querySelector("#mw-htmlform-description")) !== null && _document$querySelect !== void 0 ? _document$querySelect : document.querySelector("input[name=wpDestFile]");
     if (!ip) {
       ip = document.querySelector("input[name=wpDestFile]");
       while (ip && ip.nodeName.toLowerCase() !== "table") {
@@ -3036,84 +3057,79 @@ hotCatMessages();
     labelCell.className = "mw-label";
     labelCell.style.textAlign = "right";
     labelCell.style.verticalAlign = "middle";
-    const form = document.querySelector("#upload") || document.querySelector("#mw-upload-form");
+    const form = (_document$querySelect2 = document.querySelector("#upload")) !== null && _document$querySelect2 !== void 0 ? _document$querySelect2 : document.querySelector("#mw-upload-form");
     if (form) {
       const newRow = ip.insertRow(-1);
       newRow.append(labelCell);
       newRow.append(lineCell);
-      form.addEventListener("submit", (oldSubmit, ...args) => {
-        return (() => {
-          let do_submit = true;
-          if (oldSubmit) {
-            if (typeof oldSubmit === "string") {
-              do_submit = window.eval(oldSubmit);
-            } else if (oldSubmit instanceof Function) {
-              do_submit = oldSubmit.apply(form, [oldSubmit, ...args]);
-            }
-          }
-          if (!do_submit) {
-            return false;
-          }
-          closeForm();
-          const eb = document.querySelector("textarea[name=wpUploadDescription]") || document.querySelector("#wpDesc");
-          let addedOne = false;
-          for (var _i8 = 0, _editors7 = editors; _i8 < _editors7.length; _i8++) {
-            const editor = _editors7[_i8];
-            const t = editor.currentCategory;
-            if (!t) {
-              continue;
-            }
-            const key = editor.currentKey;
-            const new_cat = "[[".concat(HC.category_canonical, ":").concat(t).concat(key ? "|".concat(key) : "", "]]");
-            const nowikiRegex = new RegExp("<no".concat("wiki>", String.raw(_templateObject8 || (_templateObject8 = _taggedTemplateLiteral(["(s|S)*?</no"], ["(\\s|\\S)*?</no"]))), "wiki", ">"), "g");
-            const _cleanedText = eb.value.replace(/<!--(\s|\S)*?-->/g, "").replace(nowikiRegex);
-            if (!find_category(_cleanedText, t, true)) {
-              eb.value += "\n".concat(new_cat);
-              addedOne = true;
-            }
-          }
-          if (addedOne) {
-            const regex = new RegExp("{{$".concat("subst:").concat("unc}}"), "g");
-            eb.value = eb.value.replace(regex, "");
-          }
+      form.addEventListener("submit", () => {
+        var _document$querySelect3;
+        closeForm();
+        const eb = (_document$querySelect3 = document.querySelector("textarea[name=wpUploadDescription]")) !== null && _document$querySelect3 !== void 0 ? _document$querySelect3 : document.querySelector("#wpDesc");
+        if (!eb) {
           return true;
-        })(form.onsubmit);
+        }
+        let addedOne = false;
+        for (const editor of editors) {
+          const t = editor.currentCategory;
+          if (!t) {
+            continue;
+          }
+          const key = editor.currentKey;
+          const new_cat = `[[${HC.category_canonical}:${t}${key ? `|${key}` : ""}]]`;
+          const nowikiRegex = new RegExp("<no".concat("wiki>", String.raw`(\s|\S)*?</no`, "wiki", ">"), "g");
+          let _cleanedText = eb.value;
+          let previousCleanedText;
+          do {
+            previousCleanedText = _cleanedText;
+            _cleanedText = _cleanedText.replace(/<!--/g, "").replace(/--!?>/g, "").replace(nowikiRegex, "");
+          } while (_cleanedText !== previousCleanedText);
+          if (!find_category(_cleanedText, t, true)) {
+            eb.value += `
+${new_cat}`;
+            addedOne = true;
+          }
+        }
+        if (addedOne) {
+          const regex = new RegExp("{{$".concat("subst:").concat("unc}}"), "g");
+          eb.value = eb.value.replace(regex, "");
+        }
+        return true;
       });
     }
   };
   let cleanedText = null;
-  const isOnPage = ({
-    firstChild
-  }) => {
-    if (firstChild.nodeType !== Node.ELEMENT_NODE) {
+  const getCleanedText = () => {
+    if (pageText === null) {
+      return null;
+    }
+    if (cleanedText === null) {
+      const nowikiRegex = new RegExp("<no".concat("wiki>", String.raw`(\s|\S)*?</no`, "wiki", ">"), "g");
+      cleanedText = pageText.replace(/<!--(\s|\S)*?-->/g, "").replace(nowikiRegex, "");
+    }
+    return cleanedText;
+  };
+  const getTitle = (span) => {
+    const {
+      firstChild
+    } = span;
+    if (!firstChild || firstChild.nodeType !== Node.ELEMENT_NODE) {
       return null;
     }
     let catTitle = title(firstChild.getAttribute("href"));
     if (!catTitle) {
       return null;
     }
-    catTitle = catTitle.slice(catTitle.indexOf(":") + 1).replace(/_/g, " ");
+    catTitle = catTitle.slice(Math.max(0, catTitle.indexOf(":") + 1)).replace(/_/g, " ");
     if (HC.blacklist && HC.blacklist.test(catTitle)) {
       return null;
     }
-    const result = {
-      title: catTitle,
-      match: ["", "", ""]
-    };
-    if (pageText === null) {
-      return result;
-    }
-    if (cleanedText === null) {
-      const nowikiRegex = new RegExp("<no".concat("wiki>", String.raw(_templateObject9 || (_templateObject9 = _taggedTemplateLiteral(["(s|S)*?</no"], ["(\\s|\\S)*?</no"]))), "wiki", ">"), "g");
-      cleanedText = pageText.replace(/<!--(\s|\S)*?-->/g, "").replace(nowikiRegex, "");
-    }
-    result.match = find_category(cleanedText, catTitle, true);
-    return result;
+    return catTitle;
   };
   let initialized = false;
   let setupTimeout = null;
   const findByClass = (scope, tag, className) => {
-    const result = $(scope).find("".concat(tag, ".").concat(className));
+    const result = $(scope).find(`${tag}.${className}`);
     return result && result.length > 0 ? result[0] : null;
   };
   const setup = (additionalWork) => {
@@ -3128,6 +3144,7 @@ hotCatMessages();
     catLine || (catLine = document.querySelector("#mw-normal-catlinks"));
     const hiddenCats = document.querySelector("#mw-hidden-catlinks");
     if (!catLine) {
+      var _hiddenCats$parentNod;
       let footer = null;
       if (!hiddenCats) {
         footer = findByClass(document, "div", "printfooter");
@@ -3144,7 +3161,7 @@ hotCatMessages();
       label.append(make(getMessage("categories"), true));
       catLine.append(label);
       catLine.append(make(":", true));
-      let container = hiddenCats ? hiddenCats.parentNode : document.querySelector("#catlinks");
+      let container = (_hiddenCats$parentNod = hiddenCats === null || hiddenCats === void 0 ? void 0 : hiddenCats.parentNode) !== null && _hiddenCats$parentNod !== void 0 ? _hiddenCats$parentNod : document.querySelector("#catlinks");
       if (!container) {
         container = make("div");
         container.id = "catlinks";
@@ -3161,8 +3178,14 @@ hotCatMessages();
     if (is_rtl) {
       catLine.dir = "rtl";
     }
-    const createEditors = (line, is_hidden) => {
-      let i;
+    const chkCats = [];
+    const inpIndex = /* @__PURE__ */ new Map();
+    const catLinks = /* @__PURE__ */ new Map();
+    const boundCats = /* @__PURE__ */ new Set();
+    const boundTitles = /* @__PURE__ */ new Set();
+    const text = getCleanedText();
+    const inpageCats = text === null ? [] : list_categorys(text);
+    const createEditors = (line, isHidden) => {
       let cats = line.querySelectorAll("li");
       if (cats.length > 0) {
         newDOM = true;
@@ -3170,19 +3193,97 @@ hotCatMessages();
       } else {
         cats = line.querySelectorAll("span");
       }
-      const copyCats = Array.from({
-        length: cats.length
-      });
-      for (i = 0; i < cats.length; i++) {
-        copyCats[i] = cats[i];
+      const copyCats = Array.from(cats);
+      for (const cat of copyCats) {
+        const catTitle = getTitle(cat);
+        if (catTitle !== null) {
+          catLinks.set(catTitle, {
+            element: cat,
+            line,
+            isHidden
+          });
+        }
       }
-      for (i = 0; i < copyCats.length; i++) {
-        const test = isOnPage(copyCats[i]);
-        if (test !== null && test.match !== null && line) {
-          new CategoryEditor(line, copyCats[i], test.title, test.match[2], is_hidden);
+      if (text === null) {
+        for (const cat of copyCats) {
+          const catTitle = getTitle(cat);
+          if (catTitle !== null) {
+            new CategoryEditor(line, cat, catTitle, null, isHidden);
+          }
+        }
+        return copyCats.length > 0 ? copyCats.at(-1) : null;
+      }
+      for (let i = 0; i < inpageCats.length; i++) {
+        const {
+          match
+        } = inpageCats[i];
+        let normalized = match[2].replace(wikiTextBlankRE, " ");
+        if (HC.capitalizePageNames) {
+          normalized = capitalize(normalized);
+        }
+        const target = catLinks.get(normalized);
+        if (target) {
+          if (!boundTitles.has(normalized)) {
+            boundTitles.add(normalized);
+            boundCats.add(i);
+            new CategoryEditor(target.line, target.element, match[2], match[3], target.isHidden);
+          }
+          if (isHidden && inpIndex.has(normalized)) {
+            const catTitle = `${HC.category_canonical}:${normalized}`;
+            const index = chkCats.indexOf(catTitle);
+            if (index !== -1) {
+              chkCats.splice(index, 1);
+            }
+            inpIndex.delete(normalized);
+          }
+        } else if (!isHidden) {
+          chkCats.push(`${HC.category_canonical}:${normalized}`);
+          inpIndex.set(normalized, i);
         }
       }
       return copyCats.length > 0 ? copyCats.at(-1) : null;
+    };
+    const resolveVariants = () => {
+      if (text === null || chkCats.length === 0) {
+        return;
+      }
+      const params = {
+        action: "query",
+        format: "json",
+        titles: [...new Set(chkCats)].join("|"),
+        redirects: true,
+        converttitles: true
+      };
+      api.get(params).done((json) => {
+        var _json$query;
+        const {
+          converted
+        } = (_json$query = json.query) !== null && _json$query !== void 0 ? _json$query : {};
+        if (!converted) {
+          return;
+        }
+        for (const {
+          from,
+          to
+        } of converted) {
+          const sOriginal = inpIndex.get(from.slice(Math.max(0, from.indexOf(":") + 1)).replace(wikiTextBlankRE, " "));
+          if (sOriginal === void 0 || boundCats.has(sOriginal)) {
+            continue;
+          }
+          const sTitle = to.slice(Math.max(0, to.indexOf(":") + 1)).replace(/_/g, " ");
+          const target = catLinks.get(sTitle);
+          if (!target || !target.element.isConnected || boundTitles.has(sTitle)) {
+            continue;
+          }
+          boundCats.add(sOriginal);
+          boundTitles.add(sTitle);
+          const {
+            match
+          } = inpageCats[sOriginal];
+          new CategoryEditor(target.line, target.element, [match[2], sTitle], match[3], target.isHidden);
+        }
+      }).fail(() => {
+      });
     };
     const lastSpan = createEditors(catLine, false);
     new CategoryEditor(newDOM ? catLine.querySelectorAll("ul")[0] : catLine, null, null, lastSpan !== null, false);
@@ -3202,7 +3303,7 @@ hotCatMessages();
       enableMulti.append(make(" ", true));
       multiSpan = make("span");
       enableMulti.append(multiSpan);
-      multiSpan.innerHTML = "(<a>".concat(HC.addmulti, "</a>)");
+      multiSpan.innerHTML = `(<a>${HC.addmulti}</a>)`;
       const [link] = multiSpan.querySelectorAll("a");
       link.addEventListener("click", (event) => {
         setMultiInput();
@@ -3212,12 +3313,13 @@ hotCatMessages();
       link.title = getMessage("multi_tooltip");
       link.style.cursor = "pointer";
     }
+    resolveVariants();
     cleanedText = null;
     if (additionalWork instanceof Function) {
       additionalWork();
     }
     mw.hook("hotcat.ready").fire();
-    $("body").trigger("hotcatSetupCompleted");
+    $body.trigger("hotcatSetupCompleted");
   };
   const createCommitForm = () => {
     if (commitForm) {
@@ -3226,7 +3328,24 @@ hotCatMessages();
     const formContainer = make("div");
     formContainer.style.display = "none";
     document.querySelector("body").append(formContainer);
-    formContainer.innerHTML = '<form id="hotcatCommitForm" method="post" enctype="multipart/form-data" action="'.concat(conf.wgScript, "?title=").concat(encodeURIComponent(conf.wgPageName), '&action=submit">\n		<input type="hidden" name="wpTextbox1">\n		<input type="hidden" name="model" value="').concat(conf.wgPageContentModel, '">\n		<input type="hidden" name="format" value="text/x-wiki">\n		<input type="hidden" name="wpSummary" value="">\n		<input type="checkbox" name="wpMinoredit" title="wpMinoredit" value="1">\n		<input type="checkbox" name="wpWatchthis" title="wpWatchthis" value="1">\n		<input type="hidden" name="wpAutoSummary" value="d41d8cd98f00b204e9800998ecf8427e">\n		<input type="hidden" name="wpEdittime">\n		<input type="hidden" name="wpStarttime">\n		<input type="hidden" name="wpDiff" value="wpDiff">\n		<input type="hidden" name="oldid" value="0">\n		<input type="submit" name="hcCommit" value="hcCommit">\n		<input type="hidden" name="wpEditToken">\n		<input type="hidden" name="wpUltimateParam" value="1">\n		<input type="hidden" name="wpChangeTags">\n		<input type="hidden" value="ℳ𝒲♥𝓊𝓃𝒾𝒸ℴ𝒹ℯ" name="wpUnicodeCheck">\n		</form>');
+    formContainer.innerHTML = `<form id="hotcatCommitForm" method="post" enctype="multipart/form-data" action="${conf.wgScript}?title=${encodeURIComponent(conf.wgPageName)}&action=submit">
+		<input type="hidden" name="wpTextbox1">
+		<input type="hidden" name="model" value="${conf.wgPageContentModel}">
+		<input type="hidden" name="format" value="text/x-wiki">
+		<input type="hidden" name="wpSummary" value="">
+		<input type="checkbox" name="wpMinoredit" title="wpMinoredit" value="1">
+		<input type="checkbox" name="wpWatchthis" title="wpWatchthis" value="1">
+		<input type="hidden" name="wpAutoSummary" value="d41d8cd98f00b204e9800998ecf8427e">
+		<input type="hidden" name="wpEdittime">
+		<input type="hidden" name="wpStarttime">
+		<input type="hidden" name="wpDiff" value="wpDiff">
+		<input type="hidden" name="oldid" value="0">
+		<input type="submit" name="hcCommit" value="hcCommit">
+		<input type="hidden" name="wpEditToken">
+		<input type="hidden" name="wpUltimateParam" value="1">
+		<input type="hidden" name="wpChangeTags">
+		<input type="hidden" value="ℳ𝒲♥𝓊𝓃𝒾𝒸ℴ𝒹ℯ" name="wpUnicodeCheck">
+		</form>`;
     commitForm = document.querySelector("#hotcatCommitForm");
   };
   const getPage = () => {
@@ -3248,7 +3367,7 @@ hotCatMessages();
         setPage(data);
         setup(createCommitForm);
       };
-      api.get(params).then((data) => {
+      void api.get(params).then((data) => {
         HC.start(data);
       });
       setupTimeout = setTimeout(() => {
@@ -3276,13 +3395,13 @@ hotCatMessages();
         if (cats[i].length === 0) {
           continue;
         }
-        let cat = cats[i].split("|");
+        const cat = cats[i].split("|");
         const key = cat.length > 1 ? cat[1] : null;
-        [cat] = cat;
+        const catName = cat[0];
         const link = make("a");
-        link.href = wikiPagePath("".concat(HC.category_canonical, ":").concat(cat));
-        link.append(make(cat, true));
-        link.title = cat;
+        link.href = wikiPagePath(`${HC.category_canonical}:${catName}`);
+        link.append(make(catName, true));
+        link.title = catName;
         const span = make("span");
         span.append(link);
         if (!i) {
@@ -3290,37 +3409,37 @@ hotCatMessages();
         }
         before.before(span);
         if (before && i + 1 < cats.length) {
-          parent.insertBefore(make(" | ", true), before);
+          before.parentNode.insertBefore(make(" | ", true), before);
         }
         newSpans[newSpans.length] = {
           element: span,
-          title: cat,
+          title: catName,
           key
         };
       }
       if (before) {
         before.parentNode.insertBefore(make(" | ", true), before);
       }
-      for (i = 0; i < newSpans.length; i++) {
-        new CategoryEditor(catLine, newSpans[i].element, newSpans[i].title, newSpans[i].key);
+      for (const newSpan of newSpans) {
+        new CategoryEditor(catLine, newSpan.element, newSpan.title, newSpan.key);
       }
     }
     return null;
   };
   const getState = () => {
     let result = null;
-    for (var _i9 = 0, _editors8 = editors; _i9 < _editors8.length; _i9++) {
-      const editor = _editors8[_i9];
+    for (const editor of editors) {
       let text = editor.currentCategory;
       const key = editor.currentKey;
       if (text && text.length > 0) {
         if (key !== null) {
-          text += "|".concat(key);
+          text += `|${key}`;
         }
         if (result === null) {
           result = text;
         } else {
-          result += "\n".concat(text);
+          result += `
+${text}`;
         }
       }
     }
@@ -3331,8 +3450,8 @@ hotCatMessages();
     if (!HC.upload_disabled && conf.wgNamespaceNumber === -1 && conf.wgCanonicalSpecialPageName === "Upload" && conf.wgUserName) {
       setup_upload();
       setup(() => {
-        if (window.UploadForm && UploadForm.previous_hotcat_state) {
-          UploadForm.previous_hotcat_state = setState(UploadForm.previous_hotcat_state);
+        if (window.UploadForm && window.UploadForm.previous_hotcat_state) {
+          window.UploadForm.previous_hotcat_state = setState(window.UploadForm.previous_hotcat_state);
         }
       });
     } else {
@@ -3374,7 +3493,7 @@ hotCatMessages();
     });
   }
   $(run);
-})();
+});
 
 })();
 

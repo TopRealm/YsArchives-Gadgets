@@ -38,72 +38,6 @@
 "use strict";
 
 // dist/Wikiplus/Wikiplus.js
-function _createForOfIteratorHelper(r, e) {
-  var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) {
-      t && (r = t);
-      var n = 0, F = function() {
-      };
-      return { s: F, n: function() {
-        return n >= r.length ? { done: true } : { done: false, value: r[n++] };
-      }, e: function(r2) {
-        throw r2;
-      }, f: F };
-    }
-    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  var o, a = true, u = false;
-  return { s: function() {
-    t = t.call(r);
-  }, n: function() {
-    var r2 = t.next();
-    return a = r2.done, r2;
-  }, e: function(r2) {
-    u = true, o = r2;
-  }, f: function() {
-    try {
-      a || null == t.return || t.return();
-    } finally {
-      if (u) throw o;
-    }
-  } };
-}
-function _unsupportedIterableToArray(r, a) {
-  if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
-  }
-}
-function _arrayLikeToArray(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
-function asyncGeneratorStep(n, t, e, r, o, a, c) {
-  try {
-    var i = n[a](c), u = i.value;
-  } catch (n2) {
-    return void e(n2);
-  }
-  i.done ? t(u) : Promise.resolve(u).then(r, o);
-}
-function _asyncToGenerator(n) {
-  return function() {
-    var t = this, e = arguments;
-    return new Promise(function(r, o) {
-      var a = n.apply(t, e);
-      function _next(n2) {
-        asyncGeneratorStep(a, r, o, _next, _throw, "next", n2);
-      }
-      function _throw(n2) {
-        asyncGeneratorStep(a, r, o, _next, _throw, "throw", n2);
-      }
-      _next(void 0);
-    });
-  };
-}
 function _defineProperty(e, r, t) {
   return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: true, configurable: true, writable: true }) : e[r] = t, e;
 }
@@ -130,16 +64,21 @@ var __esm = (fn, res, err) => function __init() {
     throw err = [e], e;
   }
 };
-//! src/Wikiplus/modules/utils/constants.js
+//! src/Wikiplus/modules/wikiplus.less
+var init_wikiplus = __esm({
+  "src/Wikiplus/modules/wikiplus.less"() {
+  }
+});
+//! src/Wikiplus/modules/utils/constants.ts
 var Constants;
 var constants_default;
 var init_constants = __esm({
-  "src/Wikiplus/modules/utils/constants.js"() {
+  "src/Wikiplus/modules/utils/constants.ts"() {
     "use strict";
     Constants = class Constants {
       constructor() {
         _defineProperty(this, "version", "4.1.0");
-        _defineProperty(this, "userAgent", "YsArchives/1.1 Wikiplus/".concat(this.version, " (").concat(this.wikiId, ")"));
+        _defineProperty(this, "userAgent", `YsArchives/1.1 Wikiplus/${this.version} (${this.wikiId})`);
       }
       get isArticle() {
         return window.mw.config.get("wgIsArticle");
@@ -178,597 +117,524 @@ var init_constants = __esm({
     constants_default = new Constants();
   }
 });
-//! src/Wikiplus/modules/utils/requests.js
-var Requests;
-var requests_default;
-var init_requests = __esm({
-  "src/Wikiplus/modules/utils/requests.js"() {
-    "use strict";
-    init_constants();
-    Requests = {
-      base: "".concat(location.protocol, "//").concat(location.host).concat(constants_default.scriptPath, "/api.php"),
-      get(query) {
-        return _asyncToGenerator(function* () {
-          const url = new URL(Requests.base);
-          for (var _i = 0, _Object$keys = Object.keys(query); _i < _Object$keys.length; _i++) {
-            const key = _Object$keys[_i];
-            url.searchParams.append(key, query[key]);
-          }
-          const response = yield fetch(url, {
-            credentials: "same-origin",
-            headers: {
-              "Api-User-Agent": constants_default.userAgent
-            }
-          });
-          return yield response.json();
-        })();
-      },
-      post(payload) {
-        return _asyncToGenerator(function* () {
-          const url = new URL(Requests.base);
-          const form = new FormData();
-          for (var _i2 = 0, _Object$entries = Object.entries(payload); _i2 < _Object$entries.length; _i2++) {
-            const [key, value] = _Object$entries[_i2];
-            form.append(key, value);
-          }
-          const response = yield fetch(url, {
-            method: "POST",
-            body: form,
-            credentials: "same-origin",
-            headers: {
-              "Api-User-Agent": constants_default.userAgent
-            }
-          });
-          return yield response.json();
-        })();
-      }
+//! src/Wikiplus/languages/en-us.json
+var en_us_default;
+var init_en_us = __esm({
+  "src/Wikiplus/languages/en-us.json"() {
+    en_us_default = {
+      __language: "en-us",
+      __author: ["Eridanus Sora", "AnnAngela", "YinYan"],
+      __version: "212",
+      unknown_error_name: "Unknown error",
+      api_unaccessiable: "API of this wiki is not available",
+      api_unwriteable: "Write API of this wiki is not available",
+      fail_to_get_timestamp: "Failed to get the timestamp of this page.",
+      fail_to_get_edittoken: "Failed to get the EditToken of this page.",
+      fail_to_get_pageinfo: "Failed to load infomation of this page",
+      not_autoconfirmed_user: "You are not an autoconfirmed user",
+      hit_abusefilter: "Your edit hit the abusefilter(s)",
+      unknown_edit_error: "Unknown edit error",
+      unknown_edit_error_message: "Unknown edit error($1)",
+      notitle: "The title parameter must be set",
+      notext: "The text parameter must be set",
+      notoken: "The token parameter must be set",
+      invalidsection: "The section parameter must be set to an integer or 'new'",
+      protectedtitle: "This title has been protected from creation",
+      cantcreate: "You don't have permission to create new pages",
+      cantcreate_anon: "Anonymous users can't create new pages",
+      articleexists: "The article you tried to create has already existed",
+      noimageredirect_anon: "Anonymous users can't create image redirects",
+      noimageredirect: "You don't have the permission to create image redirects",
+      spamdetected: "Your edit was rejected because it contained a spam fragment",
+      filtered: "The filter callback function rejected your edit",
+      contenttoobig: "The content you submitted exceeds the article size limit",
+      noedit_anon: "Anonymous users can't edit pages",
+      noedit: "You don't have the permission to edit pages",
+      pagedeleted: "The page was deleted during your edit",
+      emptypage: "Creating new, empty pages is not allowed",
+      emptynewsection: "Creating empty new sections is not possible.",
+      editconflict: "Edit Conflict! Don't panic. Please check the difference between your content below and the existing revision, then refresh the page to make another submit",
+      revwrongpage: "The revision you are editing now is not one a valid reversions of this page",
+      undofailure: "Undo failed due to conflicts.",
+      missingtitle: "Missing title in your edit/creation",
+      mustbeposted: "The edit must be submitted by POST method",
+      readapidenied: "Read API Denied",
+      writeapidenied: "Write API Denied",
+      noapiwrite: "No available write API in this wiki",
+      badtoken: "Invalid EditToken",
+      missingparam: "One of the parameters title, pageid is required",
+      invalidparammix: "The parameters title, pageid can not be used together",
+      invalidtitle: "Invalid page title",
+      nosuchpageid: "Inexistent page ID",
+      pagecannotexist: "No access to create a new page in this namespace",
+      nosuchrevid: "Not an available reversion ID",
+      badmd5: "Invalid MD5",
+      hookaborted: "Your edit was rejected by the hook(s)",
+      parseerror: "Failed to parse the wikitext of this page",
+      summaryrequired: "No summary in your edit",
+      blocked: "You have been already BLOCKED",
+      ratelimited: "You've exceeded your rate limit. Please have a tea and try again later",
+      unknownerror: "Unknown error",
+      nosuchsection: "There is no such section",
+      sectionsnotsupported: "Can't edit in this section",
+      editnotsupported: "Can't edit in this section by writing section",
+      appendnotsupported: "Can't append/prepend wikitext to this page",
+      redirect_appendonly: "Only append/prepend can be made to this page because of the rules of the redirect page",
+      badformat: "The requested serialization format can not be applied to the page's content model",
+      customcssprotected: "You're not allowed to edit custom CSS pages",
+      customjsprotected: "You're not allowed to edit custom JavaScript pages",
+      cascadeprotected: "This page is under a cascading protection",
+      network_edit_error: "Failed to edit this page because of network errors",
+      redirect_to_summary: "Redirect to [[$1]] // Wikiplus",
+      redirect_from_summary: "Redirect [[$1]] to [[$2]] // Wikiplus",
+      need_init: "Wikiplus haven't been loaded completely. It's a rare occasion so you can try to refresh and try again.",
+      fail_to_get_wikitext: "Failed to load the wikitext of this page",
+      quickedit_topbtn: "QuickEdit",
+      quickedit_sectionbtn: "QuickEdit",
+      fail_to_init_quickedit: "Failed to initialize Wikiplus",
+      back: "Back",
+      goto_editbox: "Jump to editbox",
+      summary_placehold: "Edit summary",
+      submit: "Submit",
+      publish_page: "Publish Page",
+      publish_change: "Publish Changes",
+      preview: "Preview",
+      cancel: "Cancel",
+      mark_minoredit: "Mark this edit as a minor edit",
+      onclose_confirm: "[Wikiplus] Do you really want to close this page when you are still editing it, as you will lose all your unsaved work?",
+      fail_to_get_wikitext_when_edit: "Failed to load wikitext for your edit",
+      cant_parse_wikitext: "Failed to parse the wikitext",
+      loading_preview: "Loading the preview",
+      submitting_edit: "Submitting your edit",
+      edit_success: "Your edit is submitted within $1ms",
+      empty_page_confirm: 'The wikitext in your edit is empty, which will empty this page.\r\nPlease set the value of key "empty" true to allow this kind of edits. (This is a tip for developers)',
+      cross_page_edit: "The content you are editing belongs to another page, please wait...",
+      cross_page_edit_submit: "Submitting your edit...",
+      cross_page_edit_error: "Failed to load the infomation",
+      install_tip: "Do you allow Wikiplus to collect insensitive data to help us develop Wikiplus and provide feedback to current site: $1 ?",
+      accept: "Yes",
+      decline: "No",
+      install_finish: "Wikiplus is installed, enjoy it",
+      loading: "Loading",
+      cant_add_funcbtn: "Failed to add buttons for Wikiplus",
+      wikiplus_settings: "Wikiplus Setting",
+      wikiplus_settings_desc: "Please modify your setting according to the standards below",
+      wikiplus_settings_placeholder: "Your setting is empty, please modify your setting according to the documentation.",
+      wikiplus_settings_grammar_error: "Syntax error in your setting",
+      wikiplus_settings_saved: "Your settings have been saved",
+      redirect_from: "Redirect from",
+      redirect_desc: "Which page do you want to redirect here?",
+      redirect_summary_desc: "Type your edit summary below (optional)",
+      empty_input: "Empty input",
+      redirect_saved: "Redirection is finished",
+      uninited: "Wikiplus is not completely initialized, please refeash this page",
+      cant_parse_i18ncache: "Failed to parse the cache of i18n file",
+      cant_load_language: "Failed to load i18n file",
+      history_edit_warning: " // You are trying to edit a history revision of this page. This will apply to the latest revision. Please be careful.",
+      create_page_tip: "<!-- You are now creating a new page. Please delete this line and be careful. -->",
+      continue: "Continue anyway",
+      default_summary_suffix: "// Edit via Wikiplus",
+      cross_page_history_revision_edit_warning: "暂不支持历史版本跨页面编辑"
     };
-    requests_default = Requests;
   }
 });
-//! src/Wikiplus/modules/utils/i18n.js
+//! src/Wikiplus/languages/zh-cn.json
+var zh_cn_default;
+var init_zh_cn = __esm({
+  "src/Wikiplus/languages/zh-cn.json"() {
+    zh_cn_default = {
+      __language: "zh-cn",
+      __author: ["Eridanus Sora"],
+      __version: "212",
+      unknown_error_name: "未知的错误名",
+      api_unaccessiable: "无可用的API",
+      api_unwriteable: "无可用的写入API",
+      fail_to_get_timestamp: "无法获得页面编辑起始时间戳",
+      fail_to_get_edittoken: "无法获得页面编辑权标",
+      fail_to_get_pageinfo: "无法获得页面信息",
+      not_autoconfirmed_user: "非自动确认用户",
+      hit_abusefilter: "被防滥用过滤器拦截",
+      unknown_edit_error: "未知编辑错误",
+      unknown_edit_error_message: "未知编辑错误($1)",
+      notitle: "无法编辑空标题页面",
+      notext: "缺少页面内容",
+      notoken: "空编辑权标",
+      invalidsection: "段落编号非法",
+      protectedtitle: "该标题被保护，无法创建",
+      cantcreate: "无新建页面权限",
+      cantcreate_anon: "匿名用户无新建页面权限",
+      articleexists: "无法创建已经存在的页面",
+      noimageredirect_anon: "匿名用户无新建文件重定向权限",
+      noimageredirect: "无新建文件重定向权限",
+      spamdetected: "文本含有敏感内容，被SPAM过滤器拦截",
+      filtered: "编辑被过滤器拦截",
+      contenttoobig: "文本超过最大长度限制",
+      noedit_anon: "匿名用户无编辑页面权限",
+      noedit: "无编辑页面权限",
+      pagedeleted: "编辑时，此页面被删除",
+      emptypage: "无法新建空内容页面",
+      emptynewsection: "无法新建空内容段落",
+      editconflict: "编辑冲突，请手工检查页面当前内容与提交内容差异并修正后，刷新页面提交",
+      revwrongpage: "编辑的修订版本与编辑的页面不匹配",
+      undofailure: "由于存在冲突的中间版本，无法撤销编辑",
+      missingtitle: "无法创建或编辑空标题页面",
+      mustbeposted: "必须使用POST方式提交编辑",
+      readapidenied: "无读取API使用权限",
+      writeapidenied: "无通过API编辑页面权限",
+      noapiwrite: "本Wiki未开启可用的写入API",
+      badtoken: "非法的编辑权标",
+      missingparam: "缺少必要参数，页面名和页面ID不能均为空",
+      invalidparammix: "参数重复，页面名和页面ID不能同时给定",
+      invalidtitle: "非法的标题",
+      nosuchpageid: "不存在的页面ID",
+      pagecannotexist: "该名称空间不允许新建一般页面",
+      nosuchrevid: "不存在的修订版本",
+      badmd5: "非法的MD5值",
+      hookaborted: "编辑被扩展Hook拦截",
+      parseerror: "无法解析页面文本",
+      summaryrequired: "编辑摘要不能为空",
+      blocked: "已被封禁",
+      ratelimited: "达到操作速率上限，请稍后重试",
+      unknownerror: "未知错误",
+      nosuchsection: "无法编辑不存在的段落",
+      sectionsnotsupported: "该页面不支持段落编辑",
+      editnotsupported: "该页面不支持通过API编辑",
+      appendnotsupported: "该页面无法在前后插入文本",
+      redirect_appendonly: "在遵循重定向的情况下，只能进行前后插入或创建新段落",
+      badformat: "文本格式错误",
+      customcssprotected: "无法编辑用户CSS页",
+      customjsprotected: "无法编辑用户JS页",
+      cascadeprotected: "该页面被级联保护",
+      network_edit_error: "由于网络原因编辑失败",
+      redirect_to_summary: "重定向页面至[[$1]] // Wikiplus",
+      redirect_from_summary: "将[[$1]]重定向至[[$2]] // Wikiplus",
+      need_init: "页面类未加载完成",
+      fail_to_get_wikitext: "无法获得页面文本",
+      quickedit_topbtn: "快速编辑",
+      quickedit_sectionbtn: "快速编辑",
+      fail_to_init_quickedit: "无法加载快速编辑",
+      back: "返回",
+      goto_editbox: "到编辑框",
+      summary_placehold: "请输入编辑摘要",
+      submit: "提交",
+      publish_page: "发布页面",
+      publish_change: "发布更改",
+      preview: "预览",
+      cancel: "取消",
+      mark_minoredit: "标记为小编辑",
+      onclose_confirm: "[Wikiplus] 您确认要关闭/刷新页面吗？这会导致您的编辑数据丢失",
+      fail_to_get_wikitext_when_edit: "无法获得页面文本以编辑",
+      cant_parse_wikitext: "无法解析维基文本",
+      loading_preview: "正在读取预览",
+      submitting_edit: "正在提交编辑",
+      edit_success: "编辑成功 用时$1ms",
+      empty_page_confirm: "您向编辑函数传入了空内容参数 这将清空页面\r\n由于该行为危险 请将config参数的empty键值设定为true来确认",
+      cross_page_edit: "编辑目标位于其他页面 正在获取基础信息",
+      cross_page_edit_submit: "基础信息获取成功 正在提交编辑",
+      cross_page_edit_error: "无法获得基础信息>.<",
+      install_tip: "您是否允许Wikiplus采集非敏感数据用于改进Wikiplus及为当前Wiki：$1提供改进建议？",
+      accept: "接受",
+      decline: "拒绝",
+      install_finish: "Wikiplus安装完毕",
+      loading: "正在载入",
+      cant_add_funcbtn: "无法增加功能按钮",
+      wikiplus_settings: "Wikiplus设置",
+      wikiplus_settings_desc: "请在下方按规范修改Wikiplus设置",
+      wikiplus_settings_placeholder: "当前设置为空 请在此处按规范修改Wikiplus设置",
+      wikiplus_settings_grammar_error: "设置存在语法错误 请检查后重试",
+      wikiplus_settings_saved: "设置已保存",
+      redirect_from: "将页面重定向至此",
+      redirect_desc: "请输入要重定向至此的页面名",
+      redirect_summary_desc: "在下方输入编辑摘要（可选）",
+      empty_input: "输入不能为空",
+      redirect_saved: "重定向完成",
+      uninited: "Wikiplus未加载完毕 请刷新重试",
+      cant_parse_i18ncache: "无法解析多语言定义文件缓存",
+      cant_load_language: "无法获取多语言定义文件",
+      history_edit_warning: " // 正试图编辑历史版本 这将会应用到本页面的最新版本 请慎重提交",
+      create_page_tip: "<!-- 正在创建新页面 请删去此行注释后继续 -->",
+      continue: "仍然继续",
+      default_summary_suffix: "// Edit via Wikiplus"
+    };
+  }
+});
+//! src/Wikiplus/languages/zh-tw.json
+var zh_tw_default;
+var init_zh_tw = __esm({
+  "src/Wikiplus/languages/zh-tw.json"() {
+    zh_tw_default = {
+      __language: "zh-tw",
+      __author: ["Eridanus Sora", "AnnAngela"],
+      __translator: ["LNDDYL", "SzMithrandir"],
+      __version: "209",
+      unknown_error_name: "未知錯誤名稱",
+      api_unaccessiable: "API 不可用",
+      api_unwriteable: "API 不可被寫入",
+      fail_to_get_timestamp: "取得此編輯開始時間失敗",
+      fail_to_get_edittoken: "取得此編輯權杖失敗",
+      fail_to_get_pageinfo: "載入此頁面資訊失敗",
+      not_autoconfirmed_user: "您不是自動確認使用者",
+      hit_abusefilter: "被濫用篩選器阻攔",
+      unknown_edit_error: "未知編輯錯誤",
+      unknown_edit_error_message: "未知編輯錯誤 ($1)",
+      notitle: "必須設定標題參數",
+      notext: "必須設定文字參數",
+      notoken: "必須設定權杖參數",
+      invalidsection: "章節參數必須為整數或'new'（新章節）",
+      protectedtitle: "此標題已被保護，禁止建立",
+      cantcreate: "您沒有建立新頁面的權限",
+      cantcreate_anon: "匿名使用者無法建立新頁面",
+      articleexists: "您嘗試建立的條目已經存在",
+      noimageredirect_anon: "匿名使用者無法建立圖片重新導向",
+      noimageredirect: "無建立圖片重新導向的權限",
+      spamdetected: "因包含垃圾片段已拒絕您的編輯",
+      filtered: "篩選器回呼函式已拒絕您的編輯",
+      contenttoobig: "內容超過條目長度限制",
+      noedit_anon: "匿名使用者無法編輯頁面",
+      noedit: "您沒有編輯頁面的權限",
+      pagedeleted: "在您編輯之時，頁面已被刪除。",
+      emptypage: "禁止建立新的空白頁面",
+      emptynewsection: "無法建立新的空白章節",
+      editconflict: "編輯衝突！請檢查您的修訂與現有修訂間的差異，並重新整理頁面再進行一次送出",
+      revwrongpage: "正在編輯的修訂不是此頁面的其中一個修訂",
+      undofailure: "由於中間的編輯衝突，復原失敗",
+      missingtitle: "您的編輯或建立缺少標題",
+      mustbeposted: "必須透過 POST 方法送出此編輯",
+      readapidenied: "拒絕讀取 API",
+      writeapidenied: "拒絕寫入 API",
+      noapiwrite: "此網站無可用的寫入 API",
+      badtoken: "編輯權杖無效",
+      missingparam: "參數標題或頁面 ID 之中的一個為必要項目",
+      invalidparammix: "參數標題與頁面 ID 無法同時使用",
+      invalidtitle: "頁面標題無效",
+      nosuchpageid: "不存在的頁面 ID",
+      pagecannotexist: "在此命名空間無存取建立一個新頁面",
+      nosuchrevid: "不存在的修訂 ID",
+      badmd5: "無效 MD5",
+      hookaborted: "您的編輯被勾點封鎖",
+      parseerror: "剖析此頁面維基文字失敗",
+      summaryrequired: "無編輯摘要",
+      blocked: "您已被封鎖",
+      ratelimited: "已超過速率限制。請稍等片刻並再試一次",
+      unknownerror: "未知錯誤",
+      nosuchsection: "無此章節",
+      sectionsnotsupported: "不支援編輯此章節",
+      editnotsupported: "不支援透過寫入章節編輯此章節",
+      appendnotsupported: "不支援對此頁面附加或在前面加上維基文字",
+      redirect_appendonly: "僅支援在遵循重新導向頁面規則時附加或在前面加上維基文字",
+      badformat: "要求的序列化格式無法被套用至頁面的內容模式",
+      customcssprotected: "您被禁止編輯自訂 CSS 頁面",
+      customjsprotected: "您被禁止編輯自訂 JavaScript 頁面",
+      cascadeprotected: "此頁面被串聯保護",
+      network_edit_error: "因網路錯誤，此頁面編輯失敗",
+      redirect_to_summary: "重新導向至 [[$1]] // Wikiplus",
+      redirect_from_summary: "[[$1]] 重新導向至 [[$2]] // Wikiplus",
+      need_init: "仍然載入初始化 WikiPlus",
+      fail_to_get_wikitext: "此頁面的維基文字載入失敗",
+      quickedit_topbtn: "快速編輯",
+      quickedit_sectionbtn: "快速編輯",
+      fail_to_init_quickedit: "WikiPlus 初始化失敗",
+      back: "回到上一步",
+      goto_editbox: "捲動至編輯方塊",
+      summary_placehold: "請輸入摘要",
+      submit: "送出",
+      publish_change: "發佈變更",
+      publish_page: "發佈頁面",
+      preview: "預覽",
+      cancel: "取消",
+      mark_minoredit: "將此編輯標記為小編輯",
+      onclose_confirm: "[Wikiplus] 您仍在編輯，確實想關閉此頁面嗎？您將遺失所有的未儲存的工作。",
+      fail_to_get_wikitext_when_edit: "編輯的維基文字載入失敗",
+      cant_parse_wikitext: "剖析維基文字失敗",
+      loading_preview: "正在載入預覽",
+      submitting_edit: "正在送出編輯",
+      edit_success: "編輯已成功，用時 $1 毫秒",
+      empty_page_confirm: '您編輯的維基文字是空白的，這會使此頁面清空。\r\n 請設定 "empty" 的值為 true 以允許這樣的編輯',
+      cross_page_edit: "您正在編輯屬於另一頁面的內容， WikPlus 正在載入...",
+      cross_page_edit_submit: "成功載入資訊並送出編輯",
+      cross_page_edit_error: "載入資訊失敗",
+      install_tip: "您是否允許 Wikiplus 收集非敏感資料以便於協助我們開發 Wikiplus 並改善這個 $1 網站的建議？",
+      accept: "允許",
+      decline: "拒絕",
+      install_finish: "Wikiplus 已安裝，盡情享受吧！",
+      loading: "載入",
+      cant_add_funcbtn: "新增按鈕失敗",
+      wikiplus_settings: "Wikiplus 設定",
+      wikiplus_settings_desc: "請按照下列標準修改設定",
+      wikiplus_settings_placeholder: "設定空白，請按照標準修改設定",
+      wikiplus_settings_grammar_error: "設定存在語法錯誤，請檢查並再試一次",
+      wikiplus_settings_saved: "設定已儲存",
+      redirect_from: "重新導向自",
+      redirect_desc: "請輸入將重新導向至此的頁面標題",
+      empty_input: "空白輸入",
+      redirect_saved: "重新導向已完成",
+      uninited: "Wikiplus 並未完全初始化，請重新整理此頁面",
+      cant_parse_i18ncache: "剖析多語系檔的快取失敗",
+      cant_load_language: "載入多語系檔失敗",
+      history_edit_warning: " // 您正在嘗試編輯此頁面的歷史修訂，這將套用至最新修訂，請小心操作",
+      create_page_tip: "<!-- 正在建立新頁面 請移除此句附註後繼續 -->",
+      continue: "仍然繼續",
+      default_summary_suffix: "// Edit via Wikiplus"
+    };
+  }
+});
+//! src/Wikiplus/modules/utils/i18n.ts
 var I18n;
 var i18n_default;
 var init_i18n = __esm({
-  "src/Wikiplus/modules/utils/i18n.js"() {
+  "src/Wikiplus/modules/utils/i18n.ts"() {
     "use strict";
+    init_en_us();
+    init_zh_cn();
+    init_zh_tw();
     I18n = class I18n {
       constructor() {
         _defineProperty(this, "language", void 0);
         _defineProperty(this, "i18nData", {});
-        _defineProperty(this, "sessionUpdateLog", []);
+        _defineProperty(this, "languageRetryAt", /* @__PURE__ */ new Map());
         let language;
         try {
-          language = JSON.parse(localStorage["Wikiplus_Settings"])["language"] || navigator.language.toLowerCase();
+          var _JSON$parse, _window;
+          language = ((_JSON$parse = JSON.parse(localStorage["Wikiplus_Settings"])) === null || _JSON$parse === void 0 ? void 0 : _JSON$parse.language) || ((_window = window) === null || _window === void 0 || (_window = _window.navigator) === null || _window === void 0 ? void 0 : _window.language) || "en-us";
         } catch {
-          language = (navigator.language || navigator.browserLanguage).replace(/han[st]-?/i, "").toLowerCase();
+          var _window2;
+          language = ((_window2 = window) === null || _window2 === void 0 || (_window2 = _window2.navigator) === null || _window2 === void 0 ? void 0 : _window2.language) || "en-us";
         }
-        this.language = language;
+        const requestedLanguage = String(language).toLowerCase();
+        this.language = /^zh-(?:hk|mo|hant)(?:-|$)/.test(requestedLanguage) ? "zh-tw" : requestedLanguage;
+        this.i18nData["zh-cn"] = zh_cn_default;
+        this.i18nData["zh-tw"] = zh_tw_default;
+        this.i18nData["en-us"] = en_us_default;
         try {
           const i18nCache = JSON.parse(localStorage.getItem("Wikiplus_i18nCache"));
-          for (var _i3 = 0, _Object$keys2 = Object.keys(i18nCache); _i3 < _Object$keys2.length; _i3++) {
-            const key = _Object$keys2[_i3];
-            this.i18nData[key] = i18nCache[key];
+          if (i18nCache && typeof i18nCache === "object") {
+            for (const [key, entries] of Object.entries(i18nCache)) {
+              if (!(key in this.i18nData) && entries && typeof entries === "object" && !Array.isArray(entries)) {
+                this.i18nData[key] = entries;
+              }
+            }
           }
         } catch {
-          localStorage.setItem("Wikiplus_i18nCache", "{}");
         }
       }
-      translate(key, placeholders = []) {
-        let result = "";
-        if (this.language in this.i18nData) {
-          if (key in this.i18nData[this.language]) {
-            result = this.i18nData[this.language][key];
-          } else {
-            this.loadLanguage(this.language);
-            if (key in this.i18nData["en-us"]) {
-              result = this.i18nData["en-us"][key];
-            } else {
-              result = key;
-            }
+      resolveLanguage(language) {
+        if (!language) {
+          return "en-us";
+        }
+        if (language in this.i18nData) {
+          return language;
+        }
+        if (language === "zh" || language.startsWith("zh-")) {
+          return "zh-cn";
+        }
+        if (language === "en" || language.startsWith("en-")) {
+          return "en-us";
+        }
+        const base = language.split("-")[0];
+        if (base) {
+          const matched = Object.keys(this.i18nData).find((key) => key === base || key.startsWith(`${base}-`));
+          if (matched) {
+            return matched;
           }
-        } else {
+        }
+        return "en-us";
+      }
+      translate(key, placeholders = []) {
+        var _this$i18nData$resolv;
+        const resolvedLang = this.resolveLanguage(this.language);
+        if (!(this.language in this.i18nData)) {
+          this.loadLanguage(this.language);
+        } else if (resolvedLang === this.language && !(key in this.i18nData[resolvedLang])) {
           this.loadLanguage(this.language);
         }
+        const translation = (_this$i18nData$resolv = this.i18nData[resolvedLang]) === null || _this$i18nData$resolv === void 0 ? void 0 : _this$i18nData$resolv[key];
+        const fallback = en_us_default[key];
+        let result = typeof translation === "string" ? translation : typeof fallback === "string" ? fallback : key;
         if (placeholders.length > 0) {
-          var _iterator = _createForOfIteratorHelper(placeholders.entries()), _step;
-          try {
-            for (_iterator.s(); !(_step = _iterator.n()).done; ) {
-              const [index, placeholder] = _step.value;
-              result = result.replace("$".concat(index + 1), placeholder);
-            }
-          } catch (err) {
-            _iterator.e(err);
-          } finally {
-            _iterator.f();
+          for (const [index, placeholder] of placeholders.entries()) {
+            result = result.replace(`$${index + 1}`, placeholder);
           }
         }
         return result;
       }
-      loadLanguage(language) {
-        var _this = this;
-        return _asyncToGenerator(function* () {
-          if (_this.sessionUpdateLog.includes(language)) {
+      async loadLanguage(language) {
+        var _this$languageRetryAt;
+        if (!language || Date.now() < ((_this$languageRetryAt = this.languageRetryAt.get(language)) !== null && _this$languageRetryAt !== void 0 ? _this$languageRetryAt : 0)) {
+          return;
+        }
+        this.languageRetryAt.set(language, Infinity);
+        let entries;
+        try {
+          const response = await (await fetch(`https://gitcdn.qiuwen.net.cn/InterfaceAdmin/Wikiplus/raw/branch/dev/languages/${language}.json`)).json();
+          if (response.status === 404) {
             return;
           }
-          try {
-            const response = yield (yield fetch("https://gitcdn.qiuwen.net.cn/InterfaceAdmin/Wikiplus/raw/branch/dev/languages/".concat(language, ".json"))).json();
-            const nowVersion = localStorage.getItem("Wikiplus_LanguageVersion") || "000";
-            _this.sessionUpdateLog.push(language);
-            if (response.__version !== nowVersion || !(language in _this.i18nData)) {
-              console.info("Update ".concat(language, " support to version ").concat(response.__version));
-              _this.i18nData[language] = response;
-              localStorage.setItem("Wikiplus_i18nCache", JSON.stringify(_this.i18nData));
-            }
-          } catch {
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
           }
-        })();
+          const text = await response.text();
+          if (text.trim() === "?") {
+            return;
+          }
+          entries = JSON.parse(text);
+          if (!entries || entries.__language !== language) {
+            throw new Error("Invalid language response");
+          }
+        } catch {
+          this.languageRetryAt.set(language, Date.now() + 5e3);
+          return;
+        }
+        this.i18nData[language] = entries;
+        try {
+          localStorage.setItem("Wikiplus_i18nCache", JSON.stringify(this.i18nData));
+        } catch {
+        }
       }
     };
     i18n_default = new I18n();
   }
 });
-//! src/Wikiplus/modules/utils/log.js
+//! src/Wikiplus/modules/utils/log.ts
 var WikiplusError;
 var Log;
 var log_default;
 var init_log = __esm({
-  "src/Wikiplus/modules/utils/log.js"() {
+  "src/Wikiplus/modules/utils/log.ts"() {
     "use strict";
     init_i18n();
-    WikiplusError = class extends Error {
+    WikiplusError = class WikiplusError extends Error {
       constructor(message, code) {
         super(message);
+        _defineProperty(this, "code", void 0);
         this.code = code;
       }
     };
     Log = {
       debug(message = "") {
-        console.debug("[Wikiplus-DEBUG] ".concat(message));
+        console.debug(`[Wikiplus-DEBUG] ${message}`);
       },
       info(message = "") {
-        console.info("[Wikiplus-INFO] ".concat(message));
+        console.info(`[Wikiplus-INFO] ${message}`);
       },
       error(errorCode, payloads = []) {
         let template = i18n_default.translate(errorCode);
         if (payloads.length > 0) {
-          var _iterator2 = _createForOfIteratorHelper(payloads.entries()), _step2;
-          try {
-            for (_iterator2.s(); !(_step2 = _iterator2.n()).done; ) {
-              const [i, v] = _step2.value;
-              template = template.replace(new RegExp("\\".concat(i + 1), "ig"), v);
-            }
-          } catch (err) {
-            _iterator2.e(err);
-          } finally {
-            _iterator2.f();
+          for (const [i, v] of payloads.entries()) {
+            template = template.replace(new RegExp(`\\${i + 1}`, "ig"), v);
           }
         }
-        console.error("[Wikiplus-ERROR] ".concat(template));
-        throw new WikiplusError("".concat(template), errorCode);
+        console.error(`[Wikiplus-ERROR] ${template}`);
+        throw new WikiplusError(`${template}`, errorCode);
       }
     };
     log_default = Log;
   }
 });
-//! src/Wikiplus/modules/services/wiki.js
-var Wiki;
-var wiki_default;
-var init_wiki = __esm({
-  "src/Wikiplus/modules/services/wiki.js"() {
-    "use strict";
-    init_requests();
-    init_log();
-    init_i18n();
-    Wiki = class Wiki {
-      constructor() {
-        _defineProperty(this, "pageInfoCache", {});
-      }
-      /**
-       * 获得 Edit Token
-       * Get Edit Token
-       *
-       * @returns {Promise<string>}
-       */
-      getEditToken() {
-        return _asyncToGenerator(function* () {
-          const response = yield requests_default.get({
-            action: "query",
-            meta: "tokens",
-            format: "json"
-          });
-          if (response.query && response.query.tokens && response.query.tokens.csrftoken && response.query.tokens.csrftoken !== "+\\") {
-            return response.query.tokens.csrftoken;
-          }
-          return log_default.error("fail_to_get_edittoken");
-        })();
-      }
-      /**
-       * 获得页面上一版本时间戳
-       * Get the timestamp of the last revision of page specified.
-       *
-       * @param {params.string} title 页面名 / Pagename
-       * @param {params.revisionId} revisionId 修订版本号 / Revision ID
-       * @param {params.contentmodel} contentmodel 内容模型 / Content Model
-       * @returns {Promise<string>}
-       */
-      getPageInfo(_x) {
-        var _this2 = this;
-        return _asyncToGenerator(function* ({
-          title,
-          revisionId
-        }) {
-          try {
-            const params = {
-              action: "query",
-              prop: "revisions|info",
-              rvprop: "timestamp|ids",
-              format: "json"
-            };
-            if (revisionId) {
-              params.revids = revisionId;
-            } else if (title) {
-              if (_this2.pageInfoCache[title]) {
-                return {
-                  timestamp: _this2.pageInfoCache[title].timestamp,
-                  revisionId: _this2.pageInfoCache[title].revid,
-                  contentmodel: _this2.pageInfoCache[title].contentmodel
-                };
-              }
-              params.titles = title;
-            }
-            const response = yield requests_default.get(params);
-            if (response.query && response.query.pages) {
-              const contentmodel = response.query.pages[Object.keys(response.query.pages)[0]].contentmodel;
-              if (Object.keys(response.query.pages)[0] === "-1") {
-                _this2.pageInfoCache[title] = {
-                  contentmodel
-                };
-                return {
-                  contentmodel
-                };
-              }
-              const pageInfo = response.query.pages[Object.keys(response.query.pages)[0]].revisions[0];
-              if (title) {
-                _this2.pageInfoCache[title] = pageInfo;
-                _this2.pageInfoCache[title].contentmodel = contentmodel;
-              }
-              return {
-                timestamp: pageInfo.timestamp,
-                revisionId: pageInfo.revid,
-                contentmodel
-              };
-            }
-          } catch {
-            log_default.error("fail_to_get_edittoken");
-          }
-        }).apply(this, arguments);
-      }
-      /**
-       * 获得页面的 Wikitext
-       * Get wikitext of the page.
-       *
-       * @param {string} title title
-       * @param {Object} config
-       * @param {string} config.revisionId 版本号
-       * @param {string} config.section 段落号
-       * @return {Promise<string>} wikitext内容
-       */
-      getWikiText(_x2) {
-        return _asyncToGenerator(function* ({
-          section,
-          revisionId
-        }) {
-          try {
-            const params = {
-              action: "query",
-              prop: "revisions",
-              rvprop: "content",
-              format: "json",
-              revids: revisionId
-            };
-            if (revisionId) {
-              params.revids = revisionId;
-            }
-            if (section) {
-              params.rvsection = section;
-            }
-            const response = yield requests_default.get(params);
-            if (response.query && response.query.pages) {
-              if (Object.keys(response.query.pages)[0] === "-1") {
-                return "";
-              }
-              const pageInfo = response.query.pages[Object.keys(response.query.pages)[0]].revisions[0];
-              return pageInfo["*"];
-            }
-          } catch {
-            log_default.error("fail_to_get_wikitext");
-          }
-        }).apply(this, arguments);
-      }
-      /**
-       * 解析 Wikitext
-       *
-       * @param {string} wikitext wikitext
-       * @param {string} title 页面标题
-       * @param {Object} config 设置
-       * @return {Promise<string>} 解析结果 HTML
-       */
-      parseWikiText(_x3) {
-        return _asyncToGenerator(function* (wikitext, title = "", config = {}) {
-          try {
-            const response = yield requests_default.post({
-              format: "json",
-              action: "parse",
-              text: wikitext,
-              title,
-              pst: "true"
-            });
-            if (response.parse && response.parse.text) {
-              return response.parse.text["*"];
-            }
-          } catch {
-            log_default.error("cant_parse_wikitext");
-          }
-        }).apply(this, arguments);
-      }
-      /**
-       * 编辑页面
-       *
-       * @param root0
-       * @param root0.title
-       * @param root0.content
-       * @param root0.editToken
-       * @param root0.timestamp
-       * @param root0.config
-       * @param root0.additionalConfig
-       */
-      edit() {
-        return _asyncToGenerator(function* ({
-          title,
-          content,
-          editToken,
-          timestamp,
-          config = {},
-          additionalConfig = {}
-        } = {}) {
-          let response;
-          try {
-            response = yield requests_default.post({
-              action: "edit",
-              format: "json",
-              text: content,
-              title,
-              token: editToken,
-              ...timestamp ? {
-                basetimestamp: timestamp
-              } : {},
-              ...config,
-              ...additionalConfig
-            });
-          } catch {
-            log_default.error("network_edit_error");
-          }
-          if (response.edit) {
-            if (response.edit.result === "Success") {
-              return true;
-            }
-            if (response.edit.code) {
-              throw new Error("\n                        ".concat(i18n_default.translate("hit_abusefilter"), ":").concat(response.edit.info.replace("/Hit AbuseFilter: /ig", ""), '\n                        <br>\n                        <div style="font-size: smaller;">').concat(response.edit.warning, "</div>\n                    "));
-            } else {
-              log_default.error("unknown_edit_error");
-            }
-          } else if (response.error && response.error.code) {
-            log_default.error(response.error.code);
-          } else if (response.code) {
-            log_default.error(response.code);
-          } else {
-            log_default.error("unknown_edit_error");
-          }
-        }).apply(this, arguments);
-      }
-      /**
-       * 获得指定页面最新修订编号
-       * Get latest revisionId of a page.
-       *
-       * @param {*} title
-       */
-      getLatestRevisionIdForPage(title) {
-        var _this3 = this;
-        return _asyncToGenerator(function* () {
-          const {
-            revisionId
-          } = yield _this3.getPageInfo({
-            title
-          });
-          return revisionId;
-        })();
-      }
-    };
-    wiki_default = new Wiki();
-  }
-});
-//! src/Wikiplus/modules/core/page.js
-var Page;
-var page_default;
-var init_page = __esm({
-  "src/Wikiplus/modules/core/page.js"() {
-    "use strict";
-    init_wiki();
-    init_log();
-    Page = class Page {
-      /**
-       * @param {params.title} 页面标题 Page Name (optional)
-       * @param {params.revisionId} 页面修订编号 Revision Id
-       * @param {params.contentmodel} 页面内容模型 Content Model
-       */
-      constructor({
-        title,
-        revisionId
-      }) {
-        _defineProperty(this, "timestamp", void 0);
-        _defineProperty(this, "editToken", void 0);
-        _defineProperty(this, "title", void 0);
-        _defineProperty(this, "revisionId", void 0);
-        _defineProperty(this, "inited", false);
-        _defineProperty(this, "isNewPage", false);
-        _defineProperty(this, "contentmodel", "wikitext");
-        _defineProperty(this, "sectionCache", {});
-        this.title = title;
-        this.revisionId = revisionId;
-        this.isNewPage = !revisionId;
-      }
-      /**
-       * 初始化 获得页面EditToken和初始TimeStamp
-       * Initialization.
-       *
-       * @param {string} editToken (optional) 如果提供了editToken，将不会再获取
-       */
-      init() {
-        var _this4 = this;
-        return _asyncToGenerator(function* ({
-          editToken = ""
-        } = {}) {
-          const promiseArr = [_this4.getTimestamp(), _this4.getContentModel()];
-          if (!editToken) {
-            promiseArr.push(_this4.getEditToken());
-          }
-          yield Promise.all(promiseArr);
-          _this4.inited = true;
-          log_default.info("Page initialization for ".concat(_this4.title, "#").concat(_this4.revisionId, " finished."));
-        }).apply(this, arguments);
-      }
-      /**
-       * 获得 EditToken
-       * Get EditToken
-       */
-      getEditToken() {
-        var _this5 = this;
-        return _asyncToGenerator(function* () {
-          yield mw.loader.using("mediawiki.user");
-          if (mw.user.tokens.get("csrfToken") && mw.user.tokens.get("csrfToken") !== "+\\") {
-            _this5.editToken = mw.user.tokens.get("csrfToken");
-            return;
-          }
-          _this5.editToken = yield wiki_default.getEditToken();
-        })();
-      }
-      /**
-       * 获得编辑基准时间戳
-       * Get Base Timestamp
-       */
-      getTimestamp() {
-        var _this6 = this;
-        return _asyncToGenerator(function* () {
-          const {
-            timestamp,
-            revisionId
-          } = yield wiki_default.getPageInfo({
-            revisionId: _this6.revisionId,
-            title: _this6.title
-          });
-          _this6.timestamp = timestamp;
-          if (revisionId) {
-            _this6.revisionId = revisionId;
-            _this6.isNewPage = false;
-          }
-        })();
-      }
-      /**
-       * 获得页面内容模型
-       *
-       * @param {Object} config
-       * @param {string} config.revisionId
-       */
-      getContentModel() {
-        var _this7 = this;
-        return _asyncToGenerator(function* () {
-          const {
-            contentmodel
-          } = yield wiki_default.getPageInfo({
-            revisionId: _this7.revisionId,
-            title: _this7.title
-          });
-          _this7.contentmodel = contentmodel || "wikitext";
-        })();
-      }
-      /**
-       * 获得 WikiText
-       *
-       * @param {Object} config
-       * @param {string} config.section
-       * @param {string} config.revisionId
-       */
-      getWikiText() {
-        var _this8 = this;
-        return _asyncToGenerator(function* ({
-          section = ""
-        } = {}) {
-          const sec = section === -1 ? "" : section;
-          if (_this8.sectionCache[sec]) {
-            return _this8.sectionCache[sec];
-          }
-          const wikiText = yield wiki_default.getWikiText({
-            section: sec,
-            revisionId: _this8.revisionId
-          });
-          log_default.info("Wikitext of ".concat(_this8.title, "#").concat(section, " fetched."));
-          _this8.sectionCache[sec] = wikiText;
-          return wikiText;
-        }).apply(this, arguments);
-      }
-      /**
-       * 解析 WikiText
-       *
-       * @param {string} wikitext
-       */
-      parseWikiText(wikitext) {
-        var _this9 = this;
-        return _asyncToGenerator(function* () {
-          return wiki_default.parseWikiText(wikitext, _this9.title);
-        })();
-      }
-      /**
-       * 编辑页面
-       *
-       * @param {*} config
-       * @param payload
-       */
-      edit(payload) {
-        var _this0 = this;
-        return _asyncToGenerator(function* () {
-          if (!_this0.editToken) {
-            log_default.error("fail_to_get_edittoken");
-            return;
-          }
-          if (!_this0.timestamp && !_this0.isNewPage) {
-            log_default.error("fail_to_get_timestamp");
-            return;
-          }
-          return wiki_default.edit({
-            title: _this0.title,
-            editToken: _this0.editToken,
-            ..._this0.timestamp ? {
-              timestamp: _this0.timestamp
-            } : {},
-            ...payload,
-            additionalConfig: {
-              ..._this0.isNewPage ? {
-                createonly: _this0.isNewPage
-              } : {}
-            }
-          });
-        })();
-      }
-    };
-    page_default = Page;
-  }
-});
-//! src/Wikiplus/modules/core/notification.js
+//! src/Wikiplus/modules/core/notification.ts
 var Notification;
 var notification_default;
 var init_notification = __esm({
-  "src/Wikiplus/modules/core/notification.js"() {
+  "src/Wikiplus/modules/core/notification.ts"() {
     "use strict";
     Notification = class {
       constructor() {
@@ -779,11 +645,13 @@ var init_notification = __esm({
       }
       display(text = "喵~", type = "success", callback = () => {
       }) {
-        $("#MoeNotification").append($("<div>").addClass("MoeNotification-notice").addClass("MoeNotification-notice-".concat(type)).append("<span>".concat(text, "</span>")));
+        $("#MoeNotification").append($("<div>").addClass("MoeNotification-notice").addClass(`MoeNotification-notice-${type}`).append(`<span>${text}</span>`));
         $("#MoeNotification").find(".MoeNotification-notice").last().fadeIn(300);
         this.bind();
         this.clear();
-        callback($("#MoeNotification").find(".MoeNotification-notice").last());
+        if (callback && typeof callback === "function") {
+          callback($("#MoeNotification").find(".MoeNotification-notice").last());
+        }
       }
       bind() {
         const self = this;
@@ -810,9 +678,9 @@ var init_notification = __esm({
       }
       empty(f) {
         $(".MoeNotification-notice").each(function(i) {
-          if (typeof f === "function") {
+          if (f && typeof f === "function") {
             const ele = $(this);
-            setTimeout(() => {
+            setTimeout(function() {
               f(ele);
             }, 200 * i);
           } else {
@@ -822,11 +690,11 @@ var init_notification = __esm({
           }
         });
       }
-      slideLeft(ele, speed) {
+      slideLeft(ele, speed = 150) {
         ele.css("position", "relative");
         ele.animate({
           left: "-200%"
-        }, speed || 150, function() {
+        }, speed, function() {
           $(this).fadeOut("fast", function() {
             $(this).remove();
           });
@@ -836,11 +704,557 @@ var init_notification = __esm({
     notification_default = new Notification();
   }
 });
-//! src/Wikiplus/modules/utils/sleep.js
+//! src/Wikiplus/modules/utils/requests.ts
+var Requests;
+var requests_default;
+var init_requests = __esm({
+  "src/Wikiplus/modules/utils/requests.ts"() {
+    "use strict";
+    init_constants();
+    Requests = {
+      base: `${location.protocol}//${location.host}${constants_default.scriptPath}/api.php`,
+      async get(query) {
+        const url = new URL(Requests.base);
+        for (const key of Object.keys(query)) {
+          if (Array.isArray(query[key])) {
+            url.searchParams.append(key, query[key].join("|"));
+          } else {
+            url.searchParams.append(key, query[key]);
+          }
+        }
+        const response = await fetch(url, {
+          credentials: "same-origin",
+          headers: {
+            "Api-User-Agent": constants_default.userAgent
+          }
+        });
+        return await response.json();
+      },
+      async post(payload) {
+        const url = new URL(Requests.base);
+        const form = new FormData();
+        for (const [key, value] of Object.entries(payload)) {
+          if (Array.isArray(value)) {
+            form.append(key, value.join("|"));
+          } else {
+            form.append(key, value);
+          }
+        }
+        const response = await fetch(url, {
+          method: "POST",
+          body: form,
+          credentials: "same-origin",
+          headers: {
+            "Api-User-Agent": constants_default.userAgent
+          }
+        });
+        return await response.json();
+      }
+    };
+    requests_default = Requests;
+  }
+});
+//! src/Wikiplus/modules/utils/unwrap.ts
+function unwrapSections(root) {
+  for (const section of root.querySelectorAll("section")) {
+    section.replaceWith(...section.childNodes);
+  }
+}
+var init_unwrap = __esm({
+  "src/Wikiplus/modules/utils/unwrap.ts"() {
+    "use strict";
+  }
+});
+//! src/Wikiplus/modules/services/wiki.ts
+var Wiki;
+var wiki_default;
+var init_wiki = __esm({
+  "src/Wikiplus/modules/services/wiki.ts"() {
+    "use strict";
+    init_log();
+    init_i18n();
+    init_requests();
+    init_unwrap();
+    Wiki = class Wiki {
+      constructor() {
+        _defineProperty(this, "pageInfoCache", {});
+      }
+      /**
+       * 获得 Edit Token
+       * Get Edit Token
+       *
+       * @returns {Promise<string| void>}
+       */
+      async getEditToken() {
+        const response = await requests_default.get({
+          action: "query",
+          meta: "tokens",
+          format: "json"
+        });
+        if (response.query && response.query.tokens && response.query.tokens.csrftoken && response.query.tokens.csrftoken !== "+\\") {
+          return response.query.tokens.csrftoken;
+        }
+        log_default.error("fail_to_get_edittoken");
+      }
+      /**
+       * 获得页面上一版本时间戳
+       * Get the timestamp of the last revision of page specified.
+       *
+       * @param {Object} param
+       * @param {string} param.title 页面名 / Pagename
+       * @param {number} param.revisionId 修订版本号 / Revision ID
+       * @param {string} param.contentmodel 内容模型 / Content Model
+       * @returns {Promise<{timestamp?: string; revisionId?: number; contentmodel: string;}>}
+       */
+      async getPageInfo({
+        title,
+        revisionId
+      }) {
+        try {
+          const params = {
+            action: "query",
+            prop: "revisions|info",
+            rvprop: "timestamp|ids",
+            format: "json",
+            formatversion: "2"
+          };
+          if (revisionId) {
+            params.revids = revisionId;
+          } else if (title) {
+            if (this.pageInfoCache[title]) {
+              return {
+                timestamp: this.pageInfoCache[title].timestamp,
+                revisionId: this.pageInfoCache[title].revid,
+                contentmodel: this.pageInfoCache[title].contentmodel
+              };
+            }
+            params.titles = title;
+          }
+          const response = await requests_default.get(params);
+          if (response.query && response.query.pages) {
+            const [page] = response.query.pages;
+            const contentmodel = page.contentmodel;
+            if (page.missing) {
+              this.pageInfoCache[title] = {
+                contentmodel
+              };
+              return {
+                contentmodel
+              };
+            }
+            const pageInfo = page.revisions[0];
+            if (title) {
+              this.pageInfoCache[title] = {
+                ...pageInfo,
+                contentmodel
+              };
+            }
+            return {
+              timestamp: pageInfo.timestamp,
+              revisionId: pageInfo.revid,
+              contentmodel
+            };
+          }
+        } catch {
+          log_default.error("fail_to_get_edittoken");
+        }
+      }
+      /**
+       * 获得页面的 Wikitext
+       * Get wikitext of the page.
+       *
+       * @param {Object} config
+       * @param {number} config.revisionId 版本号
+       * @param {string} config.section 段落号
+       * @return {Promise<string>} wikitext内容
+       */
+      async getWikiText({
+        section,
+        revisionId
+      }) {
+        if (!revisionId) {
+          return "";
+        }
+        const params = {
+          action: "query",
+          prop: "revisions",
+          rvprop: "content",
+          // `formatversion=2` nests the revision content under `slots.main`
+          rvslots: "main",
+          format: "json",
+          formatversion: "2"
+        };
+        if (revisionId) {
+          params.revids = revisionId;
+        }
+        if (section) {
+          params.rvsection = section;
+        }
+        let response;
+        try {
+          response = await requests_default.get(params);
+        } catch {
+          log_default.error("fail_to_get_wikitext");
+        }
+        if (response.query && response.query.pages) {
+          const [page] = response.query.pages;
+          if (page.missing) {
+            return "";
+          }
+          const [revision] = page.revisions;
+          const content = revision.slots.main.content;
+          if (typeof content === "string") {
+            return content;
+          }
+          log_default.error("fail_to_get_wikitext");
+        }
+        log_default.error("fail_to_get_wikitext");
+      }
+      /**
+       * 解析 Wikitext
+       *
+       * @param {string} wikitext wikitext
+       * @param {string} title 页面标题
+       * @param {Object} config 设置
+       * @return {Promise<string>} 解析结果 HTML
+       */
+      async parseWikiText(wikitext, title = "", config = {}) {
+        try {
+          const response = await requests_default.post({
+            format: "json",
+            formatversion: "2",
+            action: "parse",
+            text: wikitext,
+            title,
+            pst: "true",
+            ...config
+          });
+          if (response.parse && response.parse.text) {
+            const $container = $("<div>").html(response.parse.text);
+            unwrapSections($container[0]);
+            return $container.html();
+          }
+        } catch {
+          log_default.error("cant_parse_wikitext");
+        }
+      }
+      /**
+       * 编辑页面
+       *
+       * @param {EditParams} param
+       */
+      async edit({
+        title,
+        content,
+        editToken,
+        timestamp,
+        config = {},
+        additionalConfig = {}
+      }) {
+        let response;
+        try {
+          response = await requests_default.post({
+            action: "edit",
+            format: "json",
+            text: content,
+            title,
+            token: editToken,
+            ...timestamp ? {
+              basetimestamp: timestamp
+            } : {},
+            ...config,
+            ...additionalConfig
+          });
+        } catch {
+          log_default.error("network_edit_error");
+        }
+        if (response.edit) {
+          if (response.edit.result === "Success") {
+            return true;
+          }
+          if (response.edit.code) {
+            throw new Error(`
+                        ${i18n_default.translate("hit_abusefilter")}:${response.edit.info.replace("/Hit AbuseFilter: /ig", "")}
+                        <br>
+                        <div style="font-size: smaller;">${response.edit.warning}</div>
+                    `);
+          } else {
+            log_default.error("unknown_edit_error");
+          }
+        } else if (response.error && response.error.code) {
+          log_default.error(response.error.code);
+        } else if (response.code) {
+          log_default.error(response.code);
+        } else {
+          log_default.error("unknown_edit_error");
+        }
+      }
+      /**
+       * 获得指定页面最新修订编号
+       * Get latest revisionId of a page.
+       *
+       * @param {string} title
+       */
+      async getLatestRevisionIdForPage(title) {
+        const {
+          revisionId
+        } = await this.getPageInfo({
+          title
+        });
+        return revisionId;
+      }
+    };
+    wiki_default = new Wiki();
+  }
+});
+//! src/Wikiplus/modules/core/page.ts
+var Page;
+var page_default;
+var init_page = __esm({
+  "src/Wikiplus/modules/core/page.ts"() {
+    "use strict";
+    init_log();
+    init_wiki();
+    Page = class Page {
+      /**
+       * @param {Object} params
+       * @param {string} params.title 页面标题 Page Name (optional)
+       * @param {number} params.revisionId 页面修订编号 Revision Id
+       */
+      constructor({
+        title,
+        revisionId = 0
+      }) {
+        _defineProperty(this, "timestamp", "");
+        _defineProperty(this, "editToken", "");
+        _defineProperty(this, "title", void 0);
+        _defineProperty(this, "revisionId", void 0);
+        _defineProperty(this, "inited", false);
+        _defineProperty(this, "isNewPage", false);
+        _defineProperty(this, "contentmodel", "wikitext");
+        _defineProperty(this, "sectionCache", {});
+        this.title = title;
+        this.revisionId = revisionId;
+        this.isNewPage = !revisionId;
+      }
+      /**
+       * 初始化 获得页面EditToken和初始TimeStamp
+       * Initialization.
+       *
+       * @param {Object} params
+       * @param {string} params.editToken (optional) 如果提供了editToken，将不会再获取
+       */
+      async init({
+        editToken
+      } = {
+        editToken: ""
+      }) {
+        const promiseArr = [this.getTimestamp(), this.getContentModel()];
+        if (!editToken) {
+          promiseArr.push(this.getEditToken());
+        }
+        await Promise.all(promiseArr);
+        this.inited = true;
+        log_default.info(`Page initialization for ${this.title}#${this.revisionId} finished.`);
+      }
+      /**
+       * 获得 EditToken
+       * Get EditToken
+       */
+      async getEditToken() {
+        await mw.loader.using("mediawiki.user");
+        if (mw.user.tokens.get("csrfToken") && mw.user.tokens.get("csrfToken") !== "+\\") {
+          this.editToken = mw.user.tokens.get("csrfToken");
+          return;
+        }
+        this.editToken = await wiki_default.getEditToken();
+      }
+      /**
+       * 获得编辑基准时间戳
+       * Get Base Timestamp
+       */
+      async getTimestamp() {
+        const {
+          timestamp,
+          revisionId
+        } = await wiki_default.getPageInfo({
+          revisionId: this.revisionId,
+          title: this.title
+        });
+        this.timestamp = timestamp;
+        if (revisionId) {
+          this.revisionId = revisionId;
+          this.isNewPage = false;
+        }
+      }
+      /**
+       * 获得页面内容模型
+       *
+       * @param {Object} config
+       * @param {string} config.revisionId
+       */
+      async getContentModel() {
+        const {
+          contentmodel
+        } = await wiki_default.getPageInfo({
+          revisionId: this.revisionId,
+          title: this.title
+        });
+        this.contentmodel = contentmodel || "wikitext";
+      }
+      /**
+       * 获得 WikiText
+       *
+       * @param {Object} config
+       * @param {string|number} config.section
+       * @param {string} config.revisionId
+       */
+      async getWikiText({
+        section = ""
+      } = {}) {
+        if (!this.revisionId) {
+          return "";
+        }
+        const sec = section === -1 ? 0 : section;
+        if (this.sectionCache[sec]) {
+          return this.sectionCache[sec];
+        }
+        const wikiText = await wiki_default.getWikiText({
+          section: sec,
+          revisionId: this.revisionId
+        });
+        log_default.info(`Wikitext of ${this.title}#${section} fetched.`);
+        this.sectionCache[sec] = wikiText;
+        return wikiText;
+      }
+      /**
+       * 解析 WikiText
+       *
+       * @param {string} wikitext
+       */
+      async parseWikiText(wikitext) {
+        return await wiki_default.parseWikiText(wikitext, this.title);
+      }
+      /**
+       * 编辑页面
+       *
+       * @param {ApiEditPageParams} payload
+       */
+      async edit(payload) {
+        if (!this.editToken) {
+          log_default.error("fail_to_get_edittoken");
+          return;
+        }
+        if (!this.timestamp && !this.isNewPage) {
+          log_default.error("fail_to_get_timestamp");
+          return;
+        }
+        return await wiki_default.edit({
+          title: this.title,
+          editToken: this.editToken,
+          ...this.timestamp ? {
+            timestamp: this.timestamp
+          } : {},
+          ...payload,
+          additionalConfig: {
+            ...this.isNewPage ? {
+              createonly: this.isNewPage
+            } : {}
+          }
+        });
+      }
+    };
+    page_default = Page;
+  }
+});
+//! src/Wikiplus/modules/utils/settings.ts
+var Settings;
+var settings_default;
+var init_settings = __esm({
+  "src/Wikiplus/modules/utils/settings.ts"() {
+    "use strict";
+    Settings = class {
+      getSetting(key, object = {}) {
+        const w = object;
+        let settings;
+        try {
+          settings = JSON.parse(localStorage["Wikiplus_Settings"]);
+        } catch {
+          return;
+        }
+        try {
+          const customSettingFunction = new Function(`return ${settings[key]}`);
+          if (typeof customSettingFunction === "function") {
+            try {
+              if (customSettingFunction()(w) === true) {
+              } else {
+                return customSettingFunction()(w) || settings[key];
+              }
+            } catch {
+              return settings[key];
+            }
+          } else {
+            return settings[key];
+          }
+        } catch {
+          try {
+            let result = settings[key];
+            for (const key2 of Object.keys(object)) {
+              result = result.replace(`\${${key2}}`, object[key2]);
+            }
+            return result;
+          } catch {
+          }
+        }
+      }
+    };
+    settings_default = new Settings();
+  }
+});
+//! src/Wikiplus/modules/utils/helpers.ts
+function parseEditUrl(url, articlePath) {
+  var _parsed$searchParams$, _section$replace;
+  let parsed;
+  try {
+    parsed = new URL(url, location.href);
+  } catch {
+    return null;
+  }
+  const action = parsed.searchParams.get("action");
+  const section = (_parsed$searchParams$ = parsed.searchParams.get("section")) !== null && _parsed$searchParams$ !== void 0 ? _parsed$searchParams$ : parsed.searchParams.get("vesection");
+  let title = parsed.searchParams.get("title");
+  if (!title && articlePath) {
+    try {
+      const template = new URL(articlePath, location.href);
+      if (template.origin === parsed.origin && template.pathname.includes("$1")) {
+        const escapedPath = template.pathname.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const pattern = escapedPath.replace("\\$1", "(.+)");
+        const match = new RegExp(`^${pattern}$`).exec(parsed.pathname);
+        if (match) {
+          title = match[1];
+          title = decodeURIComponent(title);
+        }
+      }
+    } catch {
+    }
+  }
+  return {
+    action,
+    title,
+    section: (_section$replace = section === null || section === void 0 ? void 0 : section.replace(/^T-/i, "")) !== null && _section$replace !== void 0 ? _section$replace : null,
+    origin: parsed.origin
+  };
+}
+var init_helpers = __esm({
+  "src/Wikiplus/modules/utils/helpers.ts"() {
+    "use strict";
+  }
+});
+//! src/Wikiplus/modules/utils/sleep.ts
 var sleep;
 var sleep_default;
 var init_sleep = __esm({
-  "src/Wikiplus/modules/utils/sleep.js"() {
+  "src/Wikiplus/modules/utils/sleep.ts"() {
     "use strict";
     sleep = (time) => {
       return new Promise((resolve) => {
@@ -850,37 +1264,18 @@ var init_sleep = __esm({
     sleep_default = sleep;
   }
 });
-//! src/Wikiplus/modules/utils/helpers.js
-function parseQuery(url) {
-  const reg = /(([^?&=]+)(?:=([^?&=]*))*)/g;
-  const params = {};
-  let match;
-  while (match = reg.exec(url)) {
-    try {
-      params[match[2]] = decodeURIComponent(match[3]);
-    } catch {
-      params[match[2]] = match[3];
-    }
-  }
-  return params;
-}
-var init_helpers = __esm({
-  "src/Wikiplus/modules/utils/helpers.js"() {
-    "use strict";
-  }
-});
-//! src/Wikiplus/modules/core/ui.js
+//! src/Wikiplus/modules/core/ui.ts
 var UI;
 var ui_default;
 var init_ui = __esm({
-  "src/Wikiplus/modules/core/ui.js"() {
+  "src/Wikiplus/modules/core/ui.ts"() {
     "use strict";
+    init_log();
     init_constants();
     init_notification();
     init_i18n();
-    init_log();
-    init_sleep();
     init_helpers();
+    init_sleep();
     UI = class UI {
       constructor() {
         _defineProperty(this, "quickEditPanelVisible", false);
@@ -891,8 +1286,8 @@ var init_ui = __esm({
        *
        * @param {string} title 窗口标题
        * @param {string | JQuery<HTMLElement>} content 内容
-       * @param {*} width 宽度
-       * @param {*} callback 回调函数
+       * @param {number} width 宽度
+       * @param {() => void} callback 回调函数
        */
       createDialogBox(title = "Wikiplus", content = "", width = 600, callback = () => {
       }) {
@@ -906,23 +1301,24 @@ var init_ui = __esm({
         const dialogWidth = Math.min(clientWidth, width);
         const dialogBox = $("<div>").addClass("Wikiplus-InterBox").css({
           "margin-left": clientWidth / 2 - dialogWidth / 2,
-          top: $(document).scrollTop() + clientHeight * 0.2,
+          top: $(document).scrollTop() || 0 + clientHeight * 0.2,
           display: "none"
         }).append($("<div>").addClass("Wikiplus-InterBox-Header").html(title)).append($("<div>").addClass("Wikiplus-InterBox-Content").append(content)).append($("<span>").text("×").addClass("Wikiplus-InterBox-Close"));
         $("body").append(dialogBox);
         $(".Wikiplus-InterBox").width(dialogWidth);
         $(".Wikiplus-InterBox-Close").on("click", function() {
-          $(this).parent().fadeOut("fast", function() {
-            window.addEventListener("close", window.onbeforeunload = void 0);
+          $(this).parent().fadeOut("fast", () => {
+            window.addEventListener("close", window.onbeforeunload = () => void 0);
             $(this).remove();
           });
         });
-        const bindDragging = function(element) {
-          element.mousedown((e) => {
+        const bindDragging = (element) => {
+          element.on("mousedown", (e) => {
+            var _element$parent$offse, _element$parent$offse2;
             const baseX = e.clientX;
             const baseY = e.clientY;
-            const baseOffsetX = element.parent().offset().left;
-            const baseOffsetY = element.parent().offset().top;
+            const baseOffsetX = ((_element$parent$offse = element.parent().offset()) === null || _element$parent$offse === void 0 ? void 0 : _element$parent$offse.left) || 0;
+            const baseOffsetY = ((_element$parent$offse2 = element.parent().offset()) === null || _element$parent$offse2 === void 0 ? void 0 : _element$parent$offse2.top) || 0;
             $(document).on("mousemove", (e2) => {
               element.parent().css({
                 "margin-left": baseOffsetX + e2.clientX - baseX,
@@ -930,7 +1326,7 @@ var init_ui = __esm({
               });
             });
             $(document).on("mouseup", () => {
-              element.unbind("mousedown");
+              element.off("mousedown");
               $(document).off("mousemove");
               $(document).off("mouseup");
               bindDragging(element);
@@ -951,33 +1347,18 @@ var init_ui = __esm({
        * @return {JQuery<HTMLElement>} button
        */
       addFunctionButton(text, id) {
-        let button;
-        switch (constants_default.skin) {
-          case "minerva":
-            button = $("<li>").attr("id", id).addClass("toggle-list-item").append($("<a>").addClass("mw-ui-icon mw-ui-icon-before toggle-list-item__anchor").append($("<span>").attr("href", "javascript:void(0);").addClass("toggle-list-item__label").text(text)));
-            break;
-          case "moeskin":
-            button = $("<li>").addClass("Wikiplus-More-Function-Button").attr("id", id).append($("<a>").attr("href", "javascript:void(0);").text(text));
-            break;
-          default:
-            button = $("<li>").addClass("mw-list-item").addClass("vector-tab-noicon").attr("id", id).append($("<a>").attr("href", "javascript:void(0);").text(text));
-        }
-        if (constants_default.skin === "minerva" && $("#p-tb").length > 0) {
-          $("#p-tb").append(button);
-          return $("#".concat(id));
-        } else if (constants_default.skin === "moeskin") {
-          $(".more-actions-list").first().append(button);
-          return $("#".concat(id));
-        } else if ($("#p-cactions").length > 0) {
+        try {
+          const button = $("<li>").addClass("mw-list-item").addClass("vector-tab-noicon").attr("id", id).append($("<a>").attr("href", "javascript:void(0);").text(text));
           $("#p-cactions ul").append(button);
-          return $("#".concat(id));
+          return $(`#${id}`);
+        } catch {
+          log_default.info(i18n_default.translate("cant_add_funcbtn"));
         }
-        log_default.info(i18n_default.translate("cant_add_funcbtn"));
       }
       /**
        * 插入快速重定向按钮
        *
-       * @param {*} onClick
+       * @param {() => void} onClick
        */
       insertSimpleRedirectButton(onClick = () => {
       }) {
@@ -989,34 +1370,29 @@ var init_ui = __esm({
       /**
        * 插入设置面板按钮
        *
-       * @param {*} onClick
+       * @param {() => void} onClick
        */
       insertSettingsPanelButton(onClick = () => {
       }) {
         const button = this.addFunctionButton(i18n_default.translate("wikiplus_settings"), "Wikiplus-Settings-Intro");
         if (button) {
-          button.on("click", onClick);
+          button.on("click", (e) => {
+            e.preventDefault();
+            onClick();
+          });
         }
       }
       /**
        * 插入顶部快速编辑按钮
        * Insert QuickEdit button besides page edit button.
        *
-       * @param onClick
+       * @param {OnClick} onClick
        */
       insertTopQuickEditEntry(onClick) {
         const topBtn = $("<li>").attr("id", "Wikiplus-Edit-TopBtn").attr("class", "mw-list-item");
-        const topBtnLink = $("<a>").attr("href", "javascript:void(0)").text("".concat(i18n_default.translate("quickedit_topbtn")));
+        const topBtnLink = $("<a>").attr("href", "javascript:void(0)").text(`${i18n_default.translate("quickedit_topbtn")}`);
         topBtn.append(topBtnLink);
         switch (constants_default.skin) {
-          case "minerva":
-            topBtn.css({
-              "align-items": "center",
-              display: "flex"
-            });
-            topBtn.find("span").addClass("page-actions-menu__list-item");
-            topBtn.find("a").addClass("mw-ui-icon mw-ui-icon-element mw-ui-icon-wikimedia-edit-base20 mw-ui-icon-with-label-desktop").css("vertical-align", "middle");
-            break;
           case "vector-2022":
             topBtn.addClass("vector-tab-noicon");
             break;
@@ -1032,35 +1408,40 @@ var init_ui = __esm({
           });
         });
         if ($("#ca-edit").length > 0 && $("#Wikiplus-Edit-TopBtn").length === 0) {
-          constants_default.skin === "minerva" ? $("#ca-edit").parent().after(topBtn) : $("#ca-edit").after(topBtn);
+          $("#ca-edit").after(topBtn);
         }
       }
       /**
        * 插入段落快速编辑按钮
        * Insert QuickEdit buttons for each section.
        *
-       * @param onClick
+       * @param {OnClick} onClick
        */
-      insertSectionQuickEditEntries(onClick = () => {
-      }) {
-        const sectionBtn = constants_default.skin === "minerva" ? $("<span>").append($("<a>").addClass("Wikiplus-Edit-SectionBtn mw-ui-icon mw-ui-icon-element mw-ui-icon-wikimedia-edit-base20 edit-page mw-ui-icon-flush-right").css("margin-left", "0.75em").attr("href", "javascript:void(0)").attr("title", i18n_default.translate("quickedit_sectionbtn"))) : $("<span>").append($("<span>").addClass("mw-editsection-divider").text(" | ")).append($("<a>").addClass("Wikiplus-Edit-SectionBtn").attr("href", "javascript:void(0)").text(i18n_default.translate("quickedit_sectionbtn")));
-        $(".mw-editsection").each(function(i) {
+      insertSectionQuickEditEntries(onClick) {
+        onClick || (onClick = () => {
+        });
+        const sectionBtn = $("<span>").append($("<span>").addClass("mw-editsection-divider").text(" | ")).append($("<a>").addClass("Wikiplus-Edit-SectionBtn").attr("href", "javascript:void(0)").text(i18n_default.translate("quickedit_sectionbtn")));
+        $(".mw-editsection").each(function() {
           try {
-            const editURL = $(this).find("a[href*='action=edit']").first().attr("href");
-            const sectionNumber = editURL.match(/&[ve]*section\=([^&]+)/)[1].replace(/T-/gi, "");
-            const sectionTargetName = decodeURIComponent(editURL.match(/title=(.+?)&/)[1]);
+            const editURL = $(this).find("a[href*='action=edit']").first().attr("href") || "";
+            const parsed = parseEditUrl(editURL, constants_default.articlePath);
+            if (!parsed || !parsed.section || !parsed.title) {
+              throw new Error("fail_to_init_quickedit");
+            }
+            const sectionNumber = parsed.section;
+            const sectionTargetName = parsed.title;
             const cloneNode = $(this).prev().clone();
             cloneNode.find(".mw-headline-number").remove();
             const sectionName = cloneNode.text().trim();
             const _sectionBtn = sectionBtn.clone();
             _sectionBtn.find(".Wikiplus-Edit-SectionBtn").on("click", () => {
               onClick({
-                sectionNumber,
+                sectionNumber: Number.parseInt(sectionNumber, 10),
                 sectionName,
                 targetPageName: sectionTargetName
               });
             });
-            constants_default.skin === "minerva" ? $(this).append(_sectionBtn) : $(this).find(".mw-editsection-bracket").last().before(_sectionBtn);
+            $(this).find(".mw-editsection-bracket").last().before(_sectionBtn);
           } catch {
             log_default.error("fail_to_init_quickedit");
           }
@@ -1069,22 +1450,23 @@ var init_ui = __esm({
       /**
        * 插入任意链接编辑入口
        *
-       * @param {*} onClick
+       * @param {OnClick} onClick
        */
-      insertLinkEditEntries(onClick = () => {
-      }) {
-        $("#mw-content-text a.external").each(function(i) {
-          const url = $(this).attr("href");
-          const params = parseQuery(url);
-          if (params.action === "edit" && params.title !== void 0 && params.section !== "new") {
+      insertLinkEditEntries(onClick) {
+        onClick || (onClick = () => {
+        });
+        $("#mw-content-text a.external").each(function() {
+          const url = $(this).attr("href") || "";
+          const parsed = parseEditUrl(url, constants_default.articlePath);
+          if (parsed && parsed.origin === location.origin && parsed["action"] === "edit" && parsed["title"] !== void 0 && parsed["section"] !== "new") {
             $(this).after($("<a>").attr({
               href: "javascript:void(0)",
               class: "Wikiplus-Edit-EveryWhereBtn"
-            }).text("(".concat(i18n_default.translate("quickedit_sectionbtn"), ")")).on("click", () => {
-              var _params$section;
+            }).text(`(${i18n_default.translate("quickedit_sectionbtn")})`).on("click", () => {
+              var _Number$parseInt;
               onClick({
-                targetPageName: params.title,
-                sectionNumber: (_params$section = params.section) !== null && _params$section !== void 0 ? _params$section : -1
+                targetPageName: parsed["title"],
+                sectionNumber: (_Number$parseInt = Number.parseInt(parsed["section"], 10)) !== null && _Number$parseInt !== void 0 ? _Number$parseInt : -1
               });
             }));
           }
@@ -1096,33 +1478,31 @@ var init_ui = __esm({
         summary = "",
         onBack = () => {
         },
-        onParse = () => {
+        onParse = async () => {
         },
-        onEdit = () => {
+        onEdit = async () => {
         },
         escExit = false
       }) {
         const self = this;
-        this.scrollTop = $(document).scrollTop();
+        this.scrollTop = $(document).scrollTop() || 0;
         if (this.quickEditPanelVisible) {
           this.hideQuickEditPanel();
         }
         this.quickEditPanelVisible = true;
-        window.addEventListener("close", window.onbeforeunload = function() {
-          return "".concat(i18n_default.translate("onclose_confirm"));
-        });
+        window.addEventListener("close", window.onbeforeunload = () => `${i18n_default.translate("onclose_confirm")}`);
         const isNewPage = $(".noarticletext").length > 0;
-        const backBtn = $("<span>").attr("id", "Wikiplus-Quickedit-Back").addClass("Wikiplus-Btn").text("".concat(i18n_default.translate("back")));
-        const jumpBtn = $("<span>").attr("id", "Wikiplus-Quickedit-Jump").addClass("Wikiplus-Btn").append($("<a>").attr("href", "#Wikiplus-Quickedit").text("".concat(i18n_default.translate("goto_editbox"))));
+        const backBtn = $("<span>").attr("id", "Wikiplus-Quickedit-Back").addClass("Wikiplus-Btn").text(`${i18n_default.translate("back")}`);
+        const jumpBtn = $("<span>").attr("id", "Wikiplus-Quickedit-Jump").addClass("Wikiplus-Btn").append($("<a>").attr("href", "#Wikiplus-Quickedit").text(`${i18n_default.translate("goto_editbox")}`));
         const inputBox = $("<textarea>").attr("id", "Wikiplus-Quickedit");
         const previewBox = $("<div>").attr("id", "Wikiplus-Quickedit-Preview-Output");
-        const summaryBox = $("<input>").attr("id", "Wikiplus-Quickedit-Summary-Input").attr("placeholder", "".concat(i18n_default.translate("summary_placehold")));
-        const editSubmitBtn = $("<button>").attr("id", "Wikiplus-Quickedit-Submit").text("".concat(i18n_default.translate(isNewPage ? "publish_page" : "publish_change"), "(Ctrl+S)"));
-        const previewSubmitBtn = $("<button>").attr("id", "Wikiplus-Quickedit-Preview-Submit").text("".concat(i18n_default.translate("preview")));
+        const summaryBox = $("<input>").attr("id", "Wikiplus-Quickedit-Summary-Input").attr("placeholder", `${i18n_default.translate("summary_placehold")}`);
+        const editSubmitBtn = $("<button>").attr("id", "Wikiplus-Quickedit-Submit").text(`${i18n_default.translate(isNewPage ? "publish_page" : "publish_change")}(Ctrl+S)`);
+        const previewSubmitBtn = $("<button>").attr("id", "Wikiplus-Quickedit-Preview-Submit").text(`${i18n_default.translate("preview")}`);
         const isMinorEdit = $("<div>").append($("<input>").attr({
           type: "checkbox",
           id: "Wikiplus-Quickedit-MinorEdit"
-        })).append($("<label>").attr("for", "Wikiplus-Quickedit-MinorEdit").text("".concat(i18n_default.translate("mark_minoredit"), "(Ctrl+Shift+S)"))).css({
+        })).append($("<label>").attr("for", "Wikiplus-Quickedit-MinorEdit").text(`${i18n_default.translate("mark_minoredit")}(Ctrl+Shift+S)`)).css({
           margin: "5px 5px 5px -3px",
           display: "inline"
         });
@@ -1132,8 +1512,8 @@ var init_ui = __esm({
           $("#Wikiplus-Quickedit-Summary-Input").val(summary);
         });
         $("#Wikiplus-Quickedit-Back").on("click", onBack);
-        $("#Wikiplus-Quickedit-Preview-Submit").on("click", /* @__PURE__ */ _asyncToGenerator(function* () {
-          const preloadBanner = $("<div>").addClass("Wikiplus-Banner").text("".concat(i18n_default.translate("loading_preview")));
+        $("#Wikiplus-Quickedit-Preview-Submit").on("click", async function() {
+          const preloadBanner = $("<div>").addClass("Wikiplus-Banner").text(`${i18n_default.translate("loading_preview")}`);
           const wikiText = $("#Wikiplus-Quickedit").val();
           $(this).attr("disabled", "disabled");
           $("#Wikiplus-Quickedit-Preview-Output").fadeOut(100, () => {
@@ -1143,16 +1523,16 @@ var init_ui = __esm({
           $("html, body").animate({
             scrollTop: self.scrollTop
           }, 200);
-          const result = yield onParse(wikiText);
+          const result = await onParse(wikiText);
           $("#Wikiplus-Quickedit-Preview-Output").fadeOut("100", () => {
-            $("#Wikiplus-Quickedit-Preview-Output").html('<hr><div class="mw-body-content">'.concat(result, "</div><hr>"));
+            $("#Wikiplus-Quickedit-Preview-Output").html(`<hr><div class="mw-body-content">${result}</div><hr>`);
             $("#Wikiplus-Quickedit-Preview-Output").fadeIn("100");
             $("#Wikiplus-Quickedit-Preview-Submit").prop("disabled", false);
           });
-        }));
-        $("#Wikiplus-Quickedit-Submit").on("click", /* @__PURE__ */ _asyncToGenerator(function* () {
+        });
+        $("#Wikiplus-Quickedit-Submit").on("click", async () => {
           const timer = Date.now();
-          const editBanner = $("<div>").addClass("Wikiplus-Banner").text("".concat(i18n_default.translate("submitting_edit")));
+          const editBanner = $("<div>").addClass("Wikiplus-Banner").text(`${i18n_default.translate("submitting_edit")}`);
           const payload = {
             summary: $("#Wikiplus-Quickedit-Summary-Input").val(),
             content: $("#Wikiplus-Quickedit").val(),
@@ -1167,11 +1547,11 @@ var init_ui = __esm({
             $("#Wikiplus-Quickedit-Preview-Output").fadeIn(100);
           });
           try {
-            yield onEdit(payload);
+            await onEdit(payload);
             const useTime = Date.now() - timer;
             $("#Wikiplus-Quickedit-Preview-Output").find(".Wikiplus-Banner").css("background", "rgba(6, 239, 92, 0.44)");
-            $("#Wikiplus-Quickedit-Preview-Output").find(".Wikiplus-Banner").text("".concat(i18n_default.translate("edit_success", [useTime.toString()])));
-            window.addEventListener("close", window.onbeforeunload = void 0);
+            $("#Wikiplus-Quickedit-Preview-Output").find(".Wikiplus-Banner").text(`${i18n_default.translate("edit_success", [useTime.toString()])}`);
+            window.addEventListener("close", window.onbeforeunload = () => void 0);
             setTimeout(() => {
               location.reload();
             }, 500);
@@ -1182,7 +1562,7 @@ var init_ui = __esm({
           } finally {
             $("#Wikiplus-Quickedit-Submit,#Wikiplus-Quickedit,#Wikiplus-Quickedit-Preview-Submit").prop("disabled", false);
           }
-        }));
+        });
         $("#Wikiplus-Quickedit,#Wikiplus-Quickedit-Summary-Input,#Wikiplus-Quickedit-MinorEdit").on("keydown", (e) => {
           if (e.ctrlKey && e.which === 83) {
             if (e.shiftKey) {
@@ -1203,25 +1583,24 @@ var init_ui = __esm({
       }
       hideQuickEditPanel() {
         this.quickEditPanelVisible = false;
-        $(".Wikiplus-InterBox").fadeOut("fast", function() {
-          window.addEventListener("close", window.onbeforeunload = void 0);
+        $(".Wikiplus-InterBox").fadeOut("fast", () => {
+          window.addEventListener("close", window.onbeforeunload = () => void 0);
           $(this).remove();
         });
       }
       /**
        * 显示快速重定向弹窗
        *
-       * @param root0
-       * @param root0.onEdit
-       * @param root0.onSuccess
+       * @param {Object} param
+       * @param {OnEdit} param.onEdit
+       * @param {OnSuccess} param.onSuccess
        */
       showSimpleRedirectPanel({
-        onEdit = () => {
+        onEdit = async () => {
         },
         onSuccess = () => {
         }
-      } = {}) {
-        var _this1 = this;
+      }) {
         const input = $("<input>").addClass("Wikiplus-InterBox-Input").attr("id", "Wikiplus-SR-Title");
         const summaryInputTitle = $("<p>").text(i18n_default.translate("redirect_summary_desc"));
         const summaryInput = $("<input>").addClass("Wikiplus-InterBox-Input").attr("id", "Wikiplus-SR-Summary");
@@ -1230,18 +1609,18 @@ var init_ui = __esm({
         const continueBtn = $("<div>").addClass("Wikiplus-InterBox-Btn").attr("id", "Wikiplus-SR-Continue").text(i18n_default.translate("continue"));
         const content = $("<div>").append(input).append(summaryInputTitle).append(summaryInput).append($("<hr>")).append(applyBtn).append(cancelBtn);
         const dialog = this.createDialogBox(i18n_default.translate("redirect_desc"), content, 600);
-        applyBtn.on("click", /* @__PURE__ */ _asyncToGenerator(function* () {
+        applyBtn.on("click", async () => {
           const title = $("#Wikiplus-SR-Title").val();
           const summary = $("#Wikiplus-SR-Summary").val();
-          $(".Wikiplus-InterBox-Content").html('<div class="Wikiplus-Banner">'.concat(i18n_default.translate("submitting_edit"), "</div>"));
+          $(".Wikiplus-InterBox-Content").html(`<div class="Wikiplus-Banner">${i18n_default.translate("submitting_edit")}</div>`);
           try {
-            yield onEdit({
+            await onEdit({
               title,
               summary,
               forceOverwrite: false
             });
             $(".Wikiplus-Banner").text(i18n_default.translate("redirect_saved"));
-            _this1.hideSimpleRedirectPanel(dialog);
+            this.hideSimpleRedirectPanel(dialog);
             onSuccess({
               title
             });
@@ -1251,18 +1630,18 @@ var init_ui = __esm({
             if (error.code === "articleexists") {
               $(".Wikiplus-InterBox-Content").append($("<hr>")).append(continueBtn).append(cancelBtn);
               cancelBtn.on("click", () => {
-                _this1.hideSimpleRedirectPanel(dialog);
+                this.hideSimpleRedirectPanel(dialog);
               });
-              continueBtn.on("click", /* @__PURE__ */ _asyncToGenerator(function* () {
-                $(".Wikiplus-InterBox-Content").html('<div class="Wikiplus-Banner">'.concat(i18n_default.translate("submitting_edit"), "</div>"));
+              continueBtn.on("click", async () => {
+                $(".Wikiplus-InterBox-Content").html(`<div class="Wikiplus-Banner">${i18n_default.translate("submitting_edit")}</div>`);
                 try {
-                  yield onEdit({
+                  await onEdit({
                     title,
                     summary,
                     forceOverwrite: true
                   });
                   $(".Wikiplus-Banner").text(i18n_default.translate("redirect_saved"));
-                  _this1.hideSimpleRedirectPanel(dialog);
+                  this.hideSimpleRedirectPanel(dialog);
                   onSuccess({
                     title
                   });
@@ -1270,10 +1649,10 @@ var init_ui = __esm({
                   $(".Wikiplus-Banner").css("background", "rgba(218, 142, 167, 0.65)");
                   $(".Wikiplus-Banner").text(error2.message);
                 }
-              }));
+              });
             }
           }
-        }));
+        });
         cancelBtn.on("click", () => {
           this.hideSimpleRedirectPanel(dialog);
         });
@@ -1281,7 +1660,7 @@ var init_ui = __esm({
       /**
        * 隐藏快速重定向弹窗
        *
-       * @param {*} dialog
+       * @param {JQuery<HTMLElement>} dialog
        */
       hideSimpleRedirectPanel(dialog = $("body")) {
         dialog.find(".Wikiplus-InterBox-Close").trigger("click");
@@ -1290,16 +1669,15 @@ var init_ui = __esm({
         onSubmit = () => {
         }
       } = {}) {
-        var _this10 = this;
         const input = $("<textarea>").attr("id", "Wikiplus-Setting-Input").attr("rows", "10");
         const applyBtn = $("<div>").addClass("Wikiplus-InterBox-Btn").attr("id", "Wikiplus-Setting-Apply").text(i18n_default.translate("submit"));
         const cancelBtn = $("<div>").addClass("Wikiplus-InterBox-Btn").attr("id", "Wikiplus-Setting-Cancel").text(i18n_default.translate("cancel"));
         const content = $("<div>").append(input).append($("<hr>")).append(applyBtn).append(cancelBtn);
         const dialog = this.createDialogBox(i18n_default.translate("wikiplus_settings_desc"), content, 600, () => {
-          if (localStorage.Wikiplus_Settings) {
-            $("#Wikiplus-Setting-Input").val(localStorage.Wikiplus_Settings);
+          if (localStorage["Wikiplus_Settings"]) {
+            $("#Wikiplus-Setting-Input").val(localStorage["Wikiplus_Settings"]);
             try {
-              const settings = JSON.parse(localStorage.Wikiplus_Settings);
+              const settings = JSON.parse(localStorage["Wikiplus_Settings"]);
               $("#Wikiplus-Setting-Input").val(JSON.stringify(settings, null, 2));
             } catch {
             }
@@ -1307,7 +1685,7 @@ var init_ui = __esm({
             $("#Wikiplus-Setting-Input").attr("placeholder", i18n_default.translate("wikiplus_settings_placeholder"));
           }
         });
-        applyBtn.on("click", /* @__PURE__ */ _asyncToGenerator(function* () {
+        applyBtn.on("click", async () => {
           const savedBanner = $("<div>").addClass("Wikiplus-Banner").text(i18n_default.translate("wikiplus_settings_saved"));
           const settings = $("#Wikiplus-Setting-Input").val();
           try {
@@ -1315,12 +1693,12 @@ var init_ui = __esm({
               settings
             });
             $(".Wikiplus-InterBox-Content").html("").append(savedBanner);
-            yield sleep_default(1500);
-            _this10.hideSettingsPanel(dialog);
+            await sleep_default(1500);
+            this.hideSettingsPanel(dialog);
           } catch {
             notification_default.error(i18n_default.translate("wikiplus_settings_grammar_error"));
           }
-        }));
+        });
         cancelBtn.on("click", () => {
           this.hideSettingsPanel(dialog);
         });
@@ -1329,8 +1707,8 @@ var init_ui = __esm({
         dialog.find(".Wikiplus-InterBox-Close").trigger("click");
       }
       bindPreloadEvents(onPreload) {
-        $("#toc").children("ul").find("a").each(function(i) {
-          $(this).on("mouseover", function() {
+        $("#toc").find("a").each((i) => {
+          $(this).on("mouseover", () => {
             $(this).off("mouseover");
             onPreload({
               sectionNumber: i + 1
@@ -1342,99 +1720,45 @@ var init_ui = __esm({
     ui_default = new UI();
   }
 });
-//! src/Wikiplus/modules/utils/settings.js
-var Settings;
-var settings_default;
-var init_settings = __esm({
-  "src/Wikiplus/modules/utils/settings.js"() {
-    "use strict";
-    Settings = class {
-      getSetting(key, object = {}) {
-        const w = object;
-        let settings;
-        try {
-          settings = JSON.parse(localStorage["Wikiplus_Settings"]);
-        } catch {
-          return;
-        }
-        try {
-          const customSettingFunction = new Function("return ".concat(settings[key]));
-          if (typeof customSettingFunction === "function") {
-            try {
-              if (customSettingFunction()(w) === true) {
-              } else {
-                return customSettingFunction()(w) || settings[key];
-              }
-            } catch {
-              return settings[key];
-            }
-          } else {
-            return settings[key];
-          }
-        } catch {
-          try {
-            let result = settings[key];
-            for (var _i4 = 0, _Object$keys3 = Object.keys(object); _i4 < _Object$keys3.length; _i4++) {
-              const key2 = _Object$keys3[_i4];
-              result = result.replace("${".concat(key2, "}"), object[key2]);
-            }
-            return result;
-          } catch {
-          }
-        }
-      }
-    };
-    settings_default = new Settings();
-  }
-});
-//! src/Wikiplus/modules/wikiplus.less
-var init_wikiplus = __esm({
-  "src/Wikiplus/modules/wikiplus.less"() {
-  }
-});
-//! src/Wikiplus/modules/index.js
+//! src/Wikiplus/modules/index.ts
 var modules_exports = {};
 var init_modules = __esm({
-  "src/Wikiplus/modules/index.js"() {
+  "src/Wikiplus/modules/index.ts"() {
     "use strict";
-    init_page();
-    init_ui();
-    init_notification();
-    init_wiki();
-    init_settings();
-    init_log();
-    init_constants();
-    init_i18n();
     init_wikiplus();
-    $(/* @__PURE__ */ _asyncToGenerator(function* () {
+    init_constants();
+    init_log();
+    init_notification();
+    init_page();
+    init_settings();
+    init_ui();
+    init_wiki();
+    init_i18n();
+    $(async () => {
+      var _constants_default$us, _constants_default$us2;
       const Pages = {};
       const isCurrentPageEmpty = $(".noarticletext").length > 0 && constants_default.articleId === 0;
-      const getPage = /* @__PURE__ */ (function() {
-        var _ref7 = _asyncToGenerator(function* ({
+      const getPage = async ({
+        revisionId: revisionId2 = 0,
+        title
+      }) => {
+        if (Pages[revisionId2]) {
+          return Pages[revisionId2];
+        }
+        const newPage = new page_default({
           revisionId: revisionId2,
           title
-        }) {
-          if (Pages[revisionId2]) {
-            return Pages[revisionId2];
-          }
-          const newPage = new page_default({
-            revisionId: revisionId2,
-            title
-          });
-          yield newPage.init();
-          Pages[revisionId2] = newPage;
-          return Pages[revisionId2];
         });
-        return function getPage2(_x4) {
-          return _ref7.apply(this, arguments);
-        };
-      })();
-      log_default.info("Wikiplus now loading. Version: ".concat(constants_default.version));
+        await newPage.init();
+        Pages[revisionId2] = newPage;
+        return Pages[revisionId2];
+      };
+      log_default.info(`Wikiplus now loading. Version: ${constants_default.version}`);
       if (!window.mw) {
         console.log("Mediawiki JavaScript not loaded or not a Mediawiki website.");
         return;
       }
-      if (!constants_default.userGroups.includes("autoconfirmed") && !constants_default.userGroups.includes("confirmed")) {
+      if (!((_constants_default$us = constants_default.userGroups) !== null && _constants_default$us !== void 0 && _constants_default$us.includes("autoconfirmed")) && !((_constants_default$us2 = constants_default.userGroups) !== null && _constants_default$us2 !== void 0 && _constants_default$us2.includes("confirmed"))) {
         notification_default.error(i18n_default.translate("not_autoconfirmed_user"));
         log_default.info(i18n_default.translate("not_autoconfirmed_user"));
         return;
@@ -1446,212 +1770,182 @@ var init_modules = __esm({
       window._WikiplusPages = Pages;
       const currentPageName = constants_default.currentPageName;
       const revisionId = constants_default.revisionId;
-      const currentPage = yield getPage({
+      const currentPage = await getPage({
         revisionId,
         title: currentPageName
       });
-      const handleQuickEditButtonClicked = /* @__PURE__ */ (function() {
-        var _ref8 = _asyncToGenerator(function* ({
-          sectionNumber,
+      const handleQuickEditButtonClicked = async ({
+        sectionNumber,
+        sectionName,
+        targetPageName
+      }) => {
+        const isOtherPage = targetPageName !== currentPageName;
+        if (isOtherPage && constants_default.latestRevisionId !== constants_default.revisionId) {
+          log_default.error("cross_page_history_revision_edit_warning");
+          return;
+        }
+        const revisionId2 = isOtherPage ? await wiki_default.getLatestRevisionIdForPage(targetPageName) : constants_default.revisionId;
+        const page = await getPage({
+          revisionId: revisionId2,
+          title: targetPageName
+        });
+        const customSummary = settings_default.getSetting("defaultSummary", {
           sectionName,
-          targetPageName
-        } = {}) {
-          const isOtherPage = targetPageName !== currentPageName;
-          if (isOtherPage && constants_default.latestRevisionId !== constants_default.revisionId) {
-            log_default.error("cross_page_history_revision_edit_warning");
-            return;
-          }
-          const revisionId2 = isOtherPage ? yield wiki_default.getLatestRevisionIdForPage(targetPageName) : constants_default.revisionId;
-          const page = yield getPage({
-            revisionId: revisionId2,
-            title: targetPageName
-          });
-          const customSummary = settings_default.getSetting("defaultSummary", {
-            sectionName,
-            sectionNumber,
-            sectionTargetName: targetPageName
-          });
-          const summary = customSummary || (sectionName ? "/* ".concat(sectionName, " */ ").concat(i18n_default.translate("default_summary_suffix")) : i18n_default.translate("default_summary_suffix"));
-          const timer = setTimeout(() => {
-            notification_default.success(i18n_default.translate("loading"));
-          }, 200);
-          const sectionContent = yield page.getWikiText({
-            section: sectionNumber
-          });
-          const isEditHistoryRevision = !isOtherPage && constants_default.latestRevisionId !== constants_default.revisionId;
-          const escToExit = settings_default.getSetting("esc_to_exit_quickedit") === true || // 兼容老设置key
-          settings_default.getSetting("esc_to_exit_quickedit") === "true" || settings_default.getSetting("escToExitQuickEdit") === true || settings_default.getSetting("escToExitQuickEdit") === "true";
-          const customEditTags = settings_default.getSetting("custom_edit_tags");
-          const defaultEditTags = [];
-          const editTags = customEditTags !== null && customEditTags !== void 0 && customEditTags.length ? customEditTags : defaultEditTags;
-          clearTimeout(timer);
-          notification_default.empty();
-          if (isEditHistoryRevision) {
-            notification_default.warning(i18n_default.translate("history_edit_warning"));
-          }
-          const shouldShowCreatePageTip = isOtherPage ? !revisionId2 : isCurrentPageEmpty;
-          ui_default.showQuickEditPanel({
-            title: "".concat(i18n_default.translate("quickedit_topbtn")).concat(isEditHistoryRevision ? i18n_default.translate("history_edit_warning") : ""),
-            content: shouldShowCreatePageTip ? i18n_default.translate("create_page_tip") : sectionContent,
-            summary,
-            onBack: ui_default.hideQuickEditPanel,
-            onParse: (wikiText) => {
-              return page.parseWikiText(wikiText);
-            },
-            onEdit: (function() {
-              var _ref9 = _asyncToGenerator(function* ({
-                content,
+          sectionNumber,
+          sectionTargetName: targetPageName
+        });
+        const summary = customSummary || (sectionName ? `/* ${sectionName} */ ${i18n_default.translate("default_summary_suffix")}` : i18n_default.translate("default_summary_suffix"));
+        const timer = setTimeout(() => {
+          notification_default.success(i18n_default.translate("loading"));
+        }, 200);
+        const sectionContent = await page.getWikiText({
+          section: sectionNumber
+        });
+        const isEditHistoryRevision = !isOtherPage && constants_default.latestRevisionId !== constants_default.revisionId;
+        const escToExit = settings_default.getSetting("esc_to_exit_quickedit") === true || // 兼容老设置key
+        settings_default.getSetting("esc_to_exit_quickedit") === "true" || settings_default.getSetting("escToExitQuickEdit") === true || settings_default.getSetting("escToExitQuickEdit") === "true";
+        const customEditTags = settings_default.getSetting("custom_edit_tags");
+        const defaultEditTags = [];
+        const editTags = customEditTags !== null && customEditTags !== void 0 && customEditTags.length ? customEditTags : defaultEditTags;
+        clearTimeout(timer);
+        notification_default.empty();
+        if (isEditHistoryRevision) {
+          notification_default.warning(i18n_default.translate("history_edit_warning"));
+        }
+        const shouldShowCreatePageTip = isOtherPage ? !revisionId2 : isCurrentPageEmpty;
+        ui_default.showQuickEditPanel({
+          title: `${i18n_default.translate("quickedit_topbtn")}${isEditHistoryRevision ? i18n_default.translate("history_edit_warning") : ""}`,
+          content: shouldShowCreatePageTip ? i18n_default.translate("create_page_tip") : sectionContent,
+          summary,
+          onBack: ui_default.hideQuickEditPanel,
+          onParse: (wikiText) => {
+            return page.parseWikiText(wikiText);
+          },
+          onEdit: async ({
+            content,
+            summary: summary2,
+            isMinorEdit
+          }) => {
+            const editPayload = {
+              content,
+              config: {
                 summary: summary2,
-                isMinorEdit
-              }) {
-                const editPayload = {
-                  content,
-                  config: {
-                    summary: summary2,
-                    ...sectionNumber === -1 ? {} : {
-                      section: sectionNumber
-                    },
-                    ...editTags.length ? {
-                      tags: editTags.join("|")
-                    } : {}
-                  }
-                };
-                if (isMinorEdit) {
-                  editPayload.config.minor = "true";
-                } else {
-                  editPayload.config.notminor = "true";
-                }
-                yield page.edit(editPayload);
-              });
-              return function onEdit(_x5) {
-                return _ref9.apply(this, arguments);
-              };
-            })(),
-            escExit: escToExit
-          });
+                ...sectionNumber === -1 ? {} : {
+                  section: sectionNumber
+                },
+                ...editTags.length ? {
+                  tags: editTags.join("|")
+                } : {}
+              }
+            };
+            if (isMinorEdit) {
+              editPayload.config.minor = "true";
+            } else {
+              editPayload.config.notminor = "true";
+            }
+            await page.edit(editPayload);
+          },
+          escExit: escToExit
         });
-        return function handleQuickEditButtonClicked2() {
-          return _ref8.apply(this, arguments);
-        };
-      })();
-      const handleSimpleRedirectButtonClicked = /* @__PURE__ */ (function() {
-        var _ref0 = _asyncToGenerator(function* () {
-          ui_default.showSimpleRedirectPanel({
-            onEdit: (function() {
-              var _ref1 = _asyncToGenerator(function* ({
-                title,
-                summary,
-                forceOverwrite = false
-              }) {
-                const page = yield getPage({
-                  title
-                });
-                const currentPageName2 = constants_default.currentPageName;
-                const contentmodel = page.contentmodel;
-                if (summary == "") {
-                  summary = i18n_default.translate("redirect_from_summary", [title, currentPageName2]);
-                }
-                const content = (() => {
-                  let content2;
-                  switch (contentmodel) {
-                    case "javascript":
-                      content2 = '/* #REDIRECT */mw.loader.load("'.concat(location.protocol, "//").concat(location.host).concat(constants_default.scriptPath, "/index.php?title=").concat(mw.util.wikiUrlencode(currentPageName2), '&action=raw&ctype=text/javascript");');
-                      break;
-                    case "css":
-                      content2 = "/* #REDIRECT */@import url(".concat(location.protocol, "//").concat(location.host).concat(constants_default.scriptPath, "/index.php?title=").concat(mw.util.wikiUrlencode(currentPageName2), "&action=raw&ctype=text/css);");
-                      break;
-                    case "Scribunto":
-                      content2 = "return require [[".concat(currentPageName2, "]]");
-                      break;
-                    case "wikitext":
-                    default:
-                      content2 = "#REDIRECT [[".concat(currentPageName2, "]]");
-                      break;
-                  }
-                  return content2;
-                })();
-                const payload = {
-                  content,
-                  config: {
-                    summary
-                  }
-                };
-                if (!forceOverwrite) {
-                  payload.config.createonly = "true";
-                }
-                yield page.edit(payload);
-              });
-              return function onEdit(_x6) {
-                return _ref1.apply(this, arguments);
-              };
-            })(),
-            onSuccess: ({
+      };
+      const handleSimpleRedirectButtonClicked = () => {
+        ui_default.showSimpleRedirectPanel({
+          onEdit: async ({
+            title,
+            summary,
+            forceOverwrite = false
+          }) => {
+            const page = await getPage({
               title
-            }) => {
-              location.href = constants_default.articlePath.replace(/\$1/gi, title);
+            });
+            const currentPageName2 = constants_default.currentPageName;
+            const contentmodel = page.contentmodel;
+            if (summary === "") {
+              summary = i18n_default.translate("redirect_from_summary", [title, currentPageName2]);
             }
-          });
-        });
-        return function handleSimpleRedirectButtonClicked2() {
-          return _ref0.apply(this, arguments);
-        };
-      })();
-      const handleSettingsButtonClicked = /* @__PURE__ */ (function() {
-        var _ref10 = _asyncToGenerator(function* () {
-          ui_default.showSettingsPanel({
-            onSubmit: ({
-              settings
-            }) => {
-              JSON.parse(settings);
-              localStorage.setItem("Wikiplus_Settings", settings);
+            const content = (() => {
+              let content2;
+              switch (contentmodel) {
+                case "javascript":
+                  content2 = `/* #REDIRECT */mw.loader.load("${location.protocol}//${location.host}${constants_default.scriptPath}/index.php?title=${mw.util.wikiUrlencode(currentPageName2)}&action=raw&ctype=text/javascript");`;
+                  break;
+                case "css":
+                  content2 = `/* #REDIRECT */@import url(${location.protocol}//${location.host}${constants_default.scriptPath}/index.php?title=${mw.util.wikiUrlencode(currentPageName2)}&action=raw&ctype=text/css);`;
+                  break;
+                case "Scribunto":
+                  content2 = `return require [[${currentPageName2}]]`;
+                  break;
+                case "wikitext":
+                default:
+                  content2 = `#REDIRECT [[${currentPageName2}]]`;
+                  break;
+              }
+              return content2;
+            })();
+            const payload = {
+              content,
+              config: {
+                summary
+              }
+            };
+            if (!forceOverwrite) {
+              payload.config.createonly = "true";
             }
-          });
+            await page.edit(payload);
+          },
+          onSuccess: ({
+            title
+          }) => {
+            location.href = constants_default.articlePath.replace(/\$1/gi, title);
+          }
         });
-        return function handleSettingsButtonClicked2() {
-          return _ref10.apply(this, arguments);
-        };
-      })();
-      const handlePreload = /* @__PURE__ */ (function() {
-        var _ref11 = _asyncToGenerator(function* ({
-          sectionNumber
-        }) {
-          yield currentPage.getWikiText({
-            section: sectionNumber
-          });
+      };
+      const handleSettingsButtonClicked = () => {
+        ui_default.showSettingsPanel({
+          onSubmit: ({
+            settings
+          }) => {
+            JSON.parse(settings);
+            localStorage.setItem("Wikiplus_Settings", settings);
+          }
         });
-        return function handlePreload2(_x7) {
-          return _ref11.apply(this, arguments);
-        };
-      })();
+      };
+      const handlePreload = async ({
+        sectionNumber
+      }) => {
+        await currentPage.getWikiText({
+          section: sectionNumber
+        });
+      };
       ui_default.insertTopQuickEditEntry(handleQuickEditButtonClicked);
       ui_default.insertSectionQuickEditEntries(handleQuickEditButtonClicked);
       ui_default.insertLinkEditEntries(handleQuickEditButtonClicked);
+      ui_default.bindPreloadEvents(handlePreload);
       ui_default.insertSimpleRedirectButton(handleSimpleRedirectButtonClicked);
       ui_default.insertSettingsPanelButton(handleSettingsButtonClicked);
-      ui_default.bindPreloadEvents(handlePreload);
-    }));
-  }
-});
-//! src/Wikiplus/resize.ts
-var resize_exports = {};
-var import_ext_gadget;
-var init_resize = __esm({
-  "src/Wikiplus/resize.ts"() {
-    "use strict";
-    import_ext_gadget = require("ext.gadget.Util");
-    void (0, import_ext_gadget.getBody)().then(($body) => {
-      $(window).on("resize", () => {
-        const windowWidth = $(window).width();
-        const $wikiplusInterbox = $body.find(".Wikiplus-InterBox");
-        if ($wikiplusInterbox) {
-          $wikiplusInterbox.css("max-width", "calc(".concat(windowWidth, "px - 2em)"));
-        }
-      });
     });
   }
 });
 //! src/Wikiplus/Wikiplus.ts
-(function Wikiplus() {
+var import_ext_gadget = require("ext.gadget.Util");
+//! src/Wikiplus/resize.ts
+var resizeWikiplus = ($body) => {
+  $(window).on("resize", () => {
+    const windowWidth = $(window).width();
+    const $wikiplusInterbox = $body.find(".Wikiplus-InterBox");
+    if ($wikiplusInterbox) {
+      const clientWidth = window.innerWidth;
+      const clientHeight = window.innerHeight;
+      const dialogWidth = Math.min(clientWidth, 600);
+      const scrollTop = $(document).scrollTop() || 0;
+      $wikiplusInterbox.css("margin-left", clientWidth / 2 - dialogWidth / 2);
+      $wikiplusInterbox.css("top", scrollTop + clientHeight * 0.2);
+      $wikiplusInterbox.css("max-width", `calc(${windowWidth}px - 2em)`);
+    }
+  });
+};
+//! src/Wikiplus/Wikiplus.ts
+void (0, import_ext_gadget.getBody)().then(async function Wikiplus($body) {
   const {
     wgAction,
     wgIsArticle
@@ -1659,23 +1953,15 @@ var init_resize = __esm({
   if (wgAction !== "view" || !wgIsArticle) {
     return;
   }
-  const loader = /* @__PURE__ */ (function() {
-    var _ref12 = _asyncToGenerator(function* () {
-      const {
-        "visualeditor-enable": isVeEnable
-      } = mw.user.options.get();
-      if (isVeEnable) {
-        yield mw.loader.using("ext.visualEditor.core");
-      }
-      yield Promise.resolve().then(() => (init_modules(), modules_exports));
-      yield Promise.resolve().then(() => (init_resize(), resize_exports));
-    });
-    return function loader2() {
-      return _ref12.apply(this, arguments);
-    };
-  })();
-  void loader();
-})();
+  const {
+    "visualeditor-enable": isVeEnable
+  } = mw.user.options.get();
+  if (isVeEnable) {
+    await mw.loader.using("ext.visualEditor.core");
+  }
+  await Promise.resolve().then(() => (init_modules(), modules_exports));
+  resizeWikiplus($body);
+});
 
 })();
 

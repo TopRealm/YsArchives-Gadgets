@@ -45,7 +45,10 @@
 var {
   wgUserEditCount
 } = mw.config.get();
-mw.loader.addStyleTag('#pt-mycontris > a::after,\n	.menu__item--userContributions > span > span::after {\n		content:" ('.concat(wgUserEditCount !== null && wgUserEditCount !== void 0 ? wgUserEditCount : 0, ')"\n	}'));
+mw.loader.addStyleTag(`#pt-mycontris > a::after,
+	.menu__item--userContributions > span > span::after {
+		content:" (${wgUserEditCount !== null && wgUserEditCount !== void 0 ? wgUserEditCount : 0})"
+	}`);
 
 })();
 

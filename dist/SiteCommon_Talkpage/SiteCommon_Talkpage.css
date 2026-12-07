@@ -23,9 +23,6 @@
 .ext-discussiontools-emptystate-logo {
   display: none;
 }
-span[data-mw-comment-start] {
-  top: 0 !important;
-}
 body .ext-discussiontools-ui-replyWidget {
   border: 1px solid #e6e6e6;
   border-radius: 0.5em;
@@ -58,64 +55,84 @@ body .ext-discussiontools-ui-replyWidget {
   left: initial;
   margin: 0;
 }
-body .mw-parser-output > dl .ext-discussiontools-ui-replyWidget {
+body .mw-parser-output > dl .ext-discussiontools-ui-replyWidget,
+body .mw-parser-output section > dl .ext-discussiontools-ui-replyWidget {
   margin-left: 0em;
 }
-body .mw-parser-output > dl dl .ext-discussiontools-ui-replyWidget {
+body .mw-parser-output > dl dl .ext-discussiontools-ui-replyWidget,
+body .mw-parser-output section > dl dl .ext-discussiontools-ui-replyWidget {
   margin-left: -1em;
 }
-body .mw-parser-output > dl dl dl .ext-discussiontools-ui-replyWidget {
+body .mw-parser-output > dl dl dl .ext-discussiontools-ui-replyWidget,
+body .mw-parser-output section > dl dl dl .ext-discussiontools-ui-replyWidget {
   margin-left: -2em;
 }
-body .mw-parser-output > dl dl dl dl .ext-discussiontools-ui-replyWidget {
+body .mw-parser-output > dl dl dl dl .ext-discussiontools-ui-replyWidget,
+body .mw-parser-output section > dl dl dl dl .ext-discussiontools-ui-replyWidget {
   margin-left: -3em;
 }
-body .mw-parser-output > dl dl dl dl dl .ext-discussiontools-ui-replyWidget {
+body .mw-parser-output > dl dl dl dl dl .ext-discussiontools-ui-replyWidget,
+body .mw-parser-output section > dl dl dl dl dl .ext-discussiontools-ui-replyWidget {
   margin-left: -4em;
 }
-body .mw-parser-output > dl dl dl dl dl dl .ext-discussiontools-ui-replyWidget {
+body .mw-parser-output > dl dl dl dl dl dl .ext-discussiontools-ui-replyWidget,
+body .mw-parser-output section > dl dl dl dl dl dl .ext-discussiontools-ui-replyWidget {
   margin-left: -5em;
 }
-body .mw-parser-output > dl dl dl dl dl dl dl .ext-discussiontools-ui-replyWidget {
+body .mw-parser-output > dl dl dl dl dl dl dl .ext-discussiontools-ui-replyWidget,
+body .mw-parser-output section > dl dl dl dl dl dl dl .ext-discussiontools-ui-replyWidget {
   margin-left: -6em;
 }
-body .mw-parser-output > dl dl dl dl dl dl dl dl .ext-discussiontools-ui-replyWidget {
+body .mw-parser-output > dl dl dl dl dl dl dl dl .ext-discussiontools-ui-replyWidget,
+body .mw-parser-output section > dl dl dl dl dl dl dl dl .ext-discussiontools-ui-replyWidget {
   margin-left: -7em;
 }
-body .mw-parser-output > dl dl dl dl dl dl dl dl dl .ext-discussiontools-ui-replyWidget {
+body .mw-parser-output > dl dl dl dl dl dl dl dl dl .ext-discussiontools-ui-replyWidget,
+body .mw-parser-output section > dl dl dl dl dl dl dl dl dl .ext-discussiontools-ui-replyWidget {
   margin-left: -8em;
 }
-body .mw-parser-output > dl dl dl dl dl dl dl dl dl dl .ext-discussiontools-ui-replyWidget {
+body .mw-parser-output > dl dl dl dl dl dl dl dl dl dl .ext-discussiontools-ui-replyWidget,
+body .mw-parser-output section > dl dl dl dl dl dl dl dl dl dl .ext-discussiontools-ui-replyWidget {
   margin-left: -9em;
 }
-body .mw-parser-output > ul .ext-discussiontools-ui-replyWidget {
+body .mw-parser-output > ul .ext-discussiontools-ui-replyWidget,
+body .mw-parser-output section > ul .ext-discussiontools-ui-replyWidget {
   margin-left: 0em;
 }
-body .mw-parser-output > ul ul .ext-discussiontools-ui-replyWidget {
+body .mw-parser-output > ul ul .ext-discussiontools-ui-replyWidget,
+body .mw-parser-output section > ul ul .ext-discussiontools-ui-replyWidget {
   margin-left: -1em;
 }
-body .mw-parser-output > ul ul ul .ext-discussiontools-ui-replyWidget {
+body .mw-parser-output > ul ul ul .ext-discussiontools-ui-replyWidget,
+body .mw-parser-output section > ul ul ul .ext-discussiontools-ui-replyWidget {
   margin-left: -2em;
 }
-body .mw-parser-output > ul ul ul ul .ext-discussiontools-ui-replyWidget {
+body .mw-parser-output > ul ul ul ul .ext-discussiontools-ui-replyWidget,
+body .mw-parser-output section > ul ul ul ul .ext-discussiontools-ui-replyWidget {
   margin-left: -3em;
 }
-body .mw-parser-output > ul ul ul ul ul .ext-discussiontools-ui-replyWidget {
+body .mw-parser-output > ul ul ul ul ul .ext-discussiontools-ui-replyWidget,
+body .mw-parser-output section > ul ul ul ul ul .ext-discussiontools-ui-replyWidget {
   margin-left: -4em;
 }
-body .mw-parser-output > ul ul ul ul ul ul .ext-discussiontools-ui-replyWidget {
+body .mw-parser-output > ul ul ul ul ul ul .ext-discussiontools-ui-replyWidget,
+body .mw-parser-output section > ul ul ul ul ul ul .ext-discussiontools-ui-replyWidget {
   margin-left: -5em;
 }
-body .mw-parser-output > ul ul ul ul ul ul ul .ext-discussiontools-ui-replyWidget {
+body .mw-parser-output > ul ul ul ul ul ul ul .ext-discussiontools-ui-replyWidget,
+body .mw-parser-output section > ul ul ul ul ul ul ul .ext-discussiontools-ui-replyWidget {
   margin-left: -6em;
 }
-body .mw-parser-output > ul ul ul ul ul ul ul ul .ext-discussiontools-ui-replyWidget {
+body .mw-parser-output > ul ul ul ul ul ul ul ul .ext-discussiontools-ui-replyWidget,
+body .mw-parser-output section > ul ul ul ul ul ul ul ul .ext-discussiontools-ui-replyWidget {
   margin-left: -7em;
 }
-body .mw-parser-output > ul ul ul ul ul ul ul ul ul .ext-discussiontools-ui-replyWidget {
+body .mw-parser-output > ul ul ul ul ul ul ul ul ul .ext-discussiontools-ui-replyWidget,
+body .mw-parser-output section > ul ul ul ul ul ul ul ul ul .ext-discussiontools-ui-replyWidget {
   margin-left: -8em;
 }
-body .mw-parser-output > ul ul ul ul ul ul ul ul ul ul .ext-discussiontools-ui-replyWidget {
+body .mw-parser-output > ul ul ul ul ul ul ul ul ul ul .ext-discussiontools-ui-replyWidget,
+body .mw-parser-output section > ul ul ul ul ul ul ul ul ul ul .ext-discussiontools-ui-replyWidget {
   margin-left: -9em;
 }
 .rootpage-有兽档案馆_talk_有兽茶谈 #ca-nstab-project {

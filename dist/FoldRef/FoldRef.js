@@ -25,52 +25,8 @@
 "use strict";
 
 // dist/FoldRef/FoldRef.js
-//! src/FoldRef/modules/FoldRef.module.less
-function _createForOfIteratorHelper(r, e) {
-  var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) {
-      t && (r = t);
-      var n = 0, F = function() {
-      };
-      return { s: F, n: function() {
-        return n >= r.length ? { done: true } : { done: false, value: r[n++] };
-      }, e: function(r2) {
-        throw r2;
-      }, f: F };
-    }
-    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  var o, a = true, u = false;
-  return { s: function() {
-    t = t.call(r);
-  }, n: function() {
-    var r2 = t.next();
-    return a = r2.done, r2;
-  }, e: function(r2) {
-    u = true, o = r2;
-  }, f: function() {
-    try {
-      a || null == t.return || t.return();
-    } finally {
-      if (u) throw o;
-    }
-  } };
-}
-function _unsupportedIterableToArray(r, a) {
-  if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
-  }
-}
-function _arrayLikeToArray(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
-var expand = "FoldRef-module__expand_FNkcvW__4100";
-var refarea = "FoldRef-module__refarea_FNkcvW__4100";
+var import_vue = require("vue");
+var import_codex = require("@wikimedia/codex");
 //! src/FoldRef/modules/i18n.ts
 var import_ext_gadget = require("ext.gadget.i18n");
 var getI18nMessages = () => {
@@ -87,41 +43,93 @@ var i18nMessages = getI18nMessages();
 var getMessage = (key) => {
   return i18nMessages[key] || key;
 };
+var ExpandButton_default = /* @__PURE__ */ (0, import_vue.defineComponent)({
+  __name: "ExpandButton",
+  props: {
+    onExpand: {
+      type: Function,
+      required: true
+    }
+  },
+  setup(__props, {
+    expose: __expose
+  }) {
+    __expose();
+    const props = __props;
+    const __returned__ = {
+      props,
+      get CdxButton() {
+        return import_codex.CdxButton;
+      },
+      get getMessage() {
+        return getMessage;
+      }
+    };
+    Object.defineProperty(__returned__, "__isScriptSetup", {
+      enumerable: false,
+      value: true
+    });
+    return __returned__;
+  }
+});
+var import_vue2 = require("vue");
+var _hoisted_1 = {
+  class: "fold-ref-expand"
+};
+function render(_ctx, _cache, $props, $setup, $data, $options) {
+  return (0, import_vue2.openBlock)(), (0, import_vue2.createElementBlock)("div", _hoisted_1, [(0, import_vue2.createVNode)($setup["CdxButton"], {
+    weight: "normal",
+    onClick: $setup.props.onExpand
+  }, {
+    default: (0, import_vue2.withCtx)(() => [(0, import_vue2.createTextVNode)(
+      (0, import_vue2.toDisplayString)($setup.getMessage("Expand")),
+      1
+      /* TEXT */
+    )]),
+    _: 1
+    /* STABLE */
+  }, 8, ["onClick"])]);
+}
+//! src/FoldRef/modules/ExpandButton.vue
+ExpandButton_default.render = render;
+ExpandButton_default.__file = "src\\FoldRef\\modules\\ExpandButton.vue";
+ExpandButton_default.__scopeId = "data-v-4b453060";
+var ExpandButton_default2 = ExpandButton_default;
 //! src/FoldRef/modules/util/processElement.ts
-var processElement = ($element) => {
-  const $refFolder = $("<div>").addClass(refarea);
-  $refFolder.insertBefore($element);
-  $element.appendTo($refFolder);
-  const $expandButton = $("<div>").addClass(expand).text(getMessage("Expand"));
-  $refFolder.after($expandButton);
+var import_vue3 = require("vue");
+//! src/FoldRef/modules/FoldRef.module.less
+var refarea = "FoldRef-module__refarea_FNkcvW__4100";
+//! src/FoldRef/modules/util/processElement.ts
+var processElement = (element) => {
+  const refFolder = document.createElement("div");
+  refFolder.className = refarea;
+  element.before(refFolder);
+  refFolder.append(element);
+  const expandRoot = document.createElement("div");
+  refFolder.after(expandRoot);
+  const app = (0, import_vue3.createApp)(ExpandButton_default2, {
+    onExpand: () => {
+      refFolder.classList.remove(refarea);
+      app.unmount();
+      expandRoot.remove();
+    }
+  });
+  app.mount(expandRoot);
 };
 //! src/FoldRef/modules/core.ts
-var foldRef = ($body) => {
-  const $foldRef = $body.find(".mw-references-wrap,.refbegin");
-  var _iterator = _createForOfIteratorHelper($foldRef), _step;
-  try {
-    for (_iterator.s(); !(_step = _iterator.n()).done; ) {
-      const element = _step.value;
-      const $element = $(element);
-      if ($element.parent("div").parent("div").hasClass(refarea) || $element.parent("div").hasClass(refarea)) {
-        continue;
-      }
-      const height = $element.height();
-      if (!height || height <= window.innerHeight * 0.9) {
-        continue;
-      }
-      processElement($element);
+var foldRef = () => {
+  const $foldRef = document.querySelectorAll(".mw-references-wrap,.refbegin");
+  for (const element of $foldRef) {
+    var _element$parentElemen, _element$parentElemen2, _element$clientHeight;
+    if ((_element$parentElemen = element.parentElement) !== null && _element$parentElemen !== void 0 && _element$parentElemen.classList.contains(refarea) || (_element$parentElemen2 = element.parentElement) !== null && _element$parentElemen2 !== void 0 && (_element$parentElemen2 = _element$parentElemen2.parentElement) !== null && _element$parentElemen2 !== void 0 && _element$parentElemen2.classList.contains(refarea)) {
+      continue;
     }
-  } catch (err) {
-    _iterator.e(err);
-  } finally {
-    _iterator.f();
+    const height = (_element$clientHeight = element.clientHeight) !== null && _element$clientHeight !== void 0 ? _element$clientHeight : 0;
+    if (!height || height <= window.innerHeight * 0.9) {
+      continue;
+    }
+    processElement(element);
   }
-  $body.find(".".concat(expand)).on("click", (event) => {
-    const $element = $(event.currentTarget);
-    $element.prev(".".concat(refarea)).removeClass(refarea);
-    $element.remove();
-  });
 };
 //! src/FoldRef/FoldRef.ts
 var import_ext_gadget2 = require("ext.gadget.Util");
@@ -129,7 +137,9 @@ var {
   wgNamespaceNumber
 } = mw.config.get();
 if (wgNamespaceNumber === 0) {
-  void (0, import_ext_gadget2.getBody)().then(foldRef);
+  void (0, import_ext_gadget2.getBody)().then(() => {
+    foldRef();
+  });
 }
 
 })();

@@ -25,6 +25,11 @@
 #ca-varlang-2 {
   display: none !important;
 }
+#ca-variants-zh,
+#ca-variants-zh-Hans,
+#ca-variants-zh-Hant {
+  display: none !important;
+}
 
 /* </nowiki> */
 

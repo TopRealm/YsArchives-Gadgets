@@ -26,50 +26,9 @@
 "use strict";
 
 // dist/DisamAssist/DisamAssist.js
+//! src/DisamAssist/DisamAssist.ts
+var import_ext_gadget2 = require("ext.gadget.Util");
 //! src/DisamAssist/modules/api.ts
-function _createForOfIteratorHelper(r, e) {
-  var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) {
-      t && (r = t);
-      var n = 0, F = function() {
-      };
-      return { s: F, n: function() {
-        return n >= r.length ? { done: true } : { done: false, value: r[n++] };
-      }, e: function(r2) {
-        throw r2;
-      }, f: F };
-    }
-    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  var o, a = true, u = false;
-  return { s: function() {
-    t = t.call(r);
-  }, n: function() {
-    var r2 = t.next();
-    return a = r2.done, r2;
-  }, e: function(r2) {
-    u = true, o = r2;
-  }, f: function() {
-    try {
-      a || null == t.return || t.return();
-    } finally {
-      if (u) throw o;
-    }
-  } };
-}
-function _unsupportedIterableToArray(r, a) {
-  if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
-  }
-}
-function _arrayLikeToArray(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
 var import_ext_gadget = require("ext.gadget.Util");
 var api = (0, import_ext_gadget.initMwApi)("DisamAssist/1.1");
 //! src/DisamAssist/modules/config.ts
@@ -107,7 +66,7 @@ var cfg = {
   /* Specify how the watchlist is affected by DisamAssist edits. Possible values: "watch", "unwatch", "preferences", "nochange" */
   watch: "nochange"
 };
-//! src/DisamAssist/modules/messages.js
+//! src/DisamAssist/modules/messages.ts
 var messages = {
   start: "为链接消歧义",
   startMain: "为链至主条目的链接消歧义",
@@ -150,15 +109,15 @@ var messages = {
   summarySeparator: "; ",
   redirectSummary: "使用[[MediaWiki:Gadget-DisamAssist.js|DisamAssist]]创建目标为[[$1]]的重定向。"
 };
-//! src/DisamAssist/modules/core.js
+//! src/DisamAssist/modules/core.ts
 var startLink;
 var ui;
-var links;
-var pageChanges;
+var links = [];
+var pageChanges = [];
 var currentPageTitle;
 var currentPageParameters;
 var currentLink;
-var possibleBacklinkDestinations;
+var possibleBacklinkDestinations = [];
 var forceSamePage = false;
 var running = false;
 var choosing = false;
@@ -178,16 +137,14 @@ var install = () => {
   if (wgAction !== "view" || !isDisam()) {
     return;
   }
-  $(() => {
-    const portletId = document.querySelector("#p-cactions") ? "p-cactions" : "p-tb";
-    if (new RegExp(cfg.disamRegExp).test(getTitle())) {
-      const startMainLink = $(mw.util.addPortletLink(portletId, "#", messages.startMain, "ca-disamassist-main")).on("click", startMain);
-      const startSameLink = $(mw.util.addPortletLink(portletId, "#", messages.startSame, "ca-disamassist-same")).on("click", startSame);
-      startLink = startMainLink.add(startSameLink);
-    } else {
-      startLink = $(mw.util.addPortletLink(portletId, "#", messages.start, "ca-disamassist-page")).on("click", start);
-    }
-  });
+  const portletId = document.querySelector("#p-cactions") ? "p-cactions" : "p-tb";
+  if (new RegExp(cfg.disamRegExp).test(getTitle())) {
+    const startMainLink = $(mw.util.addPortletLink(portletId, "#", messages.startMain, "ca-disamassist-main")).on("click", startMain);
+    const startSameLink = $(mw.util.addPortletLink(portletId, "#", messages.startSame, "ca-disamassist-same")).on("click", startSame);
+    startLink = startMainLink.add(startSameLink);
+  } else {
+    startLink = $(mw.util.addPortletLink(portletId, "#", messages.start, "ca-disamassist-page")).on("click", start);
+  }
 };
 var start = () => {
   if (running) {
@@ -247,9 +204,11 @@ var addUnloadConfirm = () => {
   $(window).on("beforeunload", () => {
     if (running && checkActualChanges()) {
       return messages.pending;
-    } else if (editCount !== 0) {
+    }
+    if (editCount !== 0) {
       return messages.editInProgress;
     }
+    return void 0;
   });
 };
 var markDisamOptions = () => {
@@ -258,37 +217,34 @@ var markDisamOptions = () => {
   getDisamOptions().each((_index, element) => {
     const link = $(element);
     const title = extractPageName(link);
+    if (!title) {
+      return;
+    }
     const optionMarker = $("<a>").attr("href", "#").addClass("disamassist-optionmarker").text(messages.optionMarker).on("click", (ev) => {
       ev.preventDefault();
       chooseReplacement(title);
     });
     link.after(optionMarker);
-    optionMarkers[optionMarkers.length] = optionMarker;
-    optionPageTitles[optionPageTitles.length] = title;
+    optionMarkers.push(optionMarker);
+    optionPageTitles.push(title);
   });
   const targetPage = getTargetPage();
-  fetchRedirects([...optionPageTitles, ...targetPage]).done((redirects) => {
+  fetchRedirects([...optionPageTitles, targetPage]).done((redirects) => {
     const endTargetPage = resolveRedirect(targetPage, redirects);
-    var _iterator = _createForOfIteratorHelper(optionPageTitles.entries()), _step;
-    try {
-      for (_iterator.s(); !(_step = _iterator.n()).done; ) {
-        const [ii, optionPageTitle] = _step.value;
-        const endOptionTitle = resolveRedirect(optionPageTitle, redirects);
-        if (isSamePage(optionPageTitle, targetPage)) {
-          optionMarkers[ii].text(messages.targetOptionMarker).addClass("disamassist-curroptionmarker");
-        } else if (isSamePage(endOptionTitle, endTargetPage)) {
-          optionMarkers[ii].text(messages.redirectOptionMarker).addClass("disamassist-curroptionmarker");
-        }
+    for (const [ii, optionPageTitle] of optionPageTitles.entries()) {
+      const endOptionTitle = resolveRedirect(optionPageTitle, redirects);
+      if (isSamePage(optionPageTitle, targetPage)) {
+        var _optionMarkers$ii;
+        (_optionMarkers$ii = optionMarkers[ii]) === null || _optionMarkers$ii === void 0 || _optionMarkers$ii.text(messages.targetOptionMarker).addClass("disamassist-curroptionmarker");
+      } else if (isSamePage(endOptionTitle, endTargetPage)) {
+        var _optionMarkers$ii2;
+        (_optionMarkers$ii2 = optionMarkers[ii]) === null || _optionMarkers$ii2 === void 0 || _optionMarkers$ii2.text(messages.redirectOptionMarker).addClass("disamassist-curroptionmarker");
       }
-    } catch (err) {
-      _iterator.e(err);
-    } finally {
-      _iterator.f();
     }
   }).fail(error);
 };
 var ensureDABExists = () => {
-  const deferred = new $.Deferred();
+  const deferred = $.Deferred();
   const title = getTitle();
   if (!cfg.intentionalLinkOption) {
     deferred.resolve(false);
@@ -317,7 +273,7 @@ var ensureDABExists = () => {
   return deferred.promise();
 };
 var checkEditLimit = () => {
-  const deferred = new $.Deferred();
+  const deferred = $.Deferred();
   if (cfg.editCooldown <= 0) {
     editLimit = false;
     deferred.resolve();
@@ -335,13 +291,17 @@ var checkEditLimit = () => {
 };
 var doPage = () => {
   if (pageChanges.length > cfg.historySize) {
-    applyChange(pageChanges.shift());
+    const oldestChange = pageChanges.shift();
+    if (oldestChange) {
+      applyChange(oldestChange);
+    }
   }
-  if (links.length) {
-    currentPageTitle = links.shift();
-    displayedPages[currentPageTitle] = true;
+  const pageTitle = links.shift();
+  if (pageTitle) {
+    currentPageTitle = pageTitle;
+    displayedPages[pageTitle] = true;
     toggleActionButtons(false);
-    loadPage(currentPageTitle).done((data) => {
+    loadPage(pageTitle).done((data) => {
       currentPageParameters = data;
       currentLink = void 0;
       doLink();
@@ -350,9 +310,8 @@ var doPage = () => {
     const targetPage = getTargetPage();
     getBacklinks(targetPage).done((backlinks, pageTitles) => {
       const pending = {};
-      for (var _i = 0, _pendingSaves = pendingSaves; _i < _pendingSaves.length; _i++) {
-        const el = _pendingSaves[_i];
-        pending[el[0]] = true;
+      for (const el of pendingSaves) {
+        pending[el.args[0]] = true;
       }
       possibleBacklinkDestinations = pageTitles.filter((t) => {
         if (t === targetPage) {
@@ -380,15 +339,16 @@ var doLink = () => {
   }
 };
 var chooseReplacement = (pageTitle, extra, summary) => {
-  if (choosing) {
-    choosing = false;
-    summary || (summary = pageTitle ? messages.summaryChanged.replace("$1", pageTitle) : messages.summaryOmitted);
-    addChange(currentPageTitle, currentPageParameters, currentPageParameters.content, currentLink, summary);
-    if (pageTitle && (pageTitle !== getTargetPage() || extra)) {
-      currentPageParameters.content = replaceLink(currentPageParameters.content, pageTitle, currentLink, extra || "");
-    }
-    doLink();
+  if (!choosing || !currentLink) {
+    return;
   }
+  choosing = false;
+  const changeSummary = summary || (pageTitle ? messages.summaryChanged.replace("$1", pageTitle) : messages.summaryOmitted);
+  addChange(currentPageTitle, currentPageParameters, currentPageParameters.content, currentLink, changeSummary);
+  if (pageTitle && (pageTitle !== getTargetPage() || extra)) {
+    currentPageParameters.content = replaceLink(currentPageParameters.content, pageTitle, currentLink, extra !== null && extra !== void 0 ? extra : "");
+  }
+  doLink();
 };
 var chooseIntentionalLink = () => {
   const disamTitle = cfg.disamFormat.replace("$1", getTargetPage());
@@ -401,32 +361,38 @@ var chooseTitleFromPrompt = () => {
   }
 };
 var chooseLinkRemoval = () => {
-  if (choosing) {
+  if (choosing && currentLink) {
     const summary = messages.summaryRemoved;
     addChange(currentPageTitle, currentPageParameters, currentPageParameters.content, currentLink, summary);
-    currentPageParameters.content = removeLink(currentPageParameters.content, currentLink);
+    currentPageParameters.content = removeLinkText(currentPageParameters.content, currentLink);
     doLink();
   }
 };
 var chooseDisamNeeded = () => {
-  chooseReplacement(currentLink.title, cfg.disamNeededText, messages.summaryHelpNeeded);
+  if (currentLink) {
+    chooseReplacement(currentLink.title, cfg.disamNeededText, messages.summaryHelpNeeded);
+  }
 };
 var undo = () => {
-  if (pageChanges.length) {
-    const lastPage = pageChanges.at(-1);
-    if (currentPageTitle !== lastPage.title) {
-      links.unshift(currentPageTitle);
-      currentPageTitle = lastPage.title;
-    }
-    currentPageParameters = lastPage.page;
-    currentPageParameters.content = lastPage.contentBefore.pop();
-    currentLink = lastPage.links.pop();
-    lastPage.summary.pop();
-    if (!lastPage.contentBefore.length) {
-      pageChanges.pop();
-    }
-    updateContext();
+  const lastPage = pageChanges.at(-1);
+  if (!lastPage) {
+    return;
   }
+  if (currentPageTitle !== lastPage.title) {
+    links.unshift(currentPageTitle);
+    currentPageTitle = lastPage.title;
+  }
+  currentPageParameters = lastPage.page;
+  const contentBefore = lastPage.contentBefore.pop();
+  if (contentBefore !== void 0) {
+    currentPageParameters.content = contentBefore;
+  }
+  currentLink = lastPage.links.pop();
+  lastPage.summary.pop();
+  if (!lastPage.contentBefore.length) {
+    pageChanges.pop();
+  }
+  updateContext();
 };
 var omit = () => {
   chooseReplacement();
@@ -437,8 +403,7 @@ var refresh = () => {
 };
 var toggleActionButtons = (enabled) => {
   const affectedButtons = [ui.omitButton, ui.titleAsTextButton, ui.removeLinkButton, ui.intentionalLinkButton, ui.disamNeededButton, ui.undoButton];
-  for (var _i2 = 0, _affectedButtons = affectedButtons; _i2 < _affectedButtons.length; _i2++) {
-    const button = _affectedButtons[_i2];
+  for (const button of affectedButtons) {
     button.prop("disabled", !enabled);
   }
 };
@@ -451,7 +416,7 @@ var toggleFinishedMessage = (show) => {
 };
 var togglePendingEditBox = (show) => {
   const $body = $("body");
-  if (!pendingEditBox) {
+  if (!pendingEditBox || !pendingEditBoxText) {
     pendingEditBox = $("<div>").addClass("disamassist-box disamassist-pendingeditbox");
     pendingEditBoxText = $("<div>");
     pendingEditBox.append(pendingEditBoxText).hide();
@@ -478,12 +443,13 @@ var notifyCompletion = () => {
 var updateContext = () => {
   updateEditCounter();
   if (currentLink) {
+    var _ui$context$height;
     ui.pageTitleLine.html(messages.pageTitleLine.replace("$1", mw.util.getUrl(currentPageTitle, {
       redirect: "no"
     })).replace("$2", mw.html.escape(currentPageTitle)));
     const context = extractContext(currentPageParameters.content, currentLink);
     ui.context.empty().append($("<span>").text(context[0])).append($("<span>").text(context[1]).addClass("disamassist-inclink")).append($("<span>").text(context[2]));
-    const numLines = Math.ceil(ui.context.height() / Number.parseFloat(ui.context.css("line-height")));
+    const numLines = Math.ceil(((_ui$context$height = ui.context.height()) !== null && _ui$context$height !== void 0 ? _ui$context$height : 0) / Number.parseFloat(ui.context.css("line-height")));
     if (numLines < cfg.numContextLines) {
       ui.context.append(Array.from({
         length: cfg.numContextLines - numLines + 2
@@ -501,16 +467,16 @@ var updateContext = () => {
 };
 var updateEditCounter = () => {
   if (ui.pendingEditCounter) {
-    ui.pendingEditCounter.text(messages.pendingEditCounter.replace("$1", editCount).replace("$2", countActuallyChangedFullyCheckedPages()));
+    ui.pendingEditCounter.text(messages.pendingEditCounter.replace("$1", editCount.toString()).replace("$2", countActuallyChangedFullyCheckedPages().toString()));
   }
-  if (pendingEditBox) {
+  if (pendingEditBox && pendingEditBoxText) {
     if (editCount === 0 && !running) {
       togglePendingEditBox(false);
       notifyCompletion();
     }
-    let textContent = editCount;
+    let textContent = editCount.toString();
     if (editLimit) {
-      textContent = messages.pendingEditBoxTimeEstimation.replace("$1", editCount).replace("$2", secondsToHHMMSS(cfg.editCooldown * editCount));
+      textContent = messages.pendingEditBoxTimeEstimation.replace("$1", textContent).replace("$2", secondsToHHMMSS(cfg.editCooldown * editCount));
     }
     pendingEditBoxText.text(messages.pendingEditBox.replace("$1", textContent));
   }
@@ -531,68 +497,54 @@ var applyChange = (pageChange) => {
   }
 };
 var applyAllChanges = () => {
-  var _iterator2 = _createForOfIteratorHelper(pageChanges), _step2;
-  try {
-    for (_iterator2.s(); !(_step2 = _iterator2.n()).done; ) {
-      const pageChange = _step2.value;
-      applyChange(pageChange);
-    }
-  } catch (err) {
-    _iterator2.e(err);
-  } finally {
-    _iterator2.f();
+  for (const pageChange of pageChanges) {
+    applyChange(pageChange);
   }
   pageChanges = [];
 };
 var addChange = (pageTitle, page, oldContent, link, summary) => {
-  if (!pageChanges.length || pageChanges.at(-1).title !== pageTitle) {
-    pageChanges[pageChanges.length] = {
+  var _pageChanges$at;
+  if (!pageChanges.length || ((_pageChanges$at = pageChanges.at(-1)) === null || _pageChanges$at === void 0 ? void 0 : _pageChanges$at.title) !== pageTitle) {
+    pageChanges.push({
       title: pageTitle,
       page,
       contentBefore: [],
       links: [],
       summary: []
-    };
+    });
   }
   const lastPageChange = pageChanges.at(-1);
-  lastPageChange.contentBefore[lastPageChange.contentBefore.length] = oldContent;
-  lastPageChange.links[lastPageChange.links.length] = link;
-  lastPageChange.summary[lastPageChange.summary.length] = summary;
+  if (!lastPageChange) {
+    return;
+  }
+  lastPageChange.contentBefore.push(oldContent);
+  lastPageChange.links.push(link);
+  lastPageChange.summary.push(summary);
 };
 var checkActualChanges = () => {
   return countActualChanges() !== 0;
 };
 var countActualChanges = () => {
   let changeCount = 0;
-  var _iterator3 = _createForOfIteratorHelper(pageChanges), _step3;
-  try {
-    for (_iterator3.s(); !(_step3 = _iterator3.n()).done; ) {
-      const pageChange = _step3.value;
-      if (pageChange.page.content !== pageChange.contentBefore[0]) {
-        changeCount++;
-      }
+  for (const pageChange of pageChanges) {
+    if (pageChange.page.content !== pageChange.contentBefore[0]) {
+      changeCount++;
     }
-  } catch (err) {
-    _iterator3.e(err);
-  } finally {
-    _iterator3.f();
   }
   return changeCount;
 };
 var countActuallyChangedFullyCheckedPages = () => {
   let changeCount = countActualChanges();
-  if (pageChanges.length) {
-    const lastChange = pageChanges.at(-1);
-    if (lastChange.title === currentPageTitle && currentLink && lastChange.page.content !== lastChange.contentBefore[0]) {
-      changeCount--;
-    }
+  const lastChange = pageChanges.at(-1);
+  if (lastChange && lastChange.title === currentPageTitle && currentLink && lastChange.page.content !== lastChange.contentBefore[0]) {
+    changeCount--;
   }
   return changeCount;
 };
 var getDisamOptions = () => {
   const $body = $("body");
   return $body.find("#mw-content-text a").filter((_index, element) => {
-    return !!extractPageName($(element));
+    return Boolean(extractPageName($(element)));
   });
 };
 var saveAndEnd = () => {
@@ -632,67 +584,68 @@ var replaceLink = (text, title, link, extra) => {
   if (isSamePage(title, link.description)) {
     newContent = link.description;
   } else {
-    newContent = "".concat(title, "|").concat(link.description);
+    newContent = `${title}|${link.description}`;
   }
   const linkStart = text.slice(0, Math.max(0, link.start));
   const linkEnd = text.slice(Math.max(0, link.end));
-  return "".concat(linkStart, "[[").concat(newContent, "]]").concat(link.afterDescription).concat(extra || "").concat(linkEnd);
+  return `${linkStart}[[${newContent}]]${link.afterDescription}${extra}${linkEnd}`;
 };
-var removeLink = (text, link) => {
+var removeLinkText = (text, link) => {
   const linkStart = text.slice(0, Math.max(0, link.start));
   const linkEnd = text.slice(Math.max(0, link.end));
   return linkStart + link.description + link.afterDescription + linkEnd;
 };
 var extractLink = (text, lastIndex) => {
+  var _match$;
   const titleRegex = /\[\[(.*?)(?:\|(.*?))?]]/g;
   const templateRegex = /^(\w*[\s!),.:;?}]*){{\s*([^{|}]+?)\s*(?:\|[^{]*?)?}}/;
   titleRegex.lastIndex = lastIndex;
   const match = titleRegex.exec(text);
-  if (match && match.index !== -1) {
-    var _match$;
-    let possiblyAmbiguous = true;
-    let hasDisamTemplate = false;
-    let _end = match.index + 4 + match[1].length + (match[2] ? 1 + match[2].length : 0);
-    let afterDescription = "";
-    const rest = text.slice(Math.max(0, _end));
-    const templateMatch = templateRegex.exec(rest);
-    if (templateMatch) {
-      const templateTitle = getCanonicalTitle(templateMatch[2]);
-      const {
-        disamLinkTemplates
-      } = cfg;
-      const {
-        disamLinkIgnoreTemplates
-      } = cfg;
-      if (disamLinkTemplates.includes(templateTitle)) {
-        _end += templateMatch[0].length;
-        afterDescription = templateMatch[1].replace(/\s$/, "");
-        hasDisamTemplate = true;
-      } else if (disamLinkIgnoreTemplates.includes(templateTitle)) {
-        possiblyAmbiguous = false;
-      }
-    }
-    return {
-      start: match.index,
-      end: _end,
-      possiblyAmbiguous,
-      hasDisamTemplate,
-      title: match[1],
-      description: (_match$ = match[2]) !== null && _match$ !== void 0 ? _match$ : match[1],
-      afterDescription
-    };
+  if (!match) {
+    return;
   }
+  const matchTitle = (_match$ = match[1]) !== null && _match$ !== void 0 ? _match$ : "";
+  const matchDescription = match[2];
+  let end2 = match.index + 4 + matchTitle.length + (matchDescription ? 1 + matchDescription.length : 0);
+  let afterDescription = "";
+  let possiblyAmbiguous = true;
+  let hasDisamTemplate = false;
+  const rest = text.slice(Math.max(0, end2));
+  const templateMatch = templateRegex.exec(rest);
+  if (templateMatch) {
+    var _templateMatch$;
+    const templateTitle = getCanonicalTitle((_templateMatch$ = templateMatch[2]) !== null && _templateMatch$ !== void 0 ? _templateMatch$ : "");
+    const {
+      disamLinkTemplates,
+      disamLinkIgnoreTemplates
+    } = cfg;
+    if (disamLinkTemplates.includes(templateTitle)) {
+      var _templateMatch$2;
+      end2 += templateMatch[0].length;
+      afterDescription = ((_templateMatch$2 = templateMatch[1]) !== null && _templateMatch$2 !== void 0 ? _templateMatch$2 : "").replace(/\s$/, "");
+      hasDisamTemplate = true;
+    } else if (disamLinkIgnoreTemplates.includes(templateTitle)) {
+      possiblyAmbiguous = false;
+    }
+  }
+  return {
+    start: match.index,
+    end: end2,
+    possiblyAmbiguous,
+    hasDisamTemplate,
+    title: matchTitle,
+    description: matchDescription !== null && matchDescription !== void 0 ? matchDescription : matchTitle,
+    afterDescription
+  };
 };
 var extractLinkToPage = (text, destinations, lastIndex) => {
   let link;
-  let title;
   do {
     link = extractLink(text, lastIndex);
     if (link) {
       lastIndex = link.end;
-      title = getCanonicalTitle(link.title);
     }
-  } while (link && (!link.possiblyAmbiguous || !(destinations !== null && destinations !== void 0 && destinations.includes(title))));
+  } while (link && (!link.possiblyAmbiguous || !destinations.includes(getCanonicalTitle(link.title))));
   return link;
 };
 var getTargetPage = () => {
@@ -714,11 +667,12 @@ var isSamePage = (title1, title2) => {
   return getCanonicalTitle(title1) === getCanonicalTitle(title2);
 };
 var getCanonicalTitle = (title) => {
+  let canonicalTitle = title;
   try {
-    title = new mw.Title(title).getPrefixedText();
+    canonicalTitle = new mw.Title(title).getPrefixedText();
   } catch {
   }
-  return title;
+  return canonicalTitle;
 };
 var extractContext = (text, link) => {
   const contextStart = link.start - cfg.radius;
@@ -734,59 +688,79 @@ var extractContext = (text, link) => {
   return [contextPrev, text.slice(link.start, link.end), contextNext];
 };
 var extractPageName = (link) => {
-  let pageName = extractPageNameRaw(link);
-  if (pageName) {
-    const sectionPos = pageName.indexOf("#");
-    let section = "";
-    if (sectionPos !== -1) {
-      section = pageName.slice(Math.max(0, sectionPos));
-      pageName = pageName.slice(0, Math.max(0, sectionPos));
-    }
-    return getCanonicalTitle(pageName) + section;
+  const pageName = extractPageNameRaw(link);
+  if (!pageName) {
+    return;
   }
+  const sectionPos = pageName.indexOf("#");
+  let section = "";
+  let title = pageName;
+  if (sectionPos !== -1) {
+    section = pageName.slice(Math.max(0, sectionPos));
+    title = pageName.slice(0, Math.max(0, sectionPos));
+  }
+  return getCanonicalTitle(title) + section;
 };
+var isImageLink = (link) => link.hasClass("image") || link.hasClass("mw-file-description") || link.hasClass("mw-file-source");
 var extractPageNameRaw = (link) => {
   const {
-    wgScript,
     wgArticlePath
   } = mw.config.get();
-  if (!link.hasClass("image")) {
-    const href = link.attr("href");
-    if (link.hasClass("new")) {
-      if (href.includes(wgScript)) {
-        return mw.util.getParamValue("title", href);
-      }
-    } else {
-      const regex = wgArticlePath.replace("$1", "(.*)");
-      const regexResult = new RegExp("^".concat(regex, "$")).exec(href);
-      if (Array.isArray(regexResult) && regexResult.length) {
-        return decodeURIComponent(regexResult[1]);
-      }
+  if (isImageLink(link)) {
+    return;
+  }
+  const href = link.attr("href");
+  if (!href || href.startsWith("#") || href.startsWith("?")) {
+    return;
+  }
+  if (!link.hasClass("new")) {
+    const regexResult = new RegExp(`^${wgArticlePath.replace("$1", "(.*)")}$`).exec(href);
+    if ((regexResult === null || regexResult === void 0 ? void 0 : regexResult[1]) !== void 0) {
+      return decodeURIComponent(regexResult[1]);
     }
   }
+  let url;
+  try {
+    url = new URL(href, location.href);
+  } catch {
+    return;
+  }
+  if (url.host !== location.host) {
+    return;
+  }
+  const articlePath = new URL(wgArticlePath.replace("$1", ""), location.href).pathname;
+  if (link.hasClass("new")) {
+    const title = url.searchParams.get("title");
+    if (title) {
+      return title + decodeURIComponent(url.hash);
+    }
+    if (url.pathname.startsWith(articlePath)) {
+      return decodeURIComponent(url.pathname.slice(articlePath.length) + url.hash);
+    }
+    return;
+  }
+  if (!url.pathname.startsWith(articlePath)) {
+    return;
+  }
+  const pageName = url.pathname.slice(articlePath.length);
+  if (pageName) {
+    return decodeURIComponent(pageName + url.hash);
+  }
+  if (wgArticlePath.includes("?")) {
+    const title = url.searchParams.get("title");
+    if (title) {
+      return title + decodeURIComponent(url.hash);
+    }
+  }
+  return void 0;
 };
 var isDisam = () => {
   const {
     wgCategories
   } = mw.config.get();
-  const categories = wgCategories !== null && wgCategories !== void 0 ? wgCategories : [];
-  var _iterator4 = _createForOfIteratorHelper(categories), _step4;
-  try {
-    for (_iterator4.s(); !(_step4 = _iterator4.n()).done; ) {
-      const category = _step4.value;
-      const {
-        disamCategories
-      } = cfg;
-      if (disamCategories.includes(category)) {
-        return true;
-      }
-    }
-  } catch (err) {
-    _iterator4.e(err);
-  } finally {
-    _iterator4.f();
-  }
-  return false;
+  return cfg.disamCategories.some((category) => {
+    return wgCategories.includes(category);
+  });
 };
 var secondsToHHMMSS = (totalSeconds) => {
   let hhmmss = "";
@@ -794,19 +768,19 @@ var secondsToHHMMSS = (totalSeconds) => {
   const minutes = Math.floor(totalSeconds % 3600 / 60);
   const seconds = Math.floor(totalSeconds % 3600 % 60);
   if (hours >= 1) {
-    hhmmss = "".concat(pad(hours, "0", 2), ":");
+    hhmmss = `${pad(hours, 2)}:`;
   }
-  hhmmss += "".concat(pad(minutes, "0", 2), ":").concat(pad(seconds, "0", 2));
+  hhmmss += `${pad(minutes, 2)}:${pad(seconds, 2)}`;
   return hhmmss;
 };
-var pad = (str, z, width) => {
-  str = str.toString();
-  if (str.length >= width) {
-    return str;
+var pad = (value, width) => {
+  const text = value.toString();
+  if (text.length >= width) {
+    return text;
   }
   return Array.from({
-    length: width - str.length + 1
-  }).join(z) + str;
+    length: width - text.length + 1
+  }).join("0") + text;
 };
 var createButton = (text, onClick) => {
   const button = $("<input>").attr({
@@ -822,29 +796,21 @@ var resolveRedirect = (pageTitle, possibleRedirects) => {
   let currentPage = getCanonicalTitle(pageTitle);
   while (appliedRedirect) {
     appliedRedirect = false;
-    var _iterator5 = _createForOfIteratorHelper(possibleRedirects), _step5;
-    try {
-      for (_iterator5.s(); !(_step5 = _iterator5.n()).done; ) {
-        const possibleRedirect = _step5.value;
-        if (possibleRedirect.from === currentPage) {
-          if (visitedPages[possibleRedirect.to]) {
-            return pageTitle;
-          }
-          visitedPages[currentPage] = true;
-          appliedRedirect = true;
-          currentPage = possibleRedirect.to;
+    for (const possibleRedirect of possibleRedirects) {
+      if (possibleRedirect.from === currentPage) {
+        if (visitedPages[possibleRedirect.to]) {
+          return pageTitle;
         }
+        visitedPages[currentPage] = true;
+        appliedRedirect = true;
+        currentPage = possibleRedirect.to;
       }
-    } catch (err) {
-      _iterator5.e(err);
-    } finally {
-      _iterator5.f();
     }
   }
   return currentPage;
 };
 var getBacklinks = (page) => {
-  const deferred = new $.Deferred();
+  const deferred = $.Deferred();
   const params = {
     action: "query",
     list: "backlinks",
@@ -859,36 +825,20 @@ var getBacklinks = (page) => {
     const backlinks = [];
     const linkTitles = [getCanonicalTitle(page)];
     const backlinksQuery = query.backlinks;
-    var _iterator6 = _createForOfIteratorHelper(backlinksQuery), _step6;
-    try {
-      for (_iterator6.s(); !(_step6 = _iterator6.n()).done; ) {
-        const element = _step6.value;
-        backlinks[backlinks.length] = element.title;
-        if (!element.redirlinks) {
-          continue;
-        }
-        linkTitles[linkTitles.length] = element.title;
-        const {
-          redirlinks
-        } = element;
-        var _iterator7 = _createForOfIteratorHelper(redirlinks), _step7;
-        try {
-          for (_iterator7.s(); !(_step7 = _iterator7.n()).done; ) {
-            const {
-              title
-            } = _step7.value;
-            backlinks[backlinks.length] = title;
-          }
-        } catch (err) {
-          _iterator7.e(err);
-        } finally {
-          _iterator7.f();
-        }
+    for (const element of backlinksQuery) {
+      backlinks.push(element.title);
+      if (!element.redirlinks) {
+        continue;
       }
-    } catch (err) {
-      _iterator6.e(err);
-    } finally {
-      _iterator6.f();
+      linkTitles.push(element.title);
+      const {
+        redirlinks
+      } = element;
+      for (const {
+        title
+      } of redirlinks) {
+        backlinks.push(title);
+      }
     }
     deferred.resolve(backlinks, linkTitles);
   }).fail((code) => {
@@ -897,7 +847,7 @@ var getBacklinks = (page) => {
   return deferred.promise();
 };
 var fetchRedirects = (pageTitles) => {
-  const deferred = new $.Deferred();
+  const deferred = $.Deferred();
   const currentTitles = pageTitles.slice(0, cfg.queryTitleLimit);
   const restTitles = pageTitles.slice(cfg.queryTitleLimit);
   const params = {
@@ -941,7 +891,7 @@ var fetchRights = () => {
   return deferred.promise();
 };
 var loadPage = (pageTitle) => {
-  const deferred = new $.Deferred();
+  const deferred = $.Deferred();
   const params = {
     action: "query",
     format: "json",
@@ -957,18 +907,19 @@ var loadPage = (pageTitle) => {
     query
   }) => {
     const [rawPage] = query.pages;
-    const page = {};
-    page.redirect = rawPage.redirect !== void 0;
-    page.missing = rawPage.missing !== void 0;
+    const page = {
+      content: "",
+      baseTimeStamp: void 0,
+      startTimeStamp: void 0,
+      editToken: query.tokens.csrftoken,
+      redirect: rawPage.redirect !== void 0,
+      missing: rawPage.missing !== void 0
+    };
     if (rawPage.revisions) {
       page.content = rawPage.revisions[0].slots.main.content;
       page.baseTimeStamp = rawPage.revisions[0].timestamp;
-    } else {
-      page.content = "";
-      page.baseTimeStamp = void 0;
     }
     page.startTimeStamp = rawPage.starttimestamp;
-    page.editToken = query.tokens.csrftoken;
     deferred.resolve(page);
   }).fail((code) => {
     deferred.reject(messages.loadPageError.replace("$1", pageTitle).replace("$2", code));
@@ -976,17 +927,17 @@ var loadPage = (pageTitle) => {
   return deferred.promise();
 };
 var saveWithCooldown = (...args) => {
-  const deferred = new $.Deferred();
-  pendingSaves[pendingSaves.length] = {
+  const deferred = $.Deferred();
+  pendingSaves.push({
     args,
     dfd: deferred
-  };
+  });
   if (!runningSaves) {
     checkAndSave();
   }
   return deferred.promise();
 };
-var checkAndSave = function() {
+var checkAndSave = () => {
   if (!pendingSaves.length) {
     runningSaves = false;
     return;
@@ -997,7 +948,10 @@ var checkAndSave = function() {
     setTimeout(checkAndSave, cfg.editCooldown * 1e3 - millisSinceLast);
   } else {
     const save = pendingSaves.shift();
-    savePage.apply(this, save.args).done(() => {
+    if (!save) {
+      return;
+    }
+    savePage(...save.args).done(() => {
       checkAndSave();
       save.dfd.resolve();
     }).fail((description) => {
@@ -1013,7 +967,7 @@ var savePage = (pageTitle, {
   baseTimeStamp,
   startTimeStamp
 }, summary, minorEdit, botEdit) => {
-  const deferred = new $.Deferred();
+  const deferred = $.Deferred();
   const params = {
     action: "edit",
     title: pageTitle,
@@ -1034,7 +988,9 @@ var savePage = (pageTitle, {
   return deferred.promise();
 };
 //! src/DisamAssist/DisamAssist.ts
-$(install);
+void (0, import_ext_gadget2.getBody)().then(function disamAssist() {
+  install();
+});
 
 })();
 

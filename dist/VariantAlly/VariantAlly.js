@@ -42,49 +42,6 @@
 "use strict";
 
 // dist/VariantAlly/VariantAlly.js
-function _createForOfIteratorHelper(r, e) {
-  var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) {
-      t && (r = t);
-      var n = 0, F = function() {
-      };
-      return { s: F, n: function() {
-        return n >= r.length ? { done: true } : { done: false, value: r[n++] };
-      }, e: function(r2) {
-        throw r2;
-      }, f: F };
-    }
-    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  var o, a = true, u = false;
-  return { s: function() {
-    t = t.call(r);
-  }, n: function() {
-    var r2 = t.next();
-    return a = r2.done, r2;
-  }, e: function(r2) {
-    u = true, o = r2;
-  }, f: function() {
-    try {
-      a || null == t.return || t.return();
-    } finally {
-      if (u) throw o;
-    }
-  } };
-}
-function _unsupportedIterableToArray(r, a) {
-  if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
-  }
-}
-function _arrayLikeToArray(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -97,20 +54,10 @@ var __export = (target, all) => {
 };
 var __copyProps = (to, from, except, desc) => {
   if (from && typeof from === "object" || typeof from === "function") {
-    var _iterator = _createForOfIteratorHelper(__getOwnPropNames(from)), _step;
-    try {
-      for (_iterator.s(); !(_step = _iterator.n()).done; ) {
-        let key = _step.value;
-        if (!__hasOwnProp.call(to, key) && key !== except) __defProp(to, key, {
-          get: () => from[key],
-          enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
-        });
-      }
-    } catch (err) {
-      _iterator.e(err);
-    } finally {
-      _iterator.f();
-    }
+    for (let key of __getOwnPropNames(from)) if (!__hasOwnProp.call(to, key) && key !== except) __defProp(to, key, {
+      get: () => from[key],
+      enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+    });
   }
   return to;
 };
@@ -126,12 +73,20 @@ __export(VariantAlly_exports, {
 });
 module.exports = __toCommonJS(VariantAlly_exports);
 //! src/VariantAlly/modules/utils.ts
+var BLOCKED_REFERRER_HOST = /^([a-z]+\.)?(bkwz\.cn|qwbk\.cc|qwbk\.org)$/i;
 function isLoggedIn() {
   return mw.config.exists("wgUserId");
 }
 function isReferrerSelf() {
   try {
     return new URL(document.referrer).hostname === location.hostname;
+  } catch {
+    return false;
+  }
+}
+function isReferrerBlocked() {
+  try {
+    return BLOCKED_REFERRER_HOST.test(new URL(document.referrer).hostname);
   } catch {
     return false;
   }
@@ -184,7 +139,7 @@ function getAccountVariant() {
   return null;
 }
 function getLocalVariant() {
-  const result = localStorage.getItem(LOCAL_VARIANT_KEY);
+  const result = mw.storage.get(LOCAL_VARIANT_KEY);
   if (result === null || !isExtVariant(result)) {
     return null;
   }
@@ -208,13 +163,13 @@ function calculatePreferredVariant() {
   });
 }
 function setLocalVariant(variant) {
-  localStorage.setItem(LOCAL_VARIANT_KEY, variant);
+  mw.storage.set(LOCAL_VARIANT_KEY, variant);
 }
 function setOptOut() {
-  localStorage.setItem(OPTOUT_KEY, "");
+  mw.storage.set(OPTOUT_KEY, "");
 }
 function isOptOuted() {
-  return localStorage.getItem(OPTOUT_KEY) !== null;
+  return mw.storage.get(OPTOUT_KEY) !== null;
 }
 //! src/VariantAlly/modules/controller.ts
 var REGEX_WIKI_URL = /^\/(?:wiki|zh(?:-\w+)?)\//i;
@@ -249,7 +204,7 @@ function rewriteLink(link, variant) {
       searchParams
     } = url;
     if (REGEX_WIKI_URL.test(pathname)) {
-      url.pathname = "/".concat(variant, "/").concat(url.pathname.replace(REGEX_WIKI_URL, ""));
+      url.pathname = `/${variant}/${url.pathname.replace(REGEX_WIKI_URL, "")}`;
       searchParams.delete("variant");
     } else {
       searchParams.set("variant", variant);
@@ -282,14 +237,13 @@ function checkThisPage(preferredVariant, pageVariant) {
     return;
   }
   const redirectionURL = new URL(location.href);
-  redirectionURL.pathname = "/wiki/".concat(redirectionOrigin);
+  redirectionURL.pathname = `/wiki/${redirectionOrigin}`;
   redirect(preferredVariant, {
     link: redirectionURL.toString()
   });
 }
-function rewriteAnchors(variant) {
-  for (var _i = 0, _arr = ["click", "auxclick", "dragstart"]; _i < _arr.length; _i++) {
-    const name = _arr[_i];
+function rewriteNavigation(variant) {
+  for (const name of ["click", "auxclick", "dragstart"]) {
     document.addEventListener(name, (ev) => {
       const {
         target
@@ -306,24 +260,15 @@ function rewriteAnchors(variant) {
             return;
           }
           if (window.DragEvent && ev instanceof DragEvent && ev.dataTransfer) {
-            var _iterator2 = _createForOfIteratorHelper(ev.dataTransfer.types), _step2;
-            try {
-              for (_iterator2.s(); !(_step2 = _iterator2.n()).done; ) {
-                const type = _step2.value;
-                ev.dataTransfer.setData(type, newLink);
-              }
-            } catch (err) {
-              _iterator2.e(err);
-            } finally {
-              _iterator2.f();
+            for (const type of ev.dataTransfer.types) {
+              ev.dataTransfer.setData(type, newLink);
             }
           } else {
             if (anchor.dataset["vaMutex"] === void 0) {
               anchor.dataset["vaMutex"] = "";
             }
             anchor.href = newLink;
-            for (var _i2 = 0, _arr2 = ["mouseover", "mouseleave", "keyup"]; _i2 < _arr2.length; _i2++) {
-              const innerName = _arr2[_i2];
+            for (const innerName of ["mouseover", "mouseleave", "keyup"]) {
               anchor.addEventListener(innerName, () => {
                 if (anchor.dataset["vaMutex"] !== void 0) {
                   anchor.href = origLink;
@@ -338,6 +283,28 @@ function rewriteAnchors(variant) {
       }
     });
   }
+  document.addEventListener("submit", (ev) => {
+    const {
+      target
+    } = ev;
+    if (target instanceof HTMLFormElement) {
+      const submitUrl = target.getAttribute("action");
+      if (submitUrl && isEligibleForRewriting(submitUrl)) {
+        var _target$getAttribute;
+        const method = (_target$getAttribute = target.getAttribute("method")) !== null && _target$getAttribute !== void 0 ? _target$getAttribute : "get";
+        if (method === "get") {
+          for (const elem of target.querySelectorAll('input[name="variant"]')) elem.remove();
+          const variantInput = document.createElement("input");
+          variantInput.type = "hidden";
+          variantInput.name = "variant";
+          variantInput.value = variant;
+          target.append(variantInput);
+        } else {
+          target.setAttribute("action", rewriteLink(submitUrl, variant));
+        }
+      }
+    }
+  });
 }
 function showVariantPrompt() {
   const moduleName = "ext.gadget.VariantAllyDialog";
@@ -370,7 +337,7 @@ function main() {
   const pageVariant = getPageVariant();
   if (pageVariant === null || !isWikitextPage()) {
     if (preferredVariant !== null) {
-      rewriteAnchors(preferredVariant);
+      rewriteNavigation(preferredVariant);
     }
     return;
   }
@@ -381,12 +348,16 @@ function main() {
     }
     return;
   }
+  if (isReferrerBlocked()) {
+    rewriteNavigation(preferredVariant);
+    return;
+  }
   if (isReferrerSelf() && !isEligibleForRewriting(location.href)) {
-    rewriteAnchors(preferredVariant);
+    rewriteNavigation(preferredVariant);
     return;
   }
   checkThisPage(preferredVariant, pageVariant);
-  rewriteAnchors(preferredVariant);
+  rewriteNavigation(preferredVariant);
 }
 main();
 

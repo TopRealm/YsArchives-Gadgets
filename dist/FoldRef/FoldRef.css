@@ -20,6 +20,22 @@
  */
 /* <nowiki> */
 
+/* sfc-style:~/src/FoldRef/modules/ExpandButton.vue?type=style&index=0 */
+.fold-ref-expand[data-v-4b453060] {
+  position: relative;
+  bottom: 2em;
+  left: 50%;
+  width: 20%;
+  height: 2em;
+  transform: translateX(-50%);
+}
+.fold-ref-expand[data-v-4b453060] .cdx-button {
+  width: 100%;
+  height: 100%;
+  border-radius: 0.5em 0.5em 0 0;
+  line-height: 2em;
+}
+
 /* esbuild-css-modules-plugin-ns-css:src/FoldRef/modules/FoldRef.module.less */
 .FoldRef-module__refarea_FNkcvW__4100 {
   background-color: #00000004;
@@ -31,24 +47,6 @@
   position: relative;
   overflow-y: auto;
   box-shadow: inset 0 1px 3px #00000013, inset 0 1px 3px #00000026;
-}
-.FoldRef-module__expand_FNkcvW__4100 {
-  cursor: pointer;
-  text-align: center;
-  background-color: #fff;
-  border: 1px solid #e6e6e6;
-  border-radius: .5em .5em 0 0;
-  width: 20%;
-  height: 2em;
-  line-height: 2em;
-  position: relative;
-  bottom: 2.125em;
-  left: 50%;
-  transform: translateX(-50%);
-}
-.FoldRef-module__expand_FNkcvW__4100:hover {
-  color: #36c;
-  transition: all .2s ease-in-out;
 }
 
 /* </nowiki> */

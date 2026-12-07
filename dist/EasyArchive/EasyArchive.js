@@ -124,289 +124,14 @@ var require_broadcastchannel_polyfill = __commonJS({
 });
 
 // dist/EasyArchive/EasyArchive.js
-require_broadcastchannel_polyfill();
-function asyncGeneratorStep(n, t, e, r, o, a, c) {
-  try {
-    var i = n[a](c), u = i.value;
-  } catch (n2) {
-    return void e(n2);
-  }
-  i.done ? t(u) : Promise.resolve(u).then(r, o);
-}
-function _asyncToGenerator(n) {
-  return function() {
-    var t = this, e = arguments;
-    return new Promise(function(r, o) {
-      var a = n.apply(t, e);
-      function _next(n2) {
-        asyncGeneratorStep(a, r, o, _next, _throw, "next", n2);
-      }
-      function _throw(n2) {
-        asyncGeneratorStep(a, r, o, _next, _throw, "throw", n2);
-      }
-      _next(void 0);
-    });
-  };
-}
-function _createForOfIteratorHelper(r, e) {
-  var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) {
-      t && (r = t);
-      var n = 0, F = function() {
-      };
-      return { s: F, n: function() {
-        return n >= r.length ? { done: true } : { done: false, value: r[n++] };
-      }, e: function(r2) {
-        throw r2;
-      }, f: F };
-    }
-    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  var o, a = true, u = false;
-  return { s: function() {
-    t = t.call(r);
-  }, n: function() {
-    var r2 = t.next();
-    return a = r2.done, r2;
-  }, e: function(r2) {
-    u = true, o = r2;
-  }, f: function() {
-    try {
-      a || null == t.return || t.return();
-    } finally {
-      if (u) throw o;
-    }
-  } };
-}
-function _unsupportedIterableToArray(r, a) {
-  if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
-  }
-}
-function _arrayLikeToArray(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
-var __create = Object.create;
-var __defProp = Object.defineProperty;
-var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
-var __getOwnPropNames2 = Object.getOwnPropertyNames;
-var __getProtoOf = Object.getPrototypeOf;
-var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __copyProps = (to, from, except, desc) => {
-  if (from && typeof from === "object" || typeof from === "function") {
-    var _iterator = _createForOfIteratorHelper(__getOwnPropNames2(from)), _step;
-    try {
-      for (_iterator.s(); !(_step = _iterator.n()).done; ) {
-        let key = _step.value;
-        if (!__hasOwnProp.call(to, key) && key !== except) __defProp(to, key, {
-          get: () => from[key],
-          enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
-        });
-      }
-    } catch (err) {
-      _iterator.e(err);
-    } finally {
-      _iterator.f();
-    }
-  }
-  return to;
-};
-var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
-  // If the importer is in node compatibility mode or this is not an ESM
-  // file that has been converted to a CommonJS file using a Babel-
-  // compatible transform (i.e. "__esModule" has not been set), then set
-  // "default" to the CommonJS "module.exports" for node compatibility.
-  isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", {
-    value: mod,
-    enumerable: true
-  }) : target,
-  mod
-));
 //! src/EasyArchive/options.json
+require_broadcastchannel_polyfill();
 var elementId = "gadget-easy_archive";
 var mountPointSelector = "#footer-info,.page-info";
 var version = "1.0";
-//! src/EasyArchive/modules/components/footerNotices.tsx
-var import_ext_gadget2 = __toESM(require("ext.gadget.JSX"), 1);
-//! src/EasyArchive/modules/components/EasyArchive.module.less
-var footerNotice = "EasyArchive-module__footerNotice_ZRkG1q__4100";
-var sectionIdSpan = "EasyArchive-module__sectionIdSpan_ZRkG1q__4100";
-//! src/EasyArchive/modules/i18n.ts
-var import_ext_gadget = require("ext.gadget.i18n");
-var getI18nMessages = () => {
-  return {
-    Archive: (0, import_ext_gadget.localize)({
-      en: "archive",
-      "zh-hans": "存档",
-      "zh-hant": "存檔"
-    }),
-    "Archive location": (0, import_ext_gadget.localize)({
-      en: "Archive location: ",
-      "zh-hans": "存档地址：",
-      "zh-hant": "存檔至："
-    }),
-    "Archive Location not allowed": (0, import_ext_gadget.localize)({
-      en: 'Currently the archive location of this page, "$1", but Easy archive cannot operate like this.',
-      "zh-hans": "此页面目前的存档地址是“$1”。Easy Archive 无法按此地址存档。",
-      "zh-hant": "此頁面當前的存檔地址是「$1」。Easy Archive 無法按此地址存檔。"
-    }),
-    "Archive Location not allowed details": (0, import_ext_gadget.localize)({
-      en: "Archives should not be normally directed to pages under article namespace. Please check if you have the correct archive location.",
-      "zh-hans": "一般而言，不应向条目名称空间进行存档。此外，存档地址不得和此页面名称相同。请检查存档地址。",
-      "zh-hant": "一般而言，不應向條目名稱空間進行存檔。此外，存檔地址不得和此頁面名稱相同。請檢查存檔地址。"
-    }),
-    Archiving: (0, import_ext_gadget.localize)({
-      en: "Archiving",
-      "zh-hans": "存档中",
-      "zh-hant": "存檔中"
-    }),
-    Archived: (0, import_ext_gadget.localize)({
-      en: "archived",
-      "zh-hans": "已存档",
-      "zh-hant": "已存檔"
-    }),
-    "Edit Confilict Notice": (0, import_ext_gadget.localize)({
-      en: "You have already archived and/or deleted a section on this page. Please refresh the page and continue archiving or deleting other sections to avoid editing conflicts.",
-      "zh-hans": "您已经在本页面执行了存档、删除章节的操作。请刷新页面，然后继续存档、删除本页面的其他章节，以避免编辑冲突。",
-      "zh-hant": "您已經在本頁面執行了存檔、刪除章節的操作。請刷新頁面，然後繼續存檔、刪除本頁面的其他章節，以避免編輯衝突。"
-    }),
-    Delete: (0, import_ext_gadget.localize)({
-      en: "delete",
-      "zh-hans": "删除",
-      "zh-hant": "刪除"
-    }),
-    Deleting: (0, import_ext_gadget.localize)({
-      en: "Deleting",
-      "zh-hans": "删除中",
-      "zh-hant": "刪除中"
-    }),
-    Deleted: (0, import_ext_gadget.localize)({
-      en: "deleted",
-      "zh-hans": "已删除",
-      "zh-hant": "已刪除"
-    }),
-    "Archive summary": (0, import_ext_gadget.localize)({
-      en: "archive section",
-      "zh-hans": "存档段落",
-      "zh-hant": "存檔段落"
-    }),
-    "Create summary": (0, import_ext_gadget.localize)({
-      en: "create archive",
-      "zh-hans": "建立存档",
-      "zh-hant": "建立存檔"
-    }),
-    "Delete summary": (0, import_ext_gadget.localize)({
-      en: "delete section",
-      "zh-hans": "删除段落",
-      "zh-hant": "刪除段落"
-    }),
-    "Easy Archive enabled": (0, import_ext_gadget.localize)({
-      en: "Easy Archive is enabled on this talk page",
-      "zh-hans": "本讨论页面使用 Easy Archive 快速存档",
-      "zh-hant": "此頁面使用 Easy Archive 快速存檔"
-    }),
-    "Easy Archive not allowed": (0, import_ext_gadget.localize)({
-      en: "You cannot use Easy Archive to archive threads on this page.",
-      "zh-hans": "您不可以在此页面使用 Easy Archive 快速存档。",
-      "zh-hant": "您不可以在此頁面使用 Easy Archive 快速存檔。"
-    }),
-    "Easy Archive not supported": (0, import_ext_gadget.localize)({
-      en: "This page is not supported by Easy Archive.",
-      "zh-hans": "此页面不支持 Easy Archive。",
-      "zh-hant": "此頁面不支持 Easy Archive。"
-    }),
-    "Easy Archive not supported details": (0, import_ext_gadget.localize)({
-      en: "These pages are not supported by Easy Archive: Article, File, Template, Module, MediaWiki, Category, Special, JavaScript, CSS, JSON.",
-      "zh-hans": "这些页面不受 Easy Archive 支持：条目、File、Template、Module、MediaWiki、Category、Special、JavaScript、CSS、JSON。",
-      "zh-hant": "這些頁面不受 Easy Archive 支持：條目，File、Template、Module、MediaWiki、Category、Special、JavaScript、CSS、JSON。"
-    }),
-    "No Archive Location": (0, import_ext_gadget.localize)({
-      en: "Easy Archive can be used on this page if needed. To enable it, add {{Easy Archive|to=[Archive location]}} template to this page.",
-      "zh-hans": "若需要，此页面可以启用 Easy Archive。若要在此页面使用 Easy Archive，请在页面上添加模板 {{Easy Archive|to=存档位置}}。",
-      "zh-hant": "若需要，此頁面可以啟用 Easy Archive。若要在此頁面使用 Easy Archive，請在頁面上添加模板 {{Easy Archive|to=存檔位置}}。"
-    }),
-    "Section $1": (0, import_ext_gadget.localize)({
-      en: "Section $1",
-      zh: "第 $1 章节"
-    }),
-    "(": (0, import_ext_gadget.localize)({
-      en: " (",
-      zh: "（"
-    }),
-    ")": (0, import_ext_gadget.localize)({
-      en: ")",
-      zh: "）"
-    }),
-    ".": (0, import_ext_gadget.localize)({
-      en: ".",
-      zh: "。"
-    }),
-    ":": (0, import_ext_gadget.localize)({
-      en: ": ",
-      zh: "："
-    }),
-    Refresh: (0, import_ext_gadget.localize)({
-      en: "Refresh the page",
-      "zh-hans": "刷新当前页面",
-      "zh-hant": "重新載入當前頁"
-    }),
-    Refreshing: (0, import_ext_gadget.localize)({
-      en: "Refreshing...",
-      ja: "再読み込みします...",
-      "zh-hans": "即将刷新当前页面……",
-      "zh-hant": "即將重新載入當前頁……"
-    })
-  };
-};
-var i18nMessages = getI18nMessages();
-var getMessage = (key) => {
-  return i18nMessages[key] || key;
-};
-//! src/EasyArchive/modules/util/sanitize.ts
-var sanitize = (string) => {
-  return string.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/'/g, "&apos;").replace(/"/g, "&quot;");
-};
-//! src/EasyArchive/modules/components/footerNotices.tsx
-var FooterNotice = ({
-  children = /* @__PURE__ */ import_ext_gadget2.default.createElement(import_ext_gadget2.default.Fragment, null)
-}) => {
-  const {
-    skin
-  } = mw.config.get();
-  const id = elementId;
-  if (skin === "citizen") {
-    return /* @__PURE__ */ import_ext_gadget2.default.createElement("section", {
-      id,
-      className: [footerNotice, "page-info__item", "citizen-footer__pageinfo-item", "noprint"]
-    }, children);
-  } else if (["gongbi", "vector", "vector-2022"].includes(skin) || document.querySelector("ul#footer-info")) {
-    return /* @__PURE__ */ import_ext_gadget2.default.createElement("li", {
-      id,
-      className: [footerNotice, "noprint"]
-    }, children);
-  }
-  return /* @__PURE__ */ import_ext_gadget2.default.createElement("div", {
-    id,
-    className: [footerNotice, "noprint"]
-  }, children);
-};
-var InBlackList = () => /* @__PURE__ */ import_ext_gadget2.default.createElement(FooterNotice, null, /* @__PURE__ */ import_ext_gadget2.default.createElement(import_ext_gadget2.default.Fragment, null, getMessage("Easy Archive not supported"), /* @__PURE__ */ import_ext_gadget2.default.createElement("br", null), getMessage("Easy Archive not supported details")));
-var NotAllowed = () => /* @__PURE__ */ import_ext_gadget2.default.createElement(FooterNotice, null, /* @__PURE__ */ import_ext_gadget2.default.createElement(import_ext_gadget2.default.Fragment, null, getMessage("Easy Archive not allowed")));
-var ArcLocNotAllowed = ({
-  arcLoc
-}) => /* @__PURE__ */ import_ext_gadget2.default.createElement(FooterNotice, null, /* @__PURE__ */ import_ext_gadget2.default.createElement(import_ext_gadget2.default.Fragment, null, getMessage("Archive Location not allowed").replace("$1", sanitize(arcLoc)), /* @__PURE__ */ import_ext_gadget2.default.createElement("br", null), getMessage("Archive Location not allowed details")));
-var NoArcLoc = () => /* @__PURE__ */ import_ext_gadget2.default.createElement(FooterNotice, null, /* @__PURE__ */ import_ext_gadget2.default.createElement(import_ext_gadget2.default.Fragment, null, getMessage("No Archive Location")));
-var Enabled = ({
-  arcLoc
-}) => /* @__PURE__ */ import_ext_gadget2.default.createElement(FooterNotice, null, /* @__PURE__ */ import_ext_gadget2.default.createElement(import_ext_gadget2.default.Fragment, null, getMessage("Easy Archive enabled"), getMessage("("), getMessage("Archive location"), /* @__PURE__ */ import_ext_gadget2.default.createElement("a", {
-  title: sanitize(arcLoc),
-  href: "/wiki/".concat(sanitize(arcLoc))
-}, arcLoc), getMessage(")"), getMessage(".")));
+//! src/EasyArchive/modules/loadEasyArchive.ts
+var import_vue6 = require("vue");
+var import_ext_gadget5 = require("ext.gadget.Util");
 //! src/EasyArchive/modules/util/getSettings.ts
 var ifArcLocNotAllowed = (arcLoc) => {
   const {
@@ -431,8 +156,7 @@ var isInBlacklist = () => {
     wgPageName
   } = mw.config.get();
   const blackListRegexArr = [/^File:.*$/, /^MediaWiki:.*$/, /^Module:.*$/, /^Category:.*$/, /^Template:.*$/, /^Special:.*$/, /^User:.*\/?.*\.js$/, /^User:.*\/?.*\.css$/, /^User:.*\/?.*\.json$/];
-  for (var _i = 0, _blackListRegexArr = blackListRegexArr; _i < _blackListRegexArr.length; _i++) {
-    const element = _blackListRegexArr[_i];
+  for (const element of blackListRegexArr) {
     if (element.test(wgPageName)) {
       return true;
     }
@@ -486,262 +210,344 @@ var getSettings = () => {
     secDel: secDel !== null && secDel !== void 0 ? secDel : "1"
   };
 };
-//! src/EasyArchive/modules/loadEasyArcive.tsx
-var import_ext_gadget12 = __toESM(require("ext.gadget.JSX"), 1);
-//! src/EasyArchive/modules/addLinks.tsx
-var import_ext_gadget9 = require("ext.gadget.Util");
-//! src/EasyArchive/modules/components/sectionLink.tsx
-var import_ext_gadget7 = __toESM(require("ext.gadget.JSX"), 1);
+var import_vue3 = require("vue");
 //! src/EasyArchive/modules/util/api.ts
-var import_ext_gadget3 = require("ext.gadget.Util");
-var api = (0, import_ext_gadget3.initMwApi)("EasyArchive/".concat(version));
+var import_ext_gadget = require("ext.gadget.Util");
+var api = (0, import_ext_gadget.initMwApi)(`EasyArchive/${version}`);
 //! src/EasyArchive/modules/util/getSection.ts
 var tocDataUnsupported = false;
-var normalizeSection = ({
-  level = "",
-  index = "",
-  anchor = ""
-}) => ({
-  level: String(level),
+var normalizeSection = (section) => {
+  var _section$level, _section$index, _section$anchor;
+  return {
+    level: String((_section$level = section.level) !== null && _section$level !== void 0 ? _section$level : ""),
+    index: String((_section$index = section.index) !== null && _section$index !== void 0 ? _section$index : ""),
+    anchor: (_section$anchor = section.anchor) !== null && _section$anchor !== void 0 ? _section$anchor : ""
+  };
+};
+var getSections = async (title) => {
+  if (!tocDataUnsupported) {
+    try {
+      const params2 = {
+        action: "parse",
+        format: "json",
+        formatversion: "2",
+        page: title,
+        prop: "tocdata"
+      };
+      const {
+        parse: parse2
+      } = await api.get(params2);
+      const tocData = parse2.tocdata;
+      if (tocData) {
+        var _tocData$sections;
+        return ((_tocData$sections = tocData.sections) !== null && _tocData$sections !== void 0 ? _tocData$sections : []).map((section) => {
+          var _section$hLevel, _section$index2, _section$anchor2;
+          return normalizeSection({
+            level: (_section$hLevel = section.hLevel) !== null && _section$hLevel !== void 0 ? _section$hLevel : "",
+            index: (_section$index2 = section.index) !== null && _section$index2 !== void 0 ? _section$index2 : "",
+            anchor: (_section$anchor2 = section.anchor) !== null && _section$anchor2 !== void 0 ? _section$anchor2 : ""
+          });
+        }).filter((section) => !section.index.startsWith("T-"));
+      }
+    } catch {
+    }
+    tocDataUnsupported = true;
+  }
+  const params = {
+    action: "parse",
+    format: "json",
+    formatversion: "2",
+    page: title,
+    prop: "sections"
+  };
+  const {
+    parse
+  } = await api.get(params);
+  const {
+    sections
+  } = parse;
+  const sectionsToArchive = [];
+  for (const section of sections) {
+    const {
+      level,
+      index,
+      anchor
+    } = section;
+    if (index.startsWith("T-")) {
+      continue;
+    }
+    sectionsToArchive[sectionsToArchive.length] = {
+      level,
+      index,
+      anchor
+    };
+  }
+  return sectionsToArchive;
+};
+var getSectionContent = async ({
+  title,
+  section
+}) => {
+  var _response$query$pages, _response$query$pages2;
+  const params = {
+    action: "query",
+    prop: "revisions",
+    rvprop: "content",
+    format: "json",
+    formatversion: "2",
+    titles: title,
+    rvsection: section,
+    rvslots: "main"
+  };
+  const response = await api.get(params);
+  return (_response$query$pages = (_response$query$pages2 = response["query"].pages[0]) === null || _response$query$pages2 === void 0 || (_response$query$pages2 = _response$query$pages2.revisions) === null || _response$query$pages2 === void 0 ? void 0 : _response$query$pages2[0].slots.main.content) !== null && _response$query$pages !== void 0 ? _response$query$pages : null;
+};
+//! src/EasyArchive/modules/i18n.ts
+var import_ext_gadget2 = require("ext.gadget.i18n");
+var getI18nMessages = () => {
+  return {
+    Archive: (0, import_ext_gadget2.localize)({
+      en: "archive",
+      "zh-hans": "存档",
+      "zh-hant": "存檔"
+    }),
+    "Archive location": (0, import_ext_gadget2.localize)({
+      en: "Archive location: ",
+      "zh-hans": "存档地址：",
+      "zh-hant": "存檔至："
+    }),
+    "Archive Location not allowed": (0, import_ext_gadget2.localize)({
+      en: 'Currently the archive location of this page, "$1", but Easy archive cannot operate like this.',
+      "zh-hans": "此页面目前的存档地址是“$1”。Easy Archive 无法按此地址存档。",
+      "zh-hant": "此頁面當前的存檔地址是「$1」。Easy Archive 無法按此地址存檔。"
+    }),
+    "Archive Location not allowed details": (0, import_ext_gadget2.localize)({
+      en: "Archives should not be normally directed to pages under article namespace. Please check if you have the correct archive location.",
+      "zh-hans": "一般而言，不应向条目名称空间进行存档。此外，存档地址不得和此页面名称相同。请检查存档地址。",
+      "zh-hant": "一般而言，不應向條目名稱空間進行存檔。此外，存檔地址不得和此頁面名稱相同。請檢查存檔地址。"
+    }),
+    Archiving: (0, import_ext_gadget2.localize)({
+      en: "Archiving",
+      "zh-hans": "存档中",
+      "zh-hant": "存檔中"
+    }),
+    Archived: (0, import_ext_gadget2.localize)({
+      en: "archived",
+      "zh-hans": "已存档",
+      "zh-hant": "已存檔"
+    }),
+    "Edit Confilict Notice": (0, import_ext_gadget2.localize)({
+      en: "You have already archived and/or deleted a section on this page. Please refresh the page and continue archiving or deleting other sections to avoid editing conflicts.",
+      "zh-hans": "您已经在本页面执行了存档、删除章节的操作。请刷新页面，然后继续存档、删除本页面的其他章节，以避免编辑冲突。",
+      "zh-hant": "您已經在本頁面執行了存檔、刪除章節的操作。請刷新頁面，然後繼續存檔、刪除本頁面的其他章節，以避免編輯衝突。"
+    }),
+    Delete: (0, import_ext_gadget2.localize)({
+      en: "delete",
+      "zh-hans": "删除",
+      "zh-hant": "刪除"
+    }),
+    Deleting: (0, import_ext_gadget2.localize)({
+      en: "Deleting",
+      "zh-hans": "删除中",
+      "zh-hant": "刪除中"
+    }),
+    Deleted: (0, import_ext_gadget2.localize)({
+      en: "deleted",
+      "zh-hans": "已删除",
+      "zh-hant": "已刪除"
+    }),
+    "Archive summary": (0, import_ext_gadget2.localize)({
+      en: "archive section",
+      "zh-hans": "存档段落",
+      "zh-hant": "存檔段落"
+    }),
+    "Create summary": (0, import_ext_gadget2.localize)({
+      en: "create archive",
+      "zh-hans": "建立存档",
+      "zh-hant": "建立存檔"
+    }),
+    "Delete summary": (0, import_ext_gadget2.localize)({
+      en: "delete section",
+      "zh-hans": "删除段落",
+      "zh-hant": "刪除段落"
+    }),
+    "Easy Archive enabled": (0, import_ext_gadget2.localize)({
+      en: "Easy Archive is enabled on this talk page",
+      "zh-hans": "本讨论页面使用 Easy Archive 快速存档",
+      "zh-hant": "此頁面使用 Easy Archive 快速存檔"
+    }),
+    "Easy Archive not allowed": (0, import_ext_gadget2.localize)({
+      en: "You cannot use Easy Archive to archive threads on this page.",
+      "zh-hans": "您不可以在此页面使用 Easy Archive 快速存档。",
+      "zh-hant": "您不可以在此頁面使用 Easy Archive 快速存檔。"
+    }),
+    "Easy Archive not supported": (0, import_ext_gadget2.localize)({
+      en: "This page is not supported by Easy Archive.",
+      "zh-hans": "此页面不支持 Easy Archive。",
+      "zh-hant": "此頁面不支持 Easy Archive。"
+    }),
+    "Easy Archive not supported details": (0, import_ext_gadget2.localize)({
+      en: "These pages are not supported by Easy Archive: Article, File, Template, Module, MediaWiki, Category, Special, JavaScript, CSS, JSON.",
+      "zh-hans": "这些页面不受 Easy Archive 支持：条目、File、Template、Module、MediaWiki、Category、Special、JavaScript、CSS、JSON。",
+      "zh-hant": "這些頁面不受 Easy Archive 支持：條目，File、Template、Module、MediaWiki、Category、Special、JavaScript、CSS、JSON。"
+    }),
+    "Easy Archive operation failed": (0, import_ext_gadget2.localize)({
+      en: "Easy Archive could not complete the operation. Please check the browser console and refresh before trying again.",
+      "zh-hans": "Easy Archive 无法完成操作。请检查浏览器控制台，并在重试前刷新页面。",
+      "zh-hant": "Easy Archive 無法完成操作。請檢查瀏覽器主控台，並在重試前重新整理頁面。"
+    }),
+    "No Archive Location": (0, import_ext_gadget2.localize)({
+      en: "Easy Archive can be used on this page if needed. To enable it, add {{Easy Archive|to=[Archive location]}} template to this page.",
+      "zh-hans": "若需要，此页面可以启用 Easy Archive。若要在此页面使用 Easy Archive，请在页面上添加模板 {{Easy Archive|to=存档位置}}。",
+      "zh-hant": "若需要，此頁面可以啟用 Easy Archive。若要在此頁面使用 Easy Archive，請在頁面上添加模板 {{Easy Archive|to=存檔位置}}。"
+    }),
+    "Section $1": (0, import_ext_gadget2.localize)({
+      en: "Section $1",
+      zh: "第 $1 章节"
+    }),
+    "(": (0, import_ext_gadget2.localize)({
+      en: " (",
+      zh: "（"
+    }),
+    ")": (0, import_ext_gadget2.localize)({
+      en: ")",
+      zh: "）"
+    }),
+    ".": (0, import_ext_gadget2.localize)({
+      en: ".",
+      zh: "。"
+    }),
+    ":": (0, import_ext_gadget2.localize)({
+      en: ": ",
+      zh: "："
+    }),
+    Refresh: (0, import_ext_gadget2.localize)({
+      en: "Refresh the page",
+      "zh-hans": "刷新当前页面",
+      "zh-hant": "重新載入當前頁"
+    }),
+    Refreshing: (0, import_ext_gadget2.localize)({
+      en: "Refreshing...",
+      ja: "再読み込みします...",
+      "zh-hans": "即将刷新当前页面……",
+      "zh-hant": "即將重新載入當前頁……"
+    })
+  };
+};
+var i18nMessages = getI18nMessages();
+var getMessage = (key) => {
+  return i18nMessages[key] || key;
+};
+//! src/EasyArchive/modules/util/editSection.ts
+var isPageExist = async (archiveTo) => {
+  var _query$pages$;
+  const params = {
+    action: "query",
+    format: "json",
+    formatversion: "2",
+    prop: "info",
+    titles: archiveTo
+  };
+  const {
+    query
+  } = await api.get(params);
+  if ((_query$pages$ = query.pages[0]) !== null && _query$pages$ !== void 0 && _query$pages$.missing) {
+    return false;
+  }
+  return true;
+};
+var isSectionExist = async ({
   index,
   anchor
-});
-var getSections = /* @__PURE__ */ (function() {
-  var _ref = _asyncToGenerator(function* (title) {
-    if (!tocDataUnsupported) {
-      try {
-        const params2 = {
-          action: "parse",
-          format: "json",
-          formatversion: "2",
-          page: title,
-          prop: "tocdata"
-        };
-        const {
-          parse: parse2
-        } = yield api.get(params2);
-        const {
-          tocdata: tocData
-        } = parse2;
-        if (tocData) {
-          var _tocData$sections;
-          return ((_tocData$sections = tocData.sections) !== null && _tocData$sections !== void 0 ? _tocData$sections : []).map(({
-            hLevel,
-            index,
-            anchor
-          }) => normalizeSection({
-            level: hLevel,
-            index,
-            anchor
-          })).filter(({
-            index
-          }) => !index.startsWith("T-"));
-        }
-      } catch {
-      }
-      tocDataUnsupported = true;
+}) => {
+  const {
+    wgPageName
+  } = mw.config.get();
+  const sections = await getSections(wgPageName);
+  let isExist = false;
+  for (const section of sections) {
+    if (index === section.index && anchor === section.anchor) {
+      isExist = true;
     }
-    const params = {
-      action: "parse",
-      format: "json",
-      formatversion: "2",
-      page: title,
-      prop: "sections"
-    };
-    const {
-      parse
-    } = yield api.get(params);
-    const {
-      sections
-    } = parse;
-    const sectionsToArchive = [];
-    var _iterator2 = _createForOfIteratorHelper(sections), _step2;
-    try {
-      for (_iterator2.s(); !(_step2 = _iterator2.n()).done; ) {
-        const section = _step2.value;
-        const {
-          level,
-          index,
-          anchor
-        } = section;
-        if (index.startsWith("T-")) {
-          continue;
-        }
-        sectionsToArchive[sectionsToArchive.length] = {
-          level,
-          index,
-          anchor
-        };
-      }
-    } catch (err) {
-      _iterator2.e(err);
-    } finally {
-      _iterator2.f();
-    }
-    return sectionsToArchive;
-  });
-  return function getSections2(_x) {
-    return _ref.apply(this, arguments);
-  };
-})();
-var getSectionContent = /* @__PURE__ */ (function() {
-  var _ref2 = _asyncToGenerator(function* ({
-    title,
-    section
-  }) {
-    var _response$query$pages, _response$query$pages2;
-    const params = {
-      action: "query",
-      prop: "revisions",
-      rvprop: "content",
-      format: "json",
-      formatversion: "2",
-      titles: title,
-      rvsection: section,
-      rvslots: "main"
-    };
-    const response = yield api.get(params);
-    return (_response$query$pages = (_response$query$pages2 = response["query"].pages[0]) === null || _response$query$pages2 === void 0 || (_response$query$pages2 = _response$query$pages2.revisions) === null || _response$query$pages2 === void 0 ? void 0 : _response$query$pages2[0].slots.main.content) !== null && _response$query$pages !== void 0 ? _response$query$pages : null;
-  });
-  return function getSectionContent2(_x2) {
-    return _ref2.apply(this, arguments);
-  };
-})();
-//! src/EasyArchive/modules/util/editSection.ts
-var isPageExist = /* @__PURE__ */ (function() {
-  var _ref3 = _asyncToGenerator(function* (archiveTo) {
-    var _query$pages$;
-    const params = {
-      action: "query",
-      format: "json",
-      formatversion: "2",
-      prop: "info",
-      titles: archiveTo
-    };
-    const {
-      query
-    } = yield api.get(params);
-    if ((_query$pages$ = query.pages[0]) !== null && _query$pages$ !== void 0 && _query$pages$.missing) {
-      return false;
-    }
-    return true;
-  });
-  return function isPageExist2(_x3) {
-    return _ref3.apply(this, arguments);
-  };
-})();
-var isSectionExist = /* @__PURE__ */ (function() {
-  var _ref4 = _asyncToGenerator(function* ({
+  }
+  return isExist;
+};
+var removeSection = async ({
+  index,
+  anchor,
+  summary
+}) => {
+  const {
+    wgPageName
+  } = mw.config.get();
+  const isExist = await isSectionExist({
     index,
     anchor
-  }) {
-    const {
-      wgPageName
-    } = mw.config.get();
-    const sections = yield getSections(wgPageName);
-    let isExist = false;
-    var _iterator3 = _createForOfIteratorHelper(sections), _step3;
-    try {
-      for (_iterator3.s(); !(_step3 = _iterator3.n()).done; ) {
-        const section = _step3.value;
-        if (index === section.index && anchor === section.anchor) {
-          isExist = true;
-        }
-      }
-    } catch (err) {
-      _iterator3.e(err);
-    } finally {
-      _iterator3.f();
-    }
-    return isExist;
   });
-  return function isSectionExist2(_x4) {
-    return _ref4.apply(this, arguments);
-  };
-})();
-var removeSection = /* @__PURE__ */ (function() {
-  var _ref5 = _asyncToGenerator(function* ({
+  if (isExist !== true) {
+    return;
+  }
+  const content = await getSectionContent({
+    title: wgPageName,
+    section: index
+  });
+  if (content === null) {
+    return;
+  }
+  await api.edit(wgPageName, () => {
+    return {
+      section: index,
+      text: "",
+      summary: summary !== null && summary !== void 0 ? summary : getMessage("Delete summary"),
+      minor: true
+    };
+  });
+};
+var archiveSection = async ({
+  index,
+  anchor,
+  archiveTo
+}) => {
+  const {
+    wgPageName
+  } = mw.config.get();
+  const isExist = await isSectionExist({
+    index,
+    anchor
+  });
+  if (isExist !== true) {
+    return;
+  }
+  const content = await getSectionContent({
+    title: wgPageName,
+    section: index
+  });
+  if (content === null) {
+    return;
+  }
+  const pageExist = await isPageExist(archiveTo);
+  if (!pageExist) {
+    await api.create(archiveTo, {
+      summary: getMessage("Create summary"),
+      minor: true
+    }, "{{talkarchive}}");
+  }
+  await api.edit(archiveTo, () => {
+    return {
+      appendtext: `
+
+${content}`,
+      summary: getMessage("Archive summary"),
+      minor: true
+    };
+  });
+  await removeSection({
     index,
     anchor,
-    summary
-  }) {
-    const {
-      wgPageName
-    } = mw.config.get();
-    const isExist = yield isSectionExist({
-      index,
-      anchor
-    });
-    if (isExist !== true) {
-      return;
-    }
-    const content = yield getSectionContent({
-      title: wgPageName,
-      section: index
-    });
-    if (content === null) {
-      return;
-    }
-    yield api.edit(wgPageName, () => {
-      return {
-        section: index,
-        text: "",
-        summary: summary !== null && summary !== void 0 ? summary : getMessage("Delete summary"),
-        minor: true
-      };
-    });
+    summary: getMessage("Archive summary")
   });
-  return function removeSection2(_x5) {
-    return _ref5.apply(this, arguments);
-  };
-})();
-var archiveSection = /* @__PURE__ */ (function() {
-  var _ref6 = _asyncToGenerator(function* ({
-    index,
-    anchor,
-    archiveTo
-  }) {
-    const {
-      wgPageName
-    } = mw.config.get();
-    const isExist = yield isSectionExist({
-      index,
-      anchor
-    });
-    if (isExist !== true) {
-      return;
-    }
-    const content = yield getSectionContent({
-      title: wgPageName,
-      section: index
-    });
-    if (content === null) {
-      return;
-    }
-    const pageExist = yield isPageExist(archiveTo);
-    if (!pageExist) {
-      yield api.create(archiveTo, {
-        summary: getMessage("Create summary"),
-        minor: true
-      }, "{{talkarchive}}");
-    }
-    yield api.edit(archiveTo, () => {
-      return {
-        appendtext: "\n\n".concat(content),
-        summary: getMessage("Archive summary"),
-        minor: true
-      };
-    });
-    yield removeSection({
-      index,
-      anchor,
-      summary: getMessage("Archive summary")
-    });
-  });
-  return function archiveSection2(_x6) {
-    return _ref6.apply(this, arguments);
-  };
-})();
+};
+var import_vue4 = require("vue");
 //! src/EasyArchive/modules/util/getMessage.ts
 var getArchivingMessage = (indexNo) => {
   return getMessage("Archiving") + getMessage(":") + getMessage("Section $1").replace("$1", indexNo);
@@ -755,13 +561,65 @@ var getDeletingMessage = (indexNo) => {
 var getDeletedMessage = (indexNo) => {
   return getMessage("Deleted") + getMessage(":") + getMessage("Section $1").replace("$1", indexNo);
 };
-//! src/EasyArchive/modules/util/onClick.tsx
-var import_ext_gadget5 = __toESM(require("ext.gadget.JSX"), 1);
+var import_codex2 = require("@wikimedia/codex");
+var import_vue = require("vue");
+var import_codex = require("@wikimedia/codex");
+var ConflictNotice_default = /* @__PURE__ */ (0, import_vue.defineComponent)({
+  __name: "ConflictNotice",
+  props: {
+    onClick: {
+      type: Function,
+      required: true
+    }
+  },
+  setup(__props, {
+    expose: __expose
+  }) {
+    __expose();
+    const props = __props;
+    const __returned__ = {
+      props,
+      get CdxButton() {
+        return import_codex.CdxButton;
+      },
+      get getMessage() {
+        return getMessage;
+      }
+    };
+    Object.defineProperty(__returned__, "__isScriptSetup", {
+      enumerable: false,
+      value: true
+    });
+    return __returned__;
+  }
+});
+var import_vue2 = require("vue");
+function render(_ctx, _cache, $props, $setup, $data, $options) {
+  return (0, import_vue2.openBlock)(), (0, import_vue2.createElementBlock)("span", null, [(0, import_vue2.createTextVNode)(
+    (0, import_vue2.toDisplayString)($setup.getMessage("Edit Confilict Notice")) + " ",
+    1
+    /* TEXT */
+  ), (0, import_vue2.createVNode)($setup["CdxButton"], {
+    weight: "quiet",
+    type: "button",
+    size: "small",
+    onClick: $setup.props.onClick
+  }, {
+    default: (0, import_vue2.withCtx)(() => [(0, import_vue2.createTextVNode)(
+      (0, import_vue2.toDisplayString)($setup.getMessage("Refresh")),
+      1
+      /* TEXT */
+    )]),
+    _: 1
+    /* STABLE */
+  }, 8, ["onClick"])]);
+}
+//! src/EasyArchive/modules/components/ConflictNotice.vue
+ConflictNotice_default.render = render;
+ConflictNotice_default.__file = "src\\EasyArchive\\modules\\components\\ConflictNotice.vue";
+var ConflictNotice_default2 = ConflictNotice_default;
 //! src/EasyArchive/modules/util/refreshPage.ts
-var import_ext_gadget4 = require("ext.gadget.Toastify");
-var {
-  wgScript
-} = mw.config.get();
+var import_ext_gadget3 = require("ext.gadget.Toastify");
 var refresh = ({
   targetPage,
   toastifyInstance
@@ -771,245 +629,375 @@ var refresh = ({
     }
   });
   toastifyInstance.hideToast();
-  toastifyInstance = (0, import_ext_gadget4.toastify)({
+  toastifyInstance = (0, import_ext_gadget3.toastify)({
     text: getMessage("Refreshing"),
     duration: -1
   }, "success");
-  const {
-    wgPageName
-  } = mw.config.get();
-  location.replace(mw.util.getUrl(wgScript, {
-    title: targetPage !== null && targetPage !== void 0 ? targetPage : wgPageName
-  }));
+  if (targetPage) {
+    location.replace(mw.util.getUrl(targetPage));
+  } else {
+    location.reload();
+  }
 };
-//! src/EasyArchive/modules/util/onClick.tsx
+var import_ext_gadget4 = require("ext.gadget.Toastify");
+var App_default = /* @__PURE__ */ (0, import_vue3.defineComponent)({
+  __name: "App",
+  props: {
+    noticeType: {
+      type: null,
+      required: true
+    },
+    arcLoc: {
+      type: String,
+      required: true
+    },
+    sectionLinks: {
+      type: Array,
+      required: true
+    }
+  },
+  setup(__props, {
+    expose: __expose
+  }) {
+    __expose();
+    const props = __props;
+    const archiveUrl = (0, import_vue4.computed)(() => mw.util.getUrl(props.arcLoc));
+    const showSectionLinks = (0, import_vue4.ref)(true);
+    const workingSection = (0, import_vue4.ref)();
+    const workingAction = (0, import_vue4.ref)();
+    const actionFailed = (0, import_vue4.ref)(false);
+    let toastifyInstance = {
+      hideToast: () => {
+      }
+    };
+    let conflictApp;
+    let conflictRoot;
+    const hideToast = () => {
+      toastifyInstance.hideToast();
+      conflictApp === null || conflictApp === void 0 || conflictApp.unmount();
+      conflictApp = void 0;
+      conflictRoot === null || conflictRoot === void 0 || conflictRoot.remove();
+      conflictRoot = void 0;
+    };
+    const showToast = (text, type = "info", duration = -1) => {
+      hideToast();
+      toastifyInstance = (0, import_ext_gadget4.toastify)({
+        text,
+        close: true,
+        duration
+      }, type);
+    };
+    const messageChannel = new BroadcastChannel(`${mw.config.get().wgPageName}_message`);
+    const refreshChannel = new BroadcastChannel(`${mw.config.get().wgPageName}_refresh`);
+    const onMessage = (event) => {
+      showSectionLinks.value = false;
+      if (typeof event.data === "string") {
+        showToast(event.data, "info", 3 * 1e3);
+      }
+    };
+    const onRefreshMessage = () => {
+      hideToast();
+      conflictRoot = document.createElement("span");
+      conflictApp = (0, import_vue4.createApp)(ConflictNotice_default2, {
+        onClick: () => {
+          hideToast();
+          refresh();
+        }
+      });
+      conflictApp.mount(conflictRoot);
+      toastifyInstance = (0, import_ext_gadget4.toastify)({
+        node: conflictRoot,
+        close: true,
+        duration: -1
+      }, "info");
+    };
+    (0, import_vue4.onMounted)(() => {
+      messageChannel.addEventListener("message", onMessage);
+      refreshChannel.addEventListener("message", onRefreshMessage);
+    });
+    (0, import_vue4.onBeforeUnmount)(() => {
+      messageChannel.removeEventListener("message", onMessage);
+      refreshChannel.removeEventListener("message", onRefreshMessage);
+      messageChannel.close();
+      refreshChannel.close();
+      hideToast();
+    });
+    const runSectionAction = async (section, action) => {
+      if (workingSection.value) {
+        return;
+      }
+      workingSection.value = section;
+      workingAction.value = action;
+      actionFailed.value = false;
+      const pendingMessage = action === "archive" ? getArchivingMessage(section.indexNo) : getDeletingMessage(section.indexNo);
+      messageChannel.postMessage(pendingMessage);
+      showToast(pendingMessage);
+      try {
+        if (action === "archive") {
+          await archiveSection({
+            index: section.indexNo,
+            anchor: section.anchor,
+            archiveTo: section.archiveTo
+          });
+        } else {
+          await removeSection({
+            index: section.indexNo,
+            anchor: section.anchor
+          });
+        }
+      } catch (error) {
+        console.error(`EasyArchive failed to ${action} section ${section.indexNo}`, error);
+        const failureMessage = getMessage("Easy Archive operation failed");
+        actionFailed.value = true;
+        messageChannel.postMessage(failureMessage);
+        showToast(failureMessage, "error");
+        return;
+      }
+      const completeMessage = action === "archive" ? getArchivedMessage(section.indexNo) : getDeletedMessage(section.indexNo);
+      showToast(completeMessage);
+      messageChannel.postMessage(completeMessage);
+      refreshChannel.postMessage("Refresh");
+      refresh({
+        toastifyInstance
+      });
+    };
+    const archiveLink = (section) => {
+      void runSectionAction(section, "archive");
+    };
+    const deleteLink = (section) => {
+      void runSectionAction(section, "delete");
+    };
+    const __returned__ = {
+      props,
+      archiveUrl,
+      showSectionLinks,
+      workingSection,
+      workingAction,
+      actionFailed,
+      get toastifyInstance() {
+        return toastifyInstance;
+      },
+      set toastifyInstance(v) {
+        toastifyInstance = v;
+      },
+      get conflictApp() {
+        return conflictApp;
+      },
+      set conflictApp(v) {
+        conflictApp = v;
+      },
+      get conflictRoot() {
+        return conflictRoot;
+      },
+      set conflictRoot(v) {
+        conflictRoot = v;
+      },
+      hideToast,
+      showToast,
+      messageChannel,
+      refreshChannel,
+      onMessage,
+      onRefreshMessage,
+      runSectionAction,
+      archiveLink,
+      deleteLink,
+      get CdxButton() {
+        return import_codex2.CdxButton;
+      },
+      get getMessage() {
+        return getMessage;
+      }
+    };
+    Object.defineProperty(__returned__, "__isScriptSetup", {
+      enumerable: false,
+      value: true
+    });
+    return __returned__;
+  }
+});
+var import_vue5 = require("vue");
+var _hoisted_1 = ["title", "href"];
+var _hoisted_2 = {
+  key: 0,
+  class: "gadget-easy_archive__section-id"
+};
+var _hoisted_3 = {
+  key: 1,
+  class: "mw-editsection-divider"
+};
+var _hoisted_4 = {
+  key: 3
+};
+function render2(_ctx, _cache, $props, $setup, $data, $options) {
+  return (0, import_vue5.openBlock)(), (0, import_vue5.createElementBlock)(
+    import_vue5.Fragment,
+    null,
+    [$setup.props.noticeType === "blacklist" ? ((0, import_vue5.openBlock)(), (0, import_vue5.createElementBlock)(
+      import_vue5.Fragment,
+      {
+        key: 0
+      },
+      [(0, import_vue5.createTextVNode)(
+        (0, import_vue5.toDisplayString)($setup.getMessage("Easy Archive not supported")),
+        1
+        /* TEXT */
+      ), _cache[0] || (_cache[0] = (0, import_vue5.createElementVNode)(
+        "br",
+        null,
+        null,
+        -1
+        /* CACHED */
+      )), (0, import_vue5.createTextVNode)(
+        (0, import_vue5.toDisplayString)($setup.getMessage("Easy Archive not supported details")),
+        1
+        /* TEXT */
+      )],
+      64
+      /* STABLE_FRAGMENT */
+    )) : $setup.props.noticeType === "notAllowed" ? ((0, import_vue5.openBlock)(), (0, import_vue5.createElementBlock)(
+      import_vue5.Fragment,
+      {
+        key: 1
+      },
+      [(0, import_vue5.createTextVNode)(
+        (0, import_vue5.toDisplayString)($setup.getMessage("Easy Archive not allowed")),
+        1
+        /* TEXT */
+      )],
+      64
+      /* STABLE_FRAGMENT */
+    )) : $setup.props.noticeType === "noArcLoc" ? ((0, import_vue5.openBlock)(), (0, import_vue5.createElementBlock)(
+      import_vue5.Fragment,
+      {
+        key: 2
+      },
+      [(0, import_vue5.createTextVNode)(
+        (0, import_vue5.toDisplayString)($setup.getMessage("No Archive Location")),
+        1
+        /* TEXT */
+      )],
+      64
+      /* STABLE_FRAGMENT */
+    )) : $setup.props.noticeType === "arcLocNotAllowed" ? ((0, import_vue5.openBlock)(), (0, import_vue5.createElementBlock)(
+      import_vue5.Fragment,
+      {
+        key: 3
+      },
+      [(0, import_vue5.createTextVNode)(
+        (0, import_vue5.toDisplayString)($setup.getMessage("Archive Location not allowed").replace("$1", $setup.props.arcLoc)),
+        1
+        /* TEXT */
+      ), _cache[1] || (_cache[1] = (0, import_vue5.createElementVNode)(
+        "br",
+        null,
+        null,
+        -1
+        /* CACHED */
+      )), (0, import_vue5.createTextVNode)(
+        " " + (0, import_vue5.toDisplayString)($setup.getMessage("Archive Location not allowed details")),
+        1
+        /* TEXT */
+      )],
+      64
+      /* STABLE_FRAGMENT */
+    )) : ((0, import_vue5.openBlock)(), (0, import_vue5.createElementBlock)(
+      import_vue5.Fragment,
+      {
+        key: 4
+      },
+      [(0, import_vue5.createTextVNode)(
+        (0, import_vue5.toDisplayString)($setup.getMessage("Easy Archive enabled")) + (0, import_vue5.toDisplayString)($setup.getMessage("(")) + (0, import_vue5.toDisplayString)($setup.getMessage("Archive location")) + " ",
+        1
+        /* TEXT */
+      ), (0, import_vue5.createElementVNode)("a", {
+        title: $setup.props.arcLoc,
+        href: $setup.archiveUrl
+      }, (0, import_vue5.toDisplayString)($setup.props.arcLoc), 9, _hoisted_1), (0, import_vue5.createTextVNode)(
+        " " + (0, import_vue5.toDisplayString)($setup.getMessage(")")) + (0, import_vue5.toDisplayString)($setup.getMessage(".")),
+        1
+        /* TEXT */
+      )],
+      64
+      /* STABLE_FRAGMENT */
+    )), ((0, import_vue5.openBlock)(true), (0, import_vue5.createElementBlock)(
+      import_vue5.Fragment,
+      null,
+      (0, import_vue5.renderList)($setup.props.sectionLinks, (section) => {
+        var _$setup$workingSectio;
+        return (0, import_vue5.openBlock)(), (0, import_vue5.createBlock)(import_vue5.Teleport, {
+          key: section.indexNo,
+          to: section.target
+        }, [$setup.showSectionLinks ? ((0, import_vue5.openBlock)(), (0, import_vue5.createElementBlock)("span", _hoisted_2, [section.canArchive ? ((0, import_vue5.openBlock)(), (0, import_vue5.createBlock)($setup["CdxButton"], {
+          key: 0,
+          class: "gadget-easy_archive__button",
+          weight: "quiet",
+          type: "button",
+          size: "small",
+          disabled: Boolean($setup.workingSection),
+          onClick: ($event) => $setup.archiveLink(section)
+        }, {
+          default: (0, import_vue5.withCtx)(() => [(0, import_vue5.createTextVNode)(
+            (0, import_vue5.toDisplayString)($setup.getMessage("Archive")),
+            1
+            /* TEXT */
+          )]),
+          _: 1
+          /* STABLE */
+        }, 8, ["disabled", "onClick"])) : (0, import_vue5.createCommentVNode)("v-if", true), section.canArchive && section.canDelete ? ((0, import_vue5.openBlock)(), (0, import_vue5.createElementBlock)("span", _hoisted_3, "|")) : (0, import_vue5.createCommentVNode)("v-if", true), section.canDelete ? ((0, import_vue5.openBlock)(), (0, import_vue5.createBlock)($setup["CdxButton"], {
+          key: 2,
+          class: "gadget-easy_archive__button",
+          weight: "quiet",
+          type: "button",
+          size: "small",
+          action: "destructive",
+          disabled: Boolean($setup.workingSection),
+          onClick: ($event) => $setup.deleteLink(section)
+        }, {
+          default: (0, import_vue5.withCtx)(() => [(0, import_vue5.createTextVNode)(
+            (0, import_vue5.toDisplayString)($setup.getMessage("Delete")),
+            1
+            /* TEXT */
+          )]),
+          _: 1
+          /* STABLE */
+        }, 8, ["disabled", "onClick"])) : (0, import_vue5.createCommentVNode)("v-if", true), ((_$setup$workingSectio = $setup.workingSection) === null || _$setup$workingSectio === void 0 ? void 0 : _$setup$workingSectio.indexNo) === section.indexNo ? ((0, import_vue5.openBlock)(), (0, import_vue5.createElementBlock)(
+          "span",
+          _hoisted_4,
+          (0, import_vue5.toDisplayString)($setup.actionFailed ? $setup.getMessage("Easy Archive operation failed") : $setup.workingAction === "archive" ? $setup.getMessage("Archiving") : $setup.getMessage("Deleting")),
+          1
+          /* TEXT */
+        )) : (0, import_vue5.createCommentVNode)("v-if", true)])) : (0, import_vue5.createCommentVNode)("v-if", true)], 8, ["to"]);
+      }),
+      128
+      /* KEYED_FRAGMENT */
+    ))],
+    64
+    /* STABLE_FRAGMENT */
+  );
+}
+//! src/EasyArchive/modules/App.vue
+App_default.render = render2;
+App_default.__file = "src\\EasyArchive\\modules\\App.vue";
+App_default.__scopeId = "data-v-4ac3d3d2";
+var App_default2 = App_default;
+//! src/EasyArchive/modules/util/createFooterRoot.ts
+var createFooterRoot = (mountPoint) => {
+  const {
+    skin
+  } = mw.config.get();
+  const isCitizen = skin === "citizen";
+  const isListItem = ["gongbi", "vector", "vector-2022"].includes(skin) || document.querySelector("ul#footer-info");
+  const root = document.createElement(isCitizen ? "section" : isListItem ? "li" : "div");
+  root.id = elementId;
+  root.classList.add("easy-archive-footer-notice", "noprint");
+  if (isCitizen) {
+    root.classList.add("page-info__item", "citizen-footer__pageinfo-item");
+  }
+  mountPoint.prepend(root);
+  return root;
+};
+//! src/EasyArchive/modules/loadEasyArchive.ts
 var import_ext_gadget6 = require("ext.gadget.Toastify");
-var archiveOnClick = /* @__PURE__ */ (function() {
-  var _ref7 = _asyncToGenerator(function* (event, {
-    sectionIdSpans,
-    messageChannel,
-    refreshChannel,
-    indexNo,
-    anchor,
-    toastifyInstance,
-    archiveTo
-  }) {
-    var _event$target;
-    event.preventDefault();
-    const parentElement = (_event$target = event.target) === null || _event$target === void 0 ? void 0 : _event$target.parentElement;
-    if (!parentElement) {
-      return;
-    }
-    parentElement.replaceChildren(/* @__PURE__ */ import_ext_gadget5.default.createElement("span", null, getMessage("Archiving")));
-    var _iterator4 = _createForOfIteratorHelper(sectionIdSpans), _step4;
-    try {
-      for (_iterator4.s(); !(_step4 = _iterator4.n()).done; ) {
-        const span = _step4.value;
-        span.remove();
-      }
-    } catch (err) {
-      _iterator4.e(err);
-    } finally {
-      _iterator4.f();
-    }
-    const message1 = getArchivingMessage(indexNo);
-    messageChannel.postMessage(message1);
-    toastifyInstance || (toastifyInstance = {
-      hideToast: () => {
-      }
-    });
-    toastifyInstance.hideToast();
-    toastifyInstance = (0, import_ext_gadget6.toastify)({
-      text: message1,
-      close: true,
-      duration: -1
-    }, "info");
-    yield archiveSection({
-      index: indexNo,
-      anchor,
-      archiveTo
-    });
-    parentElement.replaceChildren(/* @__PURE__ */ import_ext_gadget5.default.createElement("span", null, getMessage("Archived")));
-    const message = getArchivedMessage(indexNo);
-    messageChannel.postMessage(message);
-    toastifyInstance.hideToast();
-    toastifyInstance = (0, import_ext_gadget6.toastify)({
-      text: message,
-      close: true,
-      duration: -1
-    }, "info");
-    messageChannel.close();
-    refreshChannel.postMessage("Refresh");
-    refresh({
-      toastifyInstance
-    });
-  });
-  return function archiveOnClick2(_x7, _x8) {
-    return _ref7.apply(this, arguments);
-  };
-})();
-var removeOnClick = /* @__PURE__ */ (function() {
-  var _ref8 = _asyncToGenerator(function* (event, {
-    sectionIdSpans,
-    messageChannel,
-    refreshChannel,
-    indexNo,
-    anchor,
-    toastifyInstance
-  }) {
-    var _event$target2;
-    event.preventDefault();
-    const parentElement = (_event$target2 = event.target) === null || _event$target2 === void 0 ? void 0 : _event$target2.parentElement;
-    if (!parentElement) {
-      return;
-    }
-    parentElement.replaceChildren(/* @__PURE__ */ import_ext_gadget5.default.createElement("span", null, getMessage("Deleting")));
-    var _iterator5 = _createForOfIteratorHelper(sectionIdSpans), _step5;
-    try {
-      for (_iterator5.s(); !(_step5 = _iterator5.n()).done; ) {
-        const span = _step5.value;
-        span.remove();
-      }
-    } catch (err) {
-      _iterator5.e(err);
-    } finally {
-      _iterator5.f();
-    }
-    let message = getDeletingMessage(indexNo);
-    messageChannel.postMessage(message);
-    toastifyInstance || (toastifyInstance = {
-      hideToast: () => {
-      }
-    });
-    toastifyInstance.hideToast();
-    toastifyInstance = (0, import_ext_gadget6.toastify)({
-      text: message,
-      close: true,
-      duration: -1
-    }, "info");
-    yield removeSection({
-      index: indexNo,
-      anchor
-    });
-    parentElement.replaceChildren(/* @__PURE__ */ import_ext_gadget5.default.createElement("span", null, getMessage("Deleted")));
-    message = getDeletedMessage(indexNo);
-    messageChannel.postMessage(message);
-    toastifyInstance.hideToast();
-    toastifyInstance = (0, import_ext_gadget6.toastify)({
-      text: message,
-      close: true,
-      duration: -1
-    }, "info");
-    messageChannel.close();
-    refreshChannel.postMessage("Refresh");
-    refresh({
-      toastifyInstance
-    });
-  });
-  return function removeOnClick2(_x9, _x0) {
-    return _ref8.apply(this, arguments);
-  };
-})();
-//! src/EasyArchive/modules/components/sectionLink.tsx
-var OnClick = ({
-  textContent,
-  className,
-  onClick
-}) => /* @__PURE__ */ import_ext_gadget7.default.createElement("a", {
-  className: ["gadget-easy_archive__link", "gadget-easy_archive__link-".concat(className)],
-  onClick: onClick || (() => {
-  }),
-  textContent
-});
-var SectionID = ({
-  children = /* @__PURE__ */ import_ext_gadget7.default.createElement(import_ext_gadget7.default.Fragment, null)
-}) => /* @__PURE__ */ import_ext_gadget7.default.createElement("span", {
-  className: sectionIdSpan
-}, children);
-var Pipe = () => /* @__PURE__ */ import_ext_gadget7.default.createElement("span", {
-  className: "mw-editsection-divider",
-  textContent: "|"
-});
-var ArchiveSectionLink = ({
-  sectionIdSpans,
-  messageChannel,
-  refreshChannel,
-  indexNo,
-  anchor,
-  archiveTo,
-  toastifyInstance
-}) => /* @__PURE__ */ import_ext_gadget7.default.createElement(OnClick, {
-  className: "archive",
-  onClick: (event) => {
-    void archiveOnClick(event, {
-      sectionIdSpans,
-      messageChannel,
-      refreshChannel,
-      indexNo,
-      anchor,
-      archiveTo,
-      toastifyInstance
-    });
-  },
-  textContent: getMessage("Archive")
-});
-var RemoveSectionLink = ({
-  sectionIdSpans,
-  messageChannel,
-  refreshChannel,
-  indexNo,
-  anchor,
-  toastifyInstance
-}) => /* @__PURE__ */ import_ext_gadget7.default.createElement(OnClick, {
-  className: "delete",
-  onClick: (event) => {
-    void removeOnClick(event, {
-      sectionIdSpans,
-      messageChannel,
-      refreshChannel,
-      indexNo,
-      anchor,
-      toastifyInstance
-    });
-  },
-  textContent: getMessage("Delete")
-});
-var ArchiveAndDeleteSectionLink = ({
-  sectionIdSpans,
-  messageChannel,
-  refreshChannel,
-  indexNo,
-  anchor,
-  toastifyInstance,
-  secArc,
-  secDel,
-  arcLoc
-}) => /* @__PURE__ */ import_ext_gadget7.default.createElement(SectionID, null, /* @__PURE__ */ import_ext_gadget7.default.createElement(import_ext_gadget7.default.Fragment, null, secArc === "1" ? /* @__PURE__ */ import_ext_gadget7.default.createElement(ArchiveSectionLink, {
-  sectionIdSpans,
-  messageChannel,
-  refreshChannel,
-  indexNo,
-  anchor,
-  toastifyInstance,
-  archiveTo: arcLoc
-}) : /* @__PURE__ */ import_ext_gadget7.default.createElement(import_ext_gadget7.default.Fragment, null), secArc === "1" && secDel === "1" ? /* @__PURE__ */ import_ext_gadget7.default.createElement(Pipe, null) : /* @__PURE__ */ import_ext_gadget7.default.createElement(import_ext_gadget7.default.Fragment, null), secDel === "1" ? /* @__PURE__ */ import_ext_gadget7.default.createElement(RemoveSectionLink, {
-  sectionIdSpans,
-  messageChannel,
-  refreshChannel,
-  indexNo,
-  anchor,
-  toastifyInstance
-}) : /* @__PURE__ */ import_ext_gadget7.default.createElement(import_ext_gadget7.default.Fragment, null)));
-//! src/EasyArchive/modules/components/editConflictNotice.tsx
-var import_ext_gadget8 = __toESM(require("ext.gadget.JSX"), 1);
-var EditConflictNotice = ({
-  onClick
-}) => /* @__PURE__ */ import_ext_gadget8.default.createElement("span", null, getMessage("Edit Confilict Notice"), /* @__PURE__ */ import_ext_gadget8.default.createElement("a", {
-  onClick
-}, getMessage("Refresh")));
-//! src/EasyArchive/modules/addLinks.tsx
-var import_ext_gadget10 = __toESM(require("ext.gadget.JSX"), 1);
-var import_ext_gadget11 = require("ext.gadget.Toastify");
 var decodeAnchor = (anchor) => {
   try {
     return decodeURIComponent(anchor);
@@ -1017,151 +1005,88 @@ var decodeAnchor = (anchor) => {
     return anchor;
   }
 };
-var addLinks = /* @__PURE__ */ (function() {
-  var _ref9 = _asyncToGenerator(function* ({
-    arcLevel,
-    arcLoc,
-    secArc,
-    secDel
-  }) {
-    const {
-      wgPageName
-    } = mw.config.get();
-    const sectionsToArchive = yield getSections(wgPageName);
-    const headingsByAnchor = /* @__PURE__ */ new Map();
-    var _iterator6 = _createForOfIteratorHelper(document.querySelectorAll("h".concat(arcLevel))), _step6;
-    try {
-      for (_iterator6.s(); !(_step6 = _iterator6.n()).done; ) {
-        const heading = _step6.value;
-        const anchor = (0, import_ext_gadget9.getHeadingId)(heading);
-        if (anchor) {
-          headingsByAnchor.set(decodeAnchor(anchor), heading);
-        }
-      }
-    } catch (err) {
-      _iterator6.e(err);
-    } finally {
-      _iterator6.f();
-    }
-    const sectionIdSpans = [];
-    let toastifyInstance = {
-      hideToast: () => {
-      }
-    };
-    const messageChannel = new BroadcastChannel("".concat(wgPageName, "_message"));
-    const refreshChannel = new BroadcastChannel("".concat(wgPageName, "_refresh"));
-    var _iterator7 = _createForOfIteratorHelper(sectionsToArchive), _step7;
-    try {
-      for (_iterator7.s(); !(_step7 = _iterator7.n()).done; ) {
-        const section = _step7.value;
-        if (section.level !== arcLevel) {
-          continue;
-        }
-        const {
-          index: indexNo,
-          anchor
-        } = section;
-        const heading = headingsByAnchor.get(decodeAnchor(anchor));
-        const editSection = heading ? (0, import_ext_gadget9.getHeadingEditSection)(heading) : null;
-        if (!editSection) {
-          continue;
-        }
-        const sectionIDSpan = /* @__PURE__ */ import_ext_gadget10.default.createElement(ArchiveAndDeleteSectionLink, {
-          sectionIdSpans,
-          messageChannel,
-          refreshChannel,
-          indexNo,
-          anchor,
-          toastifyInstance,
-          arcLoc,
-          secArc,
-          secDel
-        });
-        editSection.prepend(sectionIDSpan);
-        sectionIdSpans[sectionIdSpans.length] = sectionIDSpan;
-      }
-    } catch (err) {
-      _iterator7.e(err);
-    } finally {
-      _iterator7.f();
-    }
-    messageChannel.addEventListener("message", (event) => {
-      for (var _i2 = 0, _sectionIdSpans = sectionIdSpans; _i2 < _sectionIdSpans.length; _i2++) {
-        const span = _sectionIdSpans[_i2];
-        span.remove();
-      }
-      toastifyInstance.hideToast();
-      toastifyInstance = (0, import_ext_gadget11.toastify)({
-        text: event.data,
-        close: true,
-        duration: 3 * 1e3
-      }, "info");
-    });
-    refreshChannel.addEventListener("message", () => {
-      toastifyInstance.hideToast();
-      toastifyInstance = (0, import_ext_gadget11.toastify)({
-        node: /* @__PURE__ */ import_ext_gadget10.default.createElement(EditConflictNotice, {
-          onClick: () => {
-            toastifyInstance.hideToast();
-            refresh();
-          }
-        }),
-        close: true,
-        duration: -1
-      }, "info");
-    });
-  });
-  return function addLinks2(_x1) {
-    return _ref9.apply(this, arguments);
-  };
-})();
-//! src/EasyArchive/modules/loadEasyArcive.tsx
-var loadEasyArcive = () => {
-  const notSupported = isNotSupported();
-  if (notSupported) {
+var loadEasyArchive = () => {
+  if (isNotSupported()) {
     return;
   }
   const mountPoint = document.querySelector(mountPointSelector);
   if (!mountPoint) {
     return;
   }
-  const inBlacklist = isInBlacklist();
-  if (inBlacklist) {
-    mountPoint.prepend(/* @__PURE__ */ import_ext_gadget12.default.createElement(InBlackList, null));
-    return;
+  let noticeType;
+  let arcLoc = "";
+  let settings = null;
+  if (isInBlacklist()) {
+    noticeType = "blacklist";
+  } else if (isNotAllowed()) {
+    noticeType = "notAllowed";
+  } else {
+    settings = getSettings();
+    if (!(settings !== null && settings !== void 0 && settings.arcLoc)) {
+      noticeType = "noArcLoc";
+    } else if (ifArcLocNotAllowed(settings.arcLoc)) {
+      noticeType = "arcLocNotAllowed";
+      arcLoc = settings.arcLoc;
+    } else {
+      noticeType = "enabled";
+      arcLoc = settings.arcLoc;
+    }
   }
-  const notAllowed = isNotAllowed();
-  if (notAllowed) {
-    mountPoint.prepend(/* @__PURE__ */ import_ext_gadget12.default.createElement(NotAllowed, null));
-    return;
-  }
-  const settings = getSettings();
-  if (!settings) {
-    mountPoint.prepend(/* @__PURE__ */ import_ext_gadget12.default.createElement(NoArcLoc, null));
+  const sectionLinks = (0, import_vue6.reactive)([]);
+  const app = (0, import_vue6.createApp)(App_default2, {
+    noticeType,
+    arcLoc,
+    sectionLinks
+  });
+  app.mount(createFooterRoot(mountPoint));
+  if (noticeType !== "enabled" || !settings) {
     return;
   }
   const {
-    arcLoc
+    wgPageName
+  } = mw.config.get();
+  const {
+    arcLevel,
+    secArc,
+    secDel
   } = settings;
-  if (!arcLoc) {
-    mountPoint.prepend(/* @__PURE__ */ import_ext_gadget12.default.createElement(NoArcLoc, null));
-    return;
-  }
-  const arcLocNotAllowed = ifArcLocNotAllowed(arcLoc);
-  if (arcLocNotAllowed) {
-    mountPoint.prepend(/* @__PURE__ */ import_ext_gadget12.default.createElement(ArcLocNotAllowed, {
-      arcLoc
-    }));
-    return;
-  }
-  mountPoint.prepend(/* @__PURE__ */ import_ext_gadget12.default.createElement(Enabled, {
-    arcLoc
-  }));
-  void addLinks(settings);
+  void getSections(wgPageName).then((sections) => {
+    const headingsByAnchor = /* @__PURE__ */ new Map();
+    for (const heading of document.querySelectorAll(`h${arcLevel}`)) {
+      const id = (0, import_ext_gadget5.getHeadingId)(heading);
+      if (id) {
+        headingsByAnchor.set(decodeAnchor(id), heading);
+      }
+    }
+    for (const section of sections) {
+      if (section.level !== arcLevel) {
+        continue;
+      }
+      const headline = headingsByAnchor.get(decodeAnchor(section.anchor));
+      const editSection = headline ? (0, import_ext_gadget5.getHeadingEditSection)(headline) : null;
+      if (!editSection) {
+        continue;
+      }
+      sectionLinks.push({
+        target: editSection,
+        indexNo: section.index,
+        anchor: section.anchor,
+        archiveTo: arcLoc,
+        canArchive: secArc === "1",
+        canDelete: secDel === "1"
+      });
+    }
+  }).catch((error) => {
+    console.error("EasyArchive failed to load sections", error);
+    (0, import_ext_gadget6.toastify)({
+      text: getMessage("Easy Archive operation failed"),
+      close: true
+    }, "error");
+  });
 };
 //! src/EasyArchive/EasyArchive.ts
 (function easyArchive() {
-  loadEasyArcive();
+  loadEasyArchive();
 })();
 
 })();

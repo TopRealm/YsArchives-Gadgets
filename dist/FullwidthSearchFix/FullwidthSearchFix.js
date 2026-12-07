@@ -46,14 +46,14 @@ var getMessage = (key) => {
 var import_ext_gadget3 = require("ext.gadget.Toastify");
 var redirect = (nameSpace, pageName) => {
   (0, import_ext_gadget3.toastify)({
-    text: getMessage("Redirecting to").replace("$1", "".concat(nameSpace, ":").concat(pageName)),
+    text: getMessage("Redirecting to").replace("$1", `${nameSpace}:${pageName}`),
     duration: -1
   }, "info");
   const {
     wgScript
   } = mw.config.get();
   const href = new import_ext_gadget2.MwUri(wgScript, location.origin).extend({
-    search: "".concat(nameSpace, ":").concat(pageName)
+    search: `${nameSpace}:${pageName}`
   }).toString();
   location.href = href;
 };

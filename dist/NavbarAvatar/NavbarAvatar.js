@@ -26,13 +26,13 @@ var username = mw.user.getName();
 var imgsrc = "";
 if (username) {
   username = username.replace(" ", "_");
-  imgsrc = "".concat(mw.config.get("wgServer"), "/extensions/Avatar/avatar.php?user=").concat(username);
+  imgsrc = `${mw.config.get("wgServer")}/extensions/Avatar/avatar.php?user=${username}`;
 } else {
   imgsrc = "https://image.youshou.wiki/avatars/default/default.gif";
 }
 var $body = $("body");
 $body.find(".citizen-ui-icon.mw-ui-icon-userAvatar.mw-ui-icon-wikimedia-userAvatar").css({
-  background: "url(".concat(imgsrc, ") center / 100% no-repeat")
+  background: `url(${imgsrc}) center / 100% no-repeat`
 });
 
 })();

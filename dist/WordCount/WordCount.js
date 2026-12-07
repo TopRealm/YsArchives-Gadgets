@@ -24,87 +24,6 @@
 "use strict";
 
 // dist/WordCount/WordCount.js
-function _createForOfIteratorHelper(r, e) {
-  var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) {
-      t && (r = t);
-      var n = 0, F = function() {
-      };
-      return { s: F, n: function() {
-        return n >= r.length ? { done: true } : { done: false, value: r[n++] };
-      }, e: function(r2) {
-        throw r2;
-      }, f: F };
-    }
-    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  var o, a = true, u = false;
-  return { s: function() {
-    t = t.call(r);
-  }, n: function() {
-    var r2 = t.next();
-    return a = r2.done, r2;
-  }, e: function(r2) {
-    u = true, o = r2;
-  }, f: function() {
-    try {
-      a || null == t.return || t.return();
-    } finally {
-      if (u) throw o;
-    }
-  } };
-}
-function _unsupportedIterableToArray(r, a) {
-  if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
-  }
-}
-function _arrayLikeToArray(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
-var __create = Object.create;
-var __defProp = Object.defineProperty;
-var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
-var __getOwnPropNames = Object.getOwnPropertyNames;
-var __getProtoOf = Object.getPrototypeOf;
-var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __copyProps = (to, from, except, desc) => {
-  if (from && typeof from === "object" || typeof from === "function") {
-    var _iterator = _createForOfIteratorHelper(__getOwnPropNames(from)), _step;
-    try {
-      for (_iterator.s(); !(_step = _iterator.n()).done; ) {
-        let key = _step.value;
-        if (!__hasOwnProp.call(to, key) && key !== except) __defProp(to, key, {
-          get: () => from[key],
-          enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
-        });
-      }
-    } catch (err) {
-      _iterator.e(err);
-    } finally {
-      _iterator.f();
-    }
-  }
-  return to;
-};
-var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
-  // If the importer is in node compatibility mode or this is not an ESM
-  // file that has been converted to a CommonJS file using a Babel-
-  // compatible transform (i.e. "__esModule" has not been set), then set
-  // "default" to the CommonJS "module.exports" for node compatibility.
-  isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", {
-    value: mod,
-    enumerable: true
-  }) : target,
-  mod
-));
-//! src/WordCount/modules/wordCount.tsx
-var import_ext_gadget3 = __toESM(require("ext.gadget.JSX"), 1);
 //! src/WordCount/modules/util/countLength.ts
 var countLength = (text) => {
   return text.length;
@@ -152,37 +71,29 @@ var getMessage = (key) => {
 };
 //! src/WordCount/modules/getCount.ts
 var getCountByTextLength = (text) => {
-  return "".concat(countLength(text)).concat(getMessage("character(s)"));
+  return `${countLength(text)}${getMessage("character(s)")}`;
 };
 var getCJKCountByTextLength = (text) => {
-  return "".concat(getMessage("(")).concat(countCJK(text)).concat(getMessage("CJK")).concat(getMessage(")"));
+  return `${getMessage("(")}${countCJK(text)}${getMessage("CJK")}${getMessage(")")}`;
 };
 var getUTF8CountByTextLength = (text) => {
-  return "".concat(countByte(text)).concat(getMessage("byte(s) in UTF-8 encoding"));
+  return `${countByte(text)}${getMessage("byte(s) in UTF-8 encoding")}`;
 };
-//! src/WordCount/components/WordCount.tsx
-var import_ext_gadget2 = __toESM(require("ext.gadget.JSX"), 1);
 //! src/WordCount/components/WordCount.module.less
 var tip = "WordCount-module__tip_HBDn5a__4100";
-//! src/WordCount/components/WordCount.tsx
-var WordCount = ({
-  text
-}) => /* @__PURE__ */ import_ext_gadget2.default.createElement("div", {
-  className: [tip, "noprint", "ui-state-highlight", "ui-corner-all"],
-  id: "gadget-word_count-tip"
-}, getCountByTextLength(text), getCJKCountByTextLength(text), /* @__PURE__ */ import_ext_gadget2.default.createElement("br", null), getUTF8CountByTextLength(text));
-var WordCount_default = WordCount;
-//! src/WordCount/modules/wordCount.tsx
+//! src/WordCount/components/WordCount.ts
+var $wordCount = (text) => {
+  return $("<div>").addClass([tip, "noprint"]).attr("id", "gadget-word_count-tip").append(getCountByTextLength(text), getCJKCountByTextLength(text), $("<br>"), getUTF8CountByTextLength(text));
+};
+//! src/WordCount/modules/wordCount.ts
 var wordCount = ($body) => {
   var _window$getSelection;
-  $body.find(".".concat(tip)).remove();
+  $body.find(`.${tip}`).remove();
   const text = (_window$getSelection = window.getSelection()) === null || _window$getSelection === void 0 ? void 0 : _window$getSelection.toString();
   if (!text) {
     return;
   }
-  const $element = $(/* @__PURE__ */ import_ext_gadget3.default.createElement(WordCount_default, {
-    text
-  }));
+  const $element = $wordCount(text);
   $element.appendTo($body);
   setTimeout(() => {
     $element.fadeOut("slow", () => {
@@ -205,8 +116,8 @@ var addListener = ($body) => {
   }
 };
 //! src/WordCount/WordCount.ts
-var import_ext_gadget4 = require("ext.gadget.Util");
-void (0, import_ext_gadget4.getBody)().then(addListener);
+var import_ext_gadget2 = require("ext.gadget.Util");
+void (0, import_ext_gadget2.getBody)().then(addListener);
 
 })();
 

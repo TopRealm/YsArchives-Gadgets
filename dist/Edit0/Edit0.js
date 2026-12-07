@@ -26,49 +26,6 @@
 
 // dist/Edit0/Edit0.js
 //! src/Edit0/modules/core.ts
-function _createForOfIteratorHelper(r, e) {
-  var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) {
-      t && (r = t);
-      var n = 0, F = function() {
-      };
-      return { s: F, n: function() {
-        return n >= r.length ? { done: true } : { done: false, value: r[n++] };
-      }, e: function(r2) {
-        throw r2;
-      }, f: F };
-    }
-    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  var o, a = true, u = false;
-  return { s: function() {
-    t = t.call(r);
-  }, n: function() {
-    var r2 = t.next();
-    return a = r2.done, r2;
-  }, e: function(r2) {
-    u = true, o = r2;
-  }, f: function() {
-    try {
-      a || null == t.return || t.return();
-    } finally {
-      if (u) throw o;
-    }
-  } };
-}
-function _unsupportedIterableToArray(r, a) {
-  if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
-  }
-}
-function _arrayLikeToArray(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
 var import_ext_gadget2 = require("ext.gadget.Util");
 //! src/Edit0/modules/i18n.ts
 var import_ext_gadget = require("ext.gadget.i18n");
@@ -109,37 +66,29 @@ var edit0 = ($body) => {
       $body.find("#content h1#firstHeading").append($span0);
   }
   $span0.addClass("mw-editsection");
-  var _iterator = _createForOfIteratorHelper($span0.find("a")), _step;
-  try {
-    for (_iterator.s(); !(_step = _iterator.n()).done; ) {
-      const element = _step.value;
-      element.title = getMessage("Edit0");
-      const {
-        href
-      } = element;
-      let urlSearch = {
-        summary: "/* top */ ",
-        section: "0"
+  for (const element of $span0.find("a")) {
+    element.title = getMessage("Edit0");
+    const {
+      href
+    } = element;
+    let urlSearch = {
+      summary: "/* top */ ",
+      section: "0"
+    };
+    if (!/&(?:ve)?section=T/.test(href)) {
+    } else if (/&vesection=/.test(href)) {
+      urlSearch = {
+        ...urlSearch,
+        veaction: "edit",
+        vesection: "0"
       };
-      if (!/&(?:ve)?section=T/.test(href)) {
-      } else if (/&vesection=/.test(href)) {
-        urlSearch = {
-          ...urlSearch,
-          veaction: "edit",
-          vesection: "0"
-        };
-      } else {
-        urlSearch = {
-          ...urlSearch,
-          action: "edit"
-        };
-      }
-      element.href = new import_ext_gadget2.MwUri(href).extend(urlSearch).toString();
+    } else {
+      urlSearch = {
+        ...urlSearch,
+        action: "edit"
+      };
     }
-  } catch (err) {
-    _iterator.e(err);
-  } finally {
-    _iterator.f();
+    element.href = new import_ext_gadget2.MwUri(href).extend(urlSearch).toString();
   }
 };
 //! src/Edit0/Edit0.ts

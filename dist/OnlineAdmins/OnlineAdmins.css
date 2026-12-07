@@ -34,6 +34,9 @@
 :is(.OnlineAdmins-module__sectionList_WS9IGa__4100, .OnlineAdmins-module__sectionList_WS9IGa__4100 li):after {
   content: "、";
 }
+html:lang(en) :is(:is(.OnlineAdmins-module__sectionList_WS9IGa__4100, .OnlineAdmins-module__sectionList_WS9IGa__4100 li):after) {
+  content: ", ";
+}
 :is(.OnlineAdmins-module__sectionList_WS9IGa__4100, .OnlineAdmins-module__sectionList_WS9IGa__4100 li):last-child:after {
   content: none;
 }

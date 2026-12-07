@@ -44,8 +44,16 @@
 //! src/FloatTOC/options.json
 var elementId = "floatTOC";
 //! src/FloatTOC/modules/core.ts
-var import_ext_gadget2 = require("ext.gadget.Util");
-var import_ext_gadget3 = require("ext.gadget.FilterAlteredClicks");
+var import_vue3 = require("vue");
+var import_vue = require("vue");
+var import_codex = require("@wikimedia/codex");
+//! src/FloatTOC/modules/icons.ts
+var cdxIconClose = "M16.707 4.707 11.414 10l5.293 5.293-1.414 1.414L10 11.414l-5.293 5.293-1.414-1.414L8.586 10 3.293 4.707l1.414-1.414L10 8.586l5.293-5.293z";
+var cdxIconReference = "M18 20H2V0h16zM4 18h12V2h-2v10h-.914L12 11l-1.086 1H10V2H4z";
+var cdxIconDownTriangle = "M5 8h10v1l-5 5-5-5z";
+var toInlineSvg = (path) => {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" aria-hidden="true"><path d="${path}"/></svg>`;
+};
 //! src/FloatTOC/modules/i18n.ts
 var import_ext_gadget = require("ext.gadget.i18n");
 var getI18nMessages = () => {
@@ -79,34 +87,136 @@ var i18nMessages = getI18nMessages();
 var getMessage = (key) => {
   return i18nMessages[key] || key;
 };
-//! src/FloatTOC/modules/util/generateElements.ts
-var generateElements = (originToc) => {
-  var _toc$querySelector, _toc$querySelector2;
-  const toc = originToc.cloneNode(true);
-  (_toc$querySelector = toc.querySelector("input")) === null || _toc$querySelector === void 0 || _toc$querySelector.remove();
-  (_toc$querySelector2 = toc.querySelector(".toctogglespan")) === null || _toc$querySelector2 === void 0 || _toc$querySelector2.remove();
-  const $toc = $(toc);
-  const $floatToc = $toc.clone().removeAttr("id").prepend($("<span>").addClass("oo-ui-indicatorElement-indicator oo-ui-icon-close").attr({
-    id: "close",
-    title: getMessage("Close"),
-    role: "button",
-    tabindex: "0"
-  }));
-  const $floatTocOpener = $("<div>").addClass("noprint").attr({
-    id: "floatToc-opener",
-    title: getMessage("Contents"),
-    role: "button",
-    tabindex: "0"
-  }).append($("<span>").addClass("oo-ui-indicatorElement-indicator oo-ui-icon-reference"), $("<span>").text(getMessage("Contents")));
-  return {
-    $floatToc,
-    $floatTocOpener
-  };
+var App_default = /* @__PURE__ */ (0, import_vue.defineComponent)({
+  __name: "App",
+  props: {
+    state: {
+      type: Object,
+      required: true
+    },
+    tocHtml: {
+      type: String,
+      required: true
+    },
+    triggerOpen: {
+      type: Function,
+      required: true
+    },
+    triggerClose: {
+      type: Function,
+      required: true
+    },
+    triggerScroll: {
+      type: Function,
+      required: true
+    }
+  },
+  setup(__props, {
+    expose: __expose
+  }) {
+    __expose();
+    const closeIcon = {
+      path: cdxIconClose
+    };
+    const referenceIcon = {
+      path: cdxIconReference
+    };
+    const __returned__ = {
+      closeIcon,
+      referenceIcon,
+      get CdxButton() {
+        return import_codex.CdxButton;
+      },
+      get CdxIcon() {
+        return import_codex.CdxIcon;
+      },
+      get getMessage() {
+        return getMessage;
+      }
+    };
+    Object.defineProperty(__returned__, "__isScriptSetup", {
+      enumerable: false,
+      value: true
+    });
+    return __returned__;
+  }
+});
+var import_vue2 = require("vue");
+var _hoisted_1 = {
+  class: "float-toc__opener-text"
 };
+var _hoisted_2 = ["innerHTML"];
+function render(_ctx, _cache, $props, $setup, $data, $options) {
+  return (0, import_vue2.openBlock)(), (0, import_vue2.createElementBlock)("div", null, [(0, import_vue2.createVNode)(import_vue2.Transition, {
+    name: "float-toc-fade",
+    persisted: ""
+  }, {
+    default: (0, import_vue2.withCtx)(() => [(0, import_vue2.withDirectives)((0, import_vue2.createVNode)($setup["CdxButton"], {
+      class: "float-toc__opener",
+      weight: "quiet",
+      "aria-label": $setup.getMessage("Contents"),
+      onClick: $props.triggerOpen
+    }, {
+      default: (0, import_vue2.withCtx)(() => [(0, import_vue2.createVNode)($setup["CdxIcon"], {
+        icon: $setup.referenceIcon
+      }), (0, import_vue2.createElementVNode)(
+        "span",
+        _hoisted_1,
+        (0, import_vue2.toDisplayString)($setup.getMessage("Contents")),
+        1
+        /* TEXT */
+      )]),
+      _: 1
+      /* STABLE */
+    }, 8, ["aria-label", "onClick"]), [[import_vue2.vShow, $props.state.opener]])]),
+    _: 1
+    /* STABLE */
+  }), (0, import_vue2.createVNode)(import_vue2.Transition, {
+    name: "float-toc-fade",
+    persisted: ""
+  }, {
+    default: (0, import_vue2.withCtx)(() => [(0, import_vue2.withDirectives)((0, import_vue2.createElementVNode)(
+      "div",
+      {
+        class: "float-toc",
+        onClick: _cache[0] || (_cache[0] = (...args) => $props.triggerScroll && $props.triggerScroll(...args))
+      },
+      [(0, import_vue2.createVNode)($setup["CdxButton"], {
+        class: "float-toc__close",
+        weight: "quiet",
+        "aria-label": $setup.getMessage("Close"),
+        onClick: (0, import_vue2.withModifiers)($props.triggerClose, ["stop"])
+      }, {
+        default: (0, import_vue2.withCtx)(() => [(0, import_vue2.createVNode)($setup["CdxIcon"], {
+          icon: $setup.closeIcon
+        })]),
+        _: 1
+        /* STABLE */
+      }, 8, ["aria-label", "onClick"]), (0, import_vue2.createCommentVNode)(" eslint-disable-next-line vue/no-v-html -- tocHtml is a clone of the page's own TOC markup "), (0, import_vue2.createElementVNode)("div", {
+        class: "float-toc__content",
+        innerHTML: $props.tocHtml
+      }, null, 8, _hoisted_2)],
+      512
+      /* NEED_PATCH */
+    ), [[import_vue2.vShow, $props.state.open]])]),
+    _: 1
+    /* STABLE */
+  })]);
+}
+//! src/FloatTOC/App.vue
+App_default.render = render;
+App_default.__file = "src\\FloatTOC\\App.vue";
+var App_default2 = App_default;
+//! src/FloatTOC/modules/core.ts
+var import_ext_gadget2 = require("ext.gadget.FilterAlteredClicks");
 //! src/FloatTOC/modules/util/generateTogglerElement.ts
 var generateTogglerElement = (isCollapse) => {
-  let $toggler = $("<span>").addClass("oo-ui-indicatorElement-indicator oo-ui-icon-downTriangle");
-  $toggler = isCollapse ? $toggler.attr("title", getMessage("Expand")) : $toggler.attr("title", getMessage("Collapse")).addClass("collapse");
+  const $toggler = $("<span>").addClass("float-toc__toggler").html(toInlineSvg(cdxIconDownTriangle));
+  if (isCollapse) {
+    $toggler.attr("title", getMessage("Expand"));
+  } else {
+    $toggler.attr("title", getMessage("Collapse")).addClass("collapse");
+  }
   return $toggler;
 };
 //! src/FloatTOC/modules/getConfig.ts
@@ -118,134 +228,105 @@ var getConfig = (id) => {
   });
   return config;
 };
-//! src/FloatTOC/modules/setMwNotifyStyle.ts
-var setMwNotifyStyle = () => {
-  const style = mw.loader.addStyleTag(".mw-notification-area{right:unset;width:auto;max-width:20em}.mw-notification{transform:translateX(-999px)}.mw-notification-visible{transform:translateX(0)}");
-  style.disabled = true;
-  return style;
-};
 //! src/FloatTOC/modules/core.ts
+var import_ext_gadget3 = require("ext.gadget.Util");
 var floatTOC = ($originToc) => {
+  var _toc$querySelector, _toc$querySelector2;
   const {
     skin
   } = mw.config.get();
   const originToc = $originToc.get(0);
   const $body = $originToc.parents("body");
-  const {
-    $floatToc,
-    $floatTocOpener
-  } = generateElements(originToc);
-  $floatTocOpener.hide().appendTo($body);
+  const toc = originToc.cloneNode(true);
+  (_toc$querySelector = toc.querySelector("input")) === null || _toc$querySelector === void 0 || _toc$querySelector.remove();
+  (_toc$querySelector2 = toc.querySelector(".toctogglespan")) === null || _toc$querySelector2 === void 0 || _toc$querySelector2.remove();
+  toc.removeAttribute("id");
+  const tocHtml = toc.outerHTML;
   const config = getConfig(elementId);
-  const mwNotifyStyle = setMwNotifyStyle();
-  let isShow = false;
-  const storeState = (target, state) => {
-    config[target] = state;
+  const state = (0, import_vue3.reactive)({
+    open: false,
+    opener: false
+  });
+  const storeState = (target, value) => {
+    config[target] = value;
     mw.storage.setObject(elementId, config);
   };
-  let disableMwNotifyStyleTimer;
-  const disableMwNotifyStyle = () => {
-    if (disableMwNotifyStyleTimer) {
-      clearTimeout(disableMwNotifyStyleTimer);
-    }
-    disableMwNotifyStyleTimer = setTimeout(() => {
-      if (!isShow) {
-        mwNotifyStyle.disabled = true;
-      }
-    }, 5 * 1e3);
+  const showPanel = () => {
+    state.open = true;
+    state.opener = false;
   };
-  let notification;
-  const closeNotification = (currentNotification) => {
-    currentNotification.close();
-    $floatTocOpener.fadeIn();
-    storeState("floatTOC", "close");
-    disableMwNotifyStyle();
+  const showOpener = () => {
+    state.open = false;
+    state.opener = true;
+  };
+  const hideAll = () => {
+    state.open = false;
+    state.opener = false;
   };
   const smoothScroll = (event) => {
     if (skin === "citizen") {
       return;
     }
-    const target = event.target;
-    const $target = $(target).parent();
-    const href = $target.attr("href");
+    const {
+      target
+    } = event;
+    if (!(target instanceof Element)) {
+      return;
+    }
+    const anchor = target.closest('a[href^="#"]');
+    const href = anchor === null || anchor === void 0 ? void 0 : anchor.getAttribute("href");
     if (!href) {
       return;
     }
-    const anchorOffset = $(href).offset();
-    if (!anchorOffset) {
+    let id;
+    try {
+      id = decodeURIComponent(href.slice(1));
+    } catch {
+      return;
+    }
+    const anchorElement = document.getElementById(id);
+    if (!anchorElement) {
       return;
     }
     event.preventDefault();
-    (0, import_ext_gadget2.scrollTop)("".concat(anchorOffset.top, "px"));
+    (0, import_ext_gadget3.scrollTop)(`${anchorElement.getBoundingClientRect().top + window.scrollY}px`);
   };
-  const toggleToc = (currentIsShow = true, preNotification = void 0) => {
-    preNotification === null || preNotification === void 0 || preNotification.close();
-    isShow = !!currentIsShow;
-    switch (currentIsShow) {
-      case true:
-        if (config.floatTOC === "close") {
-          $floatTocOpener.fadeIn();
-          return;
-        }
-        break;
-      case "open":
-        $floatTocOpener.fadeOut();
-        storeState("floatTOC", "open");
-        break;
-      default:
-        $floatTocOpener.fadeOut();
-        disableMwNotifyStyle();
-        return;
-    }
-    mwNotifyStyle.disabled = false;
-    if (preNotification) {
-      preNotification.start();
-    } else {
-      preNotification = mw.notification.notify($floatToc, {
-        classes: "noprint",
-        id: elementId,
-        autoHide: false
-      });
-      const notificationListener = (event) => {
-        event.stopPropagation();
-        if (!(0, import_ext_gadget2.checkA11yConfirmKey)(event)) {
-          return;
-        }
-        const target = event.target;
-        if (target.id === "close") {
-          closeNotification(preNotification);
-        } else {
-          smoothScroll(event);
-        }
-      };
-      preNotification.$notification.on("click", (0, import_ext_gadget3.filterAlteredClicks)((event) => {
-        void notificationListener(event);
-      }));
-      preNotification.$notification.on("keydown", notificationListener);
-    }
-    return preNotification;
+  const triggerScroll = (0, import_ext_gadget2.filterAlteredClicks)(smoothScroll);
+  const triggerOpen = () => {
+    storeState("floatTOC", "open");
+    showPanel();
   };
+  const triggerClose = () => {
+    storeState("floatTOC", "close");
+    showOpener();
+  };
+  const root = document.createElement("div");
+  $body.append(root);
+  const app = (0, import_vue3.createApp)(App_default2, {
+    state,
+    tocHtml,
+    triggerOpen,
+    triggerClose,
+    triggerScroll
+  });
+  app.mount(root);
   const observerCallback = (entries) => {
     const [entry] = entries;
     if (!entry) {
       return;
     }
-    const {
-      intersectionRatio
-    } = entry;
-    notification = toggleToc(intersectionRatio === 0, notification);
+    if (entry.intersectionRatio === 0) {
+      if (config.floatTOC === "close") {
+        showOpener();
+      } else {
+        showPanel();
+      }
+    } else {
+      hideAll();
+    }
   };
   const intersectionObserver = new IntersectionObserver(observerCallback);
   intersectionObserver.observe(originToc);
-  const openerListener = (event) => {
-    event.preventDefault();
-    if (!(0, import_ext_gadget2.checkA11yConfirmKey)(event)) {
-      return;
-    }
-    notification = toggleToc("open");
-  };
-  $floatTocOpener.on("click", openerListener);
-  $floatTocOpener.on("keydown", openerListener);
   const collapseOriginToc = () => {
     if (skin !== "citizen") {
       return;
@@ -256,7 +337,7 @@ var floatTOC = ($originToc) => {
     const $toggler = generateTogglerElement(isCollapse);
     $originTocTitle.append($toggler);
     const collapseToggle = () => {
-      const $element = $originTocTitle.find(".oo-ui-indicatorElement-indicator");
+      const $element = $originTocTitle.find(".float-toc__toggler");
       $element.toggleClass("collapse");
       if (isCollapse) {
         $element.attr("title", getMessage("Expand"));

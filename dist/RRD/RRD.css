@@ -19,10 +19,20 @@
  */
 /* <nowiki> */
 
-/* esbuild-css-modules-plugin-ns-css:src/RRD/components/DialogInner.module.less */
-.DialogInner-module__contentWrapper_6TdTVG__4100 {
-  float: left;
-  padding: 0 5px;
+/* sfc-style:~/src/RRD/App.vue?type=style&index=0 */
+.rrd-dialog__body[data-v-02fa7c9f] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: min(85vw, 25rem);
+}
+.rrd-dialog__section[data-v-02fa7c9f] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.rrd-dialog__section p[data-v-02fa7c9f] {
+  margin: 0;
 }
 
 /* </nowiki> */

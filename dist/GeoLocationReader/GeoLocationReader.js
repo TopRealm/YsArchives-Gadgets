@@ -23,122 +23,20 @@
 "use strict";
 
 // dist/GeoLocationReader/GeoLocationReader.js
-function asyncGeneratorStep(n, t, e, r, o, a, c) {
-  try {
-    var i = n[a](c), u = i.value;
-  } catch (n2) {
-    return void e(n2);
-  }
-  i.done ? t(u) : Promise.resolve(u).then(r, o);
-}
-function _asyncToGenerator(n) {
-  return function() {
-    var t = this, e = arguments;
-    return new Promise(function(r, o) {
-      var a = n.apply(t, e);
-      function _next(n2) {
-        asyncGeneratorStep(a, r, o, _next, _throw, "next", n2);
-      }
-      function _throw(n2) {
-        asyncGeneratorStep(a, r, o, _next, _throw, "throw", n2);
-      }
-      _next(void 0);
-    });
-  };
-}
-function _createForOfIteratorHelper(r, e) {
-  var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) {
-      t && (r = t);
-      var n = 0, F = function() {
-      };
-      return { s: F, n: function() {
-        return n >= r.length ? { done: true } : { done: false, value: r[n++] };
-      }, e: function(r2) {
-        throw r2;
-      }, f: F };
-    }
-    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  var o, a = true, u = false;
-  return { s: function() {
-    t = t.call(r);
-  }, n: function() {
-    var r2 = t.next();
-    return a = r2.done, r2;
-  }, e: function(r2) {
-    u = true, o = r2;
-  }, f: function() {
-    try {
-      a || null == t.return || t.return();
-    } finally {
-      if (u) throw o;
-    }
-  } };
-}
-function _unsupportedIterableToArray(r, a) {
-  if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
-  }
-}
-function _arrayLikeToArray(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
-var __create = Object.create;
-var __defProp = Object.defineProperty;
-var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
-var __getOwnPropNames = Object.getOwnPropertyNames;
-var __getProtoOf = Object.getPrototypeOf;
-var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __copyProps = (to, from, except, desc) => {
-  if (from && typeof from === "object" || typeof from === "function") {
-    var _iterator = _createForOfIteratorHelper(__getOwnPropNames(from)), _step;
-    try {
-      for (_iterator.s(); !(_step = _iterator.n()).done; ) {
-        let key = _step.value;
-        if (!__hasOwnProp.call(to, key) && key !== except) __defProp(to, key, {
-          get: () => from[key],
-          enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
-        });
-      }
-    } catch (err) {
-      _iterator.e(err);
-    } finally {
-      _iterator.f();
-    }
-  }
-  return to;
-};
-var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
-  // If the importer is in node compatibility mode or this is not an ESM
-  // file that has been converted to a CommonJS file using a Babel-
-  // compatible transform (i.e. "__esModule" has not been set), then set
-  // "default" to the CommonJS "module.exports" for node compatibility.
-  isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", {
-    value: mod,
-    enumerable: true
-  }) : target,
-  mod
-));
 //! src/GeoLocationReader/options.json
+var elementId = "gadget-geo_location_reader";
 var mountPointSelector = "#footer-info,.page-info";
 var storageKey = "ext.gadget.MarkRights_GeoLocationReader-";
 var userNameSpaceNumber = 2;
-var version = "2.1";
+var version = "3.0";
 //! src/GeoLocation/modules/constant.ts
 var SYSTEM_SCRIPT_LIST = ["滥用过滤器", "Example", "External contributors", "Maintenance script", "MediaWiki default", "MediaWiki message delivery", "New user page"];
 var WEBMASTER_LIST = ["WebMaster", "Qiuwen"];
 //! src/GeoLocationReader/modules/constant.ts
 var CLASS_NAME = "gadget-geo_location_reader";
-var CLASS_NAME_ICON = "".concat(CLASS_NAME, "__icon");
-var CLASS_NAME_TEXT = "".concat(CLASS_NAME, "__text");
-//! src/GeoLocationReader/modules/components/react.tsx
-var import_ext_gadget2 = __toESM(require("ext.gadget.JSX"), 1);
+var import_vue = require("vue");
+var import_codex = require("@wikimedia/codex");
+var import_vue2 = require("vue");
 //! src/GeoLocationReader/modules/i18n.ts
 var import_ext_gadget = require("ext.gadget.i18n");
 var getI18nMessages = () => {
@@ -166,73 +64,109 @@ var i18nMessages = getI18nMessages();
 var getMessage = (key) => {
   return i18nMessages[key] || key;
 };
-//! src/GeoLocationReader/modules/components/react.tsx
-var FooterNotice = ({
-  spanClass,
-  children = /* @__PURE__ */ import_ext_gadget2.default.createElement(import_ext_gadget2.default.Fragment, null)
-}) => {
+var App_default = /* @__PURE__ */ (0, import_vue.defineComponent)({
+  __name: "App",
+  props: {
+    icon: {
+      type: String,
+      required: true
+    },
+    indicatorText: {
+      type: String,
+      required: true
+    },
+    status: {
+      type: String,
+      required: true
+    }
+  },
+  setup(__props, {
+    expose: __expose
+  }) {
+    __expose();
+    const props = __props;
+    const cdxIconGlobe = {
+      path: "M10 1a9 9 0 110 18 9 9 0 010-18M8.028 11c.1 1.846.473 3.431.97 4.552.295.661.594 1.073.824 1.292.081.077.14.117.178.138a1 1 0 00.178-.138c.23-.22.529-.63.823-1.292.498-1.12.87-2.706.97-4.552zm-4.956 0a7 7 0 004.122 5.413C6.557 15.001 6.13 13.11 6.025 11zm10.903 0c-.104 2.11-.533 4-1.17 5.413A7 7 0 0016.928 11zm-6.78-7.414A7 7 0 003.071 9h2.953c.104-2.11.531-4.001 1.17-5.414ZM10 3.016a1 1 0 00-.178.14c-.23.22-.53.63-.823 1.292-.498 1.12-.87 2.706-.97 4.552h3.943c-.101-1.846-.473-3.431-.971-4.552-.294-.661-.593-1.073-.823-1.292a1 1 0 00-.178-.14m2.805.57c.638 1.413 1.066 3.303 1.17 5.414h2.953a7 7 0 00-4.123-5.414"
+    };
+    const cdxIconHelpNotice = {
+      path: "M11 15.5H9v-2h2zm-1-11c1.015 0 1.787.469 2.283 1.074.473.576.717 1.299.717 1.926 0 .68-.174 1.242-.467 1.706-.283.448-.646.753-.933.969-.136.101-.29.208-.385.276a3 3 0 00-.215.166v.883H9v-1c0-.645.346-1.08.637-1.347a4 4 0 01.414-.327c.139-.1.235-.165.35-.25.212-.16.349-.293.44-.438.083-.13.159-.319.159-.638 0-.152-.076-.43-.264-.658A.9.9 0 0010 6.5c-.282 0-.518.133-.714.375C9.066 7.146 9 7.43 9 7.5H7c0-.611.28-1.327.733-1.886C8.211 5.026 8.975 4.5 10 4.5M10 1a9 9 0 110 18 9 9 0 010-18m0 2a7 7 0 100 14 7 7 0 000-14",
+      shouldFlip: true
+    };
+    const icons = {
+      globe: cdxIconGlobe,
+      helpNotice: cdxIconHelpNotice
+    };
+    const icon = (0, import_vue2.computed)(() => {
+      return icons[props.icon];
+    });
+    const text = (0, import_vue2.computed)(() => {
+      return props.icon === "globe" ? `${getMessage("Location")}${getMessage(":")}${props.indicatorText}` : props.indicatorText;
+    });
+    const __returned__ = {
+      props,
+      cdxIconGlobe,
+      cdxIconHelpNotice,
+      icons,
+      icon,
+      text,
+      get CdxIcon() {
+        return import_codex.CdxIcon;
+      }
+    };
+    Object.defineProperty(__returned__, "__isScriptSetup", {
+      enumerable: false,
+      value: true
+    });
+    return __returned__;
+  }
+});
+var import_vue3 = require("vue");
+var _hoisted_1 = {
+  class: "gadget-geo_location_reader__text"
+};
+function render(_ctx, _cache, $props, $setup, $data, $options) {
+  return (0, import_vue3.openBlock)(), (0, import_vue3.createElementBlock)(
+    "span",
+    {
+      class: (0, import_vue3.normalizeClass)(["gadget-geo_location_reader__badge", `gadget-geo_location_reader__badge--${$setup.props.status}`])
+    },
+    [(0, import_vue3.createVNode)($setup["CdxIcon"], {
+      class: "gadget-geo_location_reader__icon",
+      icon: $setup.icon,
+      size: "small"
+    }, null, 8, ["icon"]), (0, import_vue3.createElementVNode)(
+      "span",
+      _hoisted_1,
+      (0, import_vue3.toDisplayString)($setup.text),
+      1
+      /* TEXT */
+    )],
+    2
+    /* CLASS */
+  );
+}
+//! src/GeoLocationReader/modules/App.vue
+App_default.render = render;
+App_default.__file = "src\\GeoLocationReader\\modules\\App.vue";
+App_default.__scopeId = "data-v-7d9fc70e";
+var App_default2 = App_default;
+//! src/GeoLocationReader/modules/appendGeoIcon.ts
+var import_vue4 = require("vue");
+//! src/GeoLocationReader/modules/util/createFooterRoot.ts
+var createFooterRoot = (mountPoint) => {
   const {
     skin
   } = mw.config.get();
-  const id = CLASS_NAME;
-  const classNames = [CLASS_NAME, "".concat(CLASS_NAME, "-").concat(spanClass)];
-  if (skin === "citizen") {
-    return /* @__PURE__ */ import_ext_gadget2.default.createElement("section", {
-      id,
-      className: [...classNames, "page-info__item", "citizen-footer__pageinfo-item", "noprint"]
-    }, children);
-  } else if (["gongbi", "vector", "vector-2022"].includes(skin) || document.querySelector("ul#footer-info")) {
-    return /* @__PURE__ */ import_ext_gadget2.default.createElement("li", {
-      id,
-      className: [...classNames, "noprint"]
-    }, children);
+  const isCitizen = skin === "citizen";
+  const isListItem = ["gongbi", "vector", "vector-2022"].includes(skin) || Boolean(document.querySelector("ul#footer-info"));
+  const root = document.createElement(isCitizen ? "section" : isListItem ? "li" : "div");
+  root.id = elementId;
+  root.classList.add(CLASS_NAME, "noprint");
+  if (isCitizen) {
+    root.classList.add("page-info__item", "citizen-footer__pageinfo-item");
   }
-  return /* @__PURE__ */ import_ext_gadget2.default.createElement("div", {
-    id,
-    className: [...classNames, "noprint"]
-  }, children);
-};
-var Indicator = ({
-  icon,
-  indicatorText
-}) => {
-  const text = icon === "globe" ? getMessage("Location") + getMessage(":") + indicatorText : indicatorText !== null && indicatorText !== void 0 ? indicatorText : "";
-  return /* @__PURE__ */ import_ext_gadget2.default.createElement(import_ext_gadget2.default.Fragment, null, /* @__PURE__ */ import_ext_gadget2.default.createElement("span", {
-    className: [CLASS_NAME_ICON, "".concat(CLASS_NAME_ICON, "-").concat(icon)],
-    "aria-label": text
-  }), /* @__PURE__ */ import_ext_gadget2.default.createElement("span", {
-    className: CLASS_NAME_TEXT
-  }, text));
-};
-var FooterIcon = ({
-  icon,
-  spanClass,
-  indicatorText
-}) => /* @__PURE__ */ import_ext_gadget2.default.createElement(FooterNotice, {
-  spanClass
-}, /* @__PURE__ */ import_ext_gadget2.default.createElement(Indicator, {
-  icon,
-  indicatorText
-}));
-//! src/GeoLocationReader/modules/util/appendIcon.tsx
-var import_ext_gadget3 = __toESM(require("ext.gadget.JSX"), 1);
-var appendIcon = ({
-  icon,
-  indicatorText,
-  spanClass
-}) => {
-  if (!spanClass || !icon || !indicatorText) {
-    return;
-  }
-  const mountPoint = document.querySelector(mountPointSelector);
-  if (!mountPoint) {
-    return;
-  }
-  mountPoint.prepend(/* @__PURE__ */ import_ext_gadget3.default.createElement(FooterIcon, {
-    spanClass,
-    icon,
-    indicatorText
-  }));
+  mountPoint.prepend(root);
+  return root;
 };
 //! src/GeoLocationReader/modules/util/name.ts
 var getCountryOrAreaNameList = () => {
@@ -1331,129 +1265,120 @@ var getRegionName = (key) => {
   return regionList[key];
 };
 //! src/GeoLocationReader/modules/api.ts
-var import_ext_gadget4 = require("ext.gadget.Util");
-var api = (0, import_ext_gadget4.initMwApi)("GeoLocationReader/".concat(version));
+var import_ext_gadget2 = require("ext.gadget.Util");
+var api = (0, import_ext_gadget2.initMwApi)(`GeoLocationReader/${version}`);
 //! src/GeoLocationReader/modules/util/getLocation.ts
-var getLocation = /* @__PURE__ */ (function() {
-  var _ref = _asyncToGenerator(function* (wgRelevantUserName) {
-    const storePageTitle = "User:".concat(wgRelevantUserName, "/GeoIP.json");
-    let countryOrAreaName = getMessage("Unknown");
-    let regionName = "";
-    if (mw.storage.getObject(storageKey + wgRelevantUserName)) {
-      ({
-        countryOrAreaName,
-        regionName
-      } = mw.storage.getObject(storageKey + wgRelevantUserName));
-    } else {
-      try {
-        var _data$query$pages$, _data$query;
-        const params = {
-          action: "query",
-          format: "json",
-          formatversion: "2",
-          titles: [storePageTitle],
-          prop: ["revisions"],
-          rvprop: ["content"],
-          rvslots: "main",
-          smaxage: 600,
-          maxage: 600
-        };
-        const data = yield api.get(params);
-        const content = ((_data$query$pages$ = data["query"].pages[0]) !== null && _data$query$pages$ !== void 0 && _data$query$pages$.missing ? "" : (_data$query = data["query"]) === null || _data$query === void 0 || (_data$query = _data$query.pages[0]) === null || _data$query === void 0 || (_data$query = _data$query.revisions) === null || _data$query === void 0 ? void 0 : _data$query[0].slots.main.content) || "";
-        const response = JSON.parse(content);
-        if (!(response.country || response.countryOrArea) && !response.region) {
-          return;
-        }
-        const {
-          country,
-          countryOrArea,
-          region
-        } = response;
-        let location = "";
-        if (country || countryOrArea) {
-          location = country || countryOrArea;
-        }
-        if (getCountryOrAreaName(location)) {
-          countryOrAreaName = getCountryOrAreaName(location) || getMessage("Unknown");
-        }
-        if (location && location === "CN") {
-          regionName = getRegionName(region) || "";
-        }
-        mw.storage.setObject(storageKey + wgRelevantUserName, {
-          countryOrAreaName,
-          regionName
-        }, 60 * 60);
-      } catch (error) {
-        console.error("[GeoLocationReader] Ajax error in `getLocation` method:", error);
-      }
-    }
-    return {
+var getLocation = async (wgRelevantUserName) => {
+  const storePageTitle = `User:${wgRelevantUserName}/GeoIP.json`;
+  let countryOrAreaName = getMessage("Unknown");
+  let regionName = "";
+  if (mw.storage.getObject(storageKey + wgRelevantUserName)) {
+    ({
       countryOrAreaName,
       regionName
-    };
-  });
-  return function getLocation2(_x) {
-    return _ref.apply(this, arguments);
-  };
-})();
-//! src/GeoLocationReader/modules/appendGeoIcon.tsx
-var appendGeoIcon = /* @__PURE__ */ (function() {
-  var _ref2 = _asyncToGenerator(function* () {
-    const {
-      wgRelevantUserName
-    } = mw.config.get();
-    if (!wgRelevantUserName) {
-      return;
-    }
+    } = mw.storage.getObject(storageKey + wgRelevantUserName));
+  } else {
     try {
-      var _response$countryOrAr, _response$regionName;
-      const response = yield getLocation(wgRelevantUserName);
-      const countryOrAreaName = (_response$countryOrAr = response === null || response === void 0 ? void 0 : response.countryOrAreaName) !== null && _response$countryOrAr !== void 0 ? _response$countryOrAr : "";
-      const regionName = (_response$regionName = response === null || response === void 0 ? void 0 : response.regionName) !== null && _response$regionName !== void 0 ? _response$regionName : "";
-      appendIcon({
-        icon: "globe",
-        indicatorText: countryOrAreaName + regionName,
-        spanClass: "green"
-      });
-    } catch (error) {
-      console.error("[GeoLocationReader] Ajax error in `appendGeoIcon` method:", error);
-      appendIcon({
-        icon: "helpNotice",
-        indicatorText: getMessage("Unknown"),
-        spanClass: "orange"
-      });
-    }
-  });
-  return function appendGeoIcon2() {
-    return _ref2.apply(this, arguments);
-  };
-})();
-//! src/GeoLocationReader/modules/addElement.ts
-var import_ext_gadget5 = require("ext.gadget.MarkRights");
-var addElement = /* @__PURE__ */ (function() {
-  var _ref3 = _asyncToGenerator(function* () {
-    const {
-      wgRelevantUserName
-    } = mw.config.get();
-    if (!wgRelevantUserName) {
-      return;
-    }
-    try {
-      var _groupsMap$wgRelevant;
-      const groupsMap = yield (0, import_ext_gadget5.getLocalUserGroups)([wgRelevantUserName]);
-      const groups = (_groupsMap$wgRelevant = groupsMap[wgRelevantUserName]) !== null && _groupsMap$wgRelevant !== void 0 ? _groupsMap$wgRelevant : [];
-      if (groups.includes("bot") || groups.includes("qiuwen")) {
-      } else {
-        void appendGeoIcon();
+      var _data$query$pages$, _data$query;
+      const params = {
+        action: "query",
+        format: "json",
+        formatversion: "2",
+        titles: [storePageTitle],
+        prop: ["revisions"],
+        rvprop: ["content"],
+        rvslots: "main",
+        smaxage: 600,
+        maxage: 600
+      };
+      const data = await api.get(params);
+      const content = ((_data$query$pages$ = data["query"].pages[0]) !== null && _data$query$pages$ !== void 0 && _data$query$pages$.missing ? "" : (_data$query = data["query"]) === null || _data$query === void 0 || (_data$query = _data$query.pages[0]) === null || _data$query === void 0 || (_data$query = _data$query.revisions) === null || _data$query === void 0 ? void 0 : _data$query[0].slots.main.content) || "";
+      const response = JSON.parse(content);
+      if (!(response.country || response.countryOrArea) && !response.region) {
+        return;
       }
+      const {
+        country,
+        countryOrArea,
+        region
+      } = response;
+      let location = "";
+      if (country || countryOrArea) {
+        location = country || countryOrArea;
+      }
+      if (getCountryOrAreaName(location)) {
+        countryOrAreaName = getCountryOrAreaName(location) || getMessage("Unknown");
+      }
+      if (location && location === "CN") {
+        regionName = getRegionName(region) || "";
+      }
+      mw.storage.setObject(storageKey + wgRelevantUserName, {
+        countryOrAreaName,
+        regionName
+      }, 60 * 60);
     } catch (error) {
-      console.error("[GeoLocationReader] Ajax error in `addElement` method:", error);
+      console.error("[GeoLocationReader] Ajax error in `getLocation` method:", error);
     }
-  });
-  return function addElement2() {
-    return _ref3.apply(this, arguments);
+  }
+  return {
+    countryOrAreaName,
+    regionName
   };
-})();
+};
+//! src/GeoLocationReader/modules/appendGeoIcon.ts
+var appendGeoIcon = async () => {
+  const {
+    wgRelevantUserName
+  } = mw.config.get();
+  if (!wgRelevantUserName) {
+    return;
+  }
+  const mountPoint = document.querySelector(mountPointSelector);
+  if (!mountPoint) {
+    return;
+  }
+  const mountApp = (icon, indicatorText, status) => {
+    const app = (0, import_vue4.createApp)(App_default2, {
+      icon,
+      indicatorText,
+      status
+    });
+    app.mount(createFooterRoot(mountPoint));
+  };
+  try {
+    var _response$countryOrAr, _response$regionName;
+    const response = await getLocation(wgRelevantUserName);
+    const indicatorText = `${(_response$countryOrAr = response === null || response === void 0 ? void 0 : response.countryOrAreaName) !== null && _response$countryOrAr !== void 0 ? _response$countryOrAr : ""}${(_response$regionName = response === null || response === void 0 ? void 0 : response.regionName) !== null && _response$regionName !== void 0 ? _response$regionName : ""}`;
+    if (!indicatorText) {
+      return;
+    }
+    mountApp("globe", indicatorText, "success");
+  } catch (error) {
+    console.error("[GeoLocationReader] Ajax error in `appendGeoIcon` method:", error);
+    mountApp("helpNotice", getMessage("Unknown"), "warning");
+  }
+};
+//! src/GeoLocationReader/modules/addElement.ts
+var import_ext_gadget3 = require("ext.gadget.MarkRights");
+var addElement = async () => {
+  const {
+    wgRelevantUserName
+  } = mw.config.get();
+  if (!wgRelevantUserName) {
+    return;
+  }
+  try {
+    var _groupsMap$wgRelevant;
+    const groupsMap = await (0, import_ext_gadget3.getLocalUserGroups)([wgRelevantUserName]);
+    const groups = (_groupsMap$wgRelevant = groupsMap[wgRelevantUserName]) !== null && _groupsMap$wgRelevant !== void 0 ? _groupsMap$wgRelevant : [];
+    if (groups.includes("bot") || groups.includes("qiuwen")) {
+    } else {
+      void appendGeoIcon();
+    }
+  } catch (error) {
+    console.error("[GeoLocationReader] Ajax error in `addElement` method:", error);
+  }
+};
 //! src/GeoLocationReader/GeoLocationReader.ts
 (function geoLocationReader() {
   const {

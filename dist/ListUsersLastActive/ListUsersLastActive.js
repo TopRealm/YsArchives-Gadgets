@@ -26,74 +26,8 @@
 
 // dist/ListUsersLastActive/ListUsersLastActive.js
 //! src/ListUsersLastActive/modules/util/adjustTime.ts
-function _createForOfIteratorHelper(r, e) {
-  var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) {
-      t && (r = t);
-      var n = 0, F = function() {
-      };
-      return { s: F, n: function() {
-        return n >= r.length ? { done: true } : { done: false, value: r[n++] };
-      }, e: function(r2) {
-        throw r2;
-      }, f: F };
-    }
-    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  var o, a = true, u = false;
-  return { s: function() {
-    t = t.call(r);
-  }, n: function() {
-    var r2 = t.next();
-    return a = r2.done, r2;
-  }, e: function(r2) {
-    u = true, o = r2;
-  }, f: function() {
-    try {
-      a || null == t.return || t.return();
-    } finally {
-      if (u) throw o;
-    }
-  } };
-}
-function _unsupportedIterableToArray(r, a) {
-  if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
-  }
-}
-function _arrayLikeToArray(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
-function asyncGeneratorStep(n, t, e, r, o, a, c) {
-  try {
-    var i = n[a](c), u = i.value;
-  } catch (n2) {
-    return void e(n2);
-  }
-  i.done ? t(u) : Promise.resolve(u).then(r, o);
-}
-function _asyncToGenerator(n) {
-  return function() {
-    var t = this, e = arguments;
-    return new Promise(function(r, o) {
-      var a = n.apply(t, e);
-      function _next(n2) {
-        asyncGeneratorStep(a, r, o, _next, _throw, "next", n2);
-      }
-      function _throw(n2) {
-        asyncGeneratorStep(a, r, o, _next, _throw, "throw", n2);
-      }
-      _next(void 0);
-    });
-  };
-}
 var addLeadingZero = (number) => {
-  const numberString = typeof number === "number" && number < 10 ? "0".concat(number.toString()) : number.toString();
+  const numberString = typeof number === "number" && number < 10 ? `0${number.toString()}` : number.toString();
   return numberString;
 };
 var adjustTime = (time) => {
@@ -104,7 +38,7 @@ var adjustTime = (time) => {
   yesterday.setDate(yesterday.getDate() - 1);
   tomorrow.setDate(tomorrow.getDate() + 1);
   const utcOffset = -1 * time.getTimezoneOffset() / 60;
-  const utcOffsetToString = utcOffset >= 0 ? "+".concat(utcOffset) : "−".concat(Math.abs(utcOffset));
+  const utcOffsetToString = utcOffset >= 0 ? `+${utcOffset}` : `−${Math.abs(utcOffset)}`;
   const year = time.getFullYear();
   const month = addLeadingZero(time.getMonth() + 1);
   const day = time.getDate();
@@ -119,16 +53,16 @@ var adjustTime = (time) => {
   } else {
     today = new Date(today.getFullYear(), today.getMonth(), today.getDate());
     time = new Date(time.getFullYear(), time.getMonth(), time.getDate());
-    date = "".concat(year, "年").concat(addLeadingZero(month), "月").concat(addLeadingZero(day), "日");
+    date = `${year}年${addLeadingZero(month)}月${addLeadingZero(day)}日`;
   }
-  const hourMinute = "".concat(addLeadingZero(hour), ":").concat(minute, " ");
-  return "".concat(date, ", ").concat(hourMinute, " (UTC").concat(utcOffsetToString, ")");
+  const hourMinute = `${addLeadingZero(hour)}:${minute} `;
+  return `${date}, ${hourMinute} (UTC${utcOffsetToString})`;
 };
 //! src/ListUsersLastActive/options.json
 var version = "2.0";
 //! src/ListUsersLastActive/modules/api.ts
 var import_ext_gadget = require("ext.gadget.Util");
-var api = (0, import_ext_gadget.initMwApi)("ListUsersLastActive/".concat(version));
+var api = (0, import_ext_gadget.initMwApi)(`ListUsersLastActive/${version}`);
 //! src/ListUsersLastActive/modules/i18n.ts
 var import_ext_gadget2 = require("ext.gadget.i18n");
 var getI18nMessages = () => {
@@ -158,73 +92,58 @@ var getMessage = (key) => {
   return i18nMessages[key] || key;
 };
 //! src/ListUsersLastActive/modules/checkLastActive.ts
-var queryUserContribs = /* @__PURE__ */ (function() {
-  var _ref = _asyncToGenerator(function* (ucuser) {
-    const params = {
-      ucuser,
-      action: "query",
-      format: "json",
-      formatversion: "2",
-      list: "usercontribs",
-      ucdir: "older",
-      uclimit: 1,
-      ucprop: "timestamp",
-      smaxage: 600,
-      maxage: 600
-    };
-    const response = yield api.get(params);
-    return response;
-  });
-  return function queryUserContribs2(_x) {
-    return _ref.apply(this, arguments);
+var queryUserContribs = async (ucuser) => {
+  const params = {
+    ucuser,
+    action: "query",
+    format: "json",
+    formatversion: "2",
+    list: "usercontribs",
+    ucdir: "older",
+    uclimit: 1,
+    ucprop: "timestamp",
+    smaxage: 600,
+    maxage: 600
   };
-})();
-var queryLogEvents = /* @__PURE__ */ (function() {
-  var _ref2 = _asyncToGenerator(function* (leuser) {
-    const params = {
-      leuser,
-      action: "query",
-      format: "json",
-      formatversion: "2",
-      list: "logevents",
-      lelimit: 1,
-      leprop: "timestamp",
-      smaxage: 600,
-      maxage: 600
-    };
-    const response = yield api.get(params);
-    return response;
-  });
-  return function queryLogEvents2(_x2) {
-    return _ref2.apply(this, arguments);
+  const response = await api.get(params);
+  return response;
+};
+var queryLogEvents = async (leuser) => {
+  const params = {
+    leuser,
+    action: "query",
+    format: "json",
+    formatversion: "2",
+    list: "logevents",
+    lelimit: 1,
+    leprop: "timestamp",
+    smaxage: 600,
+    maxage: 600
   };
-})();
-var checkLastActive = /* @__PURE__ */ (function() {
-  var _ref3 = _asyncToGenerator(function* ($element) {
-    const userName = $element.find(".mw-userlink > bdi").text();
-    let maxDate;
-    try {
-      const userContribs = yield queryUserContribs(userName);
-      if (userContribs["query"].usercontribs[0]) {
-        maxDate = new Date(userContribs["query"].usercontribs[0].timestamp);
-      }
-      const logEvents = yield queryLogEvents(userName);
-      if (logEvents["query"].logevents[0]) {
-        const date = new Date(logEvents["query"].logevents[0].timestamp);
-        if (!maxDate || date > maxDate) {
-          maxDate = date;
-        }
-      }
-      const lastActiveMessage = getMessage("(") + (maxDate ? getMessage("Last active on").replace("$1", adjustTime(maxDate)) : getMessage("Never active")) + getMessage(")");
-      $element.append(lastActiveMessage);
-    } catch (error) {
-      console.error("[ListUsersLastActive] Ajax error:", error);
+  const response = await api.get(params);
+  return response;
+};
+var checkLastActive = async ($element) => {
+  const userName = $element.find(".mw-userlink > bdi").text();
+  let maxDate;
+  try {
+    const userContribs = await queryUserContribs(userName);
+    if (userContribs["query"].usercontribs[0]) {
+      maxDate = new Date(userContribs["query"].usercontribs[0].timestamp);
     }
-  });
-  return function checkLastActive2(_x3) {
-    return _ref3.apply(this, arguments);
-  };
-})();
+    const logEvents = await queryLogEvents(userName);
+    if (logEvents["query"].logevents[0]) {
+      const date = new Date(logEvents["query"].logevents[0].timestamp);
+      if (!maxDate || date > maxDate) {
+        maxDate = date;
+      }
+    }
+    const lastActiveMessage = getMessage("(") + (maxDate ? getMessage("Last active on").replace("$1", adjustTime(maxDate)) : getMessage("Never active")) + getMessage(")");
+    $element.append(lastActiveMessage);
+  } catch (error) {
+    console.error("[ListUsersLastActive] Ajax error:", error);
+  }
+};
 //! src/ListUsersLastActive/ListUsersLastActive.ts
 var import_ext_gadget3 = require("ext.gadget.Util");
 void (0, import_ext_gadget3.getBody)().then(($body) => {
@@ -234,16 +153,8 @@ void (0, import_ext_gadget3.getBody)().then(($body) => {
   if (wgCanonicalSpecialPageName !== "Listusers") {
     return;
   }
-  var _iterator = _createForOfIteratorHelper($body.find("#mw-content-text>ul>li")), _step;
-  try {
-    for (_iterator.s(); !(_step = _iterator.n()).done; ) {
-      const element = _step.value;
-      void checkLastActive($(element));
-    }
-  } catch (err) {
-    _iterator.e(err);
-  } finally {
-    _iterator.f();
+  for (const element of $body.find("#mw-content-text>ul>li")) {
+    void checkLastActive($(element));
   }
 });
 

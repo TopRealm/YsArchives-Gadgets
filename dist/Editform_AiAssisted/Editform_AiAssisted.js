@@ -29,7 +29,7 @@ var import_ext_gadget2 = require("ext.gadget.Util");
 var changeTag = "AI_assisted";
 var configKey = "gadget-Editform_AiAssisted__Initialized";
 var configKeyVe = "gadget-Editform_AiAssisted__Initialized__VE";
-var inputId = "editform_ai_assisted";
+var targetClassVe = "ve-ui-mwSaveDialog-checkboxes";
 var targetWikiEditor = ".editCheckboxes .oo-ui-horizontalLayout";
 var import_vue = require("vue");
 var import_vue2 = require("vue");
@@ -94,7 +94,7 @@ var generateChangeTags = ({
   originalChangeTags,
   changeTag: changeTag2
 }) => {
-  return selected ? "".concat(originalChangeTags, ",").concat(changeTag2) : originalChangeTags.replace(",".concat(changeTag2), "");
+  return selected ? `${originalChangeTags},${changeTag2}` : originalChangeTags.replace(`,${changeTag2}`, "");
 };
 //! src/Editform_AiAssisted/modules/i18n.ts
 var import_ext_gadget = require("ext.gadget.i18n");
@@ -113,39 +113,31 @@ var getMessage = (key) => {
   return i18nMessages[key] || key;
 };
 //! src/Editform_AiAssisted/modules/processVisualEditor.ts
-var processVisualEditor = () => {
+var processVisualEditor = ($body) => {
   if (mw.config.get(configKeyVe)) {
     return;
   }
-  const {
-    target
-  } = window.ve.init;
-  const {
-    saveDialog,
-    saveFields
-  } = target;
-  const {
-    $saveCheckboxes
-  } = saveDialog;
-  if (!$saveCheckboxes.length) {
+  const $target = $body.find(`.${targetClassVe}`);
+  if (!$target.length) {
     return;
   }
   mw.config.set(configKeyVe, true);
   const onChange = (selected) => {
     var _saveFields$wpChangeT, _saveFields$wpChangeT2;
+    const {
+      saveFields
+    } = window.ve.init.target;
     const originalChangeTags = (_saveFields$wpChangeT = (_saveFields$wpChangeT2 = saveFields.wpChangeTags) === null || _saveFields$wpChangeT2 === void 0 ? void 0 : _saveFields$wpChangeT2.call(saveFields)) !== null && _saveFields$wpChangeT !== void 0 ? _saveFields$wpChangeT : "";
-    saveFields.wpChangeTags = () => {
-      return generateChangeTags({
-        selected,
-        originalChangeTags,
-        changeTag
-      });
-    };
+    saveFields.wpChangeTags = () => generateChangeTags({
+      selected,
+      originalChangeTags,
+      changeTag
+    });
   };
-  if (!saveDialog.$element.find("#".concat(inputId)).length) {
+  if (!$body.find("#mw-editpage-efaa").length) {
     const root = document.createElement("div");
-    root.id = inputId;
-    $saveCheckboxes.append(root);
+    root.id = "mw-editpage-efaa";
+    $target.append(root);
     (0, import_vue4.createApp)(AssistedCheckbox_default2, {
       label: getMessage("AiAssisted"),
       onChange
@@ -179,7 +171,7 @@ var processWikiEditor = ({
       type: "hidden",
       value: ""
     });
-    $body.prepend($wpChangeTags);
+    $body.find("#editform").append($wpChangeTags);
   }
   const onChange = (selected) => {
     var _$wpChangeTags$val$to, _$wpChangeTags$val;
@@ -189,9 +181,9 @@ var processWikiEditor = ({
       changeTag
     }));
   };
-  if (!$body.find("#".concat(inputId)).length) {
+  if (!$body.find("#mw-editpage-efaa").length) {
     const root = document.createElement("div");
-    root.id = inputId;
+    root.id = "mw-editpage-efaa";
     $target.append(root);
     (0, import_vue5.createApp)(AssistedCheckbox_default2, {
       label: getMessage("AiAssisted"),
@@ -208,7 +200,7 @@ void (0, import_ext_gadget2.getBody)().then(function editForm($body) {
     });
   });
   mw.hook("ve.saveDialog.stateChanged").add(() => {
-    processVisualEditor();
+    processVisualEditor($body);
   });
 });
 

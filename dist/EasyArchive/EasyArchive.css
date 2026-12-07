@@ -33,16 +33,20 @@
  */
 /* <nowiki> */
 
-/* esbuild-css-modules-plugin-ns-css:src/EasyArchive/modules/components/EasyArchive.module.less */
-.ve-activated .EasyArchive-module__footerNotice_ZRkG1q__4100 {
+/* src/EasyArchive/modules/loadEasyArchive.less */
+.ve-activated .easy-archive-footer-notice {
   display: none;
 }
-.skin-citizen .EasyArchive-module__sectionIdSpan_ZRkG1q__4100 {
-  margin: 0 .5rem;
-  font-size: .875rem;
+
+/* sfc-style:~/src/EasyArchive/modules/App.vue?type=style&index=0 */
+.skin-citizen {
+  font-size: 0.875rem;
+  margin: 0 0.5rem;
 }
-.EasyArchive-module__sectionIdSpan_ZRkG1q__4100 a {
-  margin: 0 .25rem;
+.gadget-easy_archive__section-id[data-v-4ac3d3d2] .gadget-easy_archive__button {
+  font-size: inherit;
+  margin: 0 0.25em;
+  vertical-align: baseline;
 }
 
 /* </nowiki> */

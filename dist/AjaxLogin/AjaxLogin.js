@@ -42,29 +42,6 @@
 
 // dist/AjaxLogin/AjaxLogin.js
 //! src/AjaxLogin/options.json
-function asyncGeneratorStep(n, t, e, r, o, a, c) {
-  try {
-    var i = n[a](c), u = i.value;
-  } catch (n2) {
-    return void e(n2);
-  }
-  i.done ? t(u) : Promise.resolve(u).then(r, o);
-}
-function _asyncToGenerator(n) {
-  return function() {
-    var t = this, e = arguments;
-    return new Promise(function(r, o) {
-      var a = n.apply(t, e);
-      function _next(n2) {
-        asyncGeneratorStep(a, r, o, _next, _throw, "next", n2);
-      }
-      function _throw(n2) {
-        asyncGeneratorStep(a, r, o, _next, _throw, "throw", n2);
-      }
-      _next(void 0);
-    });
-  };
-}
 var loginElementSelector = 'a:has(.ajaxlogin-mount-point),#pt-login>a,.vector-user-menu-login>a,#user-tools>a[href*="Special"],.mainpage-top-menu>li:nth-child(2) a';
 var version = "4.1";
 //! src/AjaxLogin/AjaxLogin.ts
@@ -81,7 +58,7 @@ var import_vue = require("vue");
 var import_codex = require("@wikimedia/codex");
 //! src/AjaxLogin/modules/api.ts
 var import_ext_gadget2 = require("ext.gadget.Util");
-var api = (0, import_ext_gadget2.initMwApi)("AjaxLogin/".concat(version));
+var api = (0, import_ext_gadget2.initMwApi)(`AjaxLogin/${version}`);
 var import_vue2 = require("vue");
 var import_ext_gadget7 = require("ext.gadget.Util");
 //! src/AjaxLogin/modules/i18n.ts
@@ -304,38 +281,28 @@ var getMessage = (key) => {
 var SimpleIconsQq_default = '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 24 24"><path fill="currentColor" d="M21.395 15.035a40 40 0 0 0-.803-2.264l-1.079-2.695c.001-.032.014-.562.014-.836C19.526 4.632 17.351 0 12 0S4.474 4.632 4.474 9.241c0 .274.013.804.014.836l-1.08 2.695a39 39 0 0 0-.802 2.264c-1.021 3.283-.69 4.643-.438 4.673.54.065 2.103-2.472 2.103-2.472 0 1.469.756 3.387 2.394 4.771-.612.188-1.363.479-1.845.835-.434.32-.379.646-.301.778.343.578 5.883.369 7.482.189 1.6.18 7.14.389 7.483-.189.078-.132.132-.458-.301-.778-.483-.356-1.233-.646-1.846-.836 1.637-1.384 2.393-3.302 2.393-4.771 0 0 1.563 2.537 2.103 2.472.251-.03.581-1.39-.438-4.673"/></svg>';
 //! src/AjaxLogin/modules/util/queryLoginToken.ts
 var import_ext_gadget4 = require("ext.gadget.Toastify");
-var queryLoginToken = /* @__PURE__ */ (function() {
-  var _ref = _asyncToGenerator(function* (toastifyInstance) {
-    toastifyInstance.hideToast();
-    toastifyInstance = (0, import_ext_gadget4.toastify)({
-      text: getMessage("Getting login token")
-    });
-    const loginToken = yield api.getToken("login");
-    toastifyInstance.hideToast();
-    toastifyInstance = (0, import_ext_gadget4.toastify)({
-      text: getMessage("Login token got"),
-      duration: -1
-    });
-    return {
-      loginToken,
-      toastifyInstance
-    };
+var queryLoginToken = async (toastifyInstance) => {
+  toastifyInstance.hideToast();
+  toastifyInstance = (0, import_ext_gadget4.toastify)({
+    text: getMessage("Getting login token")
   });
-  return function queryLoginToken2(_x) {
-    return _ref.apply(this, arguments);
+  const loginToken = await api.getToken("login");
+  toastifyInstance.hideToast();
+  toastifyInstance = (0, import_ext_gadget4.toastify)({
+    text: getMessage("Login token got"),
+    duration: -1
+  });
+  return {
+    loginToken,
+    toastifyInstance
   };
-})();
+};
 //! src/AjaxLogin/modules/util/redirectOriginLoginPage.ts
 var import_ext_gadget5 = require("ext.gadget.Util");
-var redirectOriginLoginPage = /* @__PURE__ */ (function() {
-  var _ref2 = _asyncToGenerator(function* () {
-    yield (0, import_ext_gadget5.delay)(3 * 1e3);
-    location.href = mw.util.getUrl("Special:Userlogin");
-  });
-  return function redirectOriginLoginPage2() {
-    return _ref2.apply(this, arguments);
-  };
-})();
+var redirectOriginLoginPage = async () => {
+  await (0, import_ext_gadget5.delay)(3 * 1e3);
+  location.href = mw.util.getUrl("Special:Userlogin");
+};
 //! src/AjaxLogin/modules/util/showError.ts
 var import_ext_gadget6 = require("ext.gadget.Toastify");
 var showError = (error, toastifyInstance) => {
@@ -386,7 +353,7 @@ var App_default = /* @__PURE__ */ (0, import_vue.defineComponent)({
     const keepLogin = (0, import_vue2.ref)(false);
     const hasQqConnect = Boolean(mw.config.get("wgQQConnectAppId"));
     const passwordResetUrl = mw.util.getUrl("Special:PasswordReset");
-    const qqLoginUrl = "".concat(mw.util.getUrl("Special:Userlogin"), "?returnto=").concat(encodeURIComponent(location.href));
+    const qqLoginUrl = `${mw.util.getUrl("Special:Userlogin")}?returnto=${encodeURIComponent(location.href)}`;
     const qqIconDataUrl = (0, import_ext_gadget7.generateSvgDataUrl)(SimpleIconsQq_default);
     const htmlTosLabel = getMessage("help for I agree with the relevant terms");
     const htmlDoubleCheck = getMessage("DoubleCheckAgreedOrNot");
@@ -403,18 +370,13 @@ var App_default = /* @__PURE__ */ (0, import_vue.defineComponent)({
       promptResolve = void 0;
       resolve === null || resolve === void 0 || resolve(value);
     };
-    (0, import_vue2.watch)(promptOpen, /* @__PURE__ */ (function() {
-      var _ref3 = _asyncToGenerator(function* (isOpen) {
-        if (isOpen) {
-          var _promptBox$value;
-          yield (0, import_vue2.nextTick)();
-          (_promptBox$value = promptBox.value) === null || _promptBox$value === void 0 || (_promptBox$value = _promptBox$value.querySelector("input")) === null || _promptBox$value === void 0 || _promptBox$value.focus();
-        }
-      });
-      return function(_x2) {
-        return _ref3.apply(this, arguments);
-      };
-    })());
+    (0, import_vue2.watch)(promptOpen, async (isOpen) => {
+      if (isOpen) {
+        var _promptBox$value;
+        await (0, import_vue2.nextTick)();
+        (_promptBox$value = promptBox.value) === null || _promptBox$value === void 0 || (_promptBox$value = _promptBox$value.querySelector("input")) === null || _promptBox$value === void 0 || _promptBox$value.focus();
+      }
+    });
     const closeAll = () => {
       open.value = false;
       confirmOpen.value = false;
@@ -434,141 +396,136 @@ var App_default = /* @__PURE__ */ (0, import_vue.defineComponent)({
       open.value = true;
     };
     const isFill = () => username.value.trim() !== "" && password.value.trim() !== "";
-    const _login = /* @__PURE__ */ (function() {
-      var _ref4 = _asyncToGenerator(function* ({
-        loginContinue = false,
-        retypePassword = false
-      } = {}) {
-        try {
-          var _response$clientlogin, _response$clientlogin2;
-          if (!loginContinue) {
-            ({
-              loginToken,
-              toastifyInstance
-            } = yield queryLoginToken(toastifyInstance));
-          }
-          const params = {
-            action: "clientlogin",
-            format: "json",
-            formatversion: "2",
-            logintoken: loginToken,
-            loginreturnurl: location.href,
-            username: username.value,
-            password: password.value
-          };
-          if (keepLogin.value) {
-            params.rememberMe = true;
-          }
-          if (loginContinue || retypePassword) {
-            delete params.loginreturnurl;
-            delete params.username;
-            delete params.password;
-            params.logincontinue = true;
-            const value = yield prompt(retypePassword);
-            toastifyInstance.hideToast();
-            if (value === null) {
-              (0, import_ext_gadget8.toastify)({
-                text: getMessage("Login cancelled")
-              }, "info");
-              closeAll();
-              return;
-            } else if (value === "") {
-              if (retypePassword) {
-                toastifyInstance = (0, import_ext_gadget8.toastify)({
-                  text: getMessage("EmptyPassword"),
-                  duration: -1
-                }, "warning");
-                void _login({
-                  retypePassword: true
-                });
-              } else {
-                toastifyInstance = (0, import_ext_gadget8.toastify)({
-                  text: getMessage("Empty2FA"),
-                  duration: -1
-                }, "warning");
-                void _login({
-                  loginContinue: true
-                });
-              }
-              return;
-            }
-            if (retypePassword) {
-              params.password = value;
-              params.retype = value;
-            } else {
-              params.OATHToken = value;
-            }
-          }
-          toastifyInstance.hideToast();
-          toastifyInstance = (0, import_ext_gadget8.toastify)({
-            text: getMessage("Logging in")
-          }, "info");
-          const response = yield api.post(params);
-          toastifyInstance.hideToast();
-          if (((_response$clientlogin = response["clientlogin"]) === null || _response$clientlogin === void 0 ? void 0 : _response$clientlogin.status) === "PASS") {
-            (0, import_ext_gadget8.toastify)({
-              text: getMessage("Login succeed")
-            }, "success");
-            location.reload();
-          } else if ((_response$clientlogin2 = response["clientlogin"]) !== null && _response$clientlogin2 !== void 0 && _response$clientlogin2.messagecode) {
-            const {
-              messagecode
-            } = response["clientlogin"];
-            switch (messagecode) {
-              case "login-throttled":
-                toastifyInstance = (0, import_ext_gadget8.toastify)({
-                  text: getMessage("TooFrequent"),
-                  duration: -1
-                }, "error");
-                break;
-              case "oathauth-auth-ui":
-                void _login({
-                  loginContinue: true
-                });
-                break;
-              case "oathauth-login-failed":
-                toastifyInstance = (0, import_ext_gadget8.toastify)({
-                  text: getMessage("Invalid 2FA verification code"),
-                  duration: -1
-                }, "warning");
-                void _login({
-                  loginContinue: true
-                });
-                break;
-              case "resetpass-temp-emailed":
-                toastifyInstance = (0, import_ext_gadget8.toastify)({
-                  text: getMessage("New password is required"),
-                  duration: -1
-                }, "warning");
-                void _login({
-                  retypePassword: true
-                });
-                break;
-              case "wrongpassword":
-                toastifyInstance = (0, import_ext_gadget8.toastify)({
-                  text: getMessage("Invalid username or password"),
-                  duration: -1
-                }, "warning");
-                reopenLogin(false);
-                break;
-              default:
-                (0, import_ext_gadget8.toastify)({
-                  text: getMessage("Unexpected API response").replace("$1", messagecode),
-                  close: true,
-                  duration: -1
-                }, "error");
-                void redirectOriginLoginPage();
-            }
-          }
-        } catch (error) {
-          showError(error, toastifyInstance);
-          void redirectOriginLoginPage();
+    const login = async ({
+      loginContinue = false,
+      retypePassword = false
+    } = {}) => {
+      try {
+        var _response$clientlogin, _response$clientlogin2;
+        if (!loginContinue) {
+          ({
+            loginToken,
+            toastifyInstance
+          } = await queryLoginToken(toastifyInstance));
         }
-      });
-      return function login() {
-        return _ref4.apply(this, arguments);
-      };
-    })();
+        const params = {
+          action: "clientlogin",
+          format: "json",
+          formatversion: "2",
+          logintoken: loginToken,
+          loginreturnurl: location.href,
+          username: username.value,
+          password: password.value
+        };
+        if (keepLogin.value) {
+          params.rememberMe = true;
+        }
+        if (loginContinue || retypePassword) {
+          delete params.loginreturnurl;
+          delete params.username;
+          delete params.password;
+          params.logincontinue = true;
+          const value = await prompt(retypePassword);
+          toastifyInstance.hideToast();
+          if (value === null) {
+            (0, import_ext_gadget8.toastify)({
+              text: getMessage("Login cancelled")
+            }, "info");
+            closeAll();
+            return;
+          } else if (value === "") {
+            if (retypePassword) {
+              toastifyInstance = (0, import_ext_gadget8.toastify)({
+                text: getMessage("EmptyPassword"),
+                duration: -1
+              }, "warning");
+              void login({
+                retypePassword: true
+              });
+            } else {
+              toastifyInstance = (0, import_ext_gadget8.toastify)({
+                text: getMessage("Empty2FA"),
+                duration: -1
+              }, "warning");
+              void login({
+                loginContinue: true
+              });
+            }
+            return;
+          }
+          if (retypePassword) {
+            params.password = value;
+            params.retype = value;
+          } else {
+            params.OATHToken = value;
+          }
+        }
+        toastifyInstance.hideToast();
+        toastifyInstance = (0, import_ext_gadget8.toastify)({
+          text: getMessage("Logging in")
+        }, "info");
+        const response = await api.post(params);
+        toastifyInstance.hideToast();
+        if (((_response$clientlogin = response["clientlogin"]) === null || _response$clientlogin === void 0 ? void 0 : _response$clientlogin.status) === "PASS") {
+          (0, import_ext_gadget8.toastify)({
+            text: getMessage("Login succeed")
+          }, "success");
+          location.reload();
+        } else if ((_response$clientlogin2 = response["clientlogin"]) !== null && _response$clientlogin2 !== void 0 && _response$clientlogin2.messagecode) {
+          const {
+            messagecode
+          } = response["clientlogin"];
+          switch (messagecode) {
+            case "login-throttled":
+              toastifyInstance = (0, import_ext_gadget8.toastify)({
+                text: getMessage("TooFrequent"),
+                duration: -1
+              }, "error");
+              break;
+            case "oathauth-auth-ui":
+              void login({
+                loginContinue: true
+              });
+              break;
+            case "oathauth-login-failed":
+              toastifyInstance = (0, import_ext_gadget8.toastify)({
+                text: getMessage("Invalid 2FA verification code"),
+                duration: -1
+              }, "warning");
+              void login({
+                loginContinue: true
+              });
+              break;
+            case "resetpass-temp-emailed":
+              toastifyInstance = (0, import_ext_gadget8.toastify)({
+                text: getMessage("New password is required"),
+                duration: -1
+              }, "warning");
+              void login({
+                retypePassword: true
+              });
+              break;
+            case "wrongpassword":
+              toastifyInstance = (0, import_ext_gadget8.toastify)({
+                text: getMessage("Invalid username or password"),
+                duration: -1
+              }, "warning");
+              reopenLogin(false);
+              break;
+            default:
+              (0, import_ext_gadget8.toastify)({
+                text: getMessage("Unexpected API response").replace("$1", messagecode),
+                close: true,
+                duration: -1
+              }, "error");
+              void redirectOriginLoginPage();
+          }
+        }
+      } catch (error) {
+        showError(error, toastifyInstance);
+        void redirectOriginLoginPage();
+      }
+    };
     const check = () => {
       toastifyInstance.hideToast();
       if (!agreeTos.value) {
@@ -585,7 +542,7 @@ var App_default = /* @__PURE__ */ (0, import_vue.defineComponent)({
         return;
       }
       open.value = false;
-      void _login();
+      void login();
     };
     const acceptConfirm = () => {
       agreeTos.value = true;
@@ -598,7 +555,7 @@ var App_default = /* @__PURE__ */ (0, import_vue.defineComponent)({
         reopenLogin(true);
         return;
       }
-      void _login();
+      void login();
     };
     const cancelConfirm = () => {
       confirmOpen.value = false;
@@ -659,7 +616,7 @@ var App_default = /* @__PURE__ */ (0, import_vue.defineComponent)({
       cancel,
       reopenLogin,
       isFill,
-      login: _login,
+      login,
       check,
       acceptConfirm,
       cancelConfirm,

@@ -21,6 +21,10 @@
 
 /* esbuild-css-modules-plugin-ns-css:src/WordCount/components/WordCount.module.less */
 .WordCount-module__tip_HBDn5a__4100 {
+  color: #363636;
+  background: #fbf9ee;
+  border: 1px solid #fcefa1;
+  border-radius: 4px;
   margin: 4px;
   padding: 6px;
   position: fixed;

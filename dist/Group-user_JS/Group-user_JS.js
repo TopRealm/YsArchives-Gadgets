@@ -26,49 +26,6 @@
 "use strict";
 
 // dist/Group-user_JS/Group-user_JS.js
-function _createForOfIteratorHelper(r, e) {
-  var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) {
-      t && (r = t);
-      var n = 0, F = function() {
-      };
-      return { s: F, n: function() {
-        return n >= r.length ? { done: true } : { done: false, value: r[n++] };
-      }, e: function(r2) {
-        throw r2;
-      }, f: F };
-    }
-    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  var o, a = true, u = false;
-  return { s: function() {
-    t = t.call(r);
-  }, n: function() {
-    var r2 = t.next();
-    return a = r2.done, r2;
-  }, e: function(r2) {
-    u = true, o = r2;
-  }, f: function() {
-    try {
-      a || null == t.return || t.return();
-    } finally {
-      if (u) throw o;
-    }
-  } };
-}
-function _unsupportedIterableToArray(r, a) {
-  if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
-  }
-}
-function _arrayLikeToArray(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
 var __defProp = Object.defineProperty;
 var __export = (target, all) => {
   for (var name in all) __defProp(target, name, {
@@ -136,7 +93,7 @@ var addSubpage = () => {
   if ([-1, 0, 14].includes(wgNamespaceNumber)) {
     return;
   }
-  mw.util.addPortletLink("p-tb", mw.util.getUrl("Special:PrefixIndex/".concat(wgPageName)), getMessage("Subpages"), "t-subpage");
+  mw.util.addPortletLink("p-tb", mw.util.getUrl(`Special:PrefixIndex/${wgPageName}`), getMessage("Subpages"), "t-subpage");
 };
 //! src/Group-user_JS/modules/fixReason.ts
 var fixReason = ($body) => {
@@ -181,16 +138,8 @@ var linkSearchEditButton = ($body) => {
   if (wgCanonicalSpecialPageName !== "LinkSearch") {
     return;
   }
-  var _iterator = _createForOfIteratorHelper($body.find('.mw-spcontent a[href^="/wiki"]')), _step;
-  try {
-    for (_iterator.s(); !(_step = _iterator.n()).done; ) {
-      const element = _step.value;
-      $("<span>").append(" （", $("<a>").attr("href", "".concat(element.href, "?action=edit")).text(getMessage("Edit")), "）").insertAfter(element);
-    }
-  } catch (err) {
-    _iterator.e(err);
-  } finally {
-    _iterator.f();
+  for (const element of $body.find('.mw-spcontent a[href^="/wiki"]')) {
+    $("<span>").append(" （", $("<a>").attr("href", `${element.href}?action=edit`).text(getMessage("Edit")), "）").insertAfter(element);
   }
 };
 //! src/Group-user_JS/modules/loadGadgetEditForm.ts
@@ -230,7 +179,7 @@ var smartNewSection = ($body) => {
     } = mw.config.get();
     if ($caTalk.hasClass("new") && wgNamespaceNumber !== 2) {
       const $a = $("a:first", $caTalk);
-      $a.attr("href", "".concat($a.attr("href"), "&section=new"));
+      $a.attr("href", `${$a.attr("href")}&section=new`);
     }
   }
 };

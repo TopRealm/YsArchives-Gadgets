@@ -49,52 +49,8 @@
 
 // dist/PreviewWithVariant2017/PreviewWithVariant2017.js
 //! src/PreviewWithVariant2017/PreviewWithVariant2017.ts
-function _createForOfIteratorHelper(r, e) {
-  var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) {
-      t && (r = t);
-      var n = 0, F = function() {
-      };
-      return { s: F, n: function() {
-        return n >= r.length ? { done: true } : { done: false, value: r[n++] };
-      }, e: function(r2) {
-        throw r2;
-      }, f: F };
-    }
-    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  var o, a = true, u = false;
-  return { s: function() {
-    t = t.call(r);
-  }, n: function() {
-    var r2 = t.next();
-    return a = r2.done, r2;
-  }, e: function(r2) {
-    u = true, o = r2;
-  }, f: function() {
-    try {
-      a || null == t.return || t.return();
-    } finally {
-      if (u) throw o;
-    }
-  } };
-}
-function _unsupportedIterableToArray(r, a) {
-  if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
-  }
-}
-function _arrayLikeToArray(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
-var import_ext_gadget = require("ext.gadget.Util");
+var import_ext_gadget3 = require("ext.gadget.Util");
 //! src/PreviewWithVariant2017/options.json
-var className = "pwv-2017-variant";
 var configKey = "gadget-PreviewWithVariant2017__Initialized";
 //! src/PreviewWithVariant2017/modules/constant.ts
 var DATA = [{
@@ -135,10 +91,18 @@ var DATA = [{
   msg: "pwv-2017-zh-tw"
 }];
 //! src/PreviewWithVariant2017/modules/messages.ts
+var import_ext_gadget = require("ext.gadget.i18n");
+var uls = (hans, hant = hans) => (0, import_ext_gadget.localize)({
+  "zh-hans": hans,
+  "zh-hant": hant,
+  en: hans
+});
 var PWV2017messages = () => {
   mw.messages.set({
-    "pwv-2017-caption": window.wgULS("选择语言变体", "選擇語言變體"),
-    "pwv-2017-zh": window.wgULS("不转换", "不轉換"),
+    "pwv-2017-caption": uls("选择语言变体", "選擇語言變體"),
+    "pwv-2017-loading": uls("正在加载预览…", "正在載入預覽…"),
+    "pwv-2017-retry": uls("重试", "重試"),
+    "pwv-2017-zh": uls("不转换", "不轉換"),
     "pwv-2017-zh-hans": "简体",
     "pwv-2017-zh-hant": "繁體",
     "pwv-2017-zh-cn": "中国大陆简体",
@@ -149,179 +113,304 @@ var PWV2017messages = () => {
     "pwv-2017-zh-tw": "中國臺灣繁體"
   });
 };
-//! src/PreviewWithVariant2017/modules/processVisualEditor.js
-PWV2017messages();
-var PendingStackLayout = function PendingStackLayout2(config) {
-  PendingStackLayout2.super.call(this, config);
-  OO.ui.mixin.PendingElement.call(this);
-  this.$element.addClass("pwv-2017-pendingStackLayout");
+var import_vue = require("vue");
+var import_codex = require("@wikimedia/codex");
+var import_vue2 = require("vue");
+var Preview_default = /* @__PURE__ */ (0, import_vue.defineComponent)({
+  __name: "Preview",
+  props: {
+    initialVariant: {
+      type: String,
+      required: true
+    },
+    caption: {
+      type: String,
+      required: true
+    },
+    variants: {
+      type: Array,
+      required: true
+    },
+    fetchPreview: {
+      type: Function,
+      required: true
+    },
+    getErrorMessage: {
+      type: Function,
+      required: true
+    },
+    onPreviewStart: {
+      type: Function,
+      required: true
+    },
+    onPreviewEnd: {
+      type: Function,
+      required: true
+    },
+    onShowPreview: {
+      type: Function,
+      required: true
+    }
+  },
+  setup(__props, {
+    expose: __expose
+  }) {
+    const props = __props;
+    const selectedVariant = (0, import_vue2.ref)(props.initialVariant);
+    const activeVariant = (0, import_vue2.ref)(props.initialVariant);
+    const previewNode = (0, import_vue2.ref)(null);
+    const loading = (0, import_vue2.ref)(false);
+    const errorMessage = (0, import_vue2.ref)("");
+    const failedVariant = (0, import_vue2.ref)();
+    const menuItems = (0, import_vue2.computed)(() => props.variants);
+    const previews = /* @__PURE__ */ new Map();
+    const pendingRequests = /* @__PURE__ */ new Map();
+    const loadingMessage = mw.msg("pwv-2017-loading");
+    const retryLabel = mw.msg("pwv-2017-retry");
+    const loadVariant = (variant) => {
+      const cachedPreview = previews.get(variant);
+      if (cachedPreview !== void 0) {
+        previewNode.value = cachedPreview;
+        activeVariant.value = variant;
+        errorMessage.value = "";
+        return Promise.resolve(true);
+      }
+      const pendingRequest = pendingRequests.get(variant);
+      if (pendingRequest) {
+        return pendingRequest;
+      }
+      errorMessage.value = "";
+      failedVariant.value = void 0;
+      loading.value = true;
+      const request = props.fetchPreview(variant).then((node) => {
+        previews.set(variant, node);
+        previewNode.value = node;
+        activeVariant.value = variant;
+        return true;
+      }).catch((error) => {
+        errorMessage.value = props.getErrorMessage(error);
+        failedVariant.value = variant;
+        selectedVariant.value = activeVariant.value;
+        return false;
+      }).finally(() => {
+        loading.value = false;
+        pendingRequests.delete(variant);
+      });
+      pendingRequests.set(variant, request);
+      return request;
+    };
+    (0, import_vue2.watch)(selectedVariant, (variant) => {
+      if (variant !== activeVariant.value) {
+        void loadVariant(variant);
+      }
+    });
+    (0, import_vue2.watch)(previewNode, (node) => {
+      previewNode.value = node;
+    }, {
+      flush: "post"
+    });
+    const retry = () => {
+      if (failedVariant.value) {
+        selectedVariant.value = failedVariant.value;
+        void loadVariant(failedVariant.value);
+      }
+    };
+    const preview = async () => {
+      props.onPreviewStart();
+      try {
+        await loadVariant(selectedVariant.value);
+        props.onShowPreview();
+      } finally {
+        props.onPreviewEnd();
+      }
+    };
+    const invalidate = () => {
+      previews.clear();
+      previewNode.value = null;
+      errorMessage.value = "";
+      failedVariant.value = void 0;
+      activeVariant.value = selectedVariant.value;
+    };
+    __expose({
+      invalidate,
+      preview
+    });
+    const __returned__ = {
+      props,
+      selectedVariant,
+      activeVariant,
+      previewNode,
+      loading,
+      errorMessage,
+      failedVariant,
+      menuItems,
+      previews,
+      pendingRequests,
+      loadingMessage,
+      retryLabel,
+      loadVariant,
+      retry,
+      preview,
+      invalidate,
+      get CdxButton() {
+        return import_codex.CdxButton;
+      },
+      get CdxField() {
+        return import_codex.CdxField;
+      },
+      get CdxMessage() {
+        return import_codex.CdxMessage;
+      },
+      get CdxProgressBar() {
+        return import_codex.CdxProgressBar;
+      },
+      get CdxSelect() {
+        return import_codex.CdxSelect;
+      }
+    };
+    Object.defineProperty(__returned__, "__isScriptSetup", {
+      enumerable: false,
+      value: true
+    });
+    return __returned__;
+  }
+});
+var import_vue3 = require("vue");
+var _hoisted_1 = {
+  class: "pwv-2017-preview"
 };
-OO.inheritClass(PendingStackLayout, OO.ui.StackLayout);
-OO.mixinClass(PendingStackLayout, OO.ui.mixin.PendingElement);
-var processVisualEditor = ($body) => {
+var _hoisted_2 = ["innerHTML"];
+function render(_ctx, _cache, $props, $setup, $data, $options) {
+  return (0, import_vue3.openBlock)(), (0, import_vue3.createElementBlock)("div", _hoisted_1, [(0, import_vue3.createVNode)($setup["CdxField"], null, {
+    label: (0, import_vue3.withCtx)(() => [(0, import_vue3.createTextVNode)(
+      (0, import_vue3.toDisplayString)($props.caption),
+      1
+      /* TEXT */
+    )]),
+    default: (0, import_vue3.withCtx)(() => [(0, import_vue3.createVNode)($setup["CdxSelect"], {
+      selected: $setup.selectedVariant,
+      "onUpdate:selected": _cache[0] || (_cache[0] = ($event) => $setup.selectedVariant = $event),
+      "menu-items": $setup.menuItems,
+      disabled: $setup.loading
+    }, null, 8, ["selected", "menu-items", "disabled"])]),
+    _: 1
+    /* STABLE */
+  }), $setup.loading ? ((0, import_vue3.openBlock)(), (0, import_vue3.createBlock)($setup["CdxProgressBar"], {
+    key: 0,
+    "aria-label": $setup.loadingMessage,
+    inline: true
+  }, null, 8, ["aria-label"])) : (0, import_vue3.createCommentVNode)("v-if", true), $setup.errorMessage ? ((0, import_vue3.openBlock)(), (0, import_vue3.createBlock)($setup["CdxMessage"], {
+    key: 1,
+    type: "error"
+  }, {
+    default: (0, import_vue3.withCtx)(() => [(0, import_vue3.createTextVNode)(
+      (0, import_vue3.toDisplayString)($setup.errorMessage) + " ",
+      1
+      /* TEXT */
+    ), (0, import_vue3.createVNode)($setup["CdxButton"], {
+      disabled: $setup.loading,
+      onClick: $setup.retry
+    }, {
+      default: (0, import_vue3.withCtx)(() => [(0, import_vue3.createTextVNode)(
+        (0, import_vue3.toDisplayString)($setup.retryLabel),
+        1
+        /* TEXT */
+      )]),
+      _: 1
+      /* STABLE */
+    }, 8, ["disabled"])]),
+    _: 1
+    /* STABLE */
+  })) : (0, import_vue3.createCommentVNode)("v-if", true), (0, import_vue3.createCommentVNode)(" eslint-disable-next-line vue/no-v-html --- content of previewNode is from a trusted source "), (0, import_vue3.createElementVNode)("div", {
+    class: "pwv-2017-preview__content",
+    innerHTML: $setup.previewNode
+  }, null, 8, _hoisted_2)]);
+}
+//! src/PreviewWithVariant2017/modules/Preview.vue
+Preview_default.render = render;
+Preview_default.__file = "src\\PreviewWithVariant2017\\modules\\Preview.vue";
+Preview_default.__scopeId = "data-v-a8871ef3";
+var Preview_default2 = Preview_default;
+//! src/PreviewWithVariant2017/modules/processVisualEditor.ts
+var import_vue4 = require("vue");
+var import_ext_gadget2 = require("ext.gadget.Util");
+PWV2017messages();
+var processVisualEditor = () => {
   const {
     skin,
     wgUserLanguage,
     wgUserVariant
   } = mw.config.get();
-  let variant, target, saveDialog, dropdown, stackLayout, panelLayouts, windowManager, errorDialog;
+  let variant = wgUserVariant !== null && wgUserVariant !== void 0 ? wgUserVariant : "zh";
+  const visualEditor = window.ve;
   const constructDocument = (title, wikitext, categories) => {
+    var _DATA$find$htmlLang, _DATA$find, _$preview$prop;
     const $result = $("<div>").addClass("mw-body mw-body-content");
     if (skin === "vector") {
       $result.addClass("vector-body");
     }
-    $result.append(
-      $("<h1>").addClass("firstHeading").html(title),
-      // Classes used here:
-      // * mw-content-ltr
-      // * mw-content-rtl
-      $("<div>").addClass("mw-content-".concat(mw.config.get("wgVisualEditor").pageLanguageDir)).attr("lang", DATA.find((item) => {
-        return item.var === variant;
-      }).htmlLang).html(wikitext),
-      $.parseHTML(categories)
-    );
-    mw.hook("wikipage.content").fire($result);
-    ve.targetLinksToNewWindow($result[0]);
-    return $result;
-  };
-  const fetchPreview = () => {
-    const deferred = $.Deferred();
-    target.getContentApi().post({
-      action: "parse",
-      disableeditsection: true,
-      errorformat: "html",
-      errorlang: wgUserLanguage,
-      errorsuselocal: true,
-      formatversion: "2",
-      prop: ["text", "indicators", "displaytitle", "categorieshtml", "parsewarningshtml"],
-      pst: true,
-      preview: true,
-      title: target.getPageName(),
-      text: target.getDocToSave(),
-      uselang: wgUserLanguage,
-      variant
-    }).then((response) => {
-      void deferred.resolve(constructDocument(response.parse.displaytitle, response.parse.text, response.parse.categorieshtml));
-    }, (error, detail) => {
-      void deferred.reject(detail);
-    });
-    return deferred;
-  };
-  const changeVariant = function changeVariant2(val) {
-    saveDialog.previewPanel.$element[0].focus();
-    variant = val;
-    const targetPanel = stackLayout.findItemFromData(variant);
-    if (targetPanel.$element.children().length) {
-      stackLayout.setItem(targetPanel);
-    } else {
-      stackLayout.pushPending();
-      dropdown.setDisabled(true);
-      void fetchPreview().then(($previewContainer) => {
-        targetPanel.$element.append($previewContainer);
-        stackLayout.setItem(targetPanel);
-      }, (error) => {
-        windowManager.openWindow(errorDialog, {
-          title: OO.ui.msg("ooui-dialog-process-error"),
-          message: window.ve.init.target.getContentApi().getErrorMessage(error),
-          actions: [{
-            action: "reject",
-            label: OO.ui.deferMsg("ooui-dialog-message-reject"),
-            flags: "safe"
-          }, {
-            action: "retry",
-            label: OO.ui.deferMsg("ooui-dialog-process-retry"),
-            flags: ["primary", "progressive"]
-          }]
-        }).closed.then((data) => {
-          if (data && data.action === "retry") {
-            changeVariant2(variant);
-          } else {
-            dropdown.setValue(stackLayout.getCurrentItem().getData());
-          }
-        });
-      }).always(() => {
-        stackLayout.popPending();
-        dropdown.setDisabled(false);
-      });
+    const $content = $("<div>").addClass(`mw-content-${mw.config.get("wgVisualEditor").pageLanguageDir}`).attr("lang", (_DATA$find$htmlLang = (_DATA$find = DATA.find((item) => item.var === variant)) === null || _DATA$find === void 0 ? void 0 : _DATA$find.htmlLang) !== null && _DATA$find$htmlLang !== void 0 ? _DATA$find$htmlLang : variant).html(wikitext);
+    (0, import_ext_gadget2.unwrapSections)($content[0]);
+    $result.append($("<h1>").addClass("firstHeading").html(title), $content, $.parseHTML(categories));
+    const $preview = $result;
+    mw.hook("wikipage.content").fire($preview);
+    const previewElement = $preview[0];
+    if (previewElement) {
+      visualEditor.targetLinksToNewWindow(previewElement);
     }
+    return (_$preview$prop = $preview.prop("outerHTML")) !== null && _$preview$prop !== void 0 ? _$preview$prop : "";
   };
-  const previewWithVariant = () => {
-    const currentPanel = stackLayout.getCurrentItem();
-    if (currentPanel.$element.children().length) {
-      saveDialog.swapPanel("preview");
-      saveDialog.previewPanel.$element.prepend(dropdown.$element);
-    } else {
-      target.emit("savePreview");
-      saveDialog.pushPending();
-      void fetchPreview().then(($previewContent) => {
-        target.getSurface().getModel().getDocument().once("transact", () => {
-          var _iterator = _createForOfIteratorHelper(panelLayouts), _step;
-          try {
-            for (_iterator.s(); !(_step = _iterator.n()).done; ) {
-              const item = _step.value;
-              item.$element.empty();
-            }
-          } catch (err) {
-            _iterator.e(err);
-          } finally {
-            _iterator.f();
-          }
-        });
-        saveDialog.swapPanel("preview");
-        currentPanel.$element.append($previewContent);
-        stackLayout.setItem(stackLayout.findItemFromData(variant));
-        if (!saveDialog.$element.find(".".concat(className)).length) {
-          saveDialog.previewPanel.$element.prepend(dropdown.$element);
-        }
-      }, (error) => {
-        saveDialog.showErrors(new OO.ui.Error(window.ve.init.target.getContentApi().getErrorMessage(error), {
-          recoverable: true
-        }));
-      }).always(() => {
-        saveDialog.popPending();
-      });
-    }
-  };
-  const init = () => {
-    variant = wgUserVariant;
-    ({
+  const process = () => {
+    const {
       target
-    } = window.ve.init);
-    ({
+    } = visualEditor.init;
+    const {
       saveDialog
-    } = target);
-    dropdown = new OO.ui.DropdownInputWidget({
-      $overlay: saveDialog.$overlay,
-      classes: [className],
-      options: [{
-        optgroup: mw.message("pwv-2017-caption").parse()
-      }, ...DATA.map((item) => {
-        return {
-          data: item.var,
-          label: mw.msg(item.msg)
-        };
-      })],
-      value: variant
-    });
-    dropdown.on("change", changeVariant);
-    panelLayouts = DATA.map((item) => {
-      return new OO.ui.PanelLayout({
-        expanded: false,
-        data: item.var
+    } = target;
+    const root = document.createElement("div");
+    root.className = "pwv-2017-variant";
+    saveDialog.previewPanel.$element.append(root);
+    const fetchPreview = async (requestedVariant) => {
+      variant = requestedVariant;
+      const response = await target.getContentApi().post({
+        action: "parse",
+        disableeditsection: true,
+        errorformat: "html",
+        errorlang: wgUserLanguage,
+        errorsuselocal: true,
+        formatversion: "2",
+        prop: ["text", "indicators", "displaytitle", "categorieshtml", "parsewarningshtml"],
+        pst: true,
+        preview: true,
+        title: target.getPageName(),
+        text: target.getDocToSave(),
+        uselang: wgUserLanguage,
+        variant: requestedVariant
       });
+      return constructDocument(response.parse.displaytitle, response.parse.text, response.parse.categorieshtml);
+    };
+    const app = (0, import_vue4.createApp)(Preview_default2, {
+      initialVariant: variant,
+      caption: mw.msg("pwv-2017-caption"),
+      variants: DATA.map((item) => ({
+        value: item.var,
+        label: mw.msg(item.msg)
+      })),
+      fetchPreview,
+      getErrorMessage: (error) => target.getContentApi().getErrorMessage(error),
+      onPreviewStart: () => {
+        target.emit("savePreview");
+        saveDialog.pushPending();
+      },
+      onPreviewEnd: () => saveDialog.popPending(),
+      onShowPreview: () => saveDialog.swapPanel("preview")
     });
-    stackLayout = new PendingStackLayout({
-      expanded: false,
-      items: panelLayouts
+    const instance = app.mount(root);
+    target.saveDialog.off("preview", "onSaveDialogPreview", target);
+    target.saveDialog.on("preview", () => {
+      target.getSurface().getModel().getDocument().once("transact", instance.invalidate);
+      void instance.preview();
     });
-    stackLayout.setItem(stackLayout.findItemFromData(variant));
-    saveDialog.previewPanel.$element.append(stackLayout.$element);
-    errorDialog = new OO.ui.MessageDialog();
-    windowManager = new OO.ui.WindowManager();
-    windowManager.addWindows([errorDialog]);
-    $body.append(windowManager.$element);
-    const handlerToRemove = "onSaveDialogPreview";
-    saveDialog.off("preview", handlerToRemove, target).on("preview", previewWithVariant);
     mw.hook("ve.activationComplete").add(() => {
       if (mw.config.get(configKey)) {
         mw.config.set(configKey, false);
@@ -329,14 +418,14 @@ var processVisualEditor = ($body) => {
     });
   };
   if (!mw.config.get(configKey)) {
-    init();
+    process();
     mw.config.set(configKey, true);
   }
 };
 //! src/PreviewWithVariant2017/PreviewWithVariant2017.ts
-void (0, import_ext_gadget.getBody)().then(function previewWithVariants2017($body) {
+void (0, import_ext_gadget3.getBody)().then(() => {
   mw.hook("ve.saveDialog.stateChanged").add(() => {
-    processVisualEditor($body);
+    processVisualEditor();
   });
 });
 

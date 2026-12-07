@@ -35,7 +35,8 @@
   display: none !important;
 }
 @media (min-width: 1440px) {
-  .ns-0 .mw-body-content .mw-parser-output > .content-table-wrapper {
+  .ns-0 .mw-body-content .mw-parser-output > .content-table-wrapper,
+  .ns-0 .mw-body-content .mw-parser-output section > .content-table-wrapper {
     margin-right: 0 !important;
   }
 }

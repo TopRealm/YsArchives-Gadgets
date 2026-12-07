@@ -140,7 +140,8 @@
 .mw-special-CreateAccount label[for=mw-input-wpTermsOfService] {
   display: block;
 }
-.rootpage-MediaWiki_Gadgets-definition .mw-parser-output li {
+.rootpage-MediaWiki_Gadgets-definition .mw-parser-output li,
+.rootpage-MediaWiki_Gadgets-definition .mw-parser-output section li {
   font-family: monospace;
   font-family: var(--fonts-monospace, monospace);
   font-size: 1.2em;

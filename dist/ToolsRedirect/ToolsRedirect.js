@@ -35,49 +35,6 @@
 "use strict";
 
 // dist/ToolsRedirect/ToolsRedirect.js
-function _createForOfIteratorHelper(r, e) {
-  var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) {
-      t && (r = t);
-      var n = 0, F = function() {
-      };
-      return { s: F, n: function() {
-        return n >= r.length ? { done: true } : { done: false, value: r[n++] };
-      }, e: function(r2) {
-        throw r2;
-      }, f: F };
-    }
-    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  var o, a = true, u = false;
-  return { s: function() {
-    t = t.call(r);
-  }, n: function() {
-    var r2 = t.next();
-    return a = r2.done, r2;
-  }, e: function(r2) {
-    u = true, o = r2;
-  }, f: function() {
-    try {
-      a || null == t.return || t.return();
-    } finally {
-      if (u) throw o;
-    }
-  } };
-}
-function _unsupportedIterableToArray(r, a) {
-  if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
-  }
-}
-function _arrayLikeToArray(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -90,20 +47,10 @@ var __export = (target, all) => {
 };
 var __copyProps = (to, from, except, desc) => {
   if (from && typeof from === "object" || typeof from === "function") {
-    var _iterator = _createForOfIteratorHelper(__getOwnPropNames(from)), _step;
-    try {
-      for (_iterator.s(); !(_step = _iterator.n()).done; ) {
-        let key = _step.value;
-        if (!__hasOwnProp.call(to, key) && key !== except) __defProp(to, key, {
-          get: () => from[key],
-          enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
-        });
-      }
-    } catch (err) {
-      _iterator.e(err);
-    } finally {
-      _iterator.f();
-    }
+    for (let key of __getOwnPropNames(from)) if (!__hasOwnProp.call(to, key) && key !== except) __defProp(to, key, {
+      get: () => from[key],
+      enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+    });
   }
   return to;
 };
@@ -115,6 +62,7 @@ var ToolsRedirect_exports = {};
 __export(ToolsRedirect_exports, {
   findRedirectBySelector: () => findRedirectBySelector,
   findRedirectCallback: () => findRedirectCallback,
+  forEachTopLevelParagraph: () => forEachTopLevelParagraph,
   setRedirectTextSuffix: () => setRedirectTextSuffix
 });
 module.exports = __toCommonJS(ToolsRedirect_exports);
@@ -126,11 +74,11 @@ var SUFFIX_APPEND = 0;
 var SUFFIX_REPLACE = 1;
 var SUFFIX_SETDEFAULT = 2;
 var VARIANTS = ["zh-hans", "zh-hant", "zh-cn", "zh-hk", "zh-mo", "zh-sg", "zh-my", "zh-tw"];
-//! src/ToolsRedirect/modules/core.js
-var import_ext_gadget2 = require("ext.gadget.Util");
+var CREATE_INTERVAL = 1e3;
+var PROGRESS_AUTO_CLOSE_DELAY = 1500;
 //! src/ToolsRedirect/modules/api.ts
 var import_ext_gadget = require("ext.gadget.Util");
-var api = (0, import_ext_gadget.initMwApi)("ToolsRedirect/".concat(version));
+var api = (0, import_ext_gadget.initMwApi)(`ToolsRedirect/${version}`);
 //! src/ToolsRedirect/modules/util/fixNamespace.ts
 var fixNamespace = (title) => {
   const {
@@ -141,8 +89,7 @@ var fixNamespace = (title) => {
   const nsPrefixes = [];
   let nsCanonPrefix;
   let nsPrefixPattern;
-  for (var _i = 0, _Object$entries = Object.entries(wgNamespaceIds); _i < _Object$entries.length; _i++) {
-    const [text, nsid] = _Object$entries[_i];
+  for (const [text, nsid] of Object.entries(wgNamespaceIds)) {
     if (nsid === wgNamespaceNumber2 && !!text) {
       nsPrefixes[nsPrefixes.length] = text;
     }
@@ -151,8 +98,8 @@ var fixNamespace = (title) => {
     nsCanonPrefix = "";
     nsPrefixPattern = /^/;
   } else {
-    nsCanonPrefix = "".concat(wgPageName2.split(":")[0], ":");
-    nsPrefixPattern = new RegExp("^(".concat(nsPrefixes.join("|"), "):"), "i");
+    nsCanonPrefix = `${wgPageName2.split(":")[0]}:`;
+    nsPrefixPattern = new RegExp(`^(${nsPrefixes.join("|")}):`, "i");
   }
   if (wgNamespaceNumber2 === 0) {
     return title;
@@ -161,12 +108,14 @@ var fixNamespace = (title) => {
   }
   return nsCanonPrefix + title;
 };
+//! src/ToolsRedirect/modules/core.ts
+var import_ext_gadget2 = require("ext.gadget.Util");
 //! src/ToolsRedirect/modules/util/getMessage.ts
 var getMessage = (key, ...args) => {
-  const fullKey = "toolsredirect-".concat(key);
+  const fullKey = `toolsredirect-${key}`;
   return args.length ? mw.message(fullKey, ...args).parse() : mw.message(fullKey).plain();
 };
-//! src/ToolsRedirect/modules/core.js
+//! src/ToolsRedirect/modules/core.ts
 var {
   wgNamespaceNumber,
   wgPageName
@@ -175,18 +124,43 @@ var IS_CATEGORY = wgNamespaceNumber === 14;
 var findRedirectCallbacks = [];
 var pageWithRedirectTextSuffix = {};
 var redirectExcludes = {};
+var createProgressListener = null;
+var sleep = (milliseconds) => {
+  return new Promise((resolve) => {
+    setTimeout(resolve, milliseconds);
+  });
+};
+var reportCreateProgress = (progress) => {
+  if (createProgressListener) {
+    createProgressListener(progress);
+  }
+};
+var forEachTopLevelParagraph = ($content, callback) => {
+  const visit = (parent) => {
+    for (let child = parent.firstElementChild; child; child = child.nextElementSibling) {
+      if (child.tagName === "P") {
+        callback(child);
+      } else if (child.tagName === "SECTION" && child.hasAttribute("data-mw-section-id")) {
+        visit(child);
+      }
+    }
+  };
+  $content.each((_index, root) => {
+    visit(root);
+  });
+};
 var findRedirectCallback = function(callback, ...args) {
   if (callback) {
     findRedirectCallbacks[findRedirectCallbacks.length] = callback;
   } else {
-    findRedirectCallbacks = (0, import_ext_gadget2.generateArray)(findRedirectCallbacks, callback, ...args);
+    findRedirectCallbacks = findRedirectCallbacks.concat(callback, ...args);
   }
   return this;
 };
 var findRedirectBySelector = function(selector) {
   findRedirectCallbacks[findRedirectCallbacks.length] = () => {
     return $(selector).map((_index, element) => {
-      return $(element).eq(0).text().trim() || null;
+      return $(element).eq(0).text().trim();
     });
   };
   return this;
@@ -203,80 +177,48 @@ var setRedirectTextSuffix = (title, suffix, flag) => {
     flag_set = true;
   }
   if (flag_set) {
-    pageWithRedirectTextSuffix[title] = (0, import_ext_gadget2.generateArray)(suffix);
+    pageWithRedirectTextSuffix[title] = [].concat(suffix);
   } else if (flag_append) {
-    pageWithRedirectTextSuffix[title] = (0, import_ext_gadget2.generateArray)(pageWithRedirectTextSuffix[title], suffix);
+    var _pageWithRedirectText;
+    pageWithRedirectTextSuffix[title] = ((_pageWithRedirectText = pageWithRedirectTextSuffix[title]) !== null && _pageWithRedirectText !== void 0 ? _pageWithRedirectText : []).concat(suffix);
   }
 };
 var ToolsRedirect = {
-  tabselem: null,
-  tagselem: null,
   variants: VARIANTS,
-  init($body) {
-    const self = this;
+  init($body, onOpen) {
     const button = $("<li>").addClass("mw-list-item collapsible vector-tab-noicon").attr("id", "ca-redirect").css("cursor", "pointer").append($("<a>").attr("title", getMessage("btndesc")).text(getMessage("btntitle")));
     button.on("click", (event) => {
       event.preventDefault();
-      self.dialog();
+      onOpen();
     });
     $body.find("li#ca-history").after(button);
   },
-  dialog() {
-    const dialog = $("<div>").attr("title", getMessage("dlgtitle")).addClass("dialog-redirect").dialog({
-      bgiframe: true,
-      resizable: false,
-      modal: true,
-      width: Math.round($(window).width() * 0.8),
-      position: "center"
-    });
-    dialog.css("max-height", "".concat(Math.round($(window).height() * 0.8), "px"));
-    this.tabselem = $("<div>").addClass("tab-redirect").appendTo(dialog);
-    this.tagselem = $("<ul>").appendTo(this.tabselem);
-    this.addTabs();
-    this.tabselem.tabs();
-  },
-  addTabs() {
-    for (const kname in this.tabs) {
-      if (Object.hasOwn(this.tabs, kname)) {
-        if (this.tabs[kname] === null) {
-          this.tabs[kname] = this["_initTab".concat(kname[0].charAt(0).toUpperCase()).concat(kname.slice(1))]();
-        }
-        const tab = this.tabs[kname];
-        this.tagselem.append(tab.tag);
-        this.tabselem.append(tab.cont);
-      }
-    }
-    this.loadView();
-  },
-  createTab(tabname, tabtitle, onClick) {
-    const self = this;
-    const tag = $("<li>").append($("<a>").attr("href", "#tab-".concat(tabname)).text(tabtitle));
-    const cont = $("<div>").attr("id", "tab-".concat(tabname));
-    $("a", tag).on("click", () => {
-      onClick.call(self);
-    });
-    return {
-      tag,
-      cont,
+  attachContainers(viewContainer, createContainer) {
+    this.tabs.view = {
+      cont: $(viewContainer),
+      loaded: false
+    };
+    this.tabs.create = {
+      cont: $(createContainer),
       loaded: false
     };
   },
-  _initTabView() {
-    return this.createTab("view", getMessage("tabviewtitle"), this.loadView);
-  },
-  _initTabCreate() {
-    return this.createTab("create", getMessage("tabcreatetitle"), this.loadCreate);
-  },
   tabs: {
-    view: null,
-    create: null
+    view: {
+      cont: $(),
+      loaded: false
+    },
+    create: {
+      cont: $(),
+      loaded: false
+    }
   },
   fix(pagenames) {
     const self = this;
     $("p.desc", self.tabs.view.cont).text(getMessage("fixloading"));
     $("p[class!=desc]", self.tabs.view.cont).remove();
     self.loading(self.tabs.view.cont);
-    void self.bulkEditByRegex(pagenames, /\s*\[\[.*?(#.*?)?\]\]/, " [[".concat(wgPageName, "$1]]"), getMessage("fixsummary")).then(() => {
+    void self.bulkEditByRegex(pagenames, /\s*\[\[.*?(#.*?)?\]\]/, ` [[${wgPageName}$1]]`, getMessage("fixsummary")).then(() => {
       setTimeout(() => {
         self.loaded(self.tabs.view.cont);
         self.loadView(true);
@@ -285,10 +227,20 @@ var ToolsRedirect = {
   },
   create(pagenames) {
     const self = this;
+    const showProgress = pagenames.length > 1;
     $("p.desc", self.tabs.create.cont).text(getMessage("createloading"));
     $("p[class!=desc]", self.tabs.create.cont).remove();
     self.loading(self.tabs.create.cont);
-    void self.bulkEdit(pagenames, getMessage(IS_CATEGORY ? "createtext-category" : "createtext").replace("$1", wgPageName), getMessage("createsummary").replace("$1", wgPageName)).then(() => {
+    if (showProgress) {
+      reportCreateProgress({
+        total: pagenames.length,
+        done: 0,
+        title: "",
+        failedTitles: [],
+        finished: false
+      });
+    }
+    void self.bulkEditSequential(pagenames, getMessage(IS_CATEGORY ? "createtext-category" : "createtext").replace("$1", wgPageName), getMessage("createsummary").replace("$1", wgPageName), showProgress ? reportCreateProgress : void 0).then(() => {
       setTimeout(() => {
         self.loaded(self.tabs.create.cont);
         self.tabs.view.loaded = false;
@@ -298,7 +250,9 @@ var ToolsRedirect = {
   },
   addRedirectTextSuffix(title, text) {
     if (title in pageWithRedirectTextSuffix) {
-      text += "\n".concat((0, import_ext_gadget2.uniqueArray)(pageWithRedirectTextSuffix[title]).join("\n"));
+      var _pageWithRedirectText2;
+      text += `
+${[...new Set((_pageWithRedirectText2 = pageWithRedirectTextSuffix[title]) !== null && _pageWithRedirectText2 !== void 0 ? _pageWithRedirectText2 : [])].join("\n")}`;
     }
     return text;
   },
@@ -317,13 +271,54 @@ var ToolsRedirect = {
       query
     }) => {
       const deferreds = [];
-      var _iterator2 = _createForOfIteratorHelper(query.pages), _step2;
-      try {
-        for (_iterator2.s(); !(_step2 = _iterator2.n()).done; ) {
-          const {
-            title
-          } = _step2.value;
-          deferreds[deferreds.length] = api.postWithToken("csrf", {
+      for (const {
+        title
+      } of query.pages) {
+        deferreds[deferreds.length] = api.postWithToken("csrf", {
+          action: "edit",
+          format: "json",
+          formatversion: "2",
+          title,
+          text: self.addRedirectTextSuffix(title, text),
+          summary,
+          tags: apiTag
+        });
+      }
+      return $.when(...deferreds);
+    });
+  },
+  bulkEditSequential(titles, text, summary, onProgress) {
+    const self = this;
+    titles = titles.filter((v, i, arr) => {
+      return arr.indexOf(v) === i;
+    });
+    const deferred = $.Deferred();
+    const failedTitles = [];
+    let total = 0;
+    void (async () => {
+      const {
+        query
+      } = await api.post({
+        action: "query",
+        format: "json",
+        formatversion: "2",
+        prop: "info",
+        titles
+      });
+      const pages = query.pages;
+      total = pages.length;
+      for (const [index, {
+        title
+      }] of pages.entries()) {
+        onProgress === null || onProgress === void 0 || onProgress({
+          total,
+          done: index,
+          title,
+          failedTitles: [...failedTitles],
+          finished: false
+        });
+        try {
+          await api.postWithToken("csrf", {
             action: "edit",
             format: "json",
             formatversion: "2",
@@ -332,14 +327,36 @@ var ToolsRedirect = {
             summary,
             tags: apiTag
           });
+        } catch {
+          failedTitles[failedTitles.length] = title;
         }
-      } catch (err) {
-        _iterator2.e(err);
-      } finally {
-        _iterator2.f();
+        onProgress === null || onProgress === void 0 || onProgress({
+          total,
+          done: index + 1,
+          title,
+          failedTitles: [...failedTitles],
+          finished: false
+        });
+        if (index + 1 < total) {
+          await sleep(CREATE_INTERVAL);
+        }
       }
-      return $.when(...deferreds);
+      deferred.resolveWith(self, [failedTitles]);
+    })().catch((error) => {
+      deferred.rejectWith(self, [error]);
+    }).finally(() => {
+      onProgress === null || onProgress === void 0 || onProgress({
+        total,
+        done: total,
+        title: "",
+        failedTitles: [...failedTitles],
+        finished: true
+      });
     });
+    return deferred.promise();
+  },
+  onCreateProgress(listener) {
+    createProgressListener = listener;
   },
   bulkEditByRegex(titles, regex, text, summary) {
     titles = titles.filter((v, i, arr) => {
@@ -357,29 +374,21 @@ var ToolsRedirect = {
       query
     }) => {
       const deferreds = [];
-      var _iterator3 = _createForOfIteratorHelper(query.pages), _step3;
-      try {
-        for (_iterator3.s(); !(_step3 = _iterator3.n()).done; ) {
-          const page = _step3.value;
-          const {
-            content
-          } = page.revisions[0].slots["main"];
-          const newContent = content.replace(regex, text);
-          deferreds[deferreds.length] = api.postWithToken("csrf", {
-            action: "edit",
-            format: "json",
-            formatversion: "2",
-            title: page.title,
-            text: newContent,
-            tags: apiTag,
-            basetimestamp: page.revisions[0].timestamp,
-            summary
-          });
-        }
-      } catch (err) {
-        _iterator3.e(err);
-      } finally {
-        _iterator3.f();
+      for (const page of query.pages) {
+        const {
+          content
+        } = page.revisions[0].slots["main"];
+        const newContent = content.replace(regex, text);
+        deferreds[deferreds.length] = api.postWithToken("csrf", {
+          action: "edit",
+          format: "json",
+          formatversion: "2",
+          title: page.title,
+          text: newContent,
+          tags: apiTag,
+          basetimestamp: page.revisions[0].timestamp,
+          summary
+        });
       }
       return $.when(...deferreds);
     });
@@ -395,9 +404,9 @@ var ToolsRedirect = {
       const $desc = $("<p>").addClass("desc").append($("<span>").addClass("desc-text").text(getMessage("rediloading"))).appendTo(tab.cont);
       const $text = $desc.find("> .desc-text");
       callback.apply(self).done(() => {
-        $text.text(getMessage("tab".concat(tabname, "desc")));
+        $text.text(getMessage(`tab${tabname}desc`));
       }).fail(() => {
-        $text.text(getMessage("tab".concat(tabname, "notfound")));
+        $text.text(getMessage(`tab${tabname}notfound`));
       }).always(() => {
         self.addMethods($desc, [{
           href: "#refresh",
@@ -457,7 +466,7 @@ var ToolsRedirect = {
       title,
       href,
       target: "_blank",
-      rel: "noopener noreferrer"
+      rel: ["noopener", "noreferrer"].join(" ")
     }).text(title);
     if (click) {
       a.on("click", click);
@@ -473,23 +482,15 @@ var ToolsRedirect = {
     const methodExist = ({
       href
     }) => {
-      return $container.find("a[href=".concat(JSON.stringify(href), "]")).length > 0;
+      return $container.find(`a[href=${JSON.stringify(href)}]`).length > 0;
     };
     if ($container.length === 0) {
       $container = $("<span>").addClass("tools-redirect_methods").appendTo($parent);
     }
-    var _iterator4 = _createForOfIteratorHelper(methods), _step4;
-    try {
-      for (_iterator4.s(); !(_step4 = _iterator4.n()).done; ) {
-        const method = _step4.value;
-        if (!methodExist(method)) {
-          self.buildLink(method).appendTo($container);
-        }
+    for (const method of methods) {
+      if (!methodExist(method)) {
+        self.buildLink(method).appendTo($container);
       }
-    } catch (err) {
-      _iterator4.e(err);
-    } finally {
-      _iterator4.f();
     }
   },
   buildSelection(main, metd, mt, dsab) {
@@ -505,12 +506,12 @@ var ToolsRedirect = {
   },
   loadView(reload) {
     const $container = this.tabs.view.cont;
-    this.loadTabCont("view", function() {
+    this.loadTabCont("view", () => {
       return this.loadRedirect(wgPageName, $container, 0);
     }, reload);
   },
   loadCreate(reload) {
-    this.loadTabCont("create", function() {
+    this.loadTabCont("create", () => {
       return this.findRedirect(wgPageName);
     }, reload);
   },
@@ -542,66 +543,50 @@ var ToolsRedirect = {
       let has_redirect = false;
       const desc = $("p.desc", self.tabs.view.cont);
       const maximumRedirectDepth = 10;
-      var _iterator5 = _createForOfIteratorHelper(query.pages), _step5;
-      try {
-        for (_iterator5.s(); !(_step5 = _iterator5.n()).done; ) {
-          const page = _step5.value;
-          if (page.redirects) {
-            const {
-              redirects
-            } = page;
-            var _iterator6 = _createForOfIteratorHelper(redirects), _step6;
-            try {
-              for (_iterator6.s(); !(_step6 = _iterator6.n()).done; ) {
-                const {
-                  title
-                } = _step6.value;
-                const rdtitle = title;
-                const ultitle = rdtitle.replace(/ /g, "_");
-                const entry = (deep ? $("<dd>") : $("<p>")).appendTo(top);
-                const methods = [{
-                  href: mw.util.getUrl(ultitle, {
-                    action: "edit"
-                  }),
-                  title: getMessage("rediedit")
-                }];
-                const isCycleRedirect = rdtitle in loaded;
-                loaded[rdtitle] = true;
-                if (!isCycleRedirect && deep) {
-                  methods[methods.length] = {
-                    href: "#fix-redirect",
-                    title: getMessage("tabviewfix"),
-                    click: onClickFix
-                  };
-                }
-                const $container = self.buildSelection({
-                  href: mw.util.getUrl(ultitle, {
-                    redirect: "no"
-                  }),
-                  title: rdtitle
-                }, methods, ultitle, !deep).appendTo(entry);
-                if (isCycleRedirect) {
-                  $container.append('<span class="error">'.concat(getMessage("errcycleredirect"), "</span>"));
-                } else if (deep < maximumRedirectDepth) {
-                  void deferred.then(() => {
-                    return self.loadRedirect(rdtitle, entry, deep + 1, loaded);
-                  });
-                }
-                has_redirect = true;
-              }
-            } catch (err) {
-              _iterator6.e(err);
-            } finally {
-              _iterator6.f();
+      for (const page of query.pages) {
+        if (page.redirects) {
+          const {
+            redirects
+          } = page;
+          for (const {
+            title
+          } of redirects) {
+            const rdtitle = title;
+            const ultitle = rdtitle.replace(/ /g, "_");
+            const entry = (deep ? $("<dd>") : $("<p>")).appendTo(top);
+            const methods = [{
+              href: mw.util.getUrl(ultitle, {
+                action: "edit"
+              }),
+              title: getMessage("rediedit")
+            }];
+            const isCycleRedirect = rdtitle in loaded;
+            loaded[rdtitle] = true;
+            if (!isCycleRedirect && deep) {
+              methods[methods.length] = {
+                href: "#fix-redirect",
+                title: getMessage("tabviewfix"),
+                click: onClickFix
+              };
             }
-          } else {
-            has_redirect = false;
+            const $container = self.buildSelection({
+              href: mw.util.getUrl(ultitle, {
+                redirect: "no"
+              }),
+              title: rdtitle
+            }, methods, ultitle, !deep).appendTo(entry);
+            if (isCycleRedirect) {
+              $container.append(`<span class="error">${getMessage("errcycleredirect")}</span>`);
+            } else if (deep < maximumRedirectDepth) {
+              void deferred.then(() => {
+                return self.loadRedirect(rdtitle, entry, deep + 1, loaded);
+              });
+            }
+            has_redirect = true;
           }
+        } else {
+          has_redirect = false;
         }
-      } catch (err) {
-        _iterator5.e(err);
-      } finally {
-        _iterator5.f();
       }
       if (has_redirect && deep === 1) {
         self.addMethods(desc, [{
@@ -640,9 +625,9 @@ var ToolsRedirect = {
     const suffixReg = /^.+?((（|[ _]\().+?([)）]))$/;
     let retTitles = [];
     const deferreds = [];
-    for (var _i2 = 0, _VARIANTS = VARIANTS; _i2 < _VARIANTS.length; _i2++) {
-      const variant = _VARIANTS[_i2];
+    for (const variant of VARIANTS) {
       const xhr = api.post({
+        ...(0, import_ext_gadget2.getLegacyParserParams)(),
         action: "parse",
         format: "json",
         formatversion: "2",
@@ -665,8 +650,7 @@ var ToolsRedirect = {
     }
     return $.when(...deferreds).then((...args) => {
       const suffixes = [];
-      for (var _i3 = 0, _args = args; _i3 < _args.length; _i3++) {
-        const title = _args[_i3];
+      for (const title of args) {
         let suffix;
         const suffixArr = suffixReg.exec(title);
         if (suffixArr && suffixArr.length === 2) {
@@ -677,30 +661,22 @@ var ToolsRedirect = {
         retTitles[retTitles.length] = title;
         suffixes[suffixes.length] = suffix;
       }
-      var _iterator7 = _createForOfIteratorHelper((0, import_ext_gadget2.uniqueArray)(suffixes)), _step7;
-      try {
-        for (_iterator7.s(); !(_step7 = _iterator7.n()).done; ) {
-          const suffix = _step7.value;
-          retTitles = [...retTitles, ...titles.map((title) => {
-            const modifiedTitle = fixNamespace(title);
-            return suffixReg.test(modifiedTitle) ? modifiedTitle : modifiedTitle + suffix;
-          })];
-        }
-      } catch (err) {
-        _iterator7.e(err);
-      } finally {
-        _iterator7.f();
+      for (const suffix of new Set(suffixes)) {
+        retTitles = [...retTitles, ...titles.map((title) => {
+          const modifiedTitle = fixNamespace(title);
+          return suffixReg.test(modifiedTitle) ? modifiedTitle : modifiedTitle + suffix;
+        })];
       }
-      return self.findNotExists((0, import_ext_gadget2.uniqueArray)(retTitles));
+      return self.findNotExists([...new Set(retTitles)]);
     });
   },
   findNotExists(titles) {
     const deferreds = [];
     const excludes = ["用字模式"];
     let alltitles = [];
-    for (var _i4 = 0, _VARIANTS2 = VARIANTS; _i4 < _VARIANTS2.length; _i4++) {
-      const variant = _VARIANTS2[_i4];
+    for (const variant of VARIANTS) {
       deferreds[deferreds.length] = api.get({
+        ...(0, import_ext_gadget2.getLegacyParserParams)(),
         action: "parse",
         format: "json",
         formatversion: "2",
@@ -710,14 +686,15 @@ var ToolsRedirect = {
         contentmodel: "wikitext",
         uselang: variant,
         variant
+      }).then(({
+        parse
+      }) => {
+        return $(parse.text).text().trim().split("|");
       });
     }
-    return $.when(...deferreds).then((...args) => {
-      for (var _i5 = 0, _args2 = args; _i5 < _args2.length; _i5++) {
-        const [{
-          parse
-        }] = _args2[_i5];
-        alltitles = [...alltitles, ...$(parse.text).text().trim().split("|")];
+    return $.when(...deferreds).then((...titlesArr) => {
+      for (const titles2 of titlesArr) {
+        alltitles = [...alltitles].concat(titles2);
       }
       alltitles = alltitles.filter((v, i, arr) => {
         return arr.indexOf(v) === i;
@@ -732,29 +709,21 @@ var ToolsRedirect = {
         query
       }) => {
         titles = [];
-        var _iterator8 = _createForOfIteratorHelper(query.pages), _step8;
-        try {
-          for (_iterator8.s(); !(_step8 = _iterator8.n()).done; ) {
-            const page = _step8.value;
-            const {
-              title
-            } = page;
-            if (page.missing && !excludes.includes(title)) {
-              if (title in redirectExcludes) {
-                return;
-              }
-              titles[titles.length] = title;
-              if (IS_CATEGORY) {
-                const target = wgPageName.replace(/^Category:/, "");
-                setRedirectTextSuffix(title, "{{分类重定向|$1}}".replace("$1", target));
-              }
-              setRedirectTextSuffix(title, "{{别名重定向}}", SUFFIX_SETDEFAULT);
+        for (const page of query.pages) {
+          const {
+            title
+          } = page;
+          if (page.missing && !excludes.includes(title)) {
+            if (title in redirectExcludes) {
+              return [];
             }
+            titles[titles.length] = title;
+            if (IS_CATEGORY) {
+              const target = wgPageName.replace(/^Category:/, "");
+              setRedirectTextSuffix(title, "{{分类重定向|$1}}".replace("$1", target));
+            }
+            setRedirectTextSuffix(title, "{{别名重定向}}", SUFFIX_SETDEFAULT);
           }
-        } catch (err) {
-          _iterator8.e(err);
-        } finally {
-          _iterator8.f();
         }
         return titles;
       });
@@ -765,71 +734,53 @@ var ToolsRedirect = {
     const frcDeferreds = [];
     const container = self.tabs.create.cont;
     const $body = $("body");
-    const $content = $body.find("#mw-content-text > div.mw-parser-output");
+    const $primary = $body.find("#mw-content-text > div.mw-parser-output");
+    const $content = $primary.length ? $primary : $body.find("#mw-content-text .mw-parser-output").first();
     const deferred = $.Deferred();
     let titles = [];
     self.loading(container);
-    var _iterator9 = _createForOfIteratorHelper(findRedirectCallbacks), _step9;
-    try {
-      for (_iterator9.s(); !(_step9 = _iterator9.n()).done; ) {
-        const callback = _step9.value;
-        const ret = callback(pagename, $content, titles);
-        if (typeof ret === "string") {
-          titles[titles.length] = ret;
-        } else if ("done" in ret) {
-          frcDeferreds[frcDeferreds.length] = ret;
-        } else {
-          titles = (0, import_ext_gadget2.uniqueArray)([...titles, ...ret]);
-        }
+    for (const callback of findRedirectCallbacks) {
+      const ret = callback(pagename, $content, titles);
+      if (typeof ret === "string") {
+        titles[titles.length] = ret;
+      } else if ("done" in ret) {
+        frcDeferreds[frcDeferreds.length] = ret;
+      } else {
+        titles = [.../* @__PURE__ */ new Set([...titles, ...ret])];
       }
-    } catch (err) {
-      _iterator9.e(err);
-    } finally {
-      _iterator9.f();
     }
-    titles = titles.map((title) => {
-      return title || null;
-    });
+    titles = titles.map((title) => title || "").filter(Boolean);
     const onClickCreate = function(event) {
       const entry = $(this).parents("p:first");
       event.preventDefault();
       self.clickAction(entry, self.create);
     };
-    void $.when(...frcDeferreds).then((...args) => {
-      for (var _i6 = 0, _args3 = args; _i6 < _args3.length; _i6++) {
-        const ret = _args3[_i6];
+    void $.when(...frcDeferreds).then((...responses) => {
+      for (const ret of responses) {
         if (typeof ret === "string") {
           titles[titles.length] = ret;
         } else {
-          titles = (0, import_ext_gadget2.uniqueArray)([...titles, ...ret]);
+          titles = [.../* @__PURE__ */ new Set([...titles, ...ret])];
         }
       }
       return self.findVariants(pagename, titles);
     }).then((fvtitles) => {
       self.loaded(container);
-      var _iterator0 = _createForOfIteratorHelper(fvtitles), _step0;
-      try {
-        for (_iterator0.s(); !(_step0 = _iterator0.n()).done; ) {
-          const title = _step0.value;
-          const ultitle = title.replace(" ", "_");
-          const entry = $("<p>").appendTo(container);
-          self.buildSelection({
-            href: mw.util.getUrl(ultitle, {
-              action: "edit",
-              redlink: "1"
-            }),
-            title,
-            classname: "new"
-          }, [{
-            href: "#create-redirect",
-            title: getMessage("tabcreatetitle"),
-            click: onClickCreate
-          }], ultitle, false).appendTo(entry);
-        }
-      } catch (err) {
-        _iterator0.e(err);
-      } finally {
-        _iterator0.f();
+      for (const title of fvtitles) {
+        const ultitle = title.replace(" ", "_");
+        const entry = $("<p>").appendTo(container);
+        self.buildSelection({
+          href: mw.util.getUrl(ultitle, {
+            action: "edit",
+            redlink: "1"
+          }),
+          title,
+          classname: "new"
+        }, [{
+          href: "#create-redirect",
+          title: getMessage("tabcreatetitle"),
+          click: onClickCreate
+        }], ultitle, false).appendTo(entry);
       }
       const desc = $("p.desc", container);
       if (fvtitles.length > 0) {
@@ -865,6 +816,295 @@ var ToolsRedirect = {
 };
 //! src/ToolsRedirect/ToolsRedirect.ts
 var import_ext_gadget3 = require("ext.gadget.Util");
+//! src/ToolsRedirect/modules/ui.ts
+var import_vue4 = require("vue");
+var import_vue = require("vue");
+var import_codex = require("@wikimedia/codex");
+var import_vue2 = require("vue");
+var App_default = /* @__PURE__ */ (0, import_vue.defineComponent)({
+  __name: "App",
+  props: {
+    controller: {
+      type: null,
+      required: true
+    }
+  },
+  setup(__props, {
+    expose: __expose
+  }) {
+    const props = __props;
+    const isOpen = (0, import_vue2.ref)(false);
+    const activeTab = (0, import_vue2.ref)("view");
+    const viewContainer = (0, import_vue2.ref)();
+    const createContainer = (0, import_vue2.ref)();
+    const createProgress = (0, import_vue2.ref)(null);
+    const isProgressOpen = (0, import_vue2.ref)(false);
+    let closeProgressTimer;
+    const clearCloseProgressTimer = () => {
+      if (closeProgressTimer !== void 0) {
+        window.clearTimeout(closeProgressTimer);
+        closeProgressTimer = void 0;
+      }
+    };
+    props.controller.onCreateProgress((progress) => {
+      const isRunning = createProgress.value !== null && !createProgress.value.finished;
+      createProgress.value = progress;
+      if (progress && !isRunning) {
+        clearCloseProgressTimer();
+        isProgressOpen.value = true;
+      }
+      if (progress !== null && progress !== void 0 && progress.finished) {
+        clearCloseProgressTimer();
+        if (progress.total && !progress.failedTitles.length) {
+          closeProgressTimer = window.setTimeout(() => {
+            closeProgressTimer = void 0;
+            isProgressOpen.value = false;
+          }, PROGRESS_AUTO_CLOSE_DELAY);
+        }
+      }
+    });
+    const progressMax = (0, import_vue2.computed)(() => {
+      var _createProgress$value, _createProgress$value2;
+      return Math.max((_createProgress$value = (_createProgress$value2 = createProgress.value) === null || _createProgress$value2 === void 0 ? void 0 : _createProgress$value2.total) !== null && _createProgress$value !== void 0 ? _createProgress$value : 0, 1);
+    });
+    const progressValue = (0, import_vue2.computed)(() => {
+      var _createProgress$value3, _createProgress$value4;
+      return (_createProgress$value3 = (_createProgress$value4 = createProgress.value) === null || _createProgress$value4 === void 0 ? void 0 : _createProgress$value4.done) !== null && _createProgress$value3 !== void 0 ? _createProgress$value3 : 0;
+    });
+    const progressStatus = (0, import_vue2.computed)(() => {
+      const progress = createProgress.value;
+      if (!progress) {
+        return "";
+      }
+      if (!progress.total) {
+        return progress.finished ? getMessage("progressinterrupted") : getMessage("progresswaiting");
+      }
+      if (progress.finished) {
+        return progress.failedTitles.length ? getMessage("progressfailed").replace("$1", String(progress.total)).replace("$2", String(progress.failedTitles.length)) : getMessage("progressdone").replace("$1", String(progress.total));
+      }
+      return getMessage("progresscreating").replace("$1", String(Math.min(progress.done + 1, progress.total))).replace("$2", String(progress.total));
+    });
+    const progressCurrentTitle = (0, import_vue2.computed)(() => {
+      const progress = createProgress.value;
+      if (!progress || progress.finished || !progress.title) {
+        return "";
+      }
+      return getMessage("progresscurrent").replace("$1", progress.title);
+    });
+    const progressFailedTitles = (0, import_vue2.computed)(() => {
+      const progress = createProgress.value;
+      if (!(progress !== null && progress !== void 0 && progress.finished) || !progress.failedTitles.length) {
+        return "";
+      }
+      return getMessage("progressfailedlist").replace("$1", progress.failedTitles.join("、"));
+    });
+    const open = () => {
+      isOpen.value = true;
+    };
+    __expose({
+      open
+    });
+    const loadTab = async (tab, reload = false) => {
+      await (0, import_vue2.nextTick)();
+      if (!viewContainer.value || !createContainer.value) {
+        return;
+      }
+      props.controller.attachContainers(viewContainer.value, createContainer.value);
+      if (tab === "view") {
+        props.controller.loadView(reload);
+      } else {
+        props.controller.loadCreate(reload);
+      }
+    };
+    (0, import_vue2.watch)(activeTab, (tab) => {
+      void loadTab(tab);
+    });
+    (0, import_vue2.watch)(isOpen, (open2) => {
+      if (open2) {
+        void loadTab(activeTab.value);
+      }
+    });
+    (0, import_vue2.watch)(isProgressOpen, (open2) => {
+      if (!open2) {
+        clearCloseProgressTimer();
+      }
+    });
+    const __returned__ = {
+      props,
+      isOpen,
+      activeTab,
+      viewContainer,
+      createContainer,
+      createProgress,
+      isProgressOpen,
+      get closeProgressTimer() {
+        return closeProgressTimer;
+      },
+      set closeProgressTimer(v) {
+        closeProgressTimer = v;
+      },
+      clearCloseProgressTimer,
+      progressMax,
+      progressValue,
+      progressStatus,
+      progressCurrentTitle,
+      progressFailedTitles,
+      open,
+      loadTab,
+      get CdxButton() {
+        return import_codex.CdxButton;
+      },
+      get CdxDialog() {
+        return import_codex.CdxDialog;
+      },
+      get CdxProgressBar() {
+        return import_codex.CdxProgressBar;
+      },
+      get getMessage() {
+        return getMessage;
+      }
+    };
+    Object.defineProperty(__returned__, "__isScriptSetup", {
+      enumerable: false,
+      value: true
+    });
+    return __returned__;
+  }
+});
+var import_vue3 = require("vue");
+var _hoisted_1 = {
+  class: "tools-redirect-tabs",
+  role: "tablist"
+};
+var _hoisted_2 = {
+  ref: "viewContainer",
+  class: "dialog-redirect tab-redirect",
+  role: "tabpanel"
+};
+var _hoisted_3 = {
+  ref: "createContainer",
+  class: "dialog-redirect tab-redirect",
+  role: "tabpanel"
+};
+var _hoisted_4 = {
+  class: "tools-redirect-progress"
+};
+var _hoisted_5 = {
+  class: "tools-redirect-progress__status"
+};
+var _hoisted_6 = {
+  key: 0,
+  class: "tools-redirect-progress__title"
+};
+var _hoisted_7 = {
+  key: 1,
+  class: "tools-redirect-progress__failed"
+};
+function render(_ctx, _cache, $props, $setup, $data, $options) {
+  return (0, import_vue3.openBlock)(), (0, import_vue3.createElementBlock)(
+    import_vue3.Fragment,
+    null,
+    [(0, import_vue3.createVNode)($setup["CdxDialog"], {
+      open: $setup.isOpen,
+      "onUpdate:open": _cache[2] || (_cache[2] = ($event) => $setup.isOpen = $event),
+      title: $setup.getMessage("dlgtitle"),
+      "use-close-button": true
+    }, {
+      default: (0, import_vue3.withCtx)(() => [(0, import_vue3.createElementVNode)("div", _hoisted_1, [(0, import_vue3.createVNode)($setup["CdxButton"], {
+        weight: $setup.activeTab === "view" ? "primary" : "quiet",
+        role: "tab",
+        "aria-selected": $setup.activeTab === "view",
+        onClick: _cache[0] || (_cache[0] = ($event) => $setup.activeTab = "view")
+      }, {
+        default: (0, import_vue3.withCtx)(() => [(0, import_vue3.createTextVNode)(
+          (0, import_vue3.toDisplayString)($setup.getMessage("tabviewtitle")),
+          1
+          /* TEXT */
+        )]),
+        _: 1
+        /* STABLE */
+      }, 8, ["weight", "aria-selected"]), (0, import_vue3.createVNode)($setup["CdxButton"], {
+        weight: $setup.activeTab === "create" ? "primary" : "quiet",
+        role: "tab",
+        "aria-selected": $setup.activeTab === "create",
+        onClick: _cache[1] || (_cache[1] = ($event) => $setup.activeTab = "create")
+      }, {
+        default: (0, import_vue3.withCtx)(() => [(0, import_vue3.createTextVNode)(
+          (0, import_vue3.toDisplayString)($setup.getMessage("tabcreatetitle")),
+          1
+          /* TEXT */
+        )]),
+        _: 1
+        /* STABLE */
+      }, 8, ["weight", "aria-selected"])]), (0, import_vue3.withDirectives)((0, import_vue3.createElementVNode)(
+        "div",
+        _hoisted_2,
+        null,
+        512
+        /* NEED_PATCH */
+      ), [[import_vue3.vShow, $setup.activeTab === "view"]]), (0, import_vue3.withDirectives)((0, import_vue3.createElementVNode)(
+        "div",
+        _hoisted_3,
+        null,
+        512
+        /* NEED_PATCH */
+      ), [[import_vue3.vShow, $setup.activeTab === "create"]])]),
+      _: 1
+      /* STABLE */
+    }, 8, ["open", "title"]), (0, import_vue3.createVNode)($setup["CdxDialog"], {
+      open: $setup.isProgressOpen,
+      "onUpdate:open": _cache[3] || (_cache[3] = ($event) => $setup.isProgressOpen = $event),
+      title: $setup.getMessage("progresstitle"),
+      "use-close-button": false,
+      "default-action": {
+        label: $setup.getMessage("progressclose")
+      },
+      onDefault: _cache[4] || (_cache[4] = ($event) => $setup.isProgressOpen = false)
+    }, {
+      default: (0, import_vue3.withCtx)(() => [(0, import_vue3.createElementVNode)("div", _hoisted_4, [(0, import_vue3.createElementVNode)(
+        "p",
+        _hoisted_5,
+        (0, import_vue3.toDisplayString)($setup.progressStatus),
+        1
+        /* TEXT */
+      ), (0, import_vue3.createVNode)($setup["CdxProgressBar"], {
+        value: $setup.progressValue,
+        max: $setup.progressMax
+      }, null, 8, ["value", "max"]), $setup.progressCurrentTitle ? ((0, import_vue3.openBlock)(), (0, import_vue3.createElementBlock)(
+        "p",
+        _hoisted_6,
+        (0, import_vue3.toDisplayString)($setup.progressCurrentTitle),
+        1
+        /* TEXT */
+      )) : (0, import_vue3.createCommentVNode)("v-if", true), $setup.progressFailedTitles ? ((0, import_vue3.openBlock)(), (0, import_vue3.createElementBlock)(
+        "p",
+        _hoisted_7,
+        (0, import_vue3.toDisplayString)($setup.progressFailedTitles),
+        1
+        /* TEXT */
+      )) : (0, import_vue3.createCommentVNode)("v-if", true)])]),
+      _: 1
+      /* STABLE */
+    }, 8, ["open", "title", "default-action"])],
+    64
+    /* STABLE_FRAGMENT */
+  );
+}
+//! src/ToolsRedirect/App.vue
+App_default.render = render;
+App_default.__file = "src\\ToolsRedirect\\App.vue";
+App_default.__scopeId = "data-v-59c8339e";
+var App_default2 = App_default;
+//! src/ToolsRedirect/modules/ui.ts
+var mountToolsRedirect = (controller) => {
+  const root = document.createElement("div");
+  document.body.append(root);
+  const app = (0, import_vue4.createApp)(App_default2, {
+    controller
+  });
+  const instance = app.mount(root);
+  return instance;
+};
 //! src/ToolsRedirect/modules/messages.ts
 var {
   wgUserLanguage
@@ -895,7 +1135,16 @@ var setMessages = () => {
     "toolsredirect-createtext-category": "{{分类重定向|$1}}",
     "toolsredirect-createsummary": "编辑工具：自动创建重定向到[[$1]]",
     "toolsredirect-errcycleredirect": "无法自动修复：发现循环重定向",
-    "toolsredirect-refresh": "刷新"
+    "toolsredirect-refresh": "刷新",
+    "toolsredirect-progresstitle": "重定向创建进度",
+    "toolsredirect-progresswaiting": "正在准备创建重定向……",
+    "toolsredirect-progresscreating": "正在创建第$1个重定向（共$2个）",
+    "toolsredirect-progressinterrupted": "创建过程中断，请稍后重试。",
+    "toolsredirect-progresscurrent": "当前页面：$1",
+    "toolsredirect-progressdone": "已创建$1个重定向。",
+    "toolsredirect-progressfailed": "共$1个重定向，其中$2个创建失败。",
+    "toolsredirect-progressfailedlist": "创建失败：$1",
+    "toolsredirect-progressclose": "关闭"
   };
   const DEFAULT_MESSAGES_HANT = {
     "toolsredirect-btntitle": "重新導向",
@@ -922,7 +1171,16 @@ var setMessages = () => {
     "toolsredirect-createtext-category": "{{分类重定向|$1}}",
     "toolsredirect-createsummary": "編輯工具：自動創建重新導向到[[$1]]",
     "toolsredirect-errcycleredirect": "無法自動修復：發現循環重新導向",
-    "toolsredirect-refresh": "刷新"
+    "toolsredirect-refresh": "刷新",
+    "toolsredirect-progresstitle": "重新導向創建進度",
+    "toolsredirect-progresswaiting": "正在準備創建重新導向……",
+    "toolsredirect-progresscreating": "正在創建第$1個重新導向（共$2個）",
+    "toolsredirect-progressinterrupted": "創建過程中斷，請稍後重試。",
+    "toolsredirect-progresscurrent": "當前頁面：$1",
+    "toolsredirect-progressdone": "已創建$1個重新導向。",
+    "toolsredirect-progressfailed": "共$1個重新導向，其中$2個創建失敗。",
+    "toolsredirect-progressfailedlist": "創建失敗：$1",
+    "toolsredirect-progressclose": "關閉"
   };
   if (["zh-hant", "zh-hk", "zh-mo", "zh-tw"].includes(wgUserLanguage)) {
     mw.messages.set(DEFAULT_MESSAGES_HANT);
@@ -933,7 +1191,10 @@ var setMessages = () => {
 //! src/ToolsRedirect/ToolsRedirect.ts
 setMessages();
 void (0, import_ext_gadget3.getBody)().then(($body) => {
-  ToolsRedirect.init($body);
+  const {
+    open
+  } = mountToolsRedirect(ToolsRedirect);
+  ToolsRedirect.init($body, open);
 });
 
 })();

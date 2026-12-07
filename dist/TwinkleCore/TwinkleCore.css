@@ -2,8 +2,8 @@
  * SPDX-License-Identifier: CC-BY-SA-4.0
  * _addText: '{{Gadget Header|license=CC-BY-SA-4.0}}'
  *
- * @base {@link https://zh.wikipedia.org/wiki/MediaWiki:Gadget-noteTA.css}
- * @source {@link https://github.com/TopRealm/YsArchives-Gadgets/tree/master/src/NoteTA-pagestyles}
+ * @base {@link https://git.qiuwen.net.cn/Mirror/xiplus-twinkle}
+ * @source {@link https://github.com/TopRealm/YsArchives-Gadgets/tree/master/src/TwinkleCore}
  * @license CC-BY-SA-4.0 {@link https://youshou.wiki/wiki/H:CC-BY-SA-4.0}
  */
 /**
@@ -19,32 +19,26 @@
  */
 /* <nowiki> */
 
-/* src/NoteTA-pagestyles/NoteTA-pagestyles.less */
-.skin-vector-2022 #p-noteTA .ca-noteTA {
-  max-height: 32px;
+/* src/TwinkleCore/modules/twinkle.less */
+/*! Twinkle.js - twinkle.css */
+.skin-vector .vector-menu-dropdown #p-twinkle {
+  width: 3.24em;
 }
-.skin-vector-legacy #p-noteTA.vector-menu-tabs-legacy {
-  padding-left: 0;
+.skin-citizen #p-twinkle h3 {
+  display: block;
+  padding: 0.75em 1.25em;
+  margin: 0;
+  color: #54595d;
+  font-family: sans-serif;
+  font-family: var(--fonts-sans, sans-serif);
+  font-size: 0.875rem;
+  font-weight: normal;
+  letter-spacing: 0.05em;
 }
-.mw-indicator[id^=mw-indicator-noteTA-] img {
-  cursor: pointer;
-}
-.x-noteTA-viewer-output .error {
-  color: #b32424;
-  font-size: 1.2em;
-  font-weight: bold;
-}
-.x-noteTA-viewer__label {
-  height: 85%;
-  padding: 1px 3px;
-}
-.x-noteTA-viewer__label-hans {
-  background: #d3e3f4;
-  color: #000;
-}
-.x-noteTA-viewer__label-hant {
-  background: #e9e9e9;
-  color: #434343;
+#p-twinkle:hover > .vector-menu-content {
+  height: auto;
+  opacity: 1;
+  visibility: visible;
 }
 
 /* </nowiki> */

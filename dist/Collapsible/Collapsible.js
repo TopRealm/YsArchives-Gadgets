@@ -26,110 +26,15 @@
 "use strict";
 
 // dist/Collapsible/Collapsible.js
-function _createForOfIteratorHelper(r, e) {
-  var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) {
-      t && (r = t);
-      var n = 0, F = function() {
-      };
-      return { s: F, n: function() {
-        return n >= r.length ? { done: true } : { done: false, value: r[n++] };
-      }, e: function(r2) {
-        throw r2;
-      }, f: F };
-    }
-    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  var o, a = true, u = false;
-  return { s: function() {
-    t = t.call(r);
-  }, n: function() {
-    var r2 = t.next();
-    return a = r2.done, r2;
-  }, e: function(r2) {
-    u = true, o = r2;
-  }, f: function() {
-    try {
-      a || null == t.return || t.return();
-    } finally {
-      if (u) throw o;
-    }
-  } };
-}
-function _unsupportedIterableToArray(r, a) {
-  if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
-  }
-}
-function _arrayLikeToArray(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
-var __create = Object.create;
-var __defProp = Object.defineProperty;
-var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
-var __getOwnPropNames = Object.getOwnPropertyNames;
-var __getProtoOf = Object.getPrototypeOf;
-var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __copyProps = (to, from, except, desc) => {
-  if (from && typeof from === "object" || typeof from === "function") {
-    var _iterator = _createForOfIteratorHelper(__getOwnPropNames(from)), _step;
-    try {
-      for (_iterator.s(); !(_step = _iterator.n()).done; ) {
-        let key = _step.value;
-        if (!__hasOwnProp.call(to, key) && key !== except) __defProp(to, key, {
-          get: () => from[key],
-          enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
-        });
-      }
-    } catch (err) {
-      _iterator.e(err);
-    } finally {
-      _iterator.f();
-    }
-  }
-  return to;
-};
-var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
-  // If the importer is in node compatibility mode or this is not an ESM
-  // file that has been converted to a CommonJS file using a Babel-
-  // compatible transform (i.e. "__esModule" has not been set), then set
-  // "default" to the CommonJS "module.exports" for node compatibility.
-  isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", {
-    value: mod,
-    enumerable: true
-  }) : target,
-  mod
-));
 //! src/Collapsible/modules/util/generateTargetElements.ts
 var generateTargetElements = ($content) => {
-  var _iterator2 = _createForOfIteratorHelper($content.find(".parent-collapsible, .parent-collapsible-using-slide, .parent-collapsible-next")), _step2;
-  try {
-    for (_iterator2.s(); !(_step2 = _iterator2.n()).done; ) {
-      const element = _step2.value;
-      const $parent = $(element).parent();
-      var _iterator3 = _createForOfIteratorHelper(element.classList), _step3;
-      try {
-        for (_iterator3.s(); !(_step3 = _iterator3.n()).done; ) {
-          const className = _step3.value;
-          if (className.slice(0, 18) === "parent-collapsible") {
-            $parent.addClass(className.replace(/^parent-/, ""));
-          }
-        }
-      } catch (err) {
-        _iterator3.e(err);
-      } finally {
-        _iterator3.f();
+  for (const element of $content.find(".parent-collapsible, .parent-collapsible-using-slide, .parent-collapsible-next")) {
+    const $parent = $(element).parent();
+    for (const className of element.classList) {
+      if (className.slice(0, 18) === "parent-collapsible") {
+        $parent.addClass(className.replace(/^parent-/, ""));
       }
     }
-  } catch (err) {
-    _iterator2.e(err);
-  } finally {
-    _iterator2.f();
   }
   $content.find(".collapsible-using-slide, .collapsible-next").addClass("collapsible");
   const $collapsibles = $content.find(".collapsible");
@@ -149,25 +54,17 @@ var hideElement = ($collapsible, time) => {
     }
   } else {
     const $elements = $collapsible.is("table") ? $collapsible.children().children("tr") : $collapsible.contents();
-    var _iterator4 = _createForOfIteratorHelper($elements), _step4;
-    try {
-      for (_iterator4.s(); !(_step4 = _iterator4.n()).done; ) {
-        const element = _step4.value;
-        const $element = $(element);
-        if ($element.hasClass("collapsible-cascade")) {
-          hideElement($element, time);
-        } else if (!$element.hasClass("collapsible-always-show")) {
-          if (useSlide) {
-            $element.slideUp(time);
-          } else {
-            $element.fadeOut(time);
-          }
+    for (const element of $elements) {
+      const $element = $(element);
+      if ($element.hasClass("collapsible-cascade")) {
+        hideElement($element, time);
+      } else if (!$element.hasClass("collapsible-always-show")) {
+        if (useSlide) {
+          $element.slideUp(time);
+        } else {
+          $element.fadeOut(time);
         }
       }
-    } catch (err) {
-      _iterator4.e(err);
-    } finally {
-      _iterator4.f();
     }
   }
 };
@@ -183,25 +80,17 @@ var showElement = ($collapsible, time) => {
     }
   } else {
     const $elements = $collapsible.is("table") ? $collapsible.children().children("tr") : $collapsible.contents();
-    var _iterator5 = _createForOfIteratorHelper($elements), _step5;
-    try {
-      for (_iterator5.s(); !(_step5 = _iterator5.n()).done; ) {
-        const element = _step5.value;
-        const $element = $(element);
-        if ($element.hasClass("collapsible-cascade")) {
-          showElement($element, time);
-        } else if (!$element.hasClass("collapsible-always-show")) {
-          if (useSlide) {
-            $element.slideDown(time);
-          } else {
-            $element.fadeIn(time);
-          }
+    for (const element of $elements) {
+      const $element = $(element);
+      if ($element.hasClass("collapsible-cascade")) {
+        showElement($element, time);
+      } else if (!$element.hasClass("collapsible-always-show")) {
+        if (useSlide) {
+          $element.slideDown(time);
+        } else {
+          $element.fadeIn(time);
         }
       }
-    } catch (err) {
-      _iterator5.e(err);
-    } finally {
-      _iterator5.f();
     }
   }
 };
@@ -265,31 +154,24 @@ var addToggler = ($collapsible, $toggler) => {
     }
   }
 };
-//! src/Collapsible/modules/util/generateTogglerElement.tsx
-var import_ext_gadget2 = __toESM(require("ext.gadget.JSX"), 1);
 //! src/Collapsible/modules/util/Collapsible.module.less
 var toggler = "Collapsible-module__toggler_kvMGjG__4100";
-//! src/Collapsible/modules/util/generateTogglerElement.tsx
+//! src/Collapsible/modules/util/generateTogglerElement.ts
 var generateTogglerElement = ($collapsible, hideText, showText) => {
-  const $toggler = $(/* @__PURE__ */ import_ext_gadget2.default.createElement("span", {
-    className: [toggler, "noprint"]
-  }, "[", /* @__PURE__ */ import_ext_gadget2.default.createElement("a", {
-    role: "button",
-    tabIndex: 0
-  }, $collapsible.hasClass("collapsed") ? showText : hideText), "]"));
+  const $toggler = $("<span>").addClass([toggler, "noprint"]).append("[", $("<a>").attr("role", "button").attr("tabindex", 0).text($collapsible.hasClass("collapsed") ? showText : hideText), "]");
   return $toggler;
 };
 //! src/Collapsible/modules/i18n.ts
-var import_ext_gadget3 = require("ext.gadget.i18n");
+var import_ext_gadget2 = require("ext.gadget.i18n");
 var getI18nMessages = () => {
   return {
-    Collapse: (0, import_ext_gadget3.localize)({
+    Collapse: (0, import_ext_gadget2.localize)({
       en: "collapse",
       ja: "折り畳み",
       "zh-hans": "折叠",
       "zh-hant": "折疊"
     }),
-    Expand: (0, import_ext_gadget3.localize)({
+    Expand: (0, import_ext_gadget2.localize)({
       en: "expand",
       ja: "展開",
       "zh-hans": "展开",
@@ -303,75 +185,43 @@ var getMessage = (key) => {
 };
 //! src/Collapsible/modules/makeCollapsible.ts
 var makeCollapsible = ($collapsibles) => {
-  var _iterator6 = _createForOfIteratorHelper($collapsibles), _step6;
-  try {
-    for (_iterator6.s(); !(_step6 = _iterator6.n()).done; ) {
-      const element = _step6.value;
-      const $collapsible = $(element);
-      if ($collapsible.data("made-collapsible")) {
-        continue;
-      }
-      const hideText = $collapsible.data("collapsetext") || getMessage("Collapse");
-      const showText = $collapsible.data("expandtext") || getMessage("Expand");
-      const $toggler = generateTogglerElement($collapsible, hideText, showText);
-      const $togglerLink = $toggler.find("a");
-      addToggler($collapsible, $toggler);
-      if ($collapsible.hasClass("collapsed")) {
-        hideElement($collapsible, 0);
-      }
-      addListener($collapsible, $togglerLink, hideText, showText);
-      $collapsible.data("made-collapsible", true);
+  for (const element of $collapsibles) {
+    const $collapsible = $(element);
+    if ($collapsible.data("made-collapsible")) {
+      continue;
     }
-  } catch (err) {
-    _iterator6.e(err);
-  } finally {
-    _iterator6.f();
+    const hideText = $collapsible.data("collapsetext") || getMessage("Collapse");
+    const showText = $collapsible.data("expandtext") || getMessage("Expand");
+    const $toggler = generateTogglerElement($collapsible, hideText, showText);
+    const $togglerLink = $toggler.find("a");
+    addToggler($collapsible, $toggler);
+    if ($collapsible.hasClass("collapsed")) {
+      hideElement($collapsible, 0);
+    }
+    addListener($collapsible, $togglerLink, hideText, showText);
+    $collapsible.data("made-collapsible", true);
   }
 };
 //! src/Collapsible/modules/navFrame.ts
 var navFrame = ($content) => {
-  var _iterator7 = _createForOfIteratorHelper($content.find(".NavToggle, .toggleShow, .toggleHide, .NavEnd")), _step7;
-  try {
-    for (_iterator7.s(); !(_step7 = _iterator7.n()).done; ) {
-      const element = _step7.value;
-      element.remove();
-    }
-  } catch (err) {
-    _iterator7.e(err);
-  } finally {
-    _iterator7.f();
+  for (const element of $content.find(".NavToggle, .toggleShow, .toggleHide, .NavEnd")) {
+    element.remove();
   }
-  var _iterator8 = _createForOfIteratorHelper($content.find(".NavFrame, .Boxmerge")), _step8;
-  try {
-    for (_iterator8.s(); !(_step8 = _iterator8.n()).done; ) {
-      const element = _step8.value;
-      if (!element.classList.contains("collapsible")) {
-        element.classList.add("collapsible");
-      }
-      if (!element.classList.contains("Boxmerge")) {
-        element.classList.replace("Boxmerge", "NavFrame");
-      }
+  for (const element of $content.find(".NavFrame, .Boxmerge")) {
+    if (!element.classList.contains("collapsible")) {
+      element.classList.add("collapsible");
     }
-  } catch (err) {
-    _iterator8.e(err);
-  } finally {
-    _iterator8.f();
+    if (!element.classList.contains("Boxmerge")) {
+      element.classList.replace("Boxmerge", "NavFrame");
+    }
   }
-  var _iterator9 = _createForOfIteratorHelper($content.find(".NavContent, .NavPic")), _step9;
-  try {
-    for (_iterator9.s(); !(_step9 = _iterator9.n()).done; ) {
-      const element = _step9.value;
-      if (element.style.display !== "none") {
-        continue;
-      }
-      if (element.parentElement && element.parentElement.classList.contains("NavFrame")) {
-        element.parentElement.classList.add("collapsed");
-      }
+  for (const element of $content.find(".NavContent, .NavPic")) {
+    if (element.style.display !== "none") {
+      continue;
     }
-  } catch (err) {
-    _iterator9.e(err);
-  } finally {
-    _iterator9.f();
+    if (element.parentElement && element.parentElement.classList.contains("NavFrame")) {
+      element.parentElement.classList.add("collapsed");
+    }
   }
 };
 //! src/Collapsible/Collapsible.ts

@@ -1,0 +1,88 @@
+/**
+ * SPDX-License-Identifier: CC-BY-SA-4.0
+ * _addText: '{{Gadget Header|license=CC-BY-SA-4.0}}'
+ *
+ * @base {@link https://www.mediawiki.org/wiki/MediaWiki:Gadget-whoisactive.js}
+ * @source {@link https://github.com/TopRealm/YsArchives-Gadgets/tree/master/src/WhoIsActive}
+ * @license CC-BY-SA-4.0 {@link https://youshou.wiki/wiki/H:CC-BY-SA-4.0}
+ */
+/**
+ * +------------------------------------------------------------+
+ * |            === WARNING: GLOBAL GADGET FILE ===             |
+ * +------------------------------------------------------------+
+ * |       All changes should be made in the repository,        |
+ * |                otherwise they will be lost.                |
+ * +------------------------------------------------------------+
+ * |        Changes to this page may affect many users.         |
+ * | Please discuss changes by opening an issue before editing. |
+ * +------------------------------------------------------------+
+ */
+/* <nowiki> */
+
+/* src/WhoIsActive/WhoIsActive.less */
+.ve-activated .mw-footer .gadget-whoisactive {
+  display: none;
+}
+
+/* sfc-style:~/src/WhoIsActive/modules/App.vue?type=style&index=0 */
+.gadget-whoisactive__badge[data-v-9d775533] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  margin: 0 0.25em !important;
+  padding: 0 0.5em !important;
+  border: 1px solid #e6e6e6;
+  font-size: 0.9em;
+  white-space: nowrap;
+  border-radius: 0.25em;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.mw-footer .gadget-whoisactive__badge[data-v-9d775533] {
+  margin-bottom: 0.25em;
+}
+.gadget-whoisactive__badge--success[data-v-9d775533] {
+  border-color: #338c60;
+  color: #338c60;
+}
+.gadget-whoisactive__badge--info[data-v-9d775533] {
+  border-color: #36c;
+  color: #36c;
+}
+.gadget-whoisactive__badge--purple[data-v-9d775533] {
+  border-color: #800080;
+  color: #800080;
+}
+.gadget-whoisactive__badge--orange[data-v-9d775533] {
+  border-color: #f28500;
+  color: #f28500;
+}
+.gadget-whoisactive__badge--warning[data-v-9d775533] {
+  border-color: #a60;
+  color: #a60;
+}
+.gadget-whoisactive__badge--error[data-v-9d775533] {
+  border-color: #b32424;
+  color: #b32424;
+}
+.gadget-whoisactive__badge--compact .gadget-whoisactive__text[data-v-9d775533] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.gadget-whoisactive__icon[data-v-9d775533] {
+  width: 1em;
+  height: 1em;
+  color: inherit;
+}
+.gadget-whoisactive__icon[data-v-9d775533] svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+/* </nowiki> */
+

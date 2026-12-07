@@ -41,112 +41,6 @@
 "use strict";
 
 // dist/EditConflict/EditConflict.js
-function asyncGeneratorStep(n, t, e, r, o, a, c) {
-  try {
-    var i = n[a](c), u = i.value;
-  } catch (n2) {
-    return void e(n2);
-  }
-  i.done ? t(u) : Promise.resolve(u).then(r, o);
-}
-function _asyncToGenerator(n) {
-  return function() {
-    var t = this, e = arguments;
-    return new Promise(function(r, o) {
-      var a = n.apply(t, e);
-      function _next(n2) {
-        asyncGeneratorStep(a, r, o, _next, _throw, "next", n2);
-      }
-      function _throw(n2) {
-        asyncGeneratorStep(a, r, o, _next, _throw, "throw", n2);
-      }
-      _next(void 0);
-    });
-  };
-}
-function _createForOfIteratorHelper(r, e) {
-  var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) {
-      t && (r = t);
-      var n = 0, F = function() {
-      };
-      return { s: F, n: function() {
-        return n >= r.length ? { done: true } : { done: false, value: r[n++] };
-      }, e: function(r2) {
-        throw r2;
-      }, f: F };
-    }
-    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  var o, a = true, u = false;
-  return { s: function() {
-    t = t.call(r);
-  }, n: function() {
-    var r2 = t.next();
-    return a = r2.done, r2;
-  }, e: function(r2) {
-    u = true, o = r2;
-  }, f: function() {
-    try {
-      a || null == t.return || t.return();
-    } finally {
-      if (u) throw o;
-    }
-  } };
-}
-function _unsupportedIterableToArray(r, a) {
-  if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
-  }
-}
-function _arrayLikeToArray(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
-var __create = Object.create;
-var __defProp = Object.defineProperty;
-var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
-var __getOwnPropNames = Object.getOwnPropertyNames;
-var __getProtoOf = Object.getPrototypeOf;
-var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __copyProps = (to, from, except, desc) => {
-  if (from && typeof from === "object" || typeof from === "function") {
-    var _iterator = _createForOfIteratorHelper(__getOwnPropNames(from)), _step;
-    try {
-      for (_iterator.s(); !(_step = _iterator.n()).done; ) {
-        let key = _step.value;
-        if (!__hasOwnProp.call(to, key) && key !== except) __defProp(to, key, {
-          get: () => from[key],
-          enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
-        });
-      }
-    } catch (err) {
-      _iterator.e(err);
-    } finally {
-      _iterator.f();
-    }
-  }
-  return to;
-};
-var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
-  // If the importer is in node compatibility mode or this is not an ESM
-  // file that has been converted to a CommonJS file using a Babel-
-  // compatible transform (i.e. "__esModule" has not been set), then set
-  // "default" to the CommonJS "module.exports" for node compatibility.
-  isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", {
-    value: mod,
-    enumerable: true
-  }) : target,
-  mod
-));
-//! src/EditConflict/modules/core.ts
-var import_ext_gadget4 = require("ext.gadget.Util");
-//! src/EditConflict/modules/noticeMessage.tsx
-var import_ext_gadget2 = __toESM(require("ext.gadget.JSX"), 1);
 //! src/EditConflict/modules/i18n.ts
 var import_ext_gadget = require("ext.gadget.i18n");
 var getI18nMessages = () => {
@@ -169,19 +63,19 @@ var i18nMessages = getI18nMessages();
 var getMessage = (key) => {
   return i18nMessages[key] || key;
 };
-//! src/EditConflict/modules/noticeMessage.tsx
+//! src/EditConflict/modules/noticeMessage.ts
 var locationReload = () => {
   location.reload();
   return false;
 };
-var NoticeMessage = () => /* @__PURE__ */ import_ext_gadget2.default.createElement("span", null, getMessage("Notice"), /* @__PURE__ */ import_ext_gadget2.default.createElement("a", {
-  onClick: locationReload
-}, getMessage("Refresh")));
+var $noticeMessage = $("<span>").append(getMessage("Notice"), $("<a>").on("click", locationReload).text(getMessage("Refresh")));
+//! src/EditConflict/modules/core.ts
+var import_ext_gadget3 = require("ext.gadget.Util");
 //! src/EditConflict/options.json
 var version = "2.0";
 //! src/EditConflict/modules/api.ts
-var import_ext_gadget3 = require("ext.gadget.Util");
-var api = (0, import_ext_gadget3.initMwApi)("EditConflict/".concat(version));
+var import_ext_gadget2 = require("ext.gadget.Util");
+var api = (0, import_ext_gadget2.initMwApi)(`EditConflict/${version}`);
 //! src/EditConflict/modules/util/queryPageInfo.ts
 var params = {
   action: "query",
@@ -190,97 +84,78 @@ var params = {
   prop: "revisions",
   rvprop: "ids"
 };
-var queryPageInfo = /* @__PURE__ */ (function() {
-  var _ref = _asyncToGenerator(function* (title) {
-    try {
-      return yield api.get({
-        ...params,
-        titles: title
-      });
-    } catch (error) {
-      console.error("[EditConflict] Ajax error:", error);
-      return {};
-    }
-  });
-  return function queryPageInfo2(_x) {
-    return _ref.apply(this, arguments);
-  };
-})();
-//! src/EditConflict/modules/getCurrentRevisionId.ts
-var getCurrentRevisionId = /* @__PURE__ */ (function() {
-  var _ref2 = _asyncToGenerator(function* (title) {
-    const pageInfo = yield queryPageInfo(title);
-    const {
-      query
-    } = pageInfo;
-    if (!query) {
-      return 0;
-    }
-    const [page] = query.pages;
-    if (!page || page.missing) {
-      return 0;
-    }
-    return page.revisions[0].revid;
-  });
-  return function getCurrentRevisionId2(_x2) {
-    return _ref2.apply(this, arguments);
-  };
-})();
-//! src/EditConflict/modules/core.ts
-var import_ext_gadget5 = require("ext.gadget.Toastify");
-var editConflict = /* @__PURE__ */ (function() {
-  var _ref3 = _asyncToGenerator(function* () {
-    let isContinue = true;
-    void (0, import_ext_gadget4.getBody)().then(($body) => {
-      $body.find('input[name="wpSave"]').on("click", () => {
-        isContinue = false;
-      });
+var queryPageInfo = async (title) => {
+  try {
+    return await api.get({
+      ...params,
+      titles: title
     });
-    const checkEditConflict = /* @__PURE__ */ (function() {
-      var _ref4 = _asyncToGenerator(function* () {
-        const {
-          wgCurRevisionId: wgCurRevisionId2,
-          wgPageName
-        } = mw.config.get();
-        const pageRevisionId = yield getCurrentRevisionId(wgPageName);
-        if (!pageRevisionId) {
-          isContinue = false;
-        } else if (pageRevisionId > wgCurRevisionId2) {
-          isContinue = false;
-          (0, import_ext_gadget5.toastify)({
-            node: NoticeMessage(),
-            close: true,
-            duration: -1
-          }, "info");
-        }
-      });
-      return function checkEditConflict2() {
-        return _ref4.apply(this, arguments);
-      };
-    })();
-    while (true) {
-      if (!isContinue) {
-        break;
-      }
-      yield checkEditConflict();
-      if (!isContinue) {
-        break;
-      }
-      yield (0, import_ext_gadget4.delay)(3 * 1e3);
-    }
+  } catch (error) {
+    console.error("[EditConflict] Ajax error:", error);
+    return {};
+  }
+};
+//! src/EditConflict/modules/getCurrentRevisionId.ts
+var getCurrentRevisionId = async (title) => {
+  const pageInfo = await queryPageInfo(title);
+  const {
+    query
+  } = pageInfo;
+  if (!query) {
+    return 0;
+  }
+  const [page] = query.pages;
+  if (!page || page.missing) {
+    return 0;
+  }
+  return page.revisions[0].revid;
+};
+//! src/EditConflict/modules/core.ts
+var import_ext_gadget4 = require("ext.gadget.Toastify");
+var editConflict = async ($body) => {
+  let isContinue = true;
+  $body.find('input[name="wpSave"]').on("click", () => {
+    isContinue = false;
   });
-  return function editConflict2() {
-    return _ref3.apply(this, arguments);
+  const checkEditConflict = async () => {
+    const {
+      wgCurRevisionId: wgCurRevisionId2,
+      wgPageName
+    } = mw.config.get();
+    const pageRevisionId = await getCurrentRevisionId(wgPageName);
+    if (!pageRevisionId) {
+      isContinue = false;
+    } else if (pageRevisionId > wgCurRevisionId2) {
+      isContinue = false;
+      (0, import_ext_gadget4.toastify)({
+        node: $noticeMessage.get(0),
+        close: true,
+        duration: -1
+      }, "info");
+    }
   };
-})();
+  while (true) {
+    if (!isContinue) {
+      break;
+    }
+    await checkEditConflict();
+    if (!isContinue) {
+      break;
+    }
+    await (0, import_ext_gadget3.delay)(3 * 1e3);
+  }
+};
 //! src/EditConflict/EditConflict.ts
+var import_ext_gadget5 = require("ext.gadget.Util");
 var {
   wgAction,
   wgCurRevisionId
 } = mw.config.get();
-if (["edit", "submit"].includes(wgAction) && wgCurRevisionId) {
-  void editConflict();
-}
+void (0, import_ext_gadget5.getBody)().then(($body) => {
+  if (["edit", "submit"].includes(wgAction) && wgCurRevisionId) {
+    void editConflict($body);
+  }
+});
 
 })();
 

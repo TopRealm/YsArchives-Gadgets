@@ -26,30 +26,7 @@
 
 // dist/UserRightsManager/UserRightsManager.js
 //! src/UserRightsManager/UserRightsManager.ts
-function asyncGeneratorStep(n, t, e, r, o, a, c) {
-  try {
-    var i = n[a](c), u = i.value;
-  } catch (n2) {
-    return void e(n2);
-  }
-  i.done ? t(u) : Promise.resolve(u).then(r, o);
-}
-function _asyncToGenerator(n) {
-  return function() {
-    var t = this, e = arguments;
-    return new Promise(function(r, o) {
-      var a = n.apply(t, e);
-      function _next(n2) {
-        asyncGeneratorStep(a, r, o, _next, _throw, "next", n2);
-      }
-      function _throw(n2) {
-        asyncGeneratorStep(a, r, o, _next, _throw, "throw", n2);
-      }
-      _next(void 0);
-    });
-  };
-}
-var import_ext_gadget3 = require("ext.gadget.Util");
+var import_ext_gadget4 = require("ext.gadget.Util");
 //! src/UserRightsManager/modules/getPagePermissions.ts
 var getPagePermissions = () => {
   const {
@@ -65,8 +42,7 @@ var getPagePermissions = () => {
     "LIB_talk:权限申请/申请机器人权限": "bot"
   };
   let permission = null;
-  for (var _i = 0, _Object$entries = Object.entries(pagePermissions); _i < _Object$entries.length; _i++) {
-    const [pageName, pagePermission] = _Object$entries[_i];
+  for (const [pageName, pagePermission] of Object.entries(pagePermissions)) {
     if (pageName === wgPageName) {
       permission = pagePermission;
     } else {
@@ -87,7 +63,7 @@ var userRightsManagerSummary = "（[[MediaWiki:Gadget-UserRightsManager.js|UserR
 var version = "2.0";
 //! src/UserRightsManager/modules/api.ts
 var import_ext_gadget = require("ext.gadget.Util");
-var api = (0, import_ext_gadget.initMwApi)("morebits.js; UserRightsManager/".concat(version));
+var api = (0, import_ext_gadget.initMwApi)(`morebits.js; UserRightsManager/${version}`);
 //! src/UserRightsManager/modules/getPermissionNames.ts
 var getPermissionNames = (permission) => {
   const permissionNames = {
@@ -102,8 +78,7 @@ var getPermissionNames = (permission) => {
     "ipblock-exempt": "IP封禁豁免"
   };
   let permissionName = null;
-  for (var _i2 = 0, _Object$entries2 = Object.entries(permissionNames); _i2 < _Object$entries2.length; _i2++) {
-    const [right, name] = _Object$entries2[_i2];
+  for (const [right, name] of Object.entries(permissionNames)) {
     if (permission === right) {
       permissionName = name;
     } else {
@@ -120,10 +95,10 @@ var assignPermission = ({
   revId,
   expiry
 }) => {
-  const permaLink = "[[Special:PermaLink/".concat(revId, "#User:").concat(userName, "|权限申请]]");
-  let fullSummary = "+".concat(getPermissionNames(permission), "；").concat(permaLink);
+  const permaLink = `[[Special:PermaLink/${revId}#User:${userName}|权限申请]]`;
+  let fullSummary = `+${getPermissionNames(permission)}；${permaLink}`;
   if (summary !== "") {
-    fullSummary += "；".concat(summary);
+    fullSummary += `；${summary}`;
   }
   fullSummary += userRightsManagerSummary;
   const params = {
@@ -148,8 +123,7 @@ var getPermissionTemplate = (permission) => {
     importer: "Importer granted"
   };
   let template = null;
-  for (var _i3 = 0, _Object$entries3 = Object.entries(permissionTemplates); _i3 < _Object$entries3.length; _i3++) {
-    const [pagePermission, templateName] = _Object$entries3[_i3];
+  for (const [pagePermission, templateName] of Object.entries(permissionTemplates)) {
     if (permission === pagePermission) {
       template = templateName;
     } else {
@@ -169,49 +143,53 @@ var issueTemplate = ({
     return;
   }
   const permissionName = getPermissionNames(permission);
-  const talkPage = "User talk:".concat(userName.replace(/ /g, "_"));
+  const talkPage = `User talk:${userName.replace(/ /g, "_")}`;
   const params = {
     action: "edit",
     format: "json",
     title: talkPage,
     appendtext: "\n\n{{".concat("subst:", permissionTemplate, "}}"),
-    summary: "根据共识授予".concat(permissionName).concat(userRightsManagerSummary),
+    summary: `根据共识授予${permissionName}${userRightsManagerSummary}`,
     watchlist: watch ? "watch" : "unwatch"
   };
   return api.postWithEditToken(params);
 };
 //! src/UserRightsManager/modules/markAsDone.ts
+var import_ext_gadget2 = require("ext.gadget.Util");
 var tagLine = userRightsManagerSummary;
-var queryRevisions = /* @__PURE__ */ (function() {
-  var _ref = _asyncToGenerator(function* (titles, rvsection) {
-    const params = {
-      titles,
-      rvsection,
-      action: "query",
-      format: "json",
-      formatversion: "2",
-      prop: "revisions",
-      curtimestamp: true,
-      rvprop: ["content", "timestamp"],
-      rvslots: "main"
-    };
-    return yield api.get(params);
-  });
-  return function queryRevisions2(_x, _x2) {
-    return _ref.apply(this, arguments);
+var queryRevisions = async (titles, rvsection) => {
+  const params = {
+    titles,
+    rvsection,
+    action: "query",
+    format: "json",
+    formatversion: "2",
+    prop: "revisions",
+    curtimestamp: true,
+    rvprop: ["content", "timestamp"],
+    rvslots: "main"
   };
-})();
+  return await api.get(params);
+};
 var markAsDone = ({
   userName,
   index,
   closingRemarks
 }) => {
+  var _ref, _sectionEditLink$href;
   const {
     wgPageName,
     wgUserName
   } = mw.config.get();
-  const sectionNode = document.getElementById("User:".concat(userName.replace(/"/g, ".22").replace(/ /g, "_")).concat(index !== null && index !== void 0 ? index : ""));
-  const sectionNumber = $(sectionNode).siblings(".mw-editsection").find("a:not(.mw-editsection-visualeditor)[href*=edit]").prop("href").match(/section=(\d+)/)[1];
+  const sectionNode = document.getElementById(`User:${userName.replace(/"/g, ".22").replace(/ /g, "_")}${index !== null && index !== void 0 ? index : ""}`);
+  if (!sectionNode) {
+    throw new Error("markAsDone: unable to locate the section heading");
+  }
+  const sectionEditLink = (_ref = (0, import_ext_gadget2.getHeadingEditSection)(sectionNode)) === null || _ref === void 0 ? void 0 : _ref.querySelector('a:not(.mw-editsection-visualeditor)[href*="section="]');
+  const sectionNumber = sectionEditLink === null || sectionEditLink === void 0 || (_sectionEditLink$href = sectionEditLink.href.match(/section=(\d+)/)) === null || _sectionEditLink$href === void 0 ? void 0 : _sectionEditLink$href[1];
+  if (!sectionNumber) {
+    throw new Error("markAsDone: unable to locate the section edit link");
+  }
   let basetimestamp;
   let curtimestamp;
   let content;
@@ -254,7 +232,7 @@ var markAsDone = ({
       title: wgPageName,
       section: sectionNumber,
       text: content,
-      summary: "/* User:".concat(userName, " */ 完成").concat(tagLine),
+      summary: `/* User:${userName} */ 完成${tagLine}`,
       basetimestamp,
       starttimestamp: curtimestamp,
       nocreate: true
@@ -266,8 +244,8 @@ var markAsDone = ({
   });
 };
 //! src/UserRightsManager/modules/useUls.ts
-var import_ext_gadget2 = require("ext.gadget.i18n");
-var uls = (hans, hant = hans) => (0, import_ext_gadget2.localize)({
+var import_ext_gadget3 = require("ext.gadget.i18n");
+var uls = (hans, hant = hans) => (0, import_ext_gadget3.localize)({
   "zh-hans": hans,
   "zh-hant": hant,
   en: hans
@@ -313,7 +291,7 @@ var App_default = /* @__PURE__ */ (0, import_vue.defineComponent)({
     const permissionTemplate = getPermissionTemplate(props.permission);
     const logUrl = mw.util.getUrl("Special:Log/rights", {
       type: "rights",
-      page: "User:".concat(props.userName)
+      page: `User:${props.userName}`
     });
     const expiryItems = [{
       value: "1 day",
@@ -346,7 +324,7 @@ var App_default = /* @__PURE__ */ (0, import_vue.defineComponent)({
         format: "json",
         list: "logevents",
         leaction: "rights/rights",
-        letitle: "User:".concat(props.userName),
+        letitle: `User:${props.userName}`,
         lelimit: 1
       };
       void api.get(params).done((data) => {
@@ -360,7 +338,7 @@ var App_default = /* @__PURE__ */ (0, import_vue.defineComponent)({
         }
         const timestamp = new Morebits.date(log.timestamp).calendar();
         const rights = log.params.newgroups.join("、") || uls("（无）", "（無）");
-        rightLog.value = "".concat(timestamp, " ").concat(log.user).concat(uls("将用户组改为", "將使用者群組改為")).concat(rights);
+        rightLog.value = `${timestamp} ${log.user}${uls("将用户组改为", "將使用者群組改為")}${rights}`;
       });
     };
     const close = () => {
@@ -369,45 +347,41 @@ var App_default = /* @__PURE__ */ (0, import_vue.defineComponent)({
         props.onClose();
       }
     };
-    const submit = /* @__PURE__ */ (function() {
-      var _ref2 = _asyncToGenerator(function* () {
-        if (submitting.value) {
-          return;
-        }
-        submitting.value = true;
-        try {
-          const doneData = yield markAsDone({
-            userName: props.userName,
-            index: props.index,
-            closingRemarks: "\n:".concat(closingRemarks.value)
-          });
-          yield assignPermission({
+    const submit = async () => {
+      if (submitting.value) {
+        return;
+      }
+      submitting.value = true;
+      try {
+        const doneData = await markAsDone({
+          userName: props.userName,
+          index: props.index,
+          closingRemarks: `
+:${closingRemarks.value}`
+        });
+        await assignPermission({
+          userName: props.userName,
+          permission: props.permission,
+          summary: rightsChangeSummary.value,
+          revId: Number.parseInt(doneData["edit"].newrevid, 10),
+          expiry: expiry.value === "other" ? customExpiry.value : expiry.value
+        });
+        if (permissionTemplate) {
+          await issueTemplate({
             userName: props.userName,
             permission: props.permission,
-            summary: rightsChangeSummary.value,
-            revId: Number.parseInt(doneData["edit"].newrevid, 10),
-            expiry: expiry.value === "other" ? customExpiry.value : expiry.value
-          });
-          if (permissionTemplate) {
-            yield issueTemplate({
-              userName: props.userName,
-              permission: props.permission,
-              watch: watchTalkPage.value
-            });
-          }
-          setTimeout(() => location.reload(), 1e3);
-        } catch (error) {
-          submitting.value = false;
-          void mw.notify(String(error), {
-            tag: "UserRightsManager",
-            type: "error"
+            watch: watchTalkPage.value
           });
         }
-      });
-      return function submit2() {
-        return _ref2.apply(this, arguments);
-      };
-    })();
+        setTimeout(() => location.reload(), 1e3);
+      } catch (error) {
+        submitting.value = false;
+        void mw.notify(String(error), {
+          tag: "UserRightsManager",
+          type: "error"
+        });
+      }
+    };
     (0, import_vue2.onMounted)(loadRightLog);
     const __returned__ = {
       props,
@@ -480,7 +454,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
   return (0, import_vue3.openBlock)(), (0, import_vue3.createBlock)($setup["CdxDialog"], {
     open: $setup.open,
     "onUpdate:open": [_cache[5] || (_cache[5] = ($event) => $setup.open = $event), _cache[6] || (_cache[6] = ($event) => $event === false && $setup.close())],
-    title: "授予".concat($setup.permissionName).concat($setup.uls("给", "給")).concat($props.userName),
+    title: `授予${$setup.permissionName}${$setup.uls("给", "給")}${$props.userName}`,
     "use-close-button": true,
     "primary-action": {
       label: $setup.uls("授权", "授權"),
@@ -629,21 +603,22 @@ var showDialog = function showDialog2({
   app.mount(root);
 };
 //! src/UserRightsManager/UserRightsManager.ts
-void (0, import_ext_gadget3.getBody)().then(($body) => {
+void (0, import_ext_gadget4.getBody)().then(($body) => {
   const permission = getPagePermissions();
   if (!permission) {
     return;
   }
   $body.find(".perm-assign-permissions a").on("click", function(event) {
-    var _$element$parents$pre;
     event.preventDefault();
     const $element = $(this);
     const userName = mw.util.getParamValue("user", $element.attr("href"));
     if (!userName) {
       return;
     }
-    const sectionId = (_$element$parents$pre = $element.parents("dl").prev("h4").find(".mw-headline").attr("id")) !== null && _$element$parents$pre !== void 0 ? _$element$parents$pre : "";
-    const index = sectionId === "User:".concat(userName) || sectionId === "User:".concat(userName).replace(/"/g, ".22").replace(/ /g, "_") ? "" : sectionId.replace("User:", "").replace(userName, "").replace(userName.replace(/"/g, ".22").replace(/ /g, "_"), "");
+    const requestList = $element.parents("dl")[0];
+    const heading = requestList ? (0, import_ext_gadget4.getNearestPrecedingHeading)(requestList) : null;
+    const sectionId = heading ? (0, import_ext_gadget4.getHeadingId)(heading) : "";
+    const index = sectionId === `User:${userName}` || sectionId === `User:${userName}`.replace(/"/g, ".22").replace(/ /g, "_") ? "" : sectionId.replace("User:", "").replace(userName, "").replace(userName.replace(/"/g, ".22").replace(/ /g, "_"), "");
     showDialog({
       $body,
       userName,

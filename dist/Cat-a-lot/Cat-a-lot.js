@@ -61,35 +61,7 @@
 "use strict";
 
 // dist/Cat-a-lot/Cat-a-lot.js
-var _templateObject;
-var _templateObject2;
-var _templateObject3;
-function asyncGeneratorStep(n, t, e, r, o, a, c) {
-  try {
-    var i = n[a](c), u = i.value;
-  } catch (n2) {
-    return void e(n2);
-  }
-  i.done ? t(u) : Promise.resolve(u).then(r, o);
-}
-function _asyncToGenerator(n) {
-  return function() {
-    var t = this, e = arguments;
-    return new Promise(function(r, o) {
-      var a = n.apply(t, e);
-      function _next(n2) {
-        asyncGeneratorStep(a, r, o, _next, _throw, "next", n2);
-      }
-      function _throw(n2) {
-        asyncGeneratorStep(a, r, o, _next, _throw, "throw", n2);
-      }
-      _next(void 0);
-    });
-  };
-}
-function _taggedTemplateLiteral(e, t) {
-  return t || (t = e.slice(0)), Object.freeze(Object.defineProperties(e, { raw: { value: Object.freeze(t) } }));
-}
+//! src/Cat-a-lot/options.json
 function _defineProperty(e, r, t) {
   return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: true, configurable: true, writable: true }) : e[r] = t, e;
 }
@@ -107,112 +79,32 @@ function _toPrimitive(t, e) {
   }
   return ("string" === e ? String : Number)(t);
 }
-function _createForOfIteratorHelper(r, e) {
-  var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) {
-      t && (r = t);
-      var n = 0, F = function() {
-      };
-      return { s: F, n: function() {
-        return n >= r.length ? { done: true } : { done: false, value: r[n++] };
-      }, e: function(r2) {
-        throw r2;
-      }, f: F };
-    }
-    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  var o, a = true, u = false;
-  return { s: function() {
-    t = t.call(r);
-  }, n: function() {
-    var r2 = t.next();
-    return a = r2.done, r2;
-  }, e: function(r2) {
-    u = true, o = r2;
-  }, f: function() {
-    try {
-      a || null == t.return || t.return();
-    } finally {
-      if (u) throw o;
-    }
-  } };
-}
-function _unsupportedIterableToArray(r, a) {
-  if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
-  }
-}
-function _arrayLikeToArray(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
-var __create = Object.create;
-var __defProp = Object.defineProperty;
-var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
-var __getOwnPropNames = Object.getOwnPropertyNames;
-var __getProtoOf = Object.getPrototypeOf;
-var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __copyProps = (to, from, except, desc) => {
-  if (from && typeof from === "object" || typeof from === "function") {
-    var _iterator = _createForOfIteratorHelper(__getOwnPropNames(from)), _step;
-    try {
-      for (_iterator.s(); !(_step = _iterator.n()).done; ) {
-        let key = _step.value;
-        if (!__hasOwnProp.call(to, key) && key !== except) __defProp(to, key, {
-          get: () => from[key],
-          enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
-        });
-      }
-    } catch (err) {
-      _iterator.e(err);
-    } finally {
-      _iterator.f();
-    }
-  }
-  return to;
-};
-var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
-  // If the importer is in node compatibility mode or this is not an ESM
-  // file that has been converted to a CommonJS file using a Babel-
-  // compatible transform (i.e. "__esModule" has not been set), then set
-  // "default" to the CommonJS "module.exports" for node compatibility.
-  isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", {
-    value: mod,
-    enumerable: true
-  }) : target,
-  mod
-));
-//! src/Cat-a-lot/options.json
 var apiTag = "Cat-a-lot";
 var targetNamespace = 14;
 var version = "6.0";
 var storageKey = "ext.gadget.Cat-a-Lot_results-";
 //! src/Cat-a-lot/modules/constant.ts
 var CLASS_NAME = "gadget-cat_a_lot";
-var CLASS_NAME_CONTAINER = "".concat(CLASS_NAME, "-container");
-var CLASS_NAME_CONTAINER_DATA = "".concat(CLASS_NAME_CONTAINER, "__data");
-var CLASS_NAME_CONTAINER_DATA_CATEGORY_LIST = "".concat(CLASS_NAME_CONTAINER_DATA, "__category-list");
-var CLASS_NAME_CONTAINER_DATA_CATEGORY_LIST_ACTION = "".concat(CLASS_NAME_CONTAINER_DATA_CATEGORY_LIST, "__action");
-var CLASS_NAME_CONTAINER_DATA_CATEGORY_LIST_NO_FOUND = "".concat(CLASS_NAME_CONTAINER_DATA_CATEGORY_LIST, "--no-found");
-var CLASS_NAME_CONTAINER_DATA_MARK_COUNTER = "".concat(CLASS_NAME_CONTAINER_DATA, "__mark-counter");
-var CLASS_NAME_CONTAINER_DATA_SEARCH_INPUT_CONTAINER_INPUT = "".concat(CLASS_NAME_CONTAINER_DATA, "__search-input-container__input");
-var CLASS_NAME_CONTAINER_DATA_SELECTIONS = "".concat(CLASS_NAME_CONTAINER_DATA, "__selections");
-var CLASS_NAME_CONTAINER_DATA_SELECTIONS_ALL = "".concat(CLASS_NAME_CONTAINER_DATA_SELECTIONS, "__all");
-var CLASS_NAME_CONTAINER_DATA_SELECTIONS_NONE = "".concat(CLASS_NAME_CONTAINER_DATA_SELECTIONS, "__none");
-var CLASS_NAME_CONTAINER_HEAD = "".concat(CLASS_NAME_CONTAINER, "__head");
-var CLASS_NAME_CONTAINER_HEAD_LINK = "".concat(CLASS_NAME_CONTAINER_HEAD, "__link");
-var CLASS_NAME_CONTAINER_HEAD_LINK_ENABLED = "".concat(CLASS_NAME_CONTAINER_HEAD_LINK, "--enabled");
-var CLASS_NAME_CURRENT_COUNTER = "".concat(CLASS_NAME, "-current_counter");
-var CLASS_NAME_FEEDBACK = "".concat(CLASS_NAME, "-feedback");
-var CLASS_NAME_FEEDBACK_DONE = "".concat(CLASS_NAME_FEEDBACK, "--done");
-var CLASS_NAME_LABEL = "".concat(CLASS_NAME, "-label");
-var CLASS_NAME_LABEL_DONE = "".concat(CLASS_NAME_LABEL, "--done");
-var CLASS_NAME_LABEL_LAST_SELECTED = "".concat(CLASS_NAME_LABEL, "--last-selected");
-var CLASS_NAME_LABEL_SELECTED = "".concat(CLASS_NAME_LABEL, "--selected");
+var CLASS_NAME_CONTAINER = `${CLASS_NAME}-container`;
+var CLASS_NAME_CONTAINER_DATA = `${CLASS_NAME_CONTAINER}__data`;
+var CLASS_NAME_CONTAINER_DATA_CATEGORY_LIST = `${CLASS_NAME_CONTAINER_DATA}__category-list`;
+var CLASS_NAME_CONTAINER_DATA_CATEGORY_LIST_ACTION = `${CLASS_NAME_CONTAINER_DATA_CATEGORY_LIST}__action`;
+var CLASS_NAME_CONTAINER_DATA_CATEGORY_LIST_NO_FOUND = `${CLASS_NAME_CONTAINER_DATA_CATEGORY_LIST}--no-found`;
+var CLASS_NAME_CONTAINER_DATA_MARK_COUNTER = `${CLASS_NAME_CONTAINER_DATA}__mark-counter`;
+var CLASS_NAME_CONTAINER_DATA_SEARCH_INPUT_CONTAINER_INPUT = `${CLASS_NAME_CONTAINER_DATA}__search-input-container__input`;
+var CLASS_NAME_CONTAINER_DATA_SELECTIONS = `${CLASS_NAME_CONTAINER_DATA}__selections`;
+var CLASS_NAME_CONTAINER_DATA_SELECTIONS_ALL = `${CLASS_NAME_CONTAINER_DATA_SELECTIONS}__all`;
+var CLASS_NAME_CONTAINER_DATA_SELECTIONS_NONE = `${CLASS_NAME_CONTAINER_DATA_SELECTIONS}__none`;
+var CLASS_NAME_CONTAINER_HEAD = `${CLASS_NAME_CONTAINER}__head`;
+var CLASS_NAME_CONTAINER_HEAD_LINK = `${CLASS_NAME_CONTAINER_HEAD}__link`;
+var CLASS_NAME_CONTAINER_HEAD_LINK_ENABLED = `${CLASS_NAME_CONTAINER_HEAD_LINK}--enabled`;
+var CLASS_NAME_CURRENT_COUNTER = `${CLASS_NAME}-current_counter`;
+var CLASS_NAME_FEEDBACK = `${CLASS_NAME}-feedback`;
+var CLASS_NAME_FEEDBACK_DONE = `${CLASS_NAME_FEEDBACK}--done`;
+var CLASS_NAME_LABEL = `${CLASS_NAME}-label`;
+var CLASS_NAME_LABEL_DONE = `${CLASS_NAME_LABEL}--done`;
+var CLASS_NAME_LABEL_LAST_SELECTED = `${CLASS_NAME_LABEL}--last-selected`;
+var CLASS_NAME_LABEL_SELECTED = `${CLASS_NAME_LABEL}--selected`;
 var DEFAULT_SETTING = {
   docleanup: {
     default: false,
@@ -387,13 +279,23 @@ var setMessages = () => {
     });
   }
 };
-//! src/Cat-a-lot/modules/core.tsx
-var import_ext_gadget2 = require("ext.gadget.Util");
-var import_ext_gadget3 = __toESM(require("ext.gadget.JSX"), 1);
 //! src/Cat-a-lot/modules/api.ts
 var import_ext_gadget = require("ext.gadget.Util");
-var api = (0, import_ext_gadget.initMwApi)("Cat-a-lot/".concat(version));
-//! src/Cat-a-lot/modules/core.tsx
+var api = (0, import_ext_gadget.initMwApi)(`Cat-a-lot/${version}`);
+//! src/Cat-a-lot/modules/getCachedKeys.ts
+var getCachedKeys = () => {
+  const variantCache = {};
+  const store = mw.storage.session || mw.storage;
+  for (const [key, value] of Object.entries(store["store"])) {
+    if (key.startsWith(storageKey) && Array.isArray(value)) {
+      const cacheKey = key.replace(storageKey, "");
+      variantCache[cacheKey] = value;
+    }
+  }
+  return variantCache;
+};
+//! src/Cat-a-lot/modules/core.ts
+var import_ext_gadget2 = require("ext.gadget.Util");
 var {
   wgCanonicalSpecialPageName,
   wgFormattedNamespaces,
@@ -401,11 +303,46 @@ var {
   wgNamespaceNumber,
   wgTitle
 } = mw.config.get();
-var catALot = () => {
+var catALot = async ($body) => {
   var _CAL;
   /*! Cat-a-lot | CC-BY-SA-4.0 <https://ysymh.cc/H:CC-BY-SA-4.0> */
   class CAL {
-    constructor($body) {
+    static enqueueApiCall(fn) {
+      return new Promise((resolve, reject) => {
+        CAL.requestQueue.push({
+          fn,
+          resolve,
+          reject
+        });
+        if (!CAL.processingQueue) {
+          CAL.processingQueue = true;
+          void CAL.processQueue();
+        }
+      });
+    }
+    static async processQueue() {
+      while (CAL.requestQueue.length) {
+        const {
+          fn,
+          resolve,
+          reject
+        } = CAL.requestQueue.shift();
+        const now = Date.now();
+        const wait = Math.max(0, CAL.requestDelay - (now - CAL.lastStart));
+        if (wait) {
+          await new Promise((r) => setTimeout(r, wait));
+        }
+        CAL.lastStart = Date.now();
+        try {
+          const res = await fn();
+          resolve(res);
+        } catch (e) {
+          reject(e);
+        }
+      }
+      CAL.processingQueue = false;
+    }
+    constructor($body2) {
       var _mw$util$getParamValu;
       _defineProperty(this, "$body", void 0);
       _defineProperty(this, "$container", void 0);
@@ -415,63 +352,69 @@ var catALot = () => {
       _defineProperty(this, "$searchInput", void 0);
       _defineProperty(this, "$head", void 0);
       _defineProperty(this, "$link", void 0);
+      _defineProperty(this, "resizeCleanup", void 0);
       if (!mw.message("cat-a-lot-loading").parse()) {
         mw.messages.set(CAL.MESSAGES);
       }
-      this.$body = $body;
+      this.$body = $body2;
       CAL.initSettings();
-      const container = /* @__PURE__ */ import_ext_gadget3.default.createElement("div", {
-        className: [CLASS_NAME, CLASS_NAME_CONTAINER, "noprint"]
-      }, /* @__PURE__ */ import_ext_gadget3.default.createElement("div", {
-        className: CLASS_NAME_CONTAINER_DATA
-      }, /* @__PURE__ */ import_ext_gadget3.default.createElement("div", {
-        className: CLASS_NAME_CONTAINER_DATA_MARK_COUNTER
-      }), /* @__PURE__ */ import_ext_gadget3.default.createElement("div", {
-        className: CLASS_NAME_CONTAINER_DATA_CATEGORY_LIST
-      }), /* @__PURE__ */ import_ext_gadget3.default.createElement("div", null, /* @__PURE__ */ import_ext_gadget3.default.createElement("input", {
-        className: CLASS_NAME_CONTAINER_DATA_SEARCH_INPUT_CONTAINER_INPUT,
+      const $container = $("<div>").addClass([CLASS_NAME, CLASS_NAME_CONTAINER, "noprint"]).append($("<div>").addClass(CLASS_NAME_CONTAINER_DATA).append($("<div>").addClass(CLASS_NAME_CONTAINER_DATA_MARK_COUNTER), $("<div>").addClass(CLASS_NAME_CONTAINER_DATA_CATEGORY_LIST), $("<div>").append($("<input>").addClass(CLASS_NAME_CONTAINER_DATA_SEARCH_INPUT_CONTAINER_INPUT).attr({
         placeholder: CAL.msg("enter-name"),
         type: "text",
-        value: CAL.isSearchMode ? (_mw$util$getParamValu = mw.util.getParamValue("search")) !== null && _mw$util$getParamValu !== void 0 ? _mw$util$getParamValu : "" : "",
-        onKeyDown: (event) => {
-          const $element = $(event.currentTarget);
-          if (event.key === "Enter") {
-            var _$element$val$trim, _$element$val;
-            const cat = (_$element$val$trim = (_$element$val = $element.val()) === null || _$element$val === void 0 ? void 0 : _$element$val.trim()) !== null && _$element$val$trim !== void 0 ? _$element$val$trim : "";
-            if (cat) {
-              this.updateCats(cat);
-            }
+        value: CAL.isSearchMode ? (_mw$util$getParamValu = mw.util.getParamValue("search")) !== null && _mw$util$getParamValu !== void 0 ? _mw$util$getParamValu : "" : ""
+      }).on("keydown", (event) => {
+        const $element = $(event.currentTarget);
+        if (event.key === "Enter") {
+          var _trim;
+          const cat = (_trim = `${$element.val()}`.trim()) !== null && _trim !== void 0 ? _trim : "";
+          if (cat) {
+            this.updateCats(cat);
           }
         }
-      })), /* @__PURE__ */ import_ext_gadget3.default.createElement("div", {
-        className: CLASS_NAME_CONTAINER_DATA_SELECTIONS
-      }, [CAL.msg("select"), " "], /* @__PURE__ */ import_ext_gadget3.default.createElement("a", {
-        className: CLASS_NAME_CONTAINER_DATA_SELECTIONS_ALL,
-        onClick: () => {
-          this.toggleAll(true);
-        }
-      }, CAL.msg("all")), " • ", /* @__PURE__ */ import_ext_gadget3.default.createElement("a", {
-        className: CLASS_NAME_CONTAINER_DATA_SELECTIONS_NONE,
-        onClick: () => {
-          this.toggleAll(false);
-        }
-      }, CAL.msg("none")))), /* @__PURE__ */ import_ext_gadget3.default.createElement("div", {
-        className: CLASS_NAME_CONTAINER_HEAD
-      }, /* @__PURE__ */ import_ext_gadget3.default.createElement("a", {
-        className: CLASS_NAME_CONTAINER_HEAD_LINK
-      }, "Cat-a-lot")));
-      this.$container = $(container);
+      })), $("<div>").addClass(CLASS_NAME_CONTAINER_DATA_SELECTIONS).append(`${CAL.msg("select")} `, $("<a>").addClass(CLASS_NAME_CONTAINER_DATA_SELECTIONS_ALL).on("click", () => {
+        this.toggleAll(true);
+      }).text(CAL.msg("all")), " • ", $("<a>").addClass(CLASS_NAME_CONTAINER_DATA_SELECTIONS_NONE).on("click", () => {
+        this.toggleAll(false);
+      }).text(CAL.msg("none")))), $("<div>").addClass(CLASS_NAME_CONTAINER_HEAD).append($("<a>").addClass(CLASS_NAME_CONTAINER_HEAD_LINK).text("Cat-a-lot")));
+      this.$container = $container;
       this.$container.appendTo(this.$body);
-      this.$dataContainer = this.$container.find(".".concat(CLASS_NAME_CONTAINER_DATA));
-      this.$markCounter = this.$dataContainer.find(".".concat(CLASS_NAME_CONTAINER_DATA_MARK_COUNTER));
-      this.$resultList = this.$dataContainer.find(".".concat(CLASS_NAME_CONTAINER_DATA_CATEGORY_LIST));
-      this.$searchInput = this.$dataContainer.find(".".concat(CLASS_NAME_CONTAINER_DATA_SEARCH_INPUT_CONTAINER_INPUT));
-      this.$head = this.$container.find(".".concat(CLASS_NAME_CONTAINER_HEAD));
-      this.$link = this.$head.find(".".concat(CLASS_NAME_CONTAINER_HEAD_LINK));
+      this.$dataContainer = this.$container.find(`.${CLASS_NAME_CONTAINER_DATA}`);
+      this.$markCounter = this.$dataContainer.find(`.${CLASS_NAME_CONTAINER_DATA_MARK_COUNTER}`);
+      this.$resultList = this.$dataContainer.find(`.${CLASS_NAME_CONTAINER_DATA_CATEGORY_LIST}`);
+      this.$searchInput = this.$dataContainer.find(`.${CLASS_NAME_CONTAINER_DATA_SEARCH_INPUT_CONTAINER_INPUT}`);
+      this.$head = this.$container.find(`.${CLASS_NAME_CONTAINER_HEAD}`);
+      this.$link = this.$head.find(`.${CLASS_NAME_CONTAINER_HEAD_LINK}`);
     }
     buildElements() {
-      const regexCat = new RegExp("^\\s*".concat(CAL.localizedRegex(CAL.TARGET_NAMESPACE, "Category"), ":"), "");
+      const regexCat = new RegExp(`^\\s*${CAL.localizedRegex(CAL.TARGET_NAMESPACE, "Category")}:`, "");
       let isCompositionStart;
+      let autocompleteRequest = 0;
+      let selectedSuggestion = -1;
+      const $suggestions = $("<ul>").addClass(`${CLASS_NAME_CONTAINER_DATA_SEARCH_INPUT_CONTAINER_INPUT}-suggestions`);
+      $suggestions.hide().appendTo(this.$container);
+      const hideSuggestions = () => {
+        selectedSuggestion = -1;
+        $suggestions.empty().hide();
+      };
+      const selectSuggestion = (category) => {
+        this.$searchInput.val(category).trigger("focus");
+        hideSuggestions();
+      };
+      const showSuggestions = (categories) => {
+        selectedSuggestion = -1;
+        $suggestions.empty();
+        for (const category of categories) {
+          $("<li>").text(category).on("mousedown", (event) => {
+            event.preventDefault();
+            selectSuggestion(category);
+          }).appendTo($suggestions);
+        }
+        if (categories.length) {
+          $suggestions.show();
+        } else {
+          hideSuggestions();
+        }
+      };
       this.$searchInput.on("compositionstart", () => {
         isCompositionStart = true;
       });
@@ -492,36 +435,46 @@ var catALot = () => {
         if (newVal !== oldVal) {
           currentTarget.value = newVal;
         }
-      });
-      const initAutocomplete = () => {
-        if (CAL.isAutoCompleteInit) {
+        if (event.type !== "input") {
           return;
         }
-        CAL.isAutoCompleteInit = true;
-        this.$searchInput.autocomplete({
-          source: (request, response) => {
-            this.doAPICall({
-              action: "opensearch",
-              namespace: CAL.TARGET_NAMESPACE,
-              redirects: "resolve",
-              search: request.term
-            }, (result) => {
-              if (result[1]) {
-                response($(result[1]).map((_index, item) => item.replace(regexCat, "")));
-              }
-            });
-          },
-          position: {
-            my: "right bottom",
-            at: "right top",
-            of: this.$searchInput
-          },
-          appendTo: ".".concat(CLASS_NAME_CONTAINER)
+        const requestId = ++autocompleteRequest;
+        const search = newVal.trim();
+        if (!search) {
+          hideSuggestions();
+          return;
+        }
+        this.doAPICall({
+          action: "opensearch",
+          namespace: CAL.TARGET_NAMESPACE,
+          redirects: "resolve",
+          search
+        }, (result) => {
+          if (requestId !== autocompleteRequest) {
+            return;
+          }
+          showSuggestions(((result === null || result === void 0 ? void 0 : result[1]) || []).map((item) => item.replace(regexCat, "")).filter((item) => item.length > 0));
         });
-      };
+      });
+      this.$searchInput.on("keydown", (event) => {
+        const suggestions = $suggestions.children();
+        if (event.key === "Escape") {
+          hideSuggestions();
+        } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+          if (!suggestions.length) return;
+          event.preventDefault();
+          selectedSuggestion = (event.key === "ArrowDown" ? selectedSuggestion + 1 : selectedSuggestion - 1 + suggestions.length) % suggestions.length;
+          suggestions.removeClass("selected").eq(selectedSuggestion).addClass("selected");
+        } else if (event.key === "Enter" && selectedSuggestion >= 0) {
+          event.preventDefault();
+          selectSuggestion(suggestions.eq(selectedSuggestion).text());
+        }
+      });
+      this.$searchInput.on("blur", () => {
+        window.setTimeout(hideSuggestions, 100);
+      });
       this.$link.on("click", (event) => {
         $(event.currentTarget).toggleClass(CLASS_NAME_CONTAINER_HEAD_LINK_ENABLED);
-        initAutocomplete();
         this.run();
       });
     }
@@ -532,29 +485,27 @@ var catALot = () => {
       if (typeOfCatALotPrefs === "object" && !Array.isArray(catALotPrefs) || typeOfCatALotPrefs !== "object") {
         catALotPrefs = {};
       }
-      for (var _i = 0, _Object$keys = Object.keys(CAL.DEFAULT_SETTING); _i < _Object$keys.length; _i++) {
+      for (const settingKey of Object.keys(CAL.DEFAULT_SETTING)) {
         var _catALotPrefs$setting;
-        const settingKey = _Object$keys[_i];
         const setting = CAL.DEFAULT_SETTING[settingKey];
         CAL.settings[settingKey] = (_catALotPrefs$setting = catALotPrefs[settingKey]) !== null && _catALotPrefs$setting !== void 0 ? _catALotPrefs$setting : setting.default;
         if (!setting.select_i18n) {
           continue;
         }
         setting.select = {};
-        for (var _i2 = 0, _Object$keys2 = Object.keys(setting.select_i18n); _i2 < _Object$keys2.length; _i2++) {
-          const messageKey = _Object$keys2[_i2];
+        for (const messageKey of Object.keys(setting.select_i18n)) {
           const message = setting.select_i18n[messageKey];
           setting.select[CAL.msg(messageKey)] = message;
         }
       }
     }
     static msg(key, ...args) {
-      const fullKey = "cat-a-lot-".concat(key);
+      const fullKey = `cat-a-lot-${key}`;
       return args.length ? mw.message(fullKey, ...args).parse() : mw.message(fullKey).plain();
     }
     static localizedRegex(namespaceNumber, fallback) {
       var _CAL$wgFormattedNames;
-      const wikiTextBlank = String.raw(_templateObject || (_templateObject = _taggedTemplateLiteral(["[	 _  ᠎ - \u2028\u2029  　]+"], ["[\\t _\\xA0\\u1680\\u180E\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]+"])));
+      const wikiTextBlank = String.raw`[\t _\xA0\u1680\u180E\u2000-\u200A\u2028\u2029\u202F\u205F\u3000]+`;
       const wikiTextBlankRE = new RegExp(wikiTextBlank, "g");
       const createRegexStr = (name) => {
         if (!(name !== null && name !== void 0 && name.length)) {
@@ -565,136 +516,172 @@ var catALot = () => {
           const initial = name.slice(i, i + 1);
           const ll = initial.toLowerCase();
           const ul = initial.toUpperCase();
-          regexName += ll === ul ? initial : "[".concat(ll).concat(ul, "]");
+          regexName += ll === ul ? initial : `[${ll}${ul}]`;
         }
-        return regexName.replace(/([$()*+.?\\^])/g, String.raw(_templateObject2 || (_templateObject2 = _taggedTemplateLiteral(["$1"], ["\\$1"])))).replace(wikiTextBlankRE, wikiTextBlank);
+        return regexName.replace(/([$()*+.?\\^])/g, String.raw`\$1`).replace(wikiTextBlankRE, wikiTextBlank);
       };
       fallback = fallback.toLowerCase();
       const canonical = (_CAL$wgFormattedNames = CAL.wgFormattedNamespaces[namespaceNumber]) === null || _CAL$wgFormattedNames === void 0 ? void 0 : _CAL$wgFormattedNames.toLowerCase();
       let regexString = createRegexStr(canonical);
       if (fallback && canonical !== fallback) {
-        regexString += "|".concat(createRegexStr(fallback));
+        regexString += `|${createRegexStr(fallback)}`;
       }
-      for (var _i3 = 0, _Object$keys3 = Object.keys(CAL.wgNamespaceIds); _i3 < _Object$keys3.length; _i3++) {
-        const catName = _Object$keys3[_i3];
+      for (const catName of Object.keys(CAL.wgNamespaceIds)) {
         if (catName.toLowerCase() !== canonical && catName.toLowerCase() !== fallback && CAL.wgNamespaceIds[catName] === namespaceNumber) {
-          regexString += "|".concat(createRegexStr(catName));
+          regexString += `|${createRegexStr(catName)}`;
         }
       }
-      return "(?:".concat(regexString, ")");
+      return `(?:${regexString})`;
     }
     updateSelectionCounter() {
-      CAL.$selectedLabels = CAL.$labels.filter(".".concat(CLASS_NAME_LABEL_SELECTED));
+      CAL.$selectedLabels = CAL.$labels.filter(`.${CLASS_NAME_LABEL_SELECTED}`);
       this.$markCounter.show().html(CAL.msg("files-selected", CAL.$selectedLabels.length.toString()));
     }
     toggleAll(select) {
       CAL.$labels.toggleClass(CLASS_NAME_LABEL_SELECTED, select);
       this.updateSelectionCounter();
     }
-    static findAllVariants(category) {
-      return _asyncToGenerator(function* () {
-        if (CAL.variantCache[category] !== void 0) {
-          return CAL.variantCache[category];
-        }
-        if (mw.storage.getObject(storageKey + category)) {
-          CAL.variantCache[category] = mw.storage.getObject(storageKey + category);
-          return CAL.variantCache[category];
-        }
-        let results = [];
-        const params = {
-          action: "parse",
-          format: "json",
-          formatversion: "2",
-          text: category,
-          title: "temp"
-        };
-        for (var _i4 = 0, _VARIANTS = VARIANTS; _i4 < _VARIANTS.length; _i4++) {
-          const variant = _VARIANTS[_i4];
-          try {
-            const {
-              parse
-            } = yield CAL.api.get({
-              ...params,
-              variant
-            });
-            const {
-              text
-            } = parse;
-            const result = $(text).eq(0).text().trim();
-            results[results.length] = result;
-          } catch {
+    static async findAllVariants(category) {
+      if (CAL.variantCache[category] !== void 0 && Array.isArray(CAL.variantCache[category])) {
+        return CAL.variantCache[category];
+      }
+      const store = mw.storage.session || mw.storage;
+      if (store.getObject(storageKey + category) !== void 0 && Array.isArray(store.getObject(storageKey + category))) {
+        CAL.variantCache[category] = store.getObject(storageKey + category);
+        return CAL.variantCache[category];
+      }
+      const results = [category];
+      const params = {
+        ...(0, import_ext_gadget2.getLegacyParserParams)(),
+        action: "parse",
+        format: "json",
+        formatversion: "2",
+        text: `<ul id="cal-variants">
+	<li id="cal-zh">-{zh|${category}}-</li>
+	<li id="cal-zh-hans">-{zh-hans|${category}}-</li>
+	<li id="cal-zh-hant">-{zh-hant|${category}}-</li>
+	<li id="cal-zh-cn">-{zh-cn|${category}}-</li>
+	<li id="cal-zh-hk">-{zh-hk|${category}}-</li>
+	<li id="cal-zh-mo">-{zh-mo|${category}}-</li>
+	<li id="cal-zh-my">-{zh-my|${category}}-</li>
+	<li id="cal-zh-sg">-{zh-sg|${category}}-</li>
+	<li id="cal-zh-tw">-{zh-tw|${category}}-</li>
+</ul>`,
+        title: "temp",
+        variant: "zh"
+      };
+      try {
+        const {
+          parse
+        } = await CAL.enqueueApiCall(() => CAL.api.get(params));
+        const {
+          text
+        } = parse;
+        const parsed = new DOMParser().parseFromString(text, "text/html");
+        for (const variant of VARIANTS) {
+          const variantNode = parsed.querySelector(`#cal-${variant}`);
+          if (variantNode) {
+            results.push(variantNode.textContent);
           }
         }
-        results = (0, import_ext_gadget2.uniqueArray)(results);
-        CAL.variantCache[category] = results;
-        mw.storage.setObject(storageKey + category, results, 60 * 60 * 24);
-        return results;
-      })();
+      } catch {
+      }
+      CAL.variantCache[category] = [...new Set(results)];
+      store.setObject(storageKey + category, CAL.variantCache[category], 60 * 60 * 24);
+      return CAL.variantCache[category];
     }
-    static regexBuilder(category) {
-      return _asyncToGenerator(function* () {
-        const catName = CAL.localizedRegex(CAL.TARGET_NAMESPACE, "Category");
-        category = category.replace(/^[\s_]+/, "").replace(/[\s_]+$/, "");
-        const variants = yield CAL.findAllVariants(category);
-        const variantRegExps = [];
-        var _iterator2 = _createForOfIteratorHelper(variants), _step2;
-        try {
-          for (_iterator2.s(); !(_step2 = _iterator2.n()).done; ) {
-            let variant = _step2.value;
-            variant = mw.util.escapeRegExp(variant);
-            variant = variant.replace(/[\s_]+/g, String.raw(_templateObject3 || (_templateObject3 = _taggedTemplateLiteral(["[s_]+"], ["[\\s_]+"]))));
-            const first = variant.slice(0, 1);
-            if (first.toUpperCase() !== first.toLowerCase()) {
-              variant = "[".concat(first.toUpperCase()).concat(first.toLowerCase(), "]").concat(variant.slice(1));
-            }
-            variantRegExps[variantRegExps.length] = variant;
-          }
-        } catch (err) {
-          _iterator2.e(err);
-        } finally {
-          _iterator2.f();
+    static findCategorySpelling(text, regex) {
+      regex.lastIndex = 0;
+      const match = regex.exec(text);
+      regex.lastIndex = 0;
+      if (!match) {
+        return null;
+      }
+      let name = match[0].slice(match[0].indexOf(":") + 1);
+      const pipe = name.indexOf("|");
+      if (pipe !== -1) {
+        name = name.slice(0, pipe);
+      }
+      name = name.replace(/\]\]\s*$/, "").trim();
+      return name || null;
+    }
+    static normalizeCategoryForCompare(name) {
+      return name.replace(/^[\s_]+/, "").replace(/[\s_]+$/, "").replace(/[\s_]+/g, " ").replace(/^./, (char) => char.toLowerCase());
+    }
+    static async areSameCategoryVariant(a, b) {
+      if (CAL.normalizeCategoryForCompare(a) === CAL.normalizeCategoryForCompare(b)) {
+        return true;
+      }
+      const [variantsA, variantsB] = await Promise.all([CAL.findAllVariants(a), CAL.findAllVariants(b)]);
+      const variantsBSet = new Set(variantsB.map((name) => CAL.normalizeCategoryForCompare(name)));
+      return variantsA.some((name) => variantsBSet.has(CAL.normalizeCategoryForCompare(name)));
+    }
+    static async regexBuilder(category) {
+      const catName = CAL.localizedRegex(CAL.TARGET_NAMESPACE, "Category");
+      category = category.replace(/^[\s_]+/, "").replace(/[\s_]+$/, "");
+      const variants = await CAL.findAllVariants(category);
+      const variantRegExps = [];
+      for (let variant of variants) {
+        variant = mw.util.escapeRegExp(variant);
+        variant = variant.replace(/[\s_]+/g, String.raw`[\s_]+`);
+        const first = variant.slice(0, 1);
+        if (first.toUpperCase() !== first.toLowerCase()) {
+          variant = `[${first.toUpperCase()}${first.toLowerCase()}]${variant.slice(1)}`;
         }
-        return new RegExp("\\[\\[[\\s_]*".concat(catName, "[\\s_]*:[\\s_]*(?:").concat(variantRegExps.join("|"), ")[\\s_]*(\\|[^\\]]*(?:\\][^\\]]+)*)?\\]\\]"), "g");
-      })();
+        variantRegExps.push(variant);
+      }
+      return new RegExp(`\\[\\[[\\s_]*${catName}[\\s_]*:[\\s_]*(?:${variantRegExps.join("|")})[\\s_]*(\\|[^\\]]*(?:\\][^\\]]+)*)?\\]\\]`, "g");
+    }
+    static async doAPICallAsync(_params) {
+      const params = {
+        ..._params,
+        format: "json",
+        formatversion: "2"
+      };
+      let retryCount = 0;
+      while (true) {
+        try {
+          if (params["action"] === "query") {
+            return await CAL.enqueueApiCall(() => CAL.api.get(params));
+          }
+          return await CAL.enqueueApiCall(() => CAL.api.post(params));
+        } catch (error) {
+          mw.log.error("[Cat-a-lot] Ajax error:", error);
+          if (retryCount < 4) {
+            retryCount++;
+            await new Promise((resolve) => setTimeout(resolve, 300));
+            continue;
+          }
+          throw error;
+        }
+      }
     }
     doAPICall(_params, callback) {
-      const params = _params;
-      params["format"] = "json";
-      params["formatversion"] = "2";
-      let i = 0;
-      const doCall = () => {
-        const handleError = (error) => {
-          mw.log.error("[Cat-a-lot] Ajax error:", error);
-          if (i < 4) {
-            setTimeout(doCall, 300);
-            i++;
-          } else if (params["title"]) {
-            CAL.connectionError[CAL.connectionError.length] = params["title"];
-            this.updateCounter();
-          }
-        };
-        if (params["action"] === "query") {
-          CAL.api.get(params).then(callback).catch(handleError);
-        } else {
-          CAL.api.post(params).then(callback).catch(handleError);
+      CAL.doAPICallAsync(_params).then((data) => {
+        callback(data);
+      }).catch((error) => {
+        mw.log.error("[Cat-a-lot] Ajax error:", error);
+        const params = _params;
+        if (params.title) {
+          CAL.connectionError.push(params.title);
+          this.updateCounter();
         }
-      };
-      doCall();
+      });
     }
     static markAsDone($markedLabel, targetCategory, mode) {
       $markedLabel.addClass(CLASS_NAME_LABEL_DONE);
       switch (mode) {
         case "add":
-          $markedLabel.append(/* @__PURE__ */ import_ext_gadget3.default.createElement(import_ext_gadget3.default.Fragment, null, /* @__PURE__ */ import_ext_gadget3.default.createElement("br", null), CAL.msg("added-cat", targetCategory)));
+          $markedLabel.append($("<br>"), CAL.msg("added-cat", targetCategory));
           break;
         case "copy":
-          $markedLabel.append(/* @__PURE__ */ import_ext_gadget3.default.createElement(import_ext_gadget3.default.Fragment, null, /* @__PURE__ */ import_ext_gadget3.default.createElement("br", null), CAL.msg("copied-cat", targetCategory)));
+          $markedLabel.append($("<br>"), CAL.msg("copied-cat", targetCategory));
           break;
         case "move":
-          $markedLabel.append(/* @__PURE__ */ import_ext_gadget3.default.createElement(import_ext_gadget3.default.Fragment, null, /* @__PURE__ */ import_ext_gadget3.default.createElement("br", null), CAL.msg("moved-cat", targetCategory)));
+          $markedLabel.append($("<br>"), CAL.msg("moved-cat", targetCategory));
           break;
         case "remove":
-          $markedLabel.append(/* @__PURE__ */ import_ext_gadget3.default.createElement(import_ext_gadget3.default.Fragment, null, /* @__PURE__ */ import_ext_gadget3.default.createElement("br", null), CAL.msg("removed-cat", targetCategory)));
+          $markedLabel.append($("<br>"), CAL.msg("removed-cat", targetCategory));
           break;
       }
     }
@@ -710,30 +697,22 @@ var catALot = () => {
         cursor: "",
         overflow: ""
       });
-      this.$body.find(".".concat(CLASS_NAME_FEEDBACK)).addClass(CLASS_NAME_FEEDBACK_DONE);
+      this.$body.find(`.${CLASS_NAME_FEEDBACK}`).addClass(CLASS_NAME_FEEDBACK_DONE);
       const $parent = CAL.$counter.parent();
-      $parent.html(/* @__PURE__ */ import_ext_gadget3.default.createElement("h3", null, CAL.msg("done")));
-      $parent.append(/* @__PURE__ */ import_ext_gadget3.default.createElement(import_ext_gadget3.default.Fragment, null, CAL.msg("all-done"), /* @__PURE__ */ import_ext_gadget3.default.createElement("br", null)));
-      $parent.append(/* @__PURE__ */ import_ext_gadget3.default.createElement("a", {
-        onClick: () => {
-          CAL.$progressDialog.remove();
-          this.toggleAll(false);
-        }
-      }, CAL.msg("return-to-page")));
+      $parent.empty().append($("<h3>").text(CAL.msg("done")));
+      $parent.append(CAL.msg("all-done"), $("<br>"));
+      $parent.append($("<a>").on("click", () => {
+        CAL.$progressDialog.remove();
+        this.toggleAll(false);
+      }).text(CAL.msg("return-to-page")));
       if (CAL.alreadyThere.length) {
-        $parent.append(/* @__PURE__ */ import_ext_gadget3.default.createElement(import_ext_gadget3.default.Fragment, null, /* @__PURE__ */ import_ext_gadget3.default.createElement("h5", null, CAL.msg("skipped-already", CAL.alreadyThere.length.toString())), CAL.alreadyThere.reduce((pre, cur, index) => index < CAL.alreadyThere.length - 1 ? [...pre, cur, /* @__PURE__ */ import_ext_gadget3.default.createElement("br", {
-          key: index
-        })] : [...pre, cur], [])));
+        $parent.append($("<h5>").text(CAL.msg("skipped-already", CAL.alreadyThere.length.toString())), ...CAL.alreadyThere.reduce((pre, cur, index) => index < CAL.alreadyThere.length - 1 ? [...pre, cur, $("<br>")] : [...pre, cur], []));
       }
       if (CAL.notFound.length) {
-        $parent.append(/* @__PURE__ */ import_ext_gadget3.default.createElement(import_ext_gadget3.default.Fragment, null, /* @__PURE__ */ import_ext_gadget3.default.createElement("h5", null, CAL.msg("skipped-not-found", CAL.notFound.length.toString())), CAL.notFound.reduce((pre, cur, index) => index < CAL.notFound.length - 1 ? [...pre, cur, /* @__PURE__ */ import_ext_gadget3.default.createElement("br", {
-          key: index
-        })] : [...pre, cur], [])));
+        $parent.append($("<h5>").text(CAL.msg("skipped-not-found", CAL.notFound.length.toString())), ...CAL.notFound.reduce((pre, cur, index) => index < CAL.notFound.length - 1 ? [...pre, cur, $("<br>")] : [...pre, cur], []));
       }
       if (CAL.connectionError.length) {
-        $parent.append(/* @__PURE__ */ import_ext_gadget3.default.createElement(import_ext_gadget3.default.Fragment, null, /* @__PURE__ */ import_ext_gadget3.default.createElement("h5", null, CAL.msg("skipped-server", CAL.connectionError.length.toString())), CAL.connectionError.reduce((pre, cur, index) => index < CAL.connectionError.length - 1 ? [...pre, cur, /* @__PURE__ */ import_ext_gadget3.default.createElement("br", {
-          key: index
-        })] : [...pre, cur], [])));
+        $parent.append($("<h5>").text(CAL.msg("skipped-server", CAL.connectionError.length.toString())), ...CAL.connectionError.reduce((pre, cur, index) => index < CAL.connectionError.length - 1 ? [...pre, cur, $("<br>")] : [...pre, cur], []));
       }
     }
     updateCounter() {
@@ -744,71 +723,165 @@ var catALot = () => {
         CAL.$counter.text(CAL.counterCurrent);
       }
     }
-    editCategories(result, markedLabel, targetCategory, mode) {
-      var _this = this;
-      return _asyncToGenerator(function* () {
-        var _page$revisions;
-        const [markedLabelTitle, $markedLabel] = markedLabel;
-        if (!(result !== null && result !== void 0 && result["query"])) {
-          CAL.connectionError[CAL.connectionError.length] = markedLabelTitle;
-          _this.updateCounter();
-          return;
-        }
-        let originText = "";
-        let starttimestamp = 0;
-        let timestamp = 0;
-        CAL.editToken = result["query"].tokens.csrftoken;
-        const {
-          pages
-        } = result["query"];
-        const [page] = pages;
-        originText = page === null || page === void 0 || (_page$revisions = page.revisions) === null || _page$revisions === void 0 ? void 0 : _page$revisions[0].slots.main.content;
-        ({
-          starttimestamp
-        } = page);
-        [{
-          timestamp
-        }] = page.revisions;
-        const sourcecat = CAL.CURRENT_CATEGROY;
-        const targeRegExp = yield CAL.regexBuilder(targetCategory);
-        if (mode !== "remove" && targeRegExp.test(originText) && mode !== "move") {
-          CAL.alreadyThere[CAL.alreadyThere.length] = markedLabelTitle;
-          _this.updateCounter();
-          return;
-        }
-        let text = originText;
-        let summary;
-        const sourceCatRegExp = yield CAL.regexBuilder(sourcecat);
-        switch (mode) {
-          case "add":
-            text += "\n[[".concat(CAL.localCatName, ":").concat(targetCategory, "]]\n");
-            summary = CAL.msg("summary-add").replace("$1", targetCategory);
-            break;
-          case "copy":
-            text = text.replace(sourceCatRegExp, "[[".concat(CAL.localCatName, ":").concat(sourcecat, "$1]]\n[[").concat(CAL.localCatName, ":").concat(targetCategory, "$1]]"));
-            summary = CAL.msg("summary-copy").replace("$1", sourcecat).replace("$2", targetCategory);
-            if (originText === text) {
-              text += "\n[[".concat(CAL.localCatName, ":").concat(targetCategory, "]]");
+    async editCategories(result, markedLabel, targetCategory, mode) {
+      var _page$revisions, _page$starttimestamp, _revision$timestamp;
+      const [markedLabelTitle, $markedLabel] = markedLabel;
+      if (!(result !== null && result !== void 0 && result["query"])) {
+        CAL.connectionError.push(markedLabelTitle);
+        this.updateCounter();
+        return;
+      }
+      let originText = "";
+      let starttimestamp = 0;
+      let timestamp = 0;
+      CAL.editToken = result["query"].tokens.csrftoken;
+      const {
+        pages
+      } = result["query"];
+      const [page] = pages;
+      const revision = page === null || page === void 0 || (_page$revisions = page.revisions) === null || _page$revisions === void 0 ? void 0 : _page$revisions[0];
+      if (!page || !revision) {
+        throw new Error("[Cat-a-lot] No revision returned for the page");
+      }
+      originText = revision.slots.main.content;
+      starttimestamp = (_page$starttimestamp = page.starttimestamp) !== null && _page$starttimestamp !== void 0 ? _page$starttimestamp : 0;
+      timestamp = (_revision$timestamp = revision.timestamp) !== null && _revision$timestamp !== void 0 ? _revision$timestamp : 0;
+      const sourcecat = CAL.CURRENT_CATEGROY;
+      const targeRegExp = await CAL.regexBuilder(targetCategory);
+      const sourceCatRegExp = await CAL.regexBuilder(sourcecat);
+      const matchedSource = CAL.findCategorySpelling(originText, sourceCatRegExp);
+      const matchedTarget = CAL.findCategorySpelling(originText, targeRegExp);
+      const effectiveSource = matchedSource !== null && matchedSource !== void 0 ? matchedSource : sourcecat;
+      const effectiveTarget = matchedTarget !== null && matchedTarget !== void 0 ? matchedTarget : targetCategory;
+      if (mode !== "remove" && targeRegExp.test(originText) && mode !== "move") {
+        CAL.alreadyThere.push(markedLabelTitle);
+        this.updateCounter();
+        return;
+      }
+      if ((mode === "move" || mode === "copy") && (matchedSource !== null || matchedTarget !== null) && await CAL.areSameCategoryVariant(sourcecat, targetCategory)) {
+        CAL.alreadyThere.push(markedLabelTitle);
+        this.updateCounter();
+        return;
+      }
+      let text = originText;
+      let summary;
+      switch (mode) {
+        case "add":
+          text += `
+[[${CAL.localCatName}:${effectiveTarget}]]
+`;
+          summary = CAL.msg("summary-add").replace("$1", effectiveTarget);
+          break;
+        case "copy":
+          text = text.replace(sourceCatRegExp, `[[${CAL.localCatName}:${effectiveSource}$1]]
+[[${CAL.localCatName}:${effectiveTarget}$1]]`);
+          summary = CAL.msg("summary-copy").replace("$1", effectiveSource).replace("$2", effectiveTarget);
+          if (originText === text) {
+            text += `
+[[${CAL.localCatName}:${effectiveTarget}]]`;
+          }
+          break;
+        case "move":
+          text = text.replace(sourceCatRegExp, `[[${CAL.localCatName}:${effectiveTarget}$1]]`);
+          summary = CAL.msg("summary-move").replace("$1", effectiveSource).replace("$2", effectiveTarget);
+          const escapedSourceCat = effectiveSource.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          text = text.replace(new RegExp(String.raw`(\{\{[ \t]*(?:消歧义模板|消歧义|消歧義|[Dd]isambig|[Dd]isamb|[Dd]ab|[Aa]imai)[ \t]*(?:\|[^|{}]*)*?\|[ \t]*[Cc]at[ \t]*=[ \t]*)(${escapedSourceCat})([ \t]*(?=\||\}\}))`, "g"), (_match, prefix, _category, suffix) => `${prefix}${effectiveTarget}${suffix}`);
+          break;
+        case "remove":
+          text = text.replace(sourceCatRegExp, "");
+          summary = CAL.msg("summary-remove").replace("$1", effectiveSource);
+          break;
+      }
+      if (text === originText) {
+        if (markedLabelTitle.startsWith("Template:") && (mode === "move" || mode === "copy")) {
+          var _docPage$revisions$0$, _docPage$revisions, _CAL$findCategorySpel;
+          const docTitle = `${markedLabelTitle}/doc`;
+          const docResult = await CAL.doAPICallAsync({
+            action: "query",
+            formatversion: "2",
+            meta: "tokens",
+            titles: docTitle,
+            prop: "revisions",
+            rvprop: ["content", "timestamp"],
+            rvslots: "main"
+          });
+          if (!(docResult !== null && docResult !== void 0 && docResult["query"])) {
+            CAL.connectionError.push(docTitle);
+            this.updateCounter();
+            return;
+          }
+          const query = docResult === null || docResult === void 0 ? void 0 : docResult["query"];
+          if (!query) {
+            CAL.connectionError.push(docTitle);
+            this.updateCounter();
+            return;
+          }
+          const {
+            pages: docPages = []
+          } = query;
+          const [docPage] = docPages;
+          const docOriginText = (_docPage$revisions$0$ = docPage === null || docPage === void 0 || (_docPage$revisions = docPage.revisions) === null || _docPage$revisions === void 0 || (_docPage$revisions = _docPage$revisions[0]) === null || _docPage$revisions === void 0 || (_docPage$revisions = _docPage$revisions.slots) === null || _docPage$revisions === void 0 || (_docPage$revisions = _docPage$revisions.main) === null || _docPage$revisions === void 0 ? void 0 : _docPage$revisions.content) !== null && _docPage$revisions$0$ !== void 0 ? _docPage$revisions$0$ : "";
+          let docText = docOriginText;
+          const docSourceCatRegExp = await CAL.regexBuilder(sourcecat);
+          const docSourceSpelling = CAL.findCategorySpelling(docText, docSourceCatRegExp);
+          const docTargetSpelling = (_CAL$findCategorySpel = CAL.findCategorySpelling(docText, targeRegExp)) !== null && _CAL$findCategorySpel !== void 0 ? _CAL$findCategorySpel : effectiveTarget;
+          if (docSourceSpelling !== null) {
+            if ((mode === "move" || mode === "copy") && await CAL.areSameCategoryVariant(sourcecat, targetCategory)) {
+              CAL.alreadyThere.push(markedLabelTitle);
+              this.updateCounter();
+              return;
             }
-            break;
-          case "move":
-            text = text.replace(sourceCatRegExp, "[[".concat(CAL.localCatName, ":").concat(targetCategory, "$1]]"));
-            summary = CAL.msg("summary-move").replace("$1", sourcecat).replace("$2", targetCategory);
-            break;
-          case "remove":
-            text = text.replace(sourceCatRegExp, "");
-            summary = CAL.msg("summary-remove").replace("$1", sourcecat);
-            break;
+            if (mode === "move") {
+              docText = docText.replace(docSourceCatRegExp, `[[${CAL.localCatName}:${docTargetSpelling}$1]]`);
+            } else if (mode === "copy") {
+              docText = docText.replace(docSourceCatRegExp, `[[${CAL.localCatName}:${docSourceSpelling}$1]]
+[[${CAL.localCatName}:${docTargetSpelling}$1]]`);
+            }
+          }
+          if (docText !== docOriginText) {
+            var _docPage$starttimesta, _docPage$revisions$0$2, _docPage$revisions2;
+            text = docText;
+            const docStarttimestamp = (_docPage$starttimesta = docPage === null || docPage === void 0 ? void 0 : docPage.starttimestamp) !== null && _docPage$starttimesta !== void 0 ? _docPage$starttimesta : 0;
+            const docTimestamp = (_docPage$revisions$0$2 = docPage === null || docPage === void 0 || (_docPage$revisions2 = docPage.revisions) === null || _docPage$revisions2 === void 0 || (_docPage$revisions2 = _docPage$revisions2[0]) === null || _docPage$revisions2 === void 0 ? void 0 : _docPage$revisions2.timestamp) !== null && _docPage$revisions$0$2 !== void 0 ? _docPage$revisions$0$2 : 0;
+            try {
+              await CAL.doAPICallAsync({
+                action: "edit",
+                token: CAL.editToken,
+                tags: CAL.API_TAG,
+                title: docTitle,
+                assert: "user",
+                bot: true,
+                basetimestamp: docTimestamp,
+                watchlist: CAL.settings.watchlist,
+                text,
+                summary,
+                starttimestamp: docStarttimestamp
+              });
+              this.updateCounter();
+              console.log(`[Cat-a-lot] Successfully edited template doc page: ${docTitle}`);
+              await CAL.doAPICallAsync({
+                action: "purge",
+                formatversion: "2",
+                meta: "tokens",
+                titles: markedLabelTitle
+              });
+              console.log(`[Cat-a-lot] Successfully purged template doc page: ${docTitle}`);
+              CAL.markAsDone($markedLabel, effectiveTarget, mode);
+            } catch {
+              CAL.connectionError.push(docTitle);
+              this.updateCounter();
+            }
+          }
         }
-        if (text === originText) {
-          CAL.notFound[CAL.notFound.length] = markedLabelTitle;
-          _this.updateCounter();
-          return;
-        }
-        if (mode !== "remove") {
-          text = CAL.doCleanup(CAL.removeUncat(text));
-        }
-        _this.doAPICall({
+        CAL.notFound.push(markedLabelTitle);
+        this.updateCounter();
+        return;
+      }
+      if (mode !== "remove") {
+        text = CAL.doCleanup(CAL.removeUncat(text));
+      }
+      try {
+        await CAL.doAPICallAsync({
           action: "edit",
           token: CAL.editToken,
           tags: CAL.API_TAG,
@@ -820,24 +893,30 @@ var catALot = () => {
           text,
           summary,
           starttimestamp
-        }, () => {
-          _this.updateCounter();
         });
-        CAL.markAsDone($markedLabel, targetCategory, mode);
-      })();
+        this.updateCounter();
+        CAL.markAsDone($markedLabel, effectiveTarget, mode);
+      } catch {
+        CAL.connectionError.push(markedLabelTitle);
+        this.updateCounter();
+      }
     }
-    getContent(markedLabel, targetCategory, mode) {
-      this.doAPICall({
-        action: "query",
-        formatversion: "2",
-        meta: "tokens",
-        titles: markedLabel[0],
-        prop: "revisions",
-        rvprop: ["content", "timestamp"],
-        rvslots: "main"
-      }, (result) => {
-        void this.editCategories(result, markedLabel, targetCategory, mode);
-      });
+    async getContent(markedLabel, targetCategory, mode) {
+      try {
+        const result = await CAL.doAPICallAsync({
+          action: "query",
+          formatversion: "2",
+          meta: "tokens",
+          titles: markedLabel[0],
+          prop: "revisions",
+          rvprop: ["content", "timestamp"],
+          rvslots: "main"
+        });
+        await this.editCategories(result, markedLabel, targetCategory, mode);
+      } catch {
+        CAL.connectionError.push(markedLabel[0]);
+        this.updateCounter();
+      }
     }
     static getTitleFromLink(href) {
       try {
@@ -849,13 +928,13 @@ var catALot = () => {
     }
     getMarkedLabels() {
       const markedLabels = [];
-      CAL.$selectedLabels = CAL.$labels.filter(".".concat(CLASS_NAME_LABEL_SELECTED));
+      CAL.$selectedLabels = CAL.$labels.filter(`.${CLASS_NAME_LABEL_SELECTED}`);
       CAL.$selectedLabels.each((_index, label) => {
         var _$labelLink$attr;
         const $label = $(label);
         const $labelLink = $label.find("a:not(.CategoryTreeToggle)[title]");
         const title = ((_$labelLink$attr = $labelLink.attr("title")) === null || _$labelLink$attr === void 0 ? void 0 : _$labelLink$attr.trim()) || CAL.getTitleFromLink($labelLink.attr("href")) || CAL.getTitleFromLink($label.find("a:not(.CategoryTreeToggle)").attr("href"));
-        markedLabels[markedLabels.length] = [title, $label];
+        markedLabels.push([title, $label]);
       });
       return markedLabels;
     }
@@ -864,23 +943,13 @@ var catALot = () => {
         cursor: "wait",
         overflow: "hidden"
       });
-      CAL.$progressDialog = $(/* @__PURE__ */ import_ext_gadget3.default.createElement("div", null, CAL.msg("editing"), /* @__PURE__ */ import_ext_gadget3.default.createElement("span", {
-        className: CLASS_NAME_CURRENT_COUNTER
-      }, CAL.counterCurrent), [CAL.msg("of"), CAL.counterNeeded])).dialog({
-        dialogClass: CLASS_NAME_FEEDBACK,
-        minHeight: 90,
-        height: 90,
-        width: 450,
-        modal: true,
-        closeOnEscape: false,
-        draggable: false,
-        resizable: false
-      });
-      this.$body.find(".".concat(CLASS_NAME_FEEDBACK, " .ui-dialog-titlebar")).hide();
-      this.$body.find(".".concat(CLASS_NAME_FEEDBACK, " .ui-dialog-content")).height("auto");
-      CAL.$counter = this.$body.find(".".concat(CLASS_NAME_CURRENT_COUNTER));
+      const $overlay = $("<div>").addClass(`${CLASS_NAME}-overlay`);
+      const $dialog = $("<div>").addClass(CLASS_NAME_FEEDBACK).attr("role", "status").append(CAL.msg("editing"), $("<span>").addClass(CLASS_NAME_CURRENT_COUNTER).text(`${CAL.counterCurrent}`), `${CAL.msg("of")}${CAL.counterNeeded}`);
+      $overlay.append($dialog).appendTo(this.$body);
+      CAL.$progressDialog = $overlay;
+      CAL.$counter = $dialog.find(`.${CLASS_NAME_CURRENT_COUNTER}`);
     }
-    doSomething(targetCategory, mode) {
+    async doSomething(targetCategory, mode) {
       const markedLabels = this.getMarkedLabels();
       if (!markedLabels.length) {
         void mw.notify(CAL.msg("none-selected"), {
@@ -894,16 +963,8 @@ var catALot = () => {
       CAL.counterCurrent = 1;
       CAL.counterNeeded = markedLabels.length;
       this.showProgress();
-      var _iterator3 = _createForOfIteratorHelper(markedLabels), _step3;
-      try {
-        for (_iterator3.s(); !(_step3 = _iterator3.n()).done; ) {
-          const markedLabel = _step3.value;
-          this.getContent(markedLabel, targetCategory, mode);
-        }
-      } catch (err) {
-        _iterator3.e(err);
-      } finally {
-        _iterator3.f();
+      for (const markedLabel of markedLabels) {
+        await this.getContent(markedLabel, targetCategory, mode);
       }
     }
     addHere(targetCategory) {
@@ -917,49 +978,26 @@ var catALot = () => {
     }
     createCatLinks(symbol, categories) {
       categories.sort();
-      var _iterator4 = _createForOfIteratorHelper(categories), _step4;
-      try {
-        for (_iterator4.s(); !(_step4 = _iterator4.n()).done; ) {
-          const category = _step4.value;
-          const $tr = $(/* @__PURE__ */ import_ext_gadget3.default.createElement("tr", {
-            dataset: {
-              category
-            }
-          }, /* @__PURE__ */ import_ext_gadget3.default.createElement("td", null, symbol), /* @__PURE__ */ import_ext_gadget3.default.createElement("td", null, /* @__PURE__ */ import_ext_gadget3.default.createElement("a", {
-            onClick: (event) => {
-              const $element = $(event.currentTarget);
-              this.updateCats($element.closest("tr").data("category"));
-            }
-          }, category))));
-          if (category !== CAL.CURRENT_CATEGROY && CAL.isSearchMode) {
-            $tr.append(/* @__PURE__ */ import_ext_gadget3.default.createElement("td", null, /* @__PURE__ */ import_ext_gadget3.default.createElement("a", {
-              className: CLASS_NAME_CONTAINER_DATA_CATEGORY_LIST_ACTION,
-              onClick: (event) => {
-                const $element = $(event.currentTarget);
-                this.addHere($element.closest("tr").data("category"));
-              }
-            }, CAL.msg("add"))));
-          } else if (category !== CAL.CURRENT_CATEGROY && !CAL.isSearchMode) {
-            $tr.append(/* @__PURE__ */ import_ext_gadget3.default.createElement(import_ext_gadget3.default.Fragment, null, /* @__PURE__ */ import_ext_gadget3.default.createElement("td", null, /* @__PURE__ */ import_ext_gadget3.default.createElement("a", {
-              className: CLASS_NAME_CONTAINER_DATA_CATEGORY_LIST_ACTION,
-              onClick: (event) => {
-                const $element = $(event.currentTarget);
-                this.copyHere($element.closest("tr").data("category"));
-              }
-            }, CAL.msg("copy"))), /* @__PURE__ */ import_ext_gadget3.default.createElement("td", null, /* @__PURE__ */ import_ext_gadget3.default.createElement("a", {
-              className: CLASS_NAME_CONTAINER_DATA_CATEGORY_LIST_ACTION,
-              onClick: (event) => {
-                const $element = $(event.currentTarget);
-                this.moveHere($element.closest("tr").data("category"));
-              }
-            }, CAL.msg("move")))));
-          }
-          this.$resultList.find("table").append($tr);
+      for (const category of categories) {
+        const $tr = $("<tr>").data("category", category).append($("<td>").text(symbol), $("<td>").append($("<a>").on("click", (event) => {
+          const $element = $(event.currentTarget);
+          this.updateCats($element.closest("tr").data("category"));
+        }).text(category)));
+        if (category !== CAL.CURRENT_CATEGROY && CAL.isSearchMode) {
+          $tr.append($("<td>").append($("<a>").addClass(CLASS_NAME_CONTAINER_DATA_CATEGORY_LIST_ACTION).on("click", (event) => {
+            const $element = $(event.currentTarget);
+            this.addHere($element.closest("tr").data("category"));
+          }).text(CAL.msg("add"))));
+        } else if (category !== CAL.CURRENT_CATEGROY && !CAL.isSearchMode) {
+          $tr.append($("<td>").append($("<a>").addClass(CLASS_NAME_CONTAINER_DATA_CATEGORY_LIST_ACTION).on("click", (event) => {
+            const $element = $(event.currentTarget);
+            this.copyHere($element.closest("tr").data("category"));
+          }).text(CAL.msg("copy"))), $("<td>").append($("<a>").addClass(CLASS_NAME_CONTAINER_DATA_CATEGORY_LIST_ACTION).on("click", (event) => {
+            const $element = $(event.currentTarget);
+            this.moveHere($element.closest("tr").data("category"));
+          }).text(CAL.msg("move"))));
         }
-      } catch (err) {
-        _iterator4.e(err);
-      } finally {
-        _iterator4.f();
+        this.$resultList.find("table").append($tr);
       }
     }
     showCategoryList() {
@@ -967,7 +1005,7 @@ var catALot = () => {
       this.$body.css("cursor", "");
       const currentCategories = [CAL.currentCategory];
       this.$resultList.empty();
-      this.$resultList.append(/* @__PURE__ */ import_ext_gadget3.default.createElement("table", null));
+      this.$resultList.append($("<table>"));
       this.createCatLinks("↑", CAL.parentCats);
       this.createCatLinks("→", currentCategories);
       this.createCatLinks("↓", CAL.subCats);
@@ -975,14 +1013,14 @@ var catALot = () => {
       this.$container.height("");
       this.$container.width(Math.min(((_this$$container$widt = this.$container.width()) !== null && _this$$container$widt !== void 0 ? _this$$container$widt : 0) * 1.1 + 15, ((_$$width = $(window).width()) !== null && _$$width !== void 0 ? _$$width : 0) - 10));
       this.$resultList.css({
-        "max-height": "".concat(CAL.dialogHeight, "px"),
+        "max-height": `${CAL.dialogHeight}px`,
         height: ""
       });
     }
     getParentCats() {
       this.doAPICall({
         action: "query",
-        titles: "Category:".concat(CAL.currentCategory),
+        titles: `Category:${CAL.currentCategory}`,
         prop: "categories"
       }, (result) => {
         var _pages$, _pages$2;
@@ -995,28 +1033,17 @@ var catALot = () => {
         } = result.query;
         if ((_pages$ = pages[0]) !== null && _pages$ !== void 0 && _pages$.missing) {
           this.$body.css("cursor", "");
-          this.$resultList.html(/* @__PURE__ */ import_ext_gadget3.default.createElement("span", {
-            className: CLASS_NAME_CONTAINER_DATA_CATEGORY_LIST_NO_FOUND
-          }, CAL.msg("cat-not-found")));
+          this.$resultList.empty().append($("<span>").addClass(CLASS_NAME_CONTAINER_DATA_CATEGORY_LIST_NO_FOUND).text(CAL.msg("cat-not-found")));
           this.createCatLinks("→", [CAL.currentCategory]);
           return;
         }
         let categories = [];
         if ((_pages$2 = pages[0]) !== null && _pages$2 !== void 0 && _pages$2.categories) {
-          [{
-            categories
-          }] = pages;
+          categories = pages[0].categories;
         }
-        var _iterator5 = _createForOfIteratorHelper(categories), _step5;
-        try {
-          for (_iterator5.s(); !(_step5 = _iterator5.n()).done; ) {
-            const cat = _step5.value;
-            CAL.parentCats[CAL.parentCats.length] = cat.title.replace(/^[^:]+:/, "");
-          }
-        } catch (err) {
-          _iterator5.e(err);
-        } finally {
-          _iterator5.f();
+        for (const cat of categories) {
+          const catTitle = cat.title.replace(/^[^:]+:/, "");
+          CAL.parentCats.push(catTitle);
         }
         CAL.counterCat++;
         if (CAL.counterCat === 2) {
@@ -1030,21 +1057,14 @@ var catALot = () => {
         list: "categorymembers",
         cmtype: "subcat",
         cmlimit: CAL.settings.subcatcount,
-        cmtitle: "Category:".concat(CAL.currentCategory)
+        cmtitle: `Category:${CAL.currentCategory}`
       }, (result) => {
         var _result$query;
         const cats = (result === null || result === void 0 || (_result$query = result.query) === null || _result$query === void 0 ? void 0 : _result$query.categorymembers) || [];
         CAL.subCats = [];
-        var _iterator6 = _createForOfIteratorHelper(cats), _step6;
-        try {
-          for (_iterator6.s(); !(_step6 = _iterator6.n()).done; ) {
-            const cat = _step6.value;
-            CAL.subCats[CAL.subCats.length] = cat.title.replace(/^[^:]+:/, "");
-          }
-        } catch (err) {
-          _iterator6.e(err);
-        } finally {
-          _iterator6.f();
+        for (const cat of cats) {
+          const catTitle = cat.title.replace(/^[^:]+:/, "");
+          CAL.subCats.push(catTitle);
         }
         CAL.counterCat++;
         if (CAL.counterCat === 2) {
@@ -1060,7 +1080,7 @@ var catALot = () => {
     updateCats(cat) {
       this.$body.css("cursor", "wait");
       CAL.currentCategory = cat;
-      this.$resultList.html(/* @__PURE__ */ import_ext_gadget3.default.createElement("div", null, CAL.msg("loading")));
+      this.$resultList.empty().append($("<div>").text(CAL.msg("loading")));
       this.getCategoryList();
     }
     findAllLabels() {
@@ -1087,23 +1107,7 @@ var catALot = () => {
       if (this.$link.hasClass(CLASS_NAME_CONTAINER_HEAD_LINK_ENABLED)) {
         this.makeClickable();
         this.$dataContainer.show();
-        this.$container.resizable({
-          alsoResize: this.$resultList,
-          handles: "n",
-          resize: (event) => {
-            var _$currentTarget$heigh;
-            const $currentTarget = $(event.currentTarget);
-            $currentTarget.css({
-              left: "",
-              top: ""
-            });
-            CAL.dialogHeight = (_$currentTarget$heigh = $currentTarget.height()) !== null && _$currentTarget$heigh !== void 0 ? _$currentTarget$heigh : CAL.dialogHeight;
-            this.$resultList.css({
-              maxHeight: "",
-              width: ""
-            });
-          }
-        });
+        this.enableResize();
         this.$resultList.css("max-height", "450px");
         if (CAL.isSearchMode) {
           this.updateCats("Pictures and images");
@@ -1111,11 +1115,47 @@ var catALot = () => {
           this.updateCats(CAL.CURRENT_CATEGROY);
         }
       } else {
+        var _this$resizeCleanup;
         this.$dataContainer.hide();
-        this.$container.resizable("destroy");
+        (_this$resizeCleanup = this.resizeCleanup) === null || _this$resizeCleanup === void 0 || _this$resizeCleanup.call(this);
+        this.resizeCleanup = void 0;
         this.$container.css("width", "");
         CAL.$labels.off("click.catALot");
       }
+    }
+    enableResize() {
+      var _this$resizeCleanup2;
+      (_this$resizeCleanup2 = this.resizeCleanup) === null || _this$resizeCleanup2 === void 0 || _this$resizeCleanup2.call(this);
+      const $handle = $("<div>").addClass(`${CLASS_NAME_CONTAINER}-resize-handle`).prependTo(this.$container);
+      const handle = $handle[0];
+      const container = this.$container[0];
+      if (!handle || !container) return;
+      const onPointerDown = (event) => {
+        const startHeight = container.getBoundingClientRect().height;
+        const startY = event.clientY;
+        const onPointerMove = (moveEvent) => {
+          const height = Math.max(90, startHeight + startY - moveEvent.clientY);
+          this.$container.height(height);
+          CAL.dialogHeight = height;
+          this.$resultList.css({
+            maxHeight: `${Math.max(0, height - 100)}px`,
+            width: ""
+          });
+        };
+        const onPointerUp = () => {
+          document.removeEventListener("pointermove", onPointerMove);
+          document.removeEventListener("pointerup", onPointerUp);
+        };
+        document.addEventListener("pointermove", onPointerMove);
+        document.addEventListener("pointerup", onPointerUp, {
+          once: true
+        });
+      };
+      handle.addEventListener("pointerdown", onPointerDown);
+      this.resizeCleanup = () => {
+        handle.removeEventListener("pointerdown", onPointerDown);
+        $handle.remove();
+      };
     }
   }
   _CAL = CAL;
@@ -1127,7 +1167,6 @@ var catALot = () => {
   _defineProperty(CAL, "CURRENT_CATEGROY", wgTitle);
   _defineProperty(CAL, "wgFormattedNamespaces", wgFormattedNamespaces);
   _defineProperty(CAL, "wgNamespaceIds", wgNamespaceIds);
-  _defineProperty(CAL, "isAutoCompleteInit", false);
   _defineProperty(CAL, "api", api);
   _defineProperty(CAL, "alreadyThere", []);
   _defineProperty(CAL, "connectionError", []);
@@ -1143,6 +1182,10 @@ var catALot = () => {
   _defineProperty(CAL, "subCats", []);
   _defineProperty(CAL, "settings", {});
   _defineProperty(CAL, "variantCache", {});
+  _defineProperty(CAL, "requestDelay", 1e3);
+  _defineProperty(CAL, "requestQueue", []);
+  _defineProperty(CAL, "processingQueue", false);
+  _defineProperty(CAL, "lastStart", 0);
   _defineProperty(CAL, "$counter", $());
   _defineProperty(CAL, "$progressDialog", $());
   _defineProperty(CAL, "$labels", $());
@@ -1151,11 +1194,13 @@ var catALot = () => {
     if (wgNamespaceNumber === -1) {
       CAL.isSearchMode = true;
     }
-    /*! Cat-a-lot messages | CC-BY-SA-4.0 <https://qwbk.cc/H:CC-BY-SA-4.0> */
-    setMessages();
-    void (0, import_ext_gadget2.getBody)().then(($body) => {
-      new CAL($body).buildElements();
-    });
+    CAL["variantCache"] = getCachedKeys();
+    if (wgNamespaceNumber === targetNamespace) {
+      var _CAL$variantCache;
+      const category = mw.config.get("wgTitle").replace(/^Category:/, "");
+      (_CAL$variantCache = CAL["variantCache"])[category] || (_CAL$variantCache[category] = await CAL.findAllVariants(category));
+    }
+    new CAL($body).buildElements();
   }
 };
 //! src/Cat-a-lot/modules/extendJQueryPrototype.ts
@@ -1167,10 +1212,10 @@ var extendJQueryPrototype = () => {
         if (!event.ctrlKey) {
           event.preventDefault();
         }
-        this.parents("body").find(".".concat(CLASS_NAME_LABEL_LAST_SELECTED)).removeClass(CLASS_NAME_LABEL_LAST_SELECTED);
+        this.parents("body").find(`.${CLASS_NAME_LABEL_LAST_SELECTED}`).removeClass(CLASS_NAME_LABEL_LAST_SELECTED);
         let $thisControl = $(event.target);
         if (!$thisControl.hasClass(CLASS_NAME_LABEL)) {
-          $thisControl = $thisControl.parents(".".concat(CLASS_NAME_LABEL));
+          $thisControl = $thisControl.parents(`.${CLASS_NAME_LABEL}`);
         }
         $thisControl.addClass(CLASS_NAME_LABEL_LAST_SELECTED).toggleClass(CLASS_NAME_LABEL_SELECTED);
         if (prevCheckbox && event.shiftKey) {
@@ -1187,9 +1232,15 @@ var extendJQueryPrototype = () => {
   });
 };
 //! src/Cat-a-lot/Cat-a-lot.ts
-/*! Cat-a-lot | CC-BY-SA-4.0 <https://ysymh.cc/H:CC-BY-SA-4.0> */
-extendJQueryPrototype();
-catALot();
+var import_ext_gadget3 = require("ext.gadget.Util");
+void (0, import_ext_gadget3.getBody)().then(($body) => {
+  /*! jQuery checkboxShiftClick | CC-BY-SA-4.0 <https://ysymh.cc/H:CC-BY-SA-4.0> */
+  extendJQueryPrototype();
+  /*! Cat-a-lot messages | CC-BY-SA-4.0 <https://ysymh.cc/H:CC-BY-SA-4.0> */
+  setMessages();
+  /*! Cat-a-lot | CC-BY-SA-4.0 <https://ysymh.cc/H:CC-BY-SA-4.0> */
+  void catALot($body);
+});
 
 })();
 

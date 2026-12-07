@@ -41,72 +41,6 @@
 "use strict";
 
 // dist/Util/Util.js
-function asyncGeneratorStep(n, t, e, r, o, a, c) {
-  try {
-    var i = n[a](c), u = i.value;
-  } catch (n2) {
-    return void e(n2);
-  }
-  i.done ? t(u) : Promise.resolve(u).then(r, o);
-}
-function _asyncToGenerator(n) {
-  return function() {
-    var t = this, e = arguments;
-    return new Promise(function(r, o) {
-      var a = n.apply(t, e);
-      function _next(n2) {
-        asyncGeneratorStep(a, r, o, _next, _throw, "next", n2);
-      }
-      function _throw(n2) {
-        asyncGeneratorStep(a, r, o, _next, _throw, "throw", n2);
-      }
-      _next(void 0);
-    });
-  };
-}
-function _createForOfIteratorHelper(r, e) {
-  var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) {
-      t && (r = t);
-      var n = 0, F = function() {
-      };
-      return { s: F, n: function() {
-        return n >= r.length ? { done: true } : { done: false, value: r[n++] };
-      }, e: function(r2) {
-        throw r2;
-      }, f: F };
-    }
-    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  var o, a = true, u = false;
-  return { s: function() {
-    t = t.call(r);
-  }, n: function() {
-    var r2 = t.next();
-    return a = r2.done, r2;
-  }, e: function(r2) {
-    u = true, o = r2;
-  }, f: function() {
-    try {
-      a || null == t.return || t.return();
-    } finally {
-      if (u) throw o;
-    }
-  } };
-}
-function _unsupportedIterableToArray(r, a) {
-  if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
-  }
-}
-function _arrayLikeToArray(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -119,20 +53,10 @@ var __export = (target, all) => {
 };
 var __copyProps = (to, from, except, desc) => {
   if (from && typeof from === "object" || typeof from === "function") {
-    var _iterator = _createForOfIteratorHelper(__getOwnPropNames(from)), _step;
-    try {
-      for (_iterator.s(); !(_step = _iterator.n()).done; ) {
-        let key = _step.value;
-        if (!__hasOwnProp.call(to, key) && key !== except) __defProp(to, key, {
-          get: () => from[key],
-          enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
-        });
-      }
-    } catch (err) {
-      _iterator.e(err);
-    } finally {
-      _iterator.f();
-    }
+    for (let key of __getOwnPropNames(from)) if (!__hasOwnProp.call(to, key) && key !== except) __defProp(to, key, {
+      get: () => from[key],
+      enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+    });
   }
   return to;
 };
@@ -154,6 +78,7 @@ __export(Util_exports, {
   getBody: () => getBody,
   getHeadingEditSection: () => getHeadingEditSection,
   getHeadingId: () => getHeadingId,
+  getLegacyParserParams: () => getLegacyParserParams,
   getNearestPrecedingHeading: () => getNearestPrecedingHeading,
   getWpSummaryContent: () => getWpSummaryContent,
   getWpTextbox1Content: () => getWpTextbox1Content,
@@ -211,10 +136,11 @@ function generateArray(...args) {
 }
 //! src/Util/modules/initMwApi.ts
 function initMwApi(userAgent, apiUri) {
+  void mw.loader.using("mediawiki.api");
   const apiOptions = {
     ajax: {
       headers: {
-        "Api-User-Agent": userAgent ? "YsArchives/1.1 (".concat(userAgent, ")") : "YsArchives/1.1"
+        "Api-User-Agent": userAgent ? `YsArchives/1.1 (${userAgent})` : "YsArchives/1.1"
       }
     }
   };
@@ -232,49 +158,27 @@ var uniqueArray = function uniqueArray2(args) {
    * @license CC-BY-SA-4.0
    */
   const result = [];
-  var _iterator2 = _createForOfIteratorHelper(args), _step2;
-  try {
-    for (_iterator2.s(); !(_step2 = _iterator2.n()).done; ) {
-      const item = _step2.value;
-      if (!result.includes(item)) {
-        result[result.length] = item;
-      }
+  for (const item of args) {
+    if (!result.includes(item)) {
+      result[result.length] = item;
     }
-  } catch (err) {
-    _iterator2.e(err);
-  } finally {
-    _iterator2.f();
   }
   return result;
 };
 //! src/Util/modules/checkDependencies.ts
-function checkDependencies(_x, _x2) {
-  return _checkDependencies.apply(this, arguments);
-}
-function _checkDependencies() {
-  _checkDependencies = _asyncToGenerator(function* (gadgetNames, option) {
-    const api = initMwApi("Util-CheckDependencies");
-    const gadgets = uniqueArray(generateArray(gadgetNames));
-    option || (option = 1);
-    var _iterator4 = _createForOfIteratorHelper(gadgets), _step4;
-    try {
-      for (_iterator4.s(); !(_step4 = _iterator4.n()).done; ) {
-        const gadget = _step4.value;
-        if (option === "0" && mw.user.options.get("gadget-".concat(gadget)) || option === "1" && !mw.user.options.get("gadget-".concat(gadget))) {
-          yield api.postWithEditToken({
-            action: "options",
-            change: "gadget-".concat(gadget, "=").concat(option)
-          });
-          yield mw.loader.using("ext.gadget.".concat(gadget));
-        }
-      }
-    } catch (err) {
-      _iterator4.e(err);
-    } finally {
-      _iterator4.f();
+async function checkDependencies(gadgetNames, option) {
+  const api = initMwApi("Util-CheckDependencies");
+  const gadgets = uniqueArray(generateArray(gadgetNames));
+  option || (option = 1);
+  for (const gadget of gadgets) {
+    if (option === "0" && mw.user.options.get(`gadget-${gadget}`) === "1" || option === "1" && mw.user.options.get(`gadget-${gadget}`) === "0") {
+      await api.postWithEditToken({
+        action: "options",
+        change: `gadget-${gadget}=${option}`
+      });
+      await mw.loader.using(`ext.gadget.${gadget}`);
     }
-  });
-  return _checkDependencies.apply(this, arguments);
+  }
 }
 //! src/Util/modules/delay.ts
 var delay = (ms) => {
@@ -283,39 +187,32 @@ var delay = (ms) => {
   });
 };
 //! src/Util/modules/findVariants.ts
-function findVariants(_x3) {
-  return _findVariants.apply(this, arguments);
-}
-function _findVariants() {
-  _findVariants = _asyncToGenerator(function* (text) {
-    const api = initMwApi("Util-FindVariants");
-    const VARIANTS = ["zh-hans", "zh-hant", "zh-cn", "zh-hk", "zh-mo", "zh-sg", "zh-my", "zh-tw"];
-    const allVariants = [];
-    const params = {
-      action: "parse",
-      contentmodel: "wikitext",
-      format: "json",
-      formatversion: "2",
-      prop: ["displaytitle"],
-      title: "temp",
-      text
-    };
-    for (var _i2 = 0, _VARIANTS = VARIANTS; _i2 < _VARIANTS.length; _i2++) {
-      var _response$query;
-      const variant = _VARIANTS[_i2];
-      params.uselang = variant;
-      params["variant"] = variant;
-      const response = yield api.post(params);
-      const displaytitle = response === null || response === void 0 || (_response$query = response["query"]) === null || _response$query === void 0 ? void 0 : _response$query.displaytitle;
-      const variantElement = document.createElement("variant");
-      variantElement.innerHTML = displaytitle;
-      if (variantElement.textContent) {
-        allVariants[allVariants.length] = variantElement.textContent;
-      }
+async function findVariants(text) {
+  const api = initMwApi("Util-FindVariants");
+  const VARIANTS = ["zh-hans", "zh-hant", "zh-cn", "zh-hk", "zh-mo", "zh-sg", "zh-my", "zh-tw"];
+  const allVariants = [];
+  const params = {
+    action: "parse",
+    contentmodel: "wikitext",
+    format: "json",
+    formatversion: "2",
+    prop: ["displaytitle"],
+    title: "temp",
+    text
+  };
+  for (const variant of VARIANTS) {
+    var _response$query;
+    params.uselang = variant;
+    params["variant"] = variant;
+    const response = await api.post(params);
+    const displaytitle = response === null || response === void 0 || (_response$query = response["query"]) === null || _response$query === void 0 ? void 0 : _response$query.displaytitle;
+    const variantElement = document.createElement("variant");
+    variantElement.innerHTML = displaytitle;
+    if (variantElement.textContent) {
+      allVariants[allVariants.length] = variantElement.textContent;
     }
-    return uniqueArray(allVariants);
-  });
-  return _findVariants.apply(this, arguments);
+  }
+  return uniqueArray(allVariants);
 }
 //! src/Util/modules/generateSvgDataUrl.ts
 var generateSvgDataUrl = (svg) => {
@@ -364,7 +261,7 @@ var generateSvgDataUrl = (svg) => {
   }
   svg = svg.replace(/&/g, "&amp;");
   svg = svg.replace(/[%#<>?[\\\]^`{|}]/g, encodeURIComponent);
-  svg = "data:image/svg+xml,".concat(svg);
+  svg = `data:image/svg+xml,${svg}`;
   return svg;
 };
 //! src/Util/modules/getBody.ts
@@ -406,15 +303,31 @@ var getNearestPrecedingHeading = (element) => {
   }
   return null;
 };
+//! src/Util/modules/actionParse.ts
+var getLegacyParserParams = () => {
+  var _match$, _match$2;
+  const version = mw.config.get("wgVersion");
+  const match = /^(\d+)\.(\d+)/.exec(version);
+  if (!match) {
+    return {};
+  }
+  const major = Number((_match$ = match[1]) !== null && _match$ !== void 0 ? _match$ : 0);
+  const minor = Number((_match$2 = match[2]) !== null && _match$2 !== void 0 ? _match$2 : 0);
+  return major > 1 || major === 1 && minor >= 45 ? {
+    parser: "legacy"
+  } : {};
+};
 //! src/Util/modules/isValidKey.ts
 var isValidKey = (object, key) => {
   return key in object;
 };
 //! src/Util/modules/mwUri.ts
 var MwUri = class extends URL {
+  constructor(url, base = location.origin) {
+    super(url, base);
+  }
   extend(object) {
-    for (var _i = 0, _Object$entries = Object.entries(object); _i < _Object$entries.length; _i++) {
-      const [key, value] = _Object$entries[_i];
+    for (const [key, value] of Object.entries(object)) {
       this.searchParams.set(key, value);
     }
     return this;
@@ -424,117 +337,96 @@ var MwUri = class extends URL {
   }
 };
 //! src/Util/modules/queryGlobalUserGroups.ts
-function queryGlobalUserGroups(_x4) {
-  return _queryGlobalUserGroups.apply(this, arguments);
-}
-function _queryGlobalUserGroups() {
-  _queryGlobalUserGroups = _asyncToGenerator(function* (guiuser) {
-    const api = initMwApi("Util-QueryGlobalUserGroups");
-    const CACHE_KEY_PREFIX = "ext.gadget.Util_queryGlobalUserGroups-";
-    let groups = [];
-    if (mw.storage.getObject(CACHE_KEY_PREFIX + guiuser)) {
-      groups = mw.storage.getObject(CACHE_KEY_PREFIX + guiuser);
-      groups = groups.filter((element) => {
-        return element !== "*";
-      });
-    } else {
-      const params = {
-        action: "query",
-        format: "json",
-        formatversion: "2",
-        meta: "globaluserinfo",
-        guiuser,
-        guiprop: "groups",
-        smaxage: 600,
-        maxage: 600
-      };
-      const response = yield api.get(params);
-      const query = response["query"];
-      if (query !== null && query !== void 0 && query.globaluserinfo) {
-        var _query$globaluserinfo, _query$globaluserinfo2;
-        groups = (_query$globaluserinfo = (_query$globaluserinfo2 = query.globaluserinfo) === null || _query$globaluserinfo2 === void 0 ? void 0 : _query$globaluserinfo2.groups) !== null && _query$globaluserinfo !== void 0 ? _query$globaluserinfo : [];
-        groups = groups.filter((element) => {
-          return element !== "*";
-        });
-        mw.storage.setObject(CACHE_KEY_PREFIX + guiuser, groups, 60 * 60);
-      }
-    }
-    return {
-      query: {
-        globaluserinfo: {
-          name: guiuser,
-          groups
-        }
-      }
-    };
-  });
-  return _queryGlobalUserGroups.apply(this, arguments);
-}
-//! src/Util/modules/queryUserGroups.ts
-function queryUserGroups(_x5) {
-  return _queryUserGroups.apply(this, arguments);
-}
-function _queryUserGroups() {
-  _queryUserGroups = _asyncToGenerator(function* (users) {
-    var _query$users;
-    const api = initMwApi("Util-QueryUserGroups");
-    const CACHE_KEY_PREFIX = "ext.gadget.Util_queryUserGroups-";
-    const cachedQueryUsers = [];
-    var _iterator5 = _createForOfIteratorHelper(users), _step5;
-    try {
-      for (_iterator5.s(); !(_step5 = _iterator5.n()).done; ) {
-        const user = _step5.value;
-        if (mw.storage.getObject(CACHE_KEY_PREFIX + user)) {
-          let groups = mw.storage.getObject(CACHE_KEY_PREFIX + user);
-          groups = groups.filter((element) => {
-            return element !== "*";
-          });
-          cachedQueryUsers[cachedQueryUsers.length] = {
-            name: user,
-            groups
-          };
-        }
-      }
-    } catch (err) {
-      _iterator5.e(err);
-    } finally {
-      _iterator5.f();
-    }
-    const ususers = users.filter((v) => {
-      return !mw.storage.getObject(CACHE_KEY_PREFIX + v);
+async function queryGlobalUserGroups(guiuser) {
+  const api = initMwApi("Util-QueryGlobalUserGroups");
+  const CACHE_KEY_PREFIX = "ext.gadget.Util_queryGlobalUserGroups-";
+  let groups = [];
+  if (mw.storage.getObject(CACHE_KEY_PREFIX + guiuser)) {
+    groups = mw.storage.getObject(CACHE_KEY_PREFIX + guiuser);
+    groups = groups.filter((element) => {
+      return element !== "*";
     });
+  } else {
     const params = {
-      ususers,
       action: "query",
       format: "json",
       formatversion: "2",
-      list: "users",
-      usprop: "groups",
+      meta: "globaluserinfo",
+      guiuser,
+      guiprop: "groups",
       smaxage: 600,
       maxage: 600
     };
-    const response = yield api.get(params);
+    const response = await api.get(params);
     const query = response["query"];
-    const queryUsers = [...(_query$users = query === null || query === void 0 ? void 0 : query.users) !== null && _query$users !== void 0 ? _query$users : [], ...cachedQueryUsers];
-    for (var _i3 = 0, _queryUsers = queryUsers; _i3 < _queryUsers.length; _i3++) {
-      const user = _queryUsers[_i3];
-      if (user !== null && user !== void 0 && user.groups && user !== null && user !== void 0 && user.name) {
-        let {
-          groups
-        } = user;
-        groups = groups.filter((element) => {
-          return element !== "*";
-        });
-        mw.storage.setObject(CACHE_KEY_PREFIX + user.name, groups, 60 * 60);
+    if (query !== null && query !== void 0 && query.globaluserinfo) {
+      var _query$globaluserinfo, _query$globaluserinfo2;
+      groups = (_query$globaluserinfo = (_query$globaluserinfo2 = query.globaluserinfo) === null || _query$globaluserinfo2 === void 0 ? void 0 : _query$globaluserinfo2.groups) !== null && _query$globaluserinfo !== void 0 ? _query$globaluserinfo : [];
+      groups = groups.filter((element) => {
+        return element !== "*";
+      });
+      mw.storage.setObject(CACHE_KEY_PREFIX + guiuser, groups, 60 * 60);
+    }
+  }
+  return {
+    query: {
+      globaluserinfo: {
+        name: guiuser,
+        groups
       }
     }
-    return {
-      query: {
-        users: queryUsers
-      }
-    };
+  };
+}
+//! src/Util/modules/queryUserGroups.ts
+async function queryUserGroups(users) {
+  var _query$users;
+  const api = initMwApi("Util-QueryUserGroups");
+  const CACHE_KEY_PREFIX = "ext.gadget.Util_queryUserGroups-";
+  const cachedQueryUsers = [];
+  for (const user of users) {
+    if (mw.storage.getObject(CACHE_KEY_PREFIX + user)) {
+      let groups = mw.storage.getObject(CACHE_KEY_PREFIX + user);
+      groups = groups.filter((element) => {
+        return element !== "*";
+      });
+      cachedQueryUsers[cachedQueryUsers.length] = {
+        name: user,
+        groups
+      };
+    }
+  }
+  const ususers = users.filter((v) => {
+    return !mw.storage.getObject(CACHE_KEY_PREFIX + v);
   });
-  return _queryUserGroups.apply(this, arguments);
+  const params = {
+    ususers,
+    action: "query",
+    format: "json",
+    formatversion: "2",
+    list: "users",
+    usprop: "groups",
+    smaxage: 600,
+    maxage: 600
+  };
+  const response = await api.get(params);
+  const query = response["query"];
+  const queryUsers = [...(_query$users = query === null || query === void 0 ? void 0 : query.users) !== null && _query$users !== void 0 ? _query$users : [], ...cachedQueryUsers];
+  for (const user of queryUsers) {
+    if (user !== null && user !== void 0 && user.groups && user !== null && user !== void 0 && user.name) {
+      let {
+        groups
+      } = user;
+      groups = groups.filter((element) => {
+        return element !== "*";
+      });
+      mw.storage.setObject(CACHE_KEY_PREFIX + user.name, groups, 60 * 60);
+    }
+  }
+  return {
+    query: {
+      users: queryUsers
+    }
+  };
 }
 //! src/Util/modules/scrollTop.ts
 var scrollTop = (targetHeight, effectsOptionsOrDuration = {}) => {
@@ -562,16 +454,8 @@ var userIsInGroup = (groups) => {
 };
 //! src/Util/modules/unwrapSections.ts
 var unwrapSections = (root) => {
-  var _iterator3 = _createForOfIteratorHelper(root.querySelectorAll("section")), _step3;
-  try {
-    for (_iterator3.s(); !(_step3 = _iterator3.n()).done; ) {
-      const section = _step3.value;
-      section.replaceWith(...section.childNodes);
-    }
-  } catch (err) {
-    _iterator3.e(err);
-  } finally {
-    _iterator3.f();
+  for (const section of root.querySelectorAll("section")) {
+    section.replaceWith(...section.childNodes);
   }
 };
 //! src/Util/modules/wpSummaryContent.ts

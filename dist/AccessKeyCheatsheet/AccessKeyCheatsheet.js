@@ -164,7 +164,7 @@ var getAccessKeyItems = () => [...document.querySelectorAll("[accesskey]")].map(
   var _document$querySelect, _document$querySelect2;
   return {
     key: element.accessKey.toUpperCase(),
-    label: (element.getAttribute("aria-label") || element.title || element.textContent || element.value || ((_document$querySelect = (_document$querySelect2 = document.querySelector('label[for="'.concat(element.id, '"]'))) === null || _document$querySelect2 === void 0 ? void 0 : _document$querySelect2.textContent) !== null && _document$querySelect !== void 0 ? _document$querySelect : "")).replace(/\s*?\[.+?]$/, "").trim()
+    label: (element.getAttribute("aria-label") || element.title || element.textContent || element.value || ((_document$querySelect = (_document$querySelect2 = document.querySelector(`label[for="${element.id}"]`)) === null || _document$querySelect2 === void 0 ? void 0 : _document$querySelect2.textContent) !== null && _document$querySelect !== void 0 ? _document$querySelect : "")).replace(/\s*?\[.+?]$/, "").trim()
   };
 });
 //! src/AccessKeyCheatsheet/AccessKeyCheatsheet.ts

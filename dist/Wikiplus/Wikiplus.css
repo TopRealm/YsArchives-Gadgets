@@ -45,7 +45,9 @@
 }
 
 /* src/Wikiplus/modules/wikiplus.less */
-/*! Wikiplus - 4.0.11 | Eridanus Sora (妹空酱) | CC-BY-SA-4.0 <https://qwbk.cc/H:CC-BY-SA-4.0> */
+.clear {
+  clear: both;
+}
 #Wikiplus-Quickedit {
   width: 100%;
   min-height: 500px;
@@ -86,6 +88,13 @@
   text-decoration: none;
 }
 .Wikiplus-InterBox {
+  --fonts-default:
+    "Arial",
+    "Tahoma",
+    "Microsoft YaHei",
+    "Hiragino Sans GB",
+    "Microsoft JhengHei",
+    sans-serif;
   position: absolute;
   top: 20%;
   z-index: 200;
@@ -158,9 +167,16 @@
   text-align: center;
   font-size: 2rem;
   font-family: sans-serif;
-  font-family: var(--fonts-sans, sans-serif);
+  font-family: var(--fonts-sans, var(--fonts-default, sans-serif));
 }
 .MoeNotification-notice {
+  --fonts-default:
+    "Arial",
+    "Tahoma",
+    "Microsoft YaHei",
+    "Hiragino Sans GB",
+    "Microsoft JhengHei",
+    sans-serif;
   position: relative;
   display: none;
   overflow: hidden;
@@ -177,7 +193,7 @@
   text-align: left;
   font-size: 1rem;
   font-family: sans-serif;
-  font-family: var(--fonts-sans, sans-serif);
+  font-family: var(--fonts-sans, var(--fonts-default, sans-serif));
   line-height: 1.5;
 }
 .MoeNotification-notice-success {

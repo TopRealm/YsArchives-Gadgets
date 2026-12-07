@@ -59,55 +59,6 @@
 
 // dist/TextSpacing/TextSpacing.js
 //! src/TextSpacing/modules/util.ts
-var _templateObject;
-var _templateObject2;
-var _templateObject3;
-function _taggedTemplateLiteral(e, t) {
-  return t || (t = e.slice(0)), Object.freeze(Object.defineProperties(e, { raw: { value: Object.freeze(t) } }));
-}
-function _createForOfIteratorHelper(r, e) {
-  var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) {
-      t && (r = t);
-      var n = 0, F = function() {
-      };
-      return { s: F, n: function() {
-        return n >= r.length ? { done: true } : { done: false, value: r[n++] };
-      }, e: function(r2) {
-        throw r2;
-      }, f: F };
-    }
-    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  var o, a = true, u = false;
-  return { s: function() {
-    t = t.call(r);
-  }, n: function() {
-    var r2 = t.next();
-    return a = r2.done, r2;
-  }, e: function(r2) {
-    u = true, o = r2;
-  }, f: function() {
-    try {
-      a || null == t.return || t.return();
-    } finally {
-      if (u) throw o;
-    }
-  } };
-}
-function _unsupportedIterableToArray(r, a) {
-  if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
-  }
-}
-function _arrayLikeToArray(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
 var import_ext_gadget = require("ext.gadget.Util");
 var isInlineHTMLElement = (node) => {
   return node instanceof HTMLElement && window.getComputedStyle(node).display.includes("inline");
@@ -145,31 +96,23 @@ var splitAtIndexes = (str, indexes) => {
 //! src/TextSpacing/modules/queue.ts
 var pendingActions = /* @__PURE__ */ new WeakMap();
 var onIntersection = (entries) => {
-  var _iterator = _createForOfIteratorHelper(entries), _step;
-  try {
-    for (_iterator.s(); !(_step = _iterator.n()).done; ) {
-      const entry = _step.value;
-      if (!entry.isIntersecting) {
-        continue;
-      }
-      const element = entry.target;
-      observer.unobserve(element);
-      const callbacks = pendingActions.get(element);
-      if (!callbacks) {
-        continue;
-      }
-      while (true) {
-        const callback = callbacks.shift();
-        if (!callback) {
-          break;
-        }
-        callback(element);
-      }
+  for (const entry of entries) {
+    if (!entry.isIntersecting) {
+      continue;
     }
-  } catch (err) {
-    _iterator.e(err);
-  } finally {
-    _iterator.f();
+    const element = entry.target;
+    observer.unobserve(element);
+    const callbacks = pendingActions.get(element);
+    if (!callbacks) {
+      continue;
+    }
+    while (true) {
+      const callback = callbacks.shift();
+      if (!callback) {
+        break;
+      }
+      callback(element);
+    }
   }
 };
 var observer = new IntersectionObserver(onIntersection);
@@ -183,10 +126,10 @@ var queueDomMutation = (element, callback) => {
   observer.observe(element);
 };
 //! src/TextSpacing/modules/spacing.ts
-var REGEX_RANGE_CHINESE = String.raw(_templateObject || (_templateObject = _taggedTemplateLiteral(["(?:[⺀-⺙⺛-⻳⼀-⿕々〇〡-〩〸-〻㐀-䶿一-鿿豈-舘並-龎]|\uD81B[\uDFE2\uDFE3\uDFF0\uDFF1]|[\uD840-\uD868\uD86A-\uD86C\uD86F-\uD872\uD874-\uD879\uD880-\uD883][\uDC00-\uDFFF]|\uD869[\uDC00-\uDEDF\uDF00-\uDFFF]|\uD86D[\uDC00-\uDF38\uDF40-\uDFFF]|\uD86E[\uDC00-\uDC1D\uDC20-\uDFFF]|\uD873[\uDC00-\uDEA1\uDEB0-\uDFFF]|\uD87A[\uDC00-\uDFE0]|\uD87E[\uDC00-\uDE1D]|\uD884[\uDC00-\uDF4A])"], ["(?:[\\u2E80-\\u2E99\\u2E9B-\\u2EF3\\u2F00-\\u2FD5\\u3005\\u3007\\u3021-\\u3029\\u3038-\\u303B\\u3400-\\u4DBF\\u4E00-\\u9FFF\\uF900-\\uFA6D\\uFA70-\\uFAD9]|\\uD81B[\\uDFE2\\uDFE3\\uDFF0\\uDFF1]|[\\uD840-\\uD868\\uD86A-\\uD86C\\uD86F-\\uD872\\uD874-\\uD879\\uD880-\\uD883][\\uDC00-\\uDFFF]|\\uD869[\\uDC00-\\uDEDF\\uDF00-\\uDFFF]|\\uD86D[\\uDC00-\\uDF38\\uDF40-\\uDFFF]|\\uD86E[\\uDC00-\\uDC1D\\uDC20-\\uDFFF]|\\uD873[\\uDC00-\\uDEA1\\uDEB0-\\uDFFF]|\\uD87A[\\uDC00-\\uDFE0]|\\uD87E[\\uDC00-\\uDE1D]|\\uD884[\\uDC00-\\uDF4A])"])));
-var REGEX_RANGE_OTHER_LEFT = String.raw(_templateObject2 || (_templateObject2 = _taggedTemplateLiteral(["[A-Za-z0-9@~%+=|±)}#$¥€£₤]"], ["[A-Za-z0-9@~%+=|±\\)}#$¥€£₤]"])));
-var REGEX_RANGE_OTHER_RIGHT = String.raw(_templateObject3 || (_templateObject3 = _taggedTemplateLiteral(["[A-Za-z0-9@~%+=|±({#$¥€£₤]"], ["[A-Za-z0-9@~%+=|±\\({#$¥€£₤]"])));
-var REGEX_STR_INTER_SCRIPT = "(?:(".concat(REGEX_RANGE_CHINESE, ")(?=").concat(REGEX_RANGE_OTHER_RIGHT, ")|(").concat(REGEX_RANGE_OTHER_LEFT, ")(?=").concat(REGEX_RANGE_CHINESE, "))");
+var REGEX_RANGE_CHINESE = String.raw`(?:[\u2E80-\u2E99\u2E9B-\u2EF3\u2F00-\u2FD5\u3005\u3007\u3021-\u3029\u3038-\u303B\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFA6D\uFA70-\uFAD9]|\uD81B[\uDFE2\uDFE3\uDFF0\uDFF1]|[\uD840-\uD868\uD86A-\uD86C\uD86F-\uD872\uD874-\uD879\uD880-\uD883][\uDC00-\uDFFF]|\uD869[\uDC00-\uDEDF\uDF00-\uDFFF]|\uD86D[\uDC00-\uDF38\uDF40-\uDFFF]|\uD86E[\uDC00-\uDC1D\uDC20-\uDFFF]|\uD873[\uDC00-\uDEA1\uDEB0-\uDFFF]|\uD87A[\uDC00-\uDFE0]|\uD87E[\uDC00-\uDE1D]|\uD884[\uDC00-\uDF4A])`;
+var REGEX_RANGE_OTHER_LEFT = String.raw`[A-Za-z0-9@~%+=|±\)}#$¥€£₤]`;
+var REGEX_RANGE_OTHER_RIGHT = String.raw`[A-Za-z0-9@~%+=|±\({#$¥€£₤]`;
+var REGEX_STR_INTER_SCRIPT = `(?:(${REGEX_RANGE_CHINESE})(?=${REGEX_RANGE_OTHER_RIGHT})|(${REGEX_RANGE_OTHER_LEFT})(?=${REGEX_RANGE_CHINESE}))`;
 var SPACE = " ";
 var WRAPPER_CLASS = "gadget-text_spacing";
 var SELECTOR_ALLOWED = ["a", "abbr", "article", "aside", "b", "bdi", "big", "blockquote", "button", "caption", "center", "cite", "data", "dd", "del", "details", "dfn", "div", "dt", "em", "figcaption", "footer", "h1", "h2", "h3", "h4", "h5", "header", "i", "ins", "label", "legend", "li", "main", "mark", "option", "p", "q", "ruby", "s", "section", "small", "span", "strike", "strong", "sub", "summary", "sup", "td", "th", "time", "u"];
@@ -220,9 +163,9 @@ var SELECTOR_BLOCKED = [
   ".mw-diff-inline-context"
 ];
 var SELECTOR = SELECTOR_ALLOWED.map((allowed) => {
-  return "".concat(allowed, ":not(").concat(SELECTOR_BLOCKED.flatMap((blocked) => {
-    return blocked[0].match(/[a-z]/i) ? "".concat(blocked, " *") : [blocked, "".concat(blocked, " *")];
-  }).join(","), ")");
+  return `${allowed}:not(${SELECTOR_BLOCKED.flatMap((blocked) => {
+    return blocked[0].match(/[a-z]/i) ? `${blocked} *` : [blocked, `${blocked} *`];
+  }).join(",")})`;
 }).join(",");
 var getLeafElements = (parent) => {
   const candidates = parent.querySelectorAll(SELECTOR);
@@ -230,29 +173,13 @@ var getLeafElements = (parent) => {
   if (parent.matches(SELECTOR)) {
     result[result.length] = parent;
   }
-  var _iterator2 = _createForOfIteratorHelper(candidates), _step2;
-  try {
-    for (_iterator2.s(); !(_step2 = _iterator2.n()).done; ) {
-      const candidate = _step2.value;
-      var _iterator3 = _createForOfIteratorHelper(candidate.childNodes), _step3;
-      try {
-        for (_iterator3.s(); !(_step3 = _iterator3.n()).done; ) {
-          const childNode = _step3.value;
-          if (isTextNode(childNode)) {
-            result[result.length] = candidate;
-            break;
-          }
-        }
-      } catch (err) {
-        _iterator3.e(err);
-      } finally {
-        _iterator3.f();
+  for (const candidate of candidates) {
+    for (const childNode of candidate.childNodes) {
+      if (isTextNode(childNode)) {
+        result[result.length] = candidate;
+        break;
       }
     }
-  } catch (err) {
-    _iterator2.e(err);
-  } finally {
-    _iterator2.f();
   }
   return result;
 };
@@ -297,8 +224,7 @@ var createSpacingWrapper = (str) => {
 var adjustSpacing = (element) => {
   const childNodes = [...element.childNodes];
   const textSpacingPosMap = /* @__PURE__ */ new Map();
-  for (var _i = 0, _childNodes = childNodes; _i < _childNodes.length; _i++) {
-    const child = _childNodes[_i];
+  for (const child of childNodes) {
     if (!(child instanceof Text)) {
       continue;
     }
@@ -323,30 +249,22 @@ var adjustSpacing = (element) => {
     textSpacingPosMap.set(child, indexes);
   }
   queueDomMutation(element, () => {
-    var _iterator4 = _createForOfIteratorHelper(textSpacingPosMap), _step4;
-    try {
-      for (_iterator4.s(); !(_step4 = _iterator4.n()).done; ) {
-        const [node, indexes] = _step4.value;
-        const text = node.data;
-        const fragments = splitAtIndexes(text, indexes);
-        const replacement = fragments.slice(0, -1).flatMap((fragment) => {
-          return createSpacingWrapper(fragment);
-        });
-        replacement[replacement.length] = fragments.at(-1);
-        requestAnimationFrame(() => {
-          node.replaceWith(...replacement);
-        });
-      }
-    } catch (err) {
-      _iterator4.e(err);
-    } finally {
-      _iterator4.f();
+    for (const [node, indexes] of textSpacingPosMap) {
+      const text = node.data;
+      const fragments = splitAtIndexes(text, indexes);
+      const replacement = fragments.slice(0, -1).flatMap((fragment) => {
+        return createSpacingWrapper(fragment);
+      });
+      replacement[replacement.length] = fragments.at(-1);
+      requestAnimationFrame(() => {
+        node.replaceWith(...replacement);
+      });
     }
   });
 };
 var addSpaceToString = (str) => {
   const regex = new RegExp(REGEX_STR_INTER_SCRIPT, "g");
-  return str.replace(regex, "$1$2".concat(SPACE));
+  return str.replace(regex, `$1$2${SPACE}`);
 };
 //! src/TextSpacing/modules/supportsTextAutospace.ts
 var supportsTextAutospace = () => {
@@ -361,50 +279,33 @@ var supportsTextAutospace = () => {
 //! src/TextSpacing/TextSpacing.ts
 var run = (element) => {
   const leaves = getLeafElements(element);
-  var _iterator5 = _createForOfIteratorHelper(leaves), _step5;
-  try {
-    for (_iterator5.s(); !(_step5 = _iterator5.n()).done; ) {
-      const leaf = _step5.value;
-      adjustSpacing(leaf);
-    }
-  } catch (err) {
-    _iterator5.e(err);
-  } finally {
-    _iterator5.f();
+  for (const leaf of leaves) {
+    adjustSpacing(leaf);
   }
 };
 var mutationObserver = new MutationObserver((records) => {
-  var _iterator6 = _createForOfIteratorHelper(records), _step6;
-  try {
-    for (_iterator6.s(); !(_step6 = _iterator6.n()).done; ) {
-      const record = _step6.value;
-      if (record.type !== "childList") {
-        continue;
-      }
-      const addedNodes = [...record.addedNodes];
-      if (addedNodes.some((node) => {
-        return node instanceof HTMLElement && node.classList.contains(WRAPPER_CLASS);
-      })) {
-        continue;
-      }
-      for (var _i2 = 0, _addedNodes = addedNodes; _i2 < _addedNodes.length; _i2++) {
-        const node = _addedNodes[_i2];
-        if (node instanceof HTMLElement) {
-          run(node);
-        } else if (node instanceof Text) {
-          const {
-            parentElement
-          } = node;
-          if (parentElement) {
-            run(parentElement);
-          }
+  for (const record of records) {
+    if (record.type !== "childList") {
+      continue;
+    }
+    const addedNodes = [...record.addedNodes];
+    if (addedNodes.some((node) => {
+      return node instanceof HTMLElement && node.classList.contains(WRAPPER_CLASS);
+    })) {
+      continue;
+    }
+    for (const node of addedNodes) {
+      if (node instanceof HTMLElement) {
+        run(node);
+      } else if (node instanceof Text) {
+        const {
+          parentElement
+        } = node;
+        if (parentElement) {
+          run(parentElement);
         }
       }
     }
-  } catch (err) {
-    _iterator6.e(err);
-  } finally {
-    _iterator6.f();
   }
 });
 var main = () => {

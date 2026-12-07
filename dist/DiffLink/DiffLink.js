@@ -42,29 +42,6 @@
 
 // dist/DiffLink/DiffLink.js
 //! src/DiffLink/modules/util/checkDiffPage.ts
-function asyncGeneratorStep(n, t, e, r, o, a, c) {
-  try {
-    var i = n[a](c), u = i.value;
-  } catch (n2) {
-    return void e(n2);
-  }
-  i.done ? t(u) : Promise.resolve(u).then(r, o);
-}
-function _asyncToGenerator(n) {
-  return function() {
-    var t = this, e = arguments;
-    return new Promise(function(r, o) {
-      var a = n.apply(t, e);
-      function _next(n2) {
-        asyncGeneratorStep(a, r, o, _next, _throw, "next", n2);
-      }
-      function _throw(n2) {
-        asyncGeneratorStep(a, r, o, _next, _throw, "throw", n2);
-      }
-      _next(void 0);
-    });
-  };
-}
 var checkDiffPage = ($content) => {
   const {
     wgCurRevisionId
@@ -76,7 +53,7 @@ var checkRevisionPage = ($content) => {
   return ($content.find("#contentSub #mw-revision-nav").length || $content.find("main#content>.pre-content #mw-revision-nav").length) > 0;
 };
 //! src/DiffLink/modules/addPortletLink.ts
-var import_ext_gadget3 = require("ext.gadget.Util");
+var import_ext_gadget2 = require("ext.gadget.Util");
 //! src/DiffLink/modules/i18n.ts
 var import_ext_gadget = require("ext.gadget.i18n");
 var getI18nMessages = () => {
@@ -151,64 +128,55 @@ var getMessage = (key) => {
   return i18nMessages[key] || key;
 };
 //! src/DiffLink/modules/copyText.ts
-var import_ext_gadget2 = require("ext.gadget.Toastify");
-var copyText = /* @__PURE__ */ (function() {
-  var _ref = _asyncToGenerator(function* (text) {
-    const copyWithExecCommand = () => {
-      const helper = document.createElement("textarea");
-      helper.value = text;
-      helper.setAttribute("readonly", "true");
-      helper.style.position = "fixed";
-      helper.style.top = "-9999px";
-      helper.style.left = "-9999px";
-      document.body.append(helper);
-      try {
-        helper.select();
-        if (!document.execCommand("copy")) {
-          throw new Error('document.execCommand("copy") failed');
-        }
-      } finally {
-        helper.remove();
-      }
-    };
-    const copy = /* @__PURE__ */ (function() {
-      var _ref2 = _asyncToGenerator(function* () {
-        if (navigator.clipboard && window.isSecureContext) {
-          try {
-            yield navigator.clipboard.writeText(text);
-            return;
-          } catch (error) {
-            try {
-              copyWithExecCommand();
-              return;
-            } catch (fallbackError) {
-              console.error("[DiffLink] Clipboard API and fallback copy failed:", error, fallbackError);
-              throw fallbackError;
-            }
-          }
-        }
-        copyWithExecCommand();
-      });
-      return function copy2() {
-        return _ref2.apply(this, arguments);
-      };
-    })();
+var copyText = async (text) => {
+  const copyWithExecCommand = () => {
+    const helper = document.createElement("textarea");
+    helper.value = text;
+    helper.setAttribute("readonly", "true");
+    helper.style.position = "fixed";
+    helper.style.top = "-9999px";
+    helper.style.left = "-9999px";
+    document.body.append(helper);
     try {
-      yield copy();
-      (0, import_ext_gadget2.toastify)({
-        text: getMessage("Copied")
-      }, "success");
-    } catch (error) {
-      console.error("[DiffLink] Failed to copy text:", error);
-      (0, import_ext_gadget2.toastify)({
-        text: getMessage("Copy failed")
-      }, "error");
+      helper.select();
+      if (!document.execCommand("copy")) {
+        throw new Error('document.execCommand("copy") failed');
+      }
+    } finally {
+      helper.remove();
     }
-  });
-  return function copyText2(_x) {
-    return _ref.apply(this, arguments);
   };
-})();
+  const copy = async () => {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return;
+      } catch (error) {
+        try {
+          copyWithExecCommand();
+          return;
+        } catch (fallbackError) {
+          console.error("[DiffLink] Clipboard API and fallback copy failed:", error, fallbackError);
+          throw fallbackError;
+        }
+      }
+    }
+    copyWithExecCommand();
+  };
+  try {
+    await copy();
+    void mw.notify(getMessage("Copied"), {
+      type: "success",
+      tag: "DiffLink"
+    });
+  } catch (error) {
+    console.error("[DiffLink] Failed to copy text:", error);
+    void mw.notify(getMessage("Copy failed"), {
+      type: "error",
+      tag: "DiffLink"
+    });
+  }
+};
 //! src/DiffLink/modules/addPortletLink.ts
 /*!
  * 若想自定义复制结果中的文本可通过向自己的common.js中加入以下内容：
@@ -230,33 +198,28 @@ var eventListener = {
   remove: () => {
   }
 };
-var openDialog = /* @__PURE__ */ (function() {
-  var _ref3 = _asyncToGenerator(function* (items) {
-    try {
-      const moduleName = "ext.gadget.CopyTextDialog";
-      const require2 = yield mw.loader.using(moduleName);
-      const {
-        showCopyTextDialog
-      } = require2(moduleName);
-      showCopyTextDialog({
-        title: getMessage("Diff"),
-        items,
-        copyLabel: getMessage("Copy"),
-        closeLabel: getMessage("Close"),
-        onCopy: copyText
-      });
-    } catch (error) {
-      mw.log.warn("[DiffLink] ext.gadget.CopyTextDialog is unavailable; copying the first item instead.", error);
-      const [firstItem] = items;
-      if (firstItem) {
-        yield copyText(firstItem.text);
-      }
+var openDialog = async (items) => {
+  try {
+    const moduleName = "ext.gadget.CopyTextDialog";
+    const require2 = await mw.loader.using(moduleName);
+    const {
+      showCopyTextDialog
+    } = require2(moduleName);
+    showCopyTextDialog({
+      title: getMessage("Diff"),
+      items,
+      copyLabel: getMessage("Copy"),
+      closeLabel: getMessage("Close"),
+      onCopy: copyText
+    });
+  } catch (error) {
+    mw.log.warn("[DiffLink] ext.gadget.CopyTextDialog is unavailable; copying the first item instead.", error);
+    const [firstItem] = items;
+    if (firstItem) {
+      await copyText(firstItem.text);
     }
-  });
-  return function openDialog2(_x2) {
-    return _ref3.apply(this, arguments);
-  };
-})();
+  }
+};
 var addPortletLink = ({
   text,
   tooltip,
@@ -279,14 +242,14 @@ var addPortletLink = ({
     const items = [{
       text: link
     }, {
-      text: "[[".concat(link).concat(hash, "]]")
+      text: `[[${link}${hash}]]`
     }, {
-      text: "[[".concat(link).concat(hash, "|").concat(defaultTextArray[defaultTextArrayIndex], "]]")
+      text: `[[${link}${hash}|${defaultTextArray[defaultTextArrayIndex]}]]`
     }];
     void openDialog(items);
   };
   eventListener.remove();
-  eventListener = (0, import_ext_gadget3.addEventListenerWithRemover)({
+  eventListener = (0, import_ext_gadget2.addEventListenerWithRemover)({
     target: (_element$firstElement = element.firstElementChild) !== null && _element$firstElement !== void 0 ? _element$firstElement : element,
     type: "click",
     listener: clickListener
@@ -296,7 +259,7 @@ var addPortletLink = ({
 var buildLink = (oldId, diffId) => {
   let link = "Special:Diff/";
   if (oldId) {
-    link += "".concat(oldId, "/");
+    link += `${oldId}/`;
   }
   link += diffId;
   addPortletLink({
@@ -309,10 +272,10 @@ var buildLink = (oldId, diffId) => {
 //! src/DiffLink/options.json
 var version = "2.0";
 //! src/DiffLink/modules/api.ts
-var import_ext_gadget4 = require("ext.gadget.Util");
-var api = (0, import_ext_gadget4.initMwApi)("DiffLink/".concat(version));
+var import_ext_gadget3 = require("ext.gadget.Util");
+var api = (0, import_ext_gadget3.initMwApi)(`DiffLink/${version}`);
 //! src/DiffLink/modules/util/queryApi.ts
-var import_ext_gadget5 = require("ext.gadget.Toastify");
+var import_ext_gadget4 = require("ext.gadget.Toastify");
 var parameters = {
   action: "compare",
   format: "json",
@@ -322,44 +285,34 @@ var parameters = {
   smaxage: 600,
   maxage: 600
 };
-var queryApi = /* @__PURE__ */ (function() {
-  var _ref4 = _asyncToGenerator(function* (diffId) {
-    try {
-      return yield api.get({
-        ...parameters,
-        fromrev: diffId
-      });
-    } catch (error) {
-      console.error("[DiffLink] Ajax error:", error);
-      (0, import_ext_gadget5.toastify)({
-        text: getMessage("Network error"),
-        close: true,
-        duration: -1
-      }, "error");
-      return {};
-    }
-  });
-  return function queryApi2(_x3) {
-    return _ref4.apply(this, arguments);
-  };
-})();
+var queryApi = async (diffId) => {
+  try {
+    return await api.get({
+      ...parameters,
+      fromrev: diffId
+    });
+  } catch (error) {
+    console.error("[DiffLink] Ajax error:", error);
+    (0, import_ext_gadget4.toastify)({
+      text: getMessage("Network error"),
+      close: true,
+      duration: -1
+    }, "error");
+    return {};
+  }
+};
 //! src/DiffLink/modules/compareWithRemoteDiffId.ts
-var compareWithRemoteDiffId = /* @__PURE__ */ (function() {
-  var _ref5 = _asyncToGenerator(function* (diffId) {
-    var _response$compare;
-    const response = yield queryApi(diffId);
-    const {
-      wgDiffNewId,
-      wgDiffOldId
-    } = mw.config.get();
-    if (diffId === wgDiffNewId && ((_response$compare = response["compare"]) === null || _response$compare === void 0 ? void 0 : _response$compare.fromrevid) === wgDiffOldId) {
-      buildLink(0, diffId);
-    }
-  });
-  return function compareWithRemoteDiffId2(_x4) {
-    return _ref5.apply(this, arguments);
-  };
-})();
+var compareWithRemoteDiffId = async (diffId) => {
+  var _response$compare;
+  const response = await queryApi(diffId);
+  const {
+    wgDiffNewId,
+    wgDiffOldId
+  } = mw.config.get();
+  if (diffId === wgDiffNewId && ((_response$compare = response["compare"]) === null || _response$compare === void 0 ? void 0 : _response$compare.fromrevid) === wgDiffOldId) {
+    buildLink(0, diffId);
+  }
+};
 //! src/DiffLink/modules/processId.ts
 var processId = (isRevisionPage, {
   diffId,
@@ -375,7 +328,7 @@ var processId = (isRevisionPage, {
     addPortletLink({
       text: getMessage("Permanent"),
       tooltip: getMessage("CopyPermanent"),
-      link: "Special:PermaLink/".concat(revisionId),
+      link: `Special:PermaLink/${revisionId}`,
       defaultTextArrayIndex: 1,
       isPermaLink: true
     });

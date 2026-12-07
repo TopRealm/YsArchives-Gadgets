@@ -44,18 +44,15 @@
 /* <nowiki> */
 
 /* src/PreviewWithVariant2017/modules/processVisualEditor.less */
-.pwv-2017-variant {
-  width: 9em;
-  float: right;
-}
 .ve-ui-mwSaveDialog-preview > .mw-content-container {
   display: none;
 }
-.pwv-2017-pendingStackLayout.oo-ui-pendingElement-pending > .oo-ui-panelLayout {
-  opacity: 0.5;
-  transition: opacity 0.1s ease-out;
+.pwv-2017-variant .vector-body .firstHeading {
+  margin-top: 0;
 }
-.pwv-2017-pendingStackLayout .vector-body .firstHeading {
+
+/* sfc-style:~/src/PreviewWithVariant2017/modules/Preview.vue?type=style&index=0 */
+.pwv-2017-preview .pwv-2017-preview__content[data-v-a8871ef3] .firstHeading {
   margin-top: 0;
 }
 

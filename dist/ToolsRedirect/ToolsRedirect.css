@@ -31,21 +31,6 @@
 /* <nowiki> */
 
 /* src/ToolsRedirect/ToolsRedirect.less */
-div.dialog-redirect .mw-ajax-loader {
-  top: 0;
-}
-div.dialog-redirect a {
-  color: #0645ad;
-}
-div.dialog-redirect a:visited {
-  color: #0b0080;
-}
-div.dialog-redirect a.new {
-  color: #c20;
-}
-div.dialog-redirect a.new:visited {
-  color: #a55858;
-}
 .tools-redirect_methods > a {
   position: relative;
   margin: 0 5px;
@@ -58,6 +43,47 @@ div.dialog-redirect a.new:visited {
 }
 .tools-redirect_methods > .tools-redirect_link:last-of-type::after {
   content: "）";
+}
+
+/* sfc-style:~/src/ToolsRedirect/App.vue?type=style&index=0 */
+.tools-redirect-tabs[data-v-59c8339e] {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.dialog-redirect[data-v-59c8339e] {
+  max-height: 65vh;
+  overflow-y: auto;
+}
+.dialog-redirect[data-v-59c8339e] .mw-ajax-loader {
+  top: 0;
+}
+.dialog-redirect[data-v-59c8339e] a {
+  color: #0645ad;
+}
+.dialog-redirect[data-v-59c8339e] a:visited {
+  color: #0b0080;
+}
+.dialog-redirect[data-v-59c8339e] a.new {
+  color: #c20;
+}
+.dialog-redirect[data-v-59c8339e] a.new:visited {
+  color: #a55858;
+}
+.tools-redirect-progress[data-v-59c8339e] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: min(85vw, 25rem);
+}
+.tools-redirect-progress__status[data-v-59c8339e],
+.tools-redirect-progress__title[data-v-59c8339e],
+.tools-redirect-progress__failed[data-v-59c8339e] {
+  margin: 0;
+  word-break: break-word;
+}
+.tools-redirect-progress__failed[data-v-59c8339e] {
+  color: #d73333;
 }
 
 /* </nowiki> */

@@ -48,49 +48,6 @@
 "use strict";
 
 // dist/ChineseDays/ChineseDays.js
-function _createForOfIteratorHelper(r, e) {
-  var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) {
-      t && (r = t);
-      var n = 0, F2 = function() {
-      };
-      return { s: F2, n: function() {
-        return n >= r.length ? { done: true } : { done: false, value: r[n++] };
-      }, e: function(r2) {
-        throw r2;
-      }, f: F2 };
-    }
-    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  var o, a = true, u2 = false;
-  return { s: function() {
-    t = t.call(r);
-  }, n: function() {
-    var r2 = t.next();
-    return a = r2.done, r2;
-  }, e: function(r2) {
-    u2 = true, o = r2;
-  }, f: function() {
-    try {
-      a || null == t.return || t.return();
-    } finally {
-      if (u2) throw o;
-    }
-  } };
-}
-function _unsupportedIterableToArray(r, a) {
-  if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
-  }
-}
-function _arrayLikeToArray(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
-}
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -103,20 +60,10 @@ var __export = (target, all) => {
 };
 var __copyProps = (to, from, except, desc) => {
   if (from && typeof from === "object" || typeof from === "function") {
-    var _iterator = _createForOfIteratorHelper(__getOwnPropNames(from)), _step;
-    try {
-      for (_iterator.s(); !(_step = _iterator.n()).done; ) {
-        let key = _step.value;
-        if (!__hasOwnProp.call(to, key) && key !== except) __defProp(to, key, {
-          get: () => from[key],
-          enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
-        });
-      }
-    } catch (err) {
-      _iterator.e(err);
-    } finally {
-      _iterator.f();
-    }
+    for (let key of __getOwnPropNames(from)) if (!__hasOwnProp.call(to, key) && key !== except) __defProp(to, key, {
+      get: () => from[key],
+      enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+    });
   }
   return to;
 };
@@ -341,8 +288,7 @@ var z = class {
   /** 查询某年 节假日天数 */
   getHolidayDays(t, e) {
     let a = 0;
-    for (var _i = 0, _Object$entries = Object.entries(W); _i < _Object$entries.length; _i++) {
-      const [o, n] = _Object$entries[_i];
+    for (const [o, n] of Object.entries(W)) {
       if (parseInt(o) > t) break;
       n[e] !== void 0 && (a = n[e]);
     }
@@ -355,14 +301,14 @@ var z = class {
     if (!this.dayDetails.year) throw new Error("should set year before saving holiday");
     if (!this.dayDetails.holiday) throw new Error("should set holiday before saving holiday");
     this.dayDetails.month = t, this.dayDetails.day = e, this.dayDetails.dayType = a;
-    const o = _("".concat(this.dayDetails.year, "-").concat(t, "-").concat(e)).format("YYYY-MM-DD"), n = this.getHolidayDays(this.dayDetails.year, this.dayDetails.holiday), i = "".concat(this.dayDetails.holiday, ",").concat(n);
+    const o = _(`${this.dayDetails.year}-${t}-${e}`).format("YYYY-MM-DD"), n = this.getHolidayDays(this.dayDetails.year, this.dayDetails.holiday), i = `${this.dayDetails.holiday},${n}`;
     return a === 2 ? this.holidays[o] = i : a === 1 ? this.workdays[o] = i : a === 3 && (this.inLieuDays[o] = i), this;
   }
   to(t, e) {
     if (!this.dayDetails.holiday || !this.dayDetails.year || !this.dayDetails.month || !this.dayDetails.day) throw new Error("should set year/month/day before saving holiday range");
-    const a = _("".concat(this.dayDetails.year, "-").concat(this.dayDetails.month, "-").concat(this.dayDetails.day)), o = _("".concat(this.dayDetails.year, "-").concat(t, "-").concat(e));
+    const a = _(`${this.dayDetails.year}-${this.dayDetails.month}-${this.dayDetails.day}`), o = _(`${this.dayDetails.year}-${t}-${e}`);
     if (o.isBefore(a) || o.isSame(a)) throw new Error("end date should be after start date");
-    const n = this.getHolidayDays(this.dayDetails.year, this.dayDetails.holiday), i = "".concat(this.dayDetails.holiday, ",").concat(n), d = o.diff(a, "day");
+    const n = this.getHolidayDays(this.dayDetails.year, this.dayDetails.holiday), i = `${this.dayDetails.holiday},${n}`, d = o.diff(a, "day");
     for (let s = 1; s <= d; s++) {
       const l = a.add(s, "day").format("YYYY-MM-DD");
       this.dayDetails.dayType === 2 ? this.holidays[l] = i : this.dayDetails.dayType === 1 ? this.workdays[l] = i : this.dayDetails.dayType === 3 && (this.inLieuDays[l] = i);
@@ -468,7 +414,7 @@ var {
 } = V();
 var f = (r) => {
   const t = u(r);
-  if (!t.isValid()) throw new Error("unsupported type ".concat(typeof r, ", expected type is Date or Dayjs"));
+  if (!t.isValid()) throw new Error(`unsupported type ${typeof r}, expected type is Date or Dayjs`);
   return t;
 };
 var O = (r) => !D(r);
@@ -626,8 +572,8 @@ var F = (r, t, e) => {
   let d = Math.floor(o / 4);
   ["lesser_cold", "greater_cold", "the_beginning_of_spring", "rain_water"].includes(e) && (d = Math.floor((o - 1) / 4));
   let s = Math.floor(o * n + i) - d;
-  const l = rt["".concat(r, "_").concat(e)];
-  return l && (s += l), _("".concat(r, "-").concat(t, "-").concat(s)).format("YYYY-MM-DD");
+  const l = rt[`${r}_${e}`];
+  return l && (s += l), _(`${r}-${t}-${s}`).format("YYYY-MM-DD");
 };
 var at = (r, t) => {
   const e = [];
@@ -930,7 +876,7 @@ var it = (r) => {
   const e = Math.floor(r / 10), a = r % 10;
   return t[e] + v[a];
 };
-var dt = (r) => "".concat(H[(r - 4) % 10]).concat(B[(r - 4) % 12], "年");
+var dt = (r) => `${H[(r - 4) % 10]}${B[(r - 4) % 12]}年`;
 var R = (r, t) => {
   const e = [];
   for (let a = r; a <= t; a++) e.push({
@@ -945,7 +891,7 @@ var C = (r) => {
   return {
     year: r,
     leapMonth: t || void 0,
-    leapMonthCN: t ? "闰".concat(A[t - 1], "月") : void 0,
+    leapMonthCN: t ? `闰${A[t - 1]}月` : void 0,
     days: t ? m[r - 1900] & 65536 ? 30 : 29 : 0
   };
 };
@@ -978,9 +924,9 @@ var Y = (r) => {
     // 月柱
     dayCyl: S(t[5]),
     // 日柱
-    lunarYearCN: "".concat(t[0].toString().split("").map((y) => v[Number(y)]).join("")),
+    lunarYearCN: `${t[0].toString().split("").map((y) => v[Number(y)]).join("")}`,
     // 农历年份中文表示
-    lunarMonCN: "".concat(A[t[1]], "月"),
+    lunarMonCN: `${A[t[1]]}月`,
     // 农历月份中文表示
     lunarDayCN: it(t[2])
     // 农历日期中文表示

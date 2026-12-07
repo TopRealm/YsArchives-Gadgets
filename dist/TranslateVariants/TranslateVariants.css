@@ -19,16 +19,16 @@
  */
 /* <nowiki> */
 
-/* esbuild-css-modules-plugin-ns-css:src/TranslateVariants/TranslateVariants.module.less */
-.TranslateVariants-module__submitAll_Yvm-lW__4100 {
+/* sfc-style:~/src/TranslateVariants/components/TranslateVariantsView.vue?type=style&index=0 */
+.submit-all[data-v-d8df68b9] {
   text-align: right;
 }
-.TranslateVariants-module__noChanges_Yvm-lW__4100,
-.TranslateVariants-module__publishChanges_Yvm-lW__4100 {
+.publish-changes[data-v-d8df68b9],
+.no-changes[data-v-d8df68b9] {
   float: right;
 }
-.TranslateVariants-module__warning_Yvm-lW__4100 {
-  color: red;
+.warning[data-v-d8df68b9] {
+  color: #f00;
 }
 
 /* </nowiki> */

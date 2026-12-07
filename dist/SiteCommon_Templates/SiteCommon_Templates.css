@@ -21,21 +21,28 @@
 /* <nowiki> */
 
 /* src/SiteCommon_Templates/SiteCommon_Templates.less */
-.mw-parser-output .columns {
+.mw-parser-output .columns,
+.mw-parser-output section .columns {
   margin-top: 0.3em;
 }
 .mw-parser-output div.columns dl,
+.mw-parser-output section div.columns dl,
 .mw-parser-output div.columns ol,
-.mw-parser-output div.columns ul {
+.mw-parser-output section div.columns ol,
+.mw-parser-output div.columns ul,
+.mw-parser-output section div.columns ul {
   margin-top: 0;
 }
 .mw-parser-output div.columns dd dd,
-.mw-parser-output div.columns li {
+.mw-parser-output section div.columns dd dd,
+.mw-parser-output div.columns li,
+.mw-parser-output section div.columns li {
   -moz-column-break-inside: avoid;
   break-inside: avoid-column;
   page-break-inside: avoid;
 }
-.mw-parser-output .mw-prefixindex-list {
+.mw-parser-output .mw-prefixindex-list,
+.mw-parser-output section .mw-prefixindex-list {
   margin-top: 0;
 }
 .kaiti,

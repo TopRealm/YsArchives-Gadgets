@@ -23,29 +23,6 @@
 "use strict";
 
 // dist/PinyinTyping/PinyinTyping.js
-function asyncGeneratorStep(n, t, e, r, o, a, c) {
-  try {
-    var i = n[a](c), u = i.value;
-  } catch (n2) {
-    return void e(n2);
-  }
-  i.done ? t(u) : Promise.resolve(u).then(r, o);
-}
-function _asyncToGenerator(n) {
-  return function() {
-    var t = this, e = arguments;
-    return new Promise(function(r, o) {
-      var a = n.apply(t, e);
-      function _next(n2) {
-        asyncGeneratorStep(a, r, o, _next, _throw, "next", n2);
-      }
-      function _throw(n2) {
-        asyncGeneratorStep(a, r, o, _next, _throw, "throw", n2);
-      }
-      _next(void 0);
-    });
-  };
-}
 function _defineProperty(e, r, t) {
   return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: true, configurable: true, writable: true }) : e[r] = t, e;
 }
@@ -62,49 +39,6 @@ function _toPrimitive(t, e) {
     throw new TypeError("@@toPrimitive must return a primitive value.");
   }
   return ("string" === e ? String : Number)(t);
-}
-function _createForOfIteratorHelper(r, e) {
-  var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (!t) {
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) {
-      t && (r = t);
-      var n = 0, F = function() {
-      };
-      return { s: F, n: function() {
-        return n >= r.length ? { done: true } : { done: false, value: r[n++] };
-      }, e: function(r2) {
-        throw r2;
-      }, f: F };
-    }
-    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  var o, a = true, u = false;
-  return { s: function() {
-    t = t.call(r);
-  }, n: function() {
-    var r2 = t.next();
-    return a = r2.done, r2;
-  }, e: function(r2) {
-    u = true, o = r2;
-  }, f: function() {
-    try {
-      a || null == t.return || t.return();
-    } finally {
-      if (u) throw o;
-    }
-  } };
-}
-function _unsupportedIterableToArray(r, a) {
-  if (r) {
-    if ("string" == typeof r) return _arrayLikeToArray(r, a);
-    var t = {}.toString.call(r).slice(8, -1);
-    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
-  }
-}
-function _arrayLikeToArray(r, a) {
-  (null == a || a > r.length) && (a = r.length);
-  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-  return n;
 }
 var DoubleUnicodePrefixReg = /^[\uD800-\uDBFF]$/;
 var DoubleUnicodeSuffixReg = /^[\uDC00-\uDFFF]$/;
@@ -240,8 +174,8 @@ function genNumberDict() {
   };
   for (let number in Numbers) {
     for (let key in NumberWordMap) {
-      const word = "".concat(number).concat(key);
-      const pinyin2 = "".concat(Numbers[number], " ").concat(NumberWordMap[key]);
+      const word = `${number}${key}`;
+      const pinyin2 = `${Numbers[number]} ${NumberWordMap[key]}`;
       dict[word] = pinyin2;
     }
   }
@@ -4188,16 +4122,8 @@ var map = {
 var DICT1 = new FastDictFactory();
 Object.keys(map).forEach((key) => {
   const chars = map[key];
-  var _iterator = _createForOfIteratorHelper(chars), _step;
-  try {
-    for (_iterator.s(); !(_step = _iterator.n()).done; ) {
-      let char = _step.value;
-      DICT1.set(char, key);
-    }
-  } catch (err) {
-    _iterator.e(err);
-  } finally {
-    _iterator.f();
+  for (let char of chars) {
+    DICT1.set(char, key);
   }
 });
 var customMultipleDict = new FastDictFactory();
@@ -9035,30 +8961,22 @@ var AC = class {
   }
   // 构建 trie 树
   buildTrie(patternList) {
-    var _iterator2 = _createForOfIteratorHelper(patternList), _step2;
-    try {
-      for (_iterator2.s(); !(_step2 = _iterator2.n()).done; ) {
-        let pattern = _step2.value;
-        const zhChars = splitString(pattern.zh);
-        let cur = this.root;
-        for (let i = 0; i < zhChars.length; i++) {
-          let c = zhChars[i];
-          let next = cur.children.get(c);
-          if (!next) {
-            next = new TrieNode(cur, c);
-            cur.children.set(c, next);
-            this.addNodeToQueues(next, i + 1);
-          }
-          cur = next;
+    for (let pattern of patternList) {
+      const zhChars = splitString(pattern.zh);
+      let cur = this.root;
+      for (let i = 0; i < zhChars.length; i++) {
+        let c = zhChars[i];
+        let next = cur.children.get(c);
+        if (!next) {
+          next = new TrieNode(cur, c);
+          cur.children.set(c, next);
+          this.addNodeToQueues(next, i + 1);
         }
-        this.insertPattern(cur.patterns, pattern);
-        pattern.node = cur;
-        this.addPatternToDictMap(pattern);
+        cur = next;
       }
-    } catch (err) {
-      _iterator2.e(err);
-    } finally {
-      _iterator2.f();
+      this.insertPattern(cur.patterns, pattern);
+      pattern.node = cur;
+      this.addPatternToDictMap(pattern);
     }
   }
   // 构建失败指针
@@ -9066,25 +8984,17 @@ var AC = class {
     for (let depth = 1; depth < this.queues.length; depth++) {
       const queue = this.queues[depth];
       if (!queue) continue;
-      var _iterator3 = _createForOfIteratorHelper(queue), _step3;
-      try {
-        for (_iterator3.s(); !(_step3 = _iterator3.n()).done; ) {
-          const node = _step3.value;
-          let failNode = node.parent && node.parent.fail;
-          let key = node.key;
-          while (failNode && !failNode.children.has(key)) {
-            failNode = failNode.fail;
-          }
-          if (!failNode) {
-            node.fail = this.root;
-          } else {
-            node.fail = failNode.children.get(key);
-          }
+      for (const node of queue) {
+        let failNode = node.parent && node.parent.fail;
+        let key = node.key;
+        while (failNode && !failNode.children.has(key)) {
+          failNode = failNode.fail;
         }
-      } catch (err) {
-        _iterator3.e(err);
-      } finally {
-        _iterator3.f();
+        if (!failNode) {
+          node.fail = this.root;
+        } else {
+          node.fail = failNode.children.get(key);
+        }
       }
     }
     this.queues = [];
@@ -9317,27 +9227,18 @@ var getInitialAndFinal = (pinyin2, initialPattern) => {
   const pinyin_arr = pinyin2.split(" ");
   const initial_arr = [];
   const final_arr = [];
-  var _iterator4 = _createForOfIteratorHelper(pinyin_arr), _step4;
-  try {
-    for (_iterator4.s(); !(_step4 = _iterator4.n()).done; ) {
-      let _pinyin = _step4.value;
-      for (var _i = 0, _InitialList = InitialList; _i < _InitialList.length; _i++) {
-        let _initial = _InitialList[_i];
-        if (_pinyin.startsWith(_initial)) {
-          let _final = _pinyin.slice(_initial.length);
-          if (SpecialInitialList.indexOf(_initial) !== -1 && SpecialFinalList.indexOf(_final) !== -1) {
-            _final = SpecialFinalMap[_final];
-          }
-          initial_arr.push(_initial);
-          final_arr.push(_final);
-          break;
+  for (let _pinyin of pinyin_arr) {
+    for (let _initial of InitialList) {
+      if (_pinyin.startsWith(_initial)) {
+        let _final = _pinyin.slice(_initial.length);
+        if (SpecialInitialList.indexOf(_initial) !== -1 && SpecialFinalList.indexOf(_final) !== -1) {
+          _final = SpecialFinalMap[_final];
         }
+        initial_arr.push(_initial);
+        final_arr.push(_final);
+        break;
       }
     }
-  } catch (err) {
-    _iterator4.e(err);
-  } finally {
-    _iterator4.f();
   }
   if (initialPattern === "standard") {
     initial_arr.forEach((initial, index) => {
@@ -9407,7 +9308,7 @@ var getPinyinWithNum = (pinyin2, originPinyin) => {
   const tone_num_arr = getNumOfTone(originPinyin).split(" ");
   const res_arr = [];
   pinyin_arr.forEach((item, index) => {
-    res_arr.push("".concat(item).concat(tone_num_arr[index]));
+    res_arr.push(`${item}${tone_num_arr[index]}`);
   });
   return res_arr.join(" ");
 };
@@ -9464,19 +9365,11 @@ function getProcessFuncs(text) {
   return processes;
 }
 function processSepecialPinyin(cur, pre, next, funcs) {
-  var _iterator5 = _createForOfIteratorHelper(funcs), _step5;
-  try {
-    for (_iterator5.s(); !(_step5 = _iterator5.n()).done; ) {
-      let func = _step5.value;
-      const res = func(cur, pre, next);
-      if (res) {
-        return res;
-      }
+  for (let func of funcs) {
+    const res = func(cur, pre, next);
+    if (res) {
+      return res;
     }
-  } catch (err) {
-    _iterator5.e(err);
-  } finally {
-    _iterator5.f();
   }
   return getSingleWordPinyin(cur);
 }
@@ -9885,35 +9778,30 @@ var Typewriter = class Typewriter2 {
 //! src/PinyinTyping/PinyinTyping.ts
 var import_ext_gadget = require("ext.gadget.Util");
 var api = (0, import_ext_gadget.initMwApi)("PinyinTyping/To3RD");
-var fetchTo3rdItems = /* @__PURE__ */ (function() {
-  var _ref = _asyncToGenerator(function* (pageTitle) {
-    try {
-      var _response$parse$text, _response$parse;
-      const response = yield api.get({
-        action: "parse",
-        format: "json",
-        formatversion: "2",
-        prop: "text",
-        page: pageTitle,
-        uselang: mw.config.get("wgUserLanguage"),
-        variant: mw.config.get("wgUserLanguage"),
-        smaxage: 600,
-        maxage: 600
-      });
-      const html = (_response$parse$text = response === null || response === void 0 || (_response$parse = response.parse) === null || _response$parse === void 0 ? void 0 : _response$parse.text) !== null && _response$parse$text !== void 0 ? _response$parse$text : "";
-      if (!html) {
-        return "";
-      }
-      return html;
-    } catch (error) {
-      console.error("[PinyinTyping] To3RD fetch error:", error);
+var fetchTo3rdItems = async (pageTitle) => {
+  try {
+    var _response$parse$text, _response$parse;
+    const response = await api.get({
+      action: "parse",
+      format: "json",
+      formatversion: "2",
+      prop: "text",
+      page: pageTitle,
+      uselang: mw.config.get("wgUserLanguage"),
+      variant: mw.config.get("wgUserLanguage"),
+      smaxage: 600,
+      maxage: 600
+    });
+    const html = (_response$parse$text = response === null || response === void 0 || (_response$parse = response.parse) === null || _response$parse === void 0 ? void 0 : _response$parse.text) !== null && _response$parse$text !== void 0 ? _response$parse$text : "";
+    if (!html) {
       return "";
     }
-  });
-  return function fetchTo3rdItems2(_x) {
-    return _ref.apply(this, arguments);
-  };
-})();
+    return html;
+  } catch (error) {
+    console.error("[PinyinTyping] To3RD fetch error:", error);
+    return "";
+  }
+};
 var thisPageMessage = () => {
   var _RLCONF$CommentStream, _RLCONF;
   const list = [];
@@ -9923,124 +9811,90 @@ var thisPageMessage = () => {
     return list;
   }
   const d = document.createElement("div");
-  var _iterator6 = _createForOfIteratorHelper(Message), _step6;
-  try {
-    for (_iterator6.s(); !(_step6 = _iterator6.n()).done; ) {
-      const item = _step6.value;
-      const author = item.username;
-      d.innerHTML = item.html;
-      const text = d.textContent;
-      if (author && text) {
-        list.push("".concat(text !== null && text !== void 0 ? text : "", "  ——").concat(author !== null && author !== void 0 ? author : ""));
-      }
+  for (const item of Message) {
+    const author = item.username;
+    d.innerHTML = item.html;
+    const text = d.textContent;
+    if (author && text) {
+      list.push(`${text !== null && text !== void 0 ? text : ""}  ——${author !== null && author !== void 0 ? author : ""}`);
     }
-  } catch (err) {
-    _iterator6.e(err);
-  } finally {
-    _iterator6.f();
   }
   return list;
 };
-var otherPageMessage = /* @__PURE__ */ (function() {
-  var _ref2 = _asyncToGenerator(function* (container) {
-    var _container$dataset$to;
-    const list = [];
-    const to3rdPage = (_container$dataset$to = container.dataset["to3rdPage"]) !== null && _container$dataset$to !== void 0 ? _container$dataset$to : "";
-    if (!to3rdPage) {
-      console.error("[PinyinTyping] To3RD page is not defined");
-      return list;
-    }
-    const html = yield fetchTo3rdItems(to3rdPage);
-    const datalist = document.createElement("div");
-    datalist.innerHTML = html;
-    const t = datalist.querySelectorAll(".to3rd-item");
-    var _iterator7 = _createForOfIteratorHelper(t), _step7;
-    try {
-      for (_iterator7.s(); !(_step7 = _iterator7.n()).done; ) {
-        const item = _step7.value;
-        list.push(item.textContent);
-      }
-    } catch (err) {
-      _iterator7.e(err);
-    } finally {
-      _iterator7.f();
-    }
+var otherPageMessage = async (container) => {
+  var _container$dataset$to;
+  const list = [];
+  const to3rdPage = (_container$dataset$to = container.dataset["to3rdPage"]) !== null && _container$dataset$to !== void 0 ? _container$dataset$to : "";
+  if (!to3rdPage) {
+    console.error("[PinyinTyping] To3RD page is not defined");
     return list;
-  });
-  return function otherPageMessage2(_x2) {
-    return _ref2.apply(this, arguments);
-  };
-})();
-var main = /* @__PURE__ */ (function() {
-  var _ref3 = _asyncToGenerator(function* () {
-    const to3rdContainer = document.querySelectorAll(".to3rd-container");
-    if (!to3rdContainer.length) return;
-    var _iterator8 = _createForOfIteratorHelper(to3rdContainer), _step8;
-    try {
-      for (_iterator8.s(); !(_step8 = _iterator8.n()).done; ) {
-        var _config$thispage;
-        const container = _step8.value;
-        const typing = container.querySelector("#typing");
-        if (!typing) {
-          console.error("[PinyinTyping] To3RD typring is not defined");
-          continue;
-        }
-        let config = {};
-        try {
-          var _typing$dataset$confi;
-          const domdataconfig = (_typing$dataset$confi = typing.dataset["config"]) !== null && _typing$dataset$confi !== void 0 ? _typing$dataset$confi : "";
-          config = domdataconfig ? JSON.parse(domdataconfig) : {};
-        } catch (error) {
-          console.error("Failed to parse config data", error);
-          config = {};
-        }
-        const list = [];
-        const thispage = (_config$thispage = config.thispage) !== null && _config$thispage !== void 0 ? _config$thispage : false;
-        if (thispage) {
-          const thisPageMessageData = thisPageMessage();
-          if (thisPageMessageData) {
-            list.push(...thisPageMessageData);
-          }
-        } else {
-          const otherPageMessageData = yield otherPageMessage(container);
-          if (otherPageMessageData) {
-            list.push(...otherPageMessageData);
-          }
-        }
-        const placeholder = container.querySelector(".placeholder");
-        if (placeholder) placeholder.style.display = "none";
-        try {
-          var _typing$dataset$list;
-          const domdatalist = (_typing$dataset$list = typing.dataset["list"]) !== null && _typing$dataset$list !== void 0 ? _typing$dataset$list : "";
-          if (domdatalist) {
-            const dataslist = JSON.parse(domdatalist);
-            if (Array.isArray(dataslist)) {
-              list.push(...dataslist);
-            }
-          }
-        } catch (error) {
-          console.error("Failed to parse list data", error);
-        }
-        if (!list.length) return;
-        const typewriter = new Typewriter(typing, {
-          ...config,
-          list
-        });
-        typewriter.draw();
-      }
-    } catch (err) {
-      _iterator8.e(err);
-    } finally {
-      _iterator8.f();
+  }
+  const html = await fetchTo3rdItems(to3rdPage);
+  const datalist = document.createElement("div");
+  datalist.innerHTML = html;
+  const t = datalist.querySelectorAll(".to3rd-item");
+  for (const item of t) {
+    list.push(item.textContent);
+  }
+  return list;
+};
+var main = async () => {
+  const to3rdContainer = document.querySelectorAll(".to3rd-container");
+  if (!to3rdContainer.length) return;
+  for (const container of to3rdContainer) {
+    var _config$thispage;
+    const typing = container.querySelector("#typing");
+    if (!typing) {
+      console.error("[PinyinTyping] To3RD typring is not defined");
+      continue;
     }
-  });
-  return function main2() {
-    return _ref3.apply(this, arguments);
-  };
-})();
-_asyncToGenerator(function* () {
-  yield (0, import_ext_gadget.getBody)();
-  yield main();
+    let config = {};
+    try {
+      var _typing$dataset$confi;
+      const domdataconfig = (_typing$dataset$confi = typing.dataset["config"]) !== null && _typing$dataset$confi !== void 0 ? _typing$dataset$confi : "";
+      config = domdataconfig ? JSON.parse(domdataconfig) : {};
+    } catch (error) {
+      console.error("Failed to parse config data", error);
+      config = {};
+    }
+    const list = [];
+    const thispage = (_config$thispage = config.thispage) !== null && _config$thispage !== void 0 ? _config$thispage : false;
+    if (thispage) {
+      const thisPageMessageData = thisPageMessage();
+      if (thisPageMessageData) {
+        list.push(...thisPageMessageData);
+      }
+    } else {
+      const otherPageMessageData = await otherPageMessage(container);
+      if (otherPageMessageData) {
+        list.push(...otherPageMessageData);
+      }
+    }
+    const placeholder = container.querySelector(".placeholder");
+    if (placeholder) placeholder.style.display = "none";
+    try {
+      var _typing$dataset$list;
+      const domdatalist = (_typing$dataset$list = typing.dataset["list"]) !== null && _typing$dataset$list !== void 0 ? _typing$dataset$list : "";
+      if (domdatalist) {
+        const dataslist = JSON.parse(domdatalist);
+        if (Array.isArray(dataslist)) {
+          list.push(...dataslist);
+        }
+      }
+    } catch (error) {
+      console.error("Failed to parse list data", error);
+    }
+    if (!list.length) return;
+    const typewriter = new Typewriter(typing, {
+      ...config,
+      list
+    });
+    typewriter.draw();
+  }
+};
+(async () => {
+  await (0, import_ext_gadget.getBody)();
+  await main();
 })();
 
 })();

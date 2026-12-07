@@ -89,7 +89,9 @@ span[rel="mw:referencedBy"] > a::before {
   display: block;
 }
 .mw-parser-output .mw-collapsible-toggle:not(.cdx-button),
-.mw-parser-output .gadget-collapsible-toggler:not(.cdx-button) {
+.mw-parser-output .gadget-collapsible-toggler:not(.cdx-button),
+.mw-parser-output section .mw-collapsible-toggle:not(.cdx-button),
+.mw-parser-output section .gadget-collapsible-toggler:not(.cdx-button) {
   padding-right: 0.2em;
   padding-left: 0.2em;
   font-weight: normal;
@@ -98,16 +100,12 @@ span[rel="mw:referencedBy"] > a::before {
 .mw-collapsible-leftside-toggle .gadget-collapsible-toggler {
   float: left;
 }
-.mw-parser-output a.extiw:not([href*=".qiuwenbaike.cn"]),
-.mw-parser-output a.extiw:not([href*=".qiuwen.wiki"]),
-.mw-parser-output a.extiw:not([href*=".qiuwen.net.cn"]),
-.mw-parser-output a.extiw:not([href*=".gongbiquanshu.cn"]) {
+.mw-parser-output a.extiw:not([href*=".gongbiquanshu.cn"]):not([href*=".qiuwen.wiki"]):not([href*=".qiuwen.net.cn"]):not([href*=".qiuwenbaike.cn"]),
+.mw-parser-output section a.extiw:not([href*=".gongbiquanshu.cn"]):not([href*=".qiuwen.wiki"]):not([href*=".qiuwen.net.cn"]):not([href*=".qiuwenbaike.cn"]) {
   color: #062;
 }
-.mw-parser-output a.extiw:not([href*=".qiuwenbaike.cn"]):visited,
-.mw-parser-output a.extiw:not([href*=".qiuwen.wiki"]):visited,
-.mw-parser-output a.extiw:not([href*=".qiuwen.net.cn"]):visited,
-.mw-parser-output a.extiw:not([href*=".gongbiquanshu.cn"]):visited {
+.mw-parser-output a.extiw:not([href*=".gongbiquanshu.cn"]):not([href*=".qiuwen.wiki"]):not([href*=".qiuwen.net.cn"]):not([href*=".qiuwenbaike.cn"]):visited,
+.mw-parser-output section a.extiw:not([href*=".gongbiquanshu.cn"]):not([href*=".qiuwen.wiki"]):not([href*=".qiuwen.net.cn"]):not([href*=".qiuwenbaike.cn"]):visited {
   color: #084;
 }
 :root {
