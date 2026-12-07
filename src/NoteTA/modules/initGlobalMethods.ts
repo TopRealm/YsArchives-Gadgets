@@ -1,5 +1,4 @@
-import * as OPTIONS from '../options.json';
-
+import './initGlobalMethods.less';
 let portletId: string | undefined;
 
 const initGlobalMethods = ($body: JQuery<HTMLBodyElement>): typeof globalMethods => {
@@ -30,6 +29,9 @@ const initGlobalMethods = ($body: JQuery<HTMLBodyElement>): typeof globalMethods
 				return;
 			}
 			$noteTATab = $(noteTATab);
+			// Messages that can be used here:
+			// * see above code
+			// * for more information
 			$noteTATab
 				.removeClass(`mw-portlet-${portletId}`)
 				.addClass([`mw-portlet-${portletId.replace('p-', '')}`, 'vector-menu-tabs', 'vector-menu-tabs-legacy']);
@@ -48,7 +50,7 @@ const initGlobalMethods = ($body: JQuery<HTMLBodyElement>): typeof globalMethods
 		portletId = 'p-associated-pages';
 
 		globalMethods.deInit = (): void => {
-			$body.find(`.${OPTIONS.portletClass}`).remove();
+			$body.find('x-noteTA-viewer').remove();
 		};
 	}
 

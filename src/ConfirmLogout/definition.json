@@ -8,8 +8,8 @@
 		"ext.gadget.i18n",
 		"ext.gadget.Toastify",
 		"ext.gadget.Util",
-		"ext.gadget.UtilDialog",
 		"mediawiki.api",
+		"mediawiki.jqueryMsg",
 		"mediawiki.util"
 	],
 	"rights": ["edit"]

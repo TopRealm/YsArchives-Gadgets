@@ -1,15 +1,15 @@
 <script setup lang="ts">
+import {VALID_VARIANTS, inferredVariant} from '../modules/utils';
 import {ref, watch} from 'vue';
-import {type ValidVariant} from 'ext.gadget.VariantAlly';
+import useI18n, {i18nVariant} from '../composables/useI18n';
 import VAButton from './VAButton.vue';
 import VAFadeTransition from './VAFadeTransition.vue';
-import useI18n, {i18nVariant} from '../composables/useI18n';
-import useUniqueId from '../composables/useUniqueId';
-import useShuffledVariant from '../composables/useShuffledVariant';
-import {VALID_VARIANTS, inferredVariant} from '../modules/utils';
+import {type ValidVariant} from 'ext.gadget.VariantAlly';
 import messages from '../messages.json';
-import useModelWrapper from '../composables/useModelWrapper';
 import useDefault from '../composables/useDefault';
+import useModelWrapper from '../composables/useModelWrapper';
+import useShuffledVariant from '../composables/useShuffledVariant';
+import useUniqueId from '../composables/useUniqueId';
 
 const props = withDefaults(
 	defineProps<{
@@ -72,7 +72,7 @@ watch(prompt, () => {
 			:aria-labelledby="titleId"
 			:aria-describedby="descId"
 		>
-			<v-a-button
+			<VAButton
 				class="va-variant-prompt__close"
 				weight="quiet"
 				icon="close"
@@ -83,7 +83,7 @@ watch(prompt, () => {
 			/>
 			<h2 :id="titleId" class="va-variant-prompt__title va-title">
 				{{ useI18n(isVariantNarrowed ? 'vp.header.alt' : 'vp.header') }}<br />
-				<v-a-fade-transition>
+				<VAFadeTransition>
 					<span
 						v-if="!isVariantNarrowed"
 						:key="shuffledVariant"
@@ -91,14 +91,14 @@ watch(prompt, () => {
 						class="va-variant-prompt__title__variant"
 						>{{ messages.variants[shuffledVariant] }}</span
 					>
-				</v-a-fade-transition>
+				</VAFadeTransition>
 			</h2>
 			<p :id="descId" class="va-variant-prompt__desc va-para">
 				{{ useI18n(isVariantNarrowed ? 'vp.main.alt' : 'vp.main') }}
 			</p>
 			<div class="va-variant-prompt__options">
 				<!-- inferredVariant is non-null, guarded by isVariantNarrowed -->
-				<v-a-button
+				<VAButton
 					v-for="variant in isVariantNarrowed && inferredVariant !== null
 						? [inferredVariant]
 						: VALID_VARIANTS"
@@ -113,8 +113,8 @@ watch(prompt, () => {
 					@click="select(variant)"
 				>
 					{{ messages.variants[variant] }}
-				</v-a-button>
-				<v-a-button
+				</VAButton>
+				<VAButton
 					v-if="isVariantNarrowed"
 					class="va-variant-prompt__options__button"
 					indicator="arrowNext"
@@ -124,7 +124,7 @@ watch(prompt, () => {
 					@click="isVariantNarrowed = false"
 				>
 					{{ useI18n('vp.button.other') }}
-				</v-a-button>
+				</VAButton>
 			</div>
 			<footer class="va-variant-prompt__footer">
 				<p class="va-para va-para--subtle">

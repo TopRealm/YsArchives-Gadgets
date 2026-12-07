@@ -24,7 +24,7 @@ const processElement = ({color, targetElements}: TargetElements): void => {
 	let regexSubstinOtherPages: string = `$1<a class="autolink" style="color:${color}" href="/wiki/$2$4$6">$2</a>$3<a class="autolink" style="color:${color}" href="/wiki/$2$4$6">$4</a>$5<a class="autolink" style="color:${color}" href="/wiki/$2$4$6">$6</a>$7`;
 	// Templates in diff pages
 	let regexTemplate: RegExp =
-		/((?:[^{]|^){{2}\s*(?:<\/span>)?\s*(?:<span class="diffchange">)?\s*(?:(?:[Ss][Uu][Bb][Ss][Tt]|[Mm][Ss][Gg]|[Mm][Ss][Gg][Nn][Ww])\s*:)?\s*(?:<\/span>)?\s*(?:<span class="diffchange">)?)([^\n:<>[\]{|}]+)((?:<\/span>)?(?:<span class="diffchange">)?)([^\n:<>[\]{|}]*)((?:<\/span>)?(?:<span class="diffchange">)?)([^\n:<>[\]{|}]*)(\||}{2}|:)/gm;
+		/((?:[^{]|^){{2}\s*(?:<\/span>)?\s*(?:<span class="diffchange">)?\s*(?:(?:[Ss][Uu][Bb][Ss][Tt]|[Mm][Ss][Gg]|[Mm][Ss][Gg][Nn][Ww])\s*:)?\s*(?:<\/span>)?\s*(?:<span class="diffchange">)?)(?![Ii][Nn][Tt]\s*:)([^\n:<>[\]{|}]+)((?:<\/span>)?(?:<span class="diffchange">)?)([^\n:<>[\]{|}]*)((?:<\/span>)?(?:<span class="diffchange">)?)([^\n:<>[\]{|}]*)(\||}{2}|:)/gm;
 	let regexSubstinTemplate: string = `$1<a class="autolink" style="color:${color}" href="/wiki/Template:$2$4$6">$2</a>$3<a class="autolink" style="color:${color}" href="/wiki/Template:$2$4$6">$4</a>$5<a class="autolink" style="color:${color}" href="/wiki/Template:$2$4$6">$6</a>$7`;
 	// Wikilinks in diff pages
 	let regexWikilink1: RegExp =
@@ -48,7 +48,7 @@ const processElement = ({color, targetElements}: TargetElements): void => {
 		regexSubstinOtherPages = `$1<a class="autolink" style="color:${color}" href="/wiki/$2">$2</a>$3`;
 		// Templates in comments or code sections
 		regexTemplate =
-			/((?:[^{]|^){{2}\s*(?:(?:[Ss][Uu][Bb][Ss][Tt]|[Mm][Ss][Gg]|[Mm][Ss][Gg][Nn][Ww])\s*:)?\s*)([^\n:<>[\]{|}]+)(\||}{2}|:)/gm;
+			/((?:[^{]|^){{2}\s*(?:(?:[Ss][Uu][Bb][Ss][Tt]|[Mm][Ss][Gg]|[Mm][Ss][Gg][Nn][Ww])\s*:)?\s*)(?![Ii][Nn][Tt]\s*:)([^\n:<>[\]{|}]+)(\||}{2}|:)/gm;
 		regexSubstinTemplate = `$1<a class="autolink" style="color:${color}" href="/wiki/Template:$2">$2</a>$3`;
 		// Wikilinks in code sections, with label
 		regexWikilink1 = /\[{2}\s*([^\n<>[\]{|}]+?)\s*\|\s*(.+?)\s*]{2}/g;
@@ -61,6 +61,15 @@ const processElement = ({color, targetElements}: TargetElements): void => {
 	for (const element of targetElements) {
 		const {innerHTML: originHtml} = element;
 		let html: string = originHtml;
+
+		// Extract existing <a> tags (e.g. autocomment links) as placeholders before parsing
+		// wikicode. Their href/title attributes or text may contain templates ({{...}}),
+		// and re-parsing them would generate nested <a> tags, breaking the summary
+		const existingAnchors: string[] = [];
+		html = html.replace(/<a\b[^>]*>[\s\S]*?<\/a>/gi, (anchor: string): string => {
+			existingAnchors.push(anchor);
+			return `<!--autolink${existingAnchors.length - 1}-->`;
+		});
 
 		html = html.replace(/&lt;/g, '&shy;<&shy;');
 		html = html.replace(/&gt;/g, '&shy;>&shy;');
@@ -94,6 +103,11 @@ const processElement = ({color, targetElements}: TargetElements): void => {
 			`$1$2<a class="autolink" style="color:${color}" href="/wiki/$3">$3</a>$4`
 		);
 		// Parse ImportScript
+		html = html.replace(
+			/<!--autolink(\d+)-->/g,
+			(_, index: string): string => existingAnchors[Number(index)] ?? ''
+		);
+		// Restore the protected <a> tags
 		html = html.replace(/&shy;<&shy;/g, '&lt;');
 		html = html.replace(/&shy;>&shy;/g, '&gt;');
 		// &amp;shy;<&amp;shy; to &amp;lt; and &amp;shy;>&amp;shy; to &amp;gt; (revert)

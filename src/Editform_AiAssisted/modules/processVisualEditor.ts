@@ -4,16 +4,14 @@ import {createApp} from 'vue';
 import {generateChangeTags} from './generateChangeTags';
 import {getMessage} from './i18n';
 
-const processVisualEditor = (): void => {
+const processVisualEditor = ($body: JQuery<HTMLBodyElement>): void => {
 	// Guard against double inclusions
 	if (mw.config.get(OPTIONS.configKeyVe)) {
 		return;
 	}
 
-	const {target} = window.ve.init;
-	const {saveDialog, saveFields} = target;
-	const {$saveCheckboxes} = saveDialog;
-	if (!$saveCheckboxes.length) {
+	const $target: JQuery = $body.find(`.${OPTIONS.targetClassVe}`);
+	if (!$target.length) {
 		return;
 	}
 
@@ -21,20 +19,20 @@ const processVisualEditor = (): void => {
 	mw.config.set(OPTIONS.configKeyVe, true);
 
 	const onChange = (selected: boolean): void => {
-		const originalChangeTags: string = saveFields.wpChangeTags?.() ?? '';
-		saveFields.wpChangeTags = (): string => {
-			return generateChangeTags({
+		const {saveFields} = window.ve.init.target;
+		const originalChangeTags = saveFields.wpChangeTags?.() ?? '';
+		saveFields.wpChangeTags = (): string =>
+			generateChangeTags({
 				selected,
 				originalChangeTags,
 				changeTag: OPTIONS.changeTag,
 			});
-		};
 	};
 
-	if (!saveDialog.$element.find(`#${OPTIONS.inputId}`).length) {
+	if (!$body.find('#mw-editpage-efaa').length) {
 		const root = document.createElement('div');
-		root.id = OPTIONS.inputId;
-		$saveCheckboxes.append(root);
+		root.id = 'mw-editpage-efaa';
+		$target.append(root);
 		createApp(AssistedCheckbox, {
 			label: getMessage('AiAssisted'),
 			onChange,

@@ -1,6 +1,7 @@
 {
 	"enable": true,
 	"description": "<span id=\"Gadget-FoldRef\"></span> 折叠超出浏览器窗口九成高度的参考来源列表",
+	"excludeSites": ["loginwiki"],
 	"actions": ["view"],
-	"dependencies": ["ext.gadget.i18n", "ext.gadget.Util"]
+	"dependencies": ["@wikimedia/codex", "ext.gadget.i18n", "ext.gadget.Util", "vue"]
 }

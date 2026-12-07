@@ -1,5 +1,4 @@
 import {getMessage} from './i18n';
-import {toastify} from 'ext.gadget.Toastify';
 
 const copyText = async (text: string): Promise<void> => {
 	const copyWithExecCommand = (): void => {
@@ -41,20 +40,16 @@ const copyText = async (text: string): Promise<void> => {
 
 	try {
 		await copy();
-		toastify(
-			{
-				text: getMessage('Copied'),
-			},
-			'success'
-		);
+		void mw.notify(getMessage('Copied'), {
+			type: 'success',
+			tag: 'DiffLink',
+		});
 	} catch (error) {
 		console.error('[DiffLink] Failed to copy text:', error);
-		toastify(
-			{
-				text: getMessage('Copy failed'),
-			},
-			'error'
-		);
+		void mw.notify(getMessage('Copy failed'), {
+			type: 'error',
+			tag: 'DiffLink',
+		});
 	}
 };
 
