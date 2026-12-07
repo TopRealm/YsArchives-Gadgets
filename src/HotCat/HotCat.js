@@ -2958,7 +2958,15 @@ hotCatMessages();
 							'<no'.concat('wiki>', String.raw`(\s|\S)*?</no`, 'wiki', '>'),
 							'g'
 						);
-						const _cleanedText = eb.value.replace(/<!--(\s|\S)*?-->/g, '').replace(nowikiRegex);
+						let _cleanedText = eb.value;
+						let previousCleanedText;
+						do {
+							previousCleanedText = _cleanedText;
+							_cleanedText = _cleanedText
+								.replace(/<!--/g, '')
+								.replace(/--!?>/g, '')
+								.replace(nowikiRegex, '');
+						} while (_cleanedText !== previousCleanedText);
 						if (!find_category(_cleanedText, t, true)) {
 							eb.value += `\n${new_cat}`;
 							addedOne = true;
@@ -2996,7 +3004,12 @@ hotCatMessages();
 		}
 		if (cleanedText === null) {
 			const nowikiRegex = new RegExp('<no'.concat('wiki>', String.raw`(\s|\S)*?</no`, 'wiki', '>'), 'g');
-			cleanedText = pageText.replace(/<!--(\s|\S)*?-->/g, '').replace(nowikiRegex, '');
+			cleanedText = pageText;
+			let previousCleanedText;
+			do {
+				previousCleanedText = cleanedText;
+				cleanedText = cleanedText.replace(/<!--/g, '').replace(/--!?>/g, '').replace(nowikiRegex, '');
+			} while (cleanedText !== previousCleanedText);
 		}
 		result.match = find_category(cleanedText, catTitle, true);
 		return result;
