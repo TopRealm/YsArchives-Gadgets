@@ -1,5 +1,3 @@
-import {getMessage} from './i18n';
-import {tippy} from 'ext.gadget.Tippy';
 import {uniqueArray} from 'ext.gadget.Util';
 
 const {wgAction, wgNamespaceNumber, wgPageName, wgScript, wgUserName} = mw.config.get();
@@ -182,40 +180,6 @@ const titleCleanUp = ($body: JQuery<HTMLBodyElement>): void => {
 	$firstHeading.text(replaceTitle(pageTitle));
 };
 
-const unihanPopup = ($body: JQuery<HTMLBodyElement>): void => {
-	/**
-	 * Display title=(.*) of <span class="inline-unihan"> after them.
-	 * (beta test)
-	 */
-	// Do not display on Special Pages
-	if (wgNamespaceNumber < 0) {
-		return;
-	}
-
-	for (const element of $body.find('attr, .inline-unihan')) {
-		const $element: JQuery = $(element);
-
-		const title: string | undefined = $element.attr('title');
-		if (!title) {
-			continue;
-		}
-
-		const content = document.createElement('div');
-		const head = document.createElement('strong');
-		head.textContent = getMessage('Note');
-		const text = document.createElement('p');
-		text.textContent = title;
-		content.append(head, text);
-
-		tippy(element, {
-			content,
-			interactive: true,
-			placement: 'bottom',
-			trigger: 'click',
-		});
-	}
-};
-
 const fixLocationHash = (): void => {
 	/* 修正折叠后定位变化 */
 	if (location.hash) {
@@ -242,7 +206,6 @@ export {
 	removeTitleFromPermalink,
 	openSearchInNewTab,
 	titleCleanUp,
-	unihanPopup,
 	fixLocationHash,
 	toggleLink,
 };

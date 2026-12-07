@@ -7,7 +7,6 @@ import {
 	removeTitleFromPermalink,
 	titleCleanUp,
 	toggleLink,
-	unihanPopup,
 } from './modules/core';
 import {tippyForCitizenHeader, tippyForExtension} from './modules/tippy';
 import {deprecatedFunctions} from './modules/deprecatedFunctions';
@@ -36,7 +35,6 @@ import {resizeJQueryUI} from './modules/resizeJQueryUI';
 		removeTitleFromPermalink($body);
 		openSearchInNewTab($body);
 		titleCleanUp($body);
-		unihanPopup($body);
 		toggleLink($body);
 		resizeJQueryUI($body);
 
