@@ -137,7 +137,7 @@ const GLOBAL_REQUIRES_ES6 = true satisfies boolean;
  *
  * The maximum concurrency number of requests to the API during deployment, the upper limit is 256
  */
-const MAX_CONCURRENCY = 6 satisfies number;
+const MAX_CONCURRENCY = 10 satisfies number;
 
 /**
  * 部署时是否使用代理，默认为系统代理
