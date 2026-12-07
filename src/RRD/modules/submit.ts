@@ -51,12 +51,16 @@ const submit = async (ids: string[], toHide: string, reason: string, otherReason
 		}
 	}
 
+	// The local Template:Revdel has no `reason2` parameter yet; merge the extra
+	// reasons into `reason` so they still reach the deletion request
+	const fullReason = otherReasons ? (reason ? `${reason}：${otherReasons}` : otherReasons) : reason;
+
 	const rrdArr: string[] = [
 		'{{Revdel',
 		'|status = ',
 		`|article = ${wgPageName}`,
 		`|set = ${toHide}`,
-		`|reason = ${reason}${otherReasons}`,
+		`|reason = ${fullReason}`,
 	];
 
 	for (const [index, id] of uniqueArray(ids).entries()) {
