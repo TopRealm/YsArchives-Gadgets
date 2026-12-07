@@ -1,9 +1,20 @@
+import {getHeadingEditSection, getHeadingId} from 'ext.gadget.Util';
 import {ArchiveAndDeleteSectionLink} from './components/sectionLink';
 import {EditConflictNotice} from './components/editConflictNotice';
 import React from 'ext.gadget.JSX';
 import {getSections} from './util/getSection';
 import {refresh} from './util/refreshPage';
 import {toastify} from 'ext.gadget.Toastify';
+
+// The section anchor may be percent-encoded by the API while the DOM `id` holds the
+// decoded form (or vice versa), so compare decoded anchors on both sides.
+const decodeAnchor = (anchor: string): string => {
+	try {
+		return decodeURIComponent(anchor);
+	} catch {
+		return anchor;
+	}
+};
 
 const addLinks = async ({
 	arcLevel,
@@ -19,14 +30,11 @@ const addLinks = async ({
 	const {wgPageName} = mw.config.get();
 	const sectionsToArchive = await getSections(wgPageName);
 
-	const headings = document.querySelectorAll(`h${arcLevel}`);
-	const headlines = [];
-	const headingIndices = [];
-
-	for (const heading of headings) {
-		const headline = heading.querySelector('.mw-headline');
-		if (headline) {
-			headlines[headlines.length] = headline.id;
+	const headingsByAnchor = new Map<string, HTMLElement>();
+	for (const heading of document.querySelectorAll<HTMLElement>(`h${arcLevel}`)) {
+		const anchor = getHeadingId(heading);
+		if (anchor) {
+			headingsByAnchor.set(decodeAnchor(anchor), heading);
 		}
 	}
 
@@ -43,26 +51,9 @@ const addLinks = async ({
 			continue;
 		}
 
-		if (headlines.includes(section.anchor)) {
-			headingIndices[headingIndices.length] = {
-				indexNo: section.index,
-				anchor: section.anchor,
-			};
-		}
-	}
-
-	for (const {indexNo, anchor} of headingIndices) {
-		const headline = document.getElementById(anchor);
-		if (!headline) {
-			continue;
-		}
-
-		const parentHeading = headline.parentElement;
-		if (!parentHeading) {
-			continue;
-		}
-
-		const editSection = parentHeading.querySelector('.mw-editsection');
+		const {index: indexNo, anchor} = section;
+		const heading = headingsByAnchor.get(decodeAnchor(anchor));
+		const editSection = heading ? getHeadingEditSection(heading) : null;
 		if (!editSection) {
 			continue;
 		}

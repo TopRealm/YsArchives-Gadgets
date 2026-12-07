@@ -485,11 +485,20 @@ const convertVariant = (pageTitle: string, content: string, api: Api, editSummar
 			}
 		);
 
-		const {document} = new Window({
+		// NOTE: happy-dom 的 Window 不会被 GC 自动回收，其 DOM 树会常驻内存；
+		// 必须显式 destroy，否则每次转换约泄漏数 MB，部署量大时会导致 OOM。
+		// @see {@link https://github.com/capricorn86/happy-dom}
+		const happyDOMWindow = new Window({
 			url: apiInstance.options.apiUrl as string,
 		});
-		document.body.innerHTML = `<div>${parsedHtml}</div>`;
-		const convertedDescription = document.querySelector('.convertVariant')!.textContent.replace(/-{}-/g, '');
+		let convertedDescription: string;
+		try {
+			const {document} = happyDOMWindow;
+			document.body.innerHTML = `<div>${parsedHtml}</div>`;
+			convertedDescription = document.querySelector('.convertVariant')!.textContent.replace(/-{}-/g, '');
+		} finally {
+			happyDOMWindow.happyDOM.close();
+		}
 
 		const convertPageTitle = `${pageTitle}/${variant}`;
 

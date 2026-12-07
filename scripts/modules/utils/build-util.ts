@@ -260,7 +260,15 @@ const generateTransformOptions = () => {
 			'transform-nullish-coalescing-operator', // foo ?? bar
 			// ES2021
 			'transform-logical-assignment-operators', // foo ??= bar
-			'transform-numeric-separator' // 1_000 -> 1000
+			'transform-numeric-separator', // 1_000 -> 1000
+			// ES2022
+			// MediaWiki 1.47 起 Gadgets 扩展移除了 `requiresES6`，小工具脚本统一由 Peast 以 ES2019 校验，
+			// 类字段会使整个脚本被替换为 `mw.log.error()`，故必须降级
+			// Since MediaWiki 1.47 the Gadgets extension dropped `requiresES6`, so every gadget script is validated by Peast as ES2019;
+			// class fields would make the whole script be replaced with `mw.log.error()`, hence they must be downgraded
+			'transform-class-properties', // class Foo { bar = 1; static baz = 2; }
+			'transform-private-methods', // class Foo { #bar() {} }
+			'transform-private-property-in-object' // #bar in foo
 		);
 	} else {
 		// 以下关键字无法被旧版本的 MediaWiki（< 1.39）的 JavaScript 压缩器良好支持
