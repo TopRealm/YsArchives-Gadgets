@@ -161,7 +161,7 @@ const DEPLOY_USE_PROXY = false satisfies boolean | string;
  *
  * Note: You need to append the `debug=1` parameter in the URL for it to have an actual effect when debugging in the browser console. This is because inline source mapping is treated as a type of comment, and MediaWiki's JavaScript minifier will delete comments by default
  */
-const SOURCE_MAP = true satisfies boolean;
+const SOURCE_MAP = false satisfies boolean;
 
 export {
 	BANNER,
