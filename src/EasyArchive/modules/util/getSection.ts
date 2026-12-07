@@ -6,27 +6,21 @@ type Section = {
 	anchor: string;
 };
 
-interface TocDataSection {
+type TocDataSection = {
 	hLevel?: number;
 	index?: string;
 	anchor?: string;
-}
+};
 
-// `prop=tocdata` replaced the deprecated `prop=sections` in MediaWiki 1.44 and was
-// backported to 1.43.7+. Ask for tocdata first and fall back to `prop=sections` once,
-// so that older 1.43.x and newer releases both work without a version check.
+// `prop=tocdata` was backported to 1.43.6, but is absent from earlier 1.43.x
+// releases. Start with tocdata, then fall back to the deprecated prop=sections
+// once, so both old 1.43 and 1.47 work without a version check.
 let tocDataUnsupported = false;
 
-interface RawSection {
-	level?: string | number | undefined;
-	index?: string | undefined;
-	anchor?: string | undefined;
-}
-
-const normalizeSection = ({level = '', index = '', anchor = ''}: RawSection): Section => ({
-	level: String(level),
-	index,
-	anchor,
+const normalizeSection = (section: {level?: string | number; index?: string; anchor?: string}): Section => ({
+	level: String(section.level ?? ''),
+	index: String(section.index ?? ''),
+	anchor: section.anchor ?? '',
 });
 
 const getSections = async (title: string): Promise<Section[]> => {
@@ -39,19 +33,22 @@ const getSections = async (title: string): Promise<Section[]> => {
 				page: title,
 				prop: 'tocdata',
 			};
-
 			const {parse} = await api.get(params);
-			const {tocdata: tocData} = parse as {tocdata?: {sections?: TocDataSection[]}};
-
+			const tocData = (parse as {tocdata?: {sections?: TocDataSection[]}}).tocdata;
 			if (tocData) {
 				return (tocData.sections ?? [])
-					.map(({hLevel, index, anchor}) => normalizeSection({level: hLevel, index, anchor}))
-					.filter(({index}) => !index.startsWith('T-'));
+					.map((section) =>
+						normalizeSection({
+							level: section.hLevel ?? '',
+							index: section.index ?? '',
+							anchor: section.anchor ?? '',
+						})
+					)
+					.filter((section) => !section.index.startsWith('T-'));
 			}
 		} catch {
-			// MediaWiki <1.43.7 does not support `prop=tocdata`.
+			// Older 1.43.x does not know prop=tocdata; fall back to prop=sections.
 		}
-
 		tocDataUnsupported = true;
 	}
 
@@ -72,7 +69,7 @@ const getSections = async (title: string): Promise<Section[]> => {
 		}[];
 	};
 
-	const sectionsToArchive = [];
+	const sectionsToArchive: Section[] = [];
 
 	for (const section of sections) {
 		const {level, index, anchor} = section;

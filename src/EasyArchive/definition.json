@@ -2,14 +2,17 @@
 	"enable": true,
 	"description": "<span id=\"Gadget-EasyArchive\"></span> [[Help:Easy Archive|快速存档]] <small>一键存档讨论页（测试版）</small>",
 	"section": "edit",
+	"excludeSites": ["loginwiki"],
 	"actions": ["view"],
 	"dependencies": [
+		"@wikimedia/codex",
 		"ext.gadget.i18n",
-		"ext.gadget.JSX",
 		"ext.gadget.Toastify",
 		"ext.gadget.Util",
+		"mediawiki.api",
 		"mediawiki.Title",
-		"mediawiki.util"
+		"mediawiki.util",
+		"vue"
 	],
 	"rights": ["skipcaptcha"]
 }
