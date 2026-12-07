@@ -55,8 +55,8 @@
 		"MediaWiki Gadget"
 	],
 	"dependencies": {
-		"@bhsd/browser": "^0.0.1",
-		"@bhsd/codemirror-mediawiki": "^3.21.0",
+		"@bhsd/browser": "^2.4.0",
+		"@bhsd/codemirror-mediawiki": "^4.8.2",
 		"@types/toastify-js": "^1.12.4",
 		"chinese-days": "^1.5.10",
 		"clipboard": "^2.0.11",

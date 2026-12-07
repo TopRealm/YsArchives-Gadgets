@@ -1,27 +1,25 @@
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-nocheck
-import Wiki from '../services/wiki';
 import Log from '../utils/log';
+import Wiki from '../services/wiki';
 
 class Page {
-	timestamp;
-	editToken;
-	title;
-	revisionId;
+	timestamp: string = '';
+	editToken: string = '';
+	title: string;
+	revisionId: number;
 
 	inited = false;
 	isNewPage = false;
 
 	contentmodel = 'wikitext';
 
-	sectionCache = {};
+	sectionCache: Record<string, string> = {};
 
 	/**
-	 * @param {params.title} 页面标题 Page Name (optional)
-	 * @param {params.revisionId} 页面修订编号 Revision Id
-	 * @param {params.contentmodel} 页面内容模型 Content Model
+	 * @param {Object} params
+	 * @param {string} params.title 页面标题 Page Name (optional)
+	 * @param {number} params.revisionId 页面修订编号 Revision Id
 	 */
-	constructor({title, revisionId}) {
+	constructor({title, revisionId = 0}: {title: string; revisionId: number}) {
 		this.title = title;
 		this.revisionId = revisionId;
 		this.isNewPage = !revisionId;
@@ -31,9 +29,10 @@ class Page {
 	 * 初始化 获得页面EditToken和初始TimeStamp
 	 * Initialization.
 	 *
-	 * @param {string} editToken (optional) 如果提供了editToken，将不会再获取
+	 * @param {Object} params
+	 * @param {string} params.editToken (optional) 如果提供了editToken，将不会再获取
 	 */
-	async init({editToken = ''} = {}) {
+	async init({editToken}: {editToken: string} = {editToken: ''}): Promise<void> {
 		const promiseArr = [this.getTimestamp(), this.getContentModel()];
 		if (!editToken) {
 			promiseArr.push(this.getEditToken());
@@ -47,7 +46,7 @@ class Page {
 	 * 获得 EditToken
 	 * Get EditToken
 	 */
-	async getEditToken() {
+	async getEditToken(): Promise<string | void> {
 		await mw.loader.using('mediawiki.user');
 		if (mw.user.tokens.get('csrfToken') && mw.user.tokens.get('csrfToken') !== '+\\') {
 			// 如果 MediaWiki JavaScript API 可以直接获得 EditToken 则直接返回
@@ -57,19 +56,19 @@ class Page {
 		}
 		// 从API获得EditToken
 		// Get EditToken from MediaWiki API
-		this.editToken = await Wiki.getEditToken();
+		this.editToken = (await Wiki.getEditToken()) as string;
 	}
 
 	/**
 	 * 获得编辑基准时间戳
 	 * Get Base Timestamp
 	 */
-	async getTimestamp() {
-		const {timestamp, revisionId} = await Wiki.getPageInfo({
+	async getTimestamp(): Promise<string | void> {
+		const {timestamp, revisionId} = (await Wiki.getPageInfo({
 			revisionId: this.revisionId,
 			title: this.title,
-		});
-		this.timestamp = timestamp;
+		})) as Partial<PageInfo>;
+		this.timestamp = timestamp as string;
 		if (revisionId) {
 			this.revisionId = revisionId;
 			this.isNewPage = false;
@@ -82,11 +81,11 @@ class Page {
 	 * @param {Object} config
 	 * @param {string} config.revisionId
 	 */
-	async getContentModel() {
-		const {contentmodel} = await Wiki.getPageInfo({
+	async getContentModel(): Promise<void> {
+		const {contentmodel} = (await Wiki.getPageInfo({
 			revisionId: this.revisionId,
 			title: this.title,
-		});
+		})) as PageInfo;
 		this.contentmodel = contentmodel || 'wikitext';
 	}
 
@@ -94,18 +93,21 @@ class Page {
 	 * 获得 WikiText
 	 *
 	 * @param {Object} config
-	 * @param {string} config.section
+	 * @param {string|number} config.section
 	 * @param {string} config.revisionId
 	 */
-	async getWikiText({section = ''} = {}) {
-		const sec = section === -1 ? '' : section;
+	async getWikiText({section = ''}: {section?: number | string} = {}): Promise<string> {
+		if (!this.revisionId) {
+			return '';
+		}
+		const sec = section === -1 ? 0 : section;
 		if (this.sectionCache[sec]) {
 			return this.sectionCache[sec];
 		}
-		const wikiText = await Wiki.getWikiText({
+		const wikiText = (await Wiki.getWikiText({
 			section: sec,
 			revisionId: this.revisionId,
-		});
+		})) as string;
 		Log.info(`Wikitext of ${this.title}#${section} fetched.`);
 		this.sectionCache[sec] = wikiText;
 		return wikiText;
@@ -116,17 +118,16 @@ class Page {
 	 *
 	 * @param {string} wikitext
 	 */
-	async parseWikiText(wikitext) {
-		return Wiki.parseWikiText(wikitext, this.title);
+	async parseWikiText(wikitext: string): Promise<string | void> {
+		return await Wiki.parseWikiText(wikitext, this.title);
 	}
 
 	/**
 	 * 编辑页面
 	 *
-	 * @param {*} config
-	 * @param payload
+	 * @param {ApiEditPageParams} payload
 	 */
-	async edit(payload) {
+	async edit(payload: ApiEditPageParams): Promise<true | void> {
 		if (!this.editToken) {
 			Log.error('fail_to_get_edittoken');
 			return;
@@ -136,7 +137,7 @@ class Page {
 			Log.error('fail_to_get_timestamp');
 			return;
 		}
-		return Wiki.edit({
+		return await Wiki.edit({
 			title: this.title,
 			editToken: this.editToken,
 			...(this.timestamp ? {timestamp: this.timestamp} : {}),

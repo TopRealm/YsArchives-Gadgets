@@ -407,10 +407,4 @@ export default defineConfig([
 			'sort-imports': 'off',
 		},
 	},
-	{
-		files: ['**/Wikiplus-highlight/**/*.ts'],
-		rules: {
-			'@typescript-eslint/no-namespace': 'off',
-		},
-	},
 ]);

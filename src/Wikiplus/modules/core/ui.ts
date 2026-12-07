@@ -1,11 +1,10 @@
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-nocheck
+/* eslint-disable class-methods-use-this */
+import Log, {WikiplusError} from '../utils/log';
 import Constants from '../utils/constants';
 import Notification from './notification';
 import i18n from '../utils/i18n';
-import Log from '../utils/log';
+import {parseEditUrl} from '../utils/helpers';
 import sleep from '../utils/sleep';
-import {parseQuery} from '../utils/helpers';
 
 class UI {
 	quickEditPanelVisible = false;
@@ -16,10 +15,15 @@ class UI {
 	 *
 	 * @param {string} title 窗口标题
 	 * @param {string | JQuery<HTMLElement>} content 内容
-	 * @param {*} width 宽度
-	 * @param {*} callback 回调函数
+	 * @param {number} width 宽度
+	 * @param {() => void} callback 回调函数
 	 */
-	createDialogBox(title = 'Wikiplus', content = '', width = 600, callback = () => {}) {
+	createDialogBox(
+		title: string = 'Wikiplus',
+		content: string | JQuery<HTMLElement> = '',
+		width: number = 600,
+		callback: () => void = () => {}
+	): JQuery<HTMLElement> {
 		if ($('.Wikiplus-InterBox').length > 0) {
 			$('.Wikiplus-InterBox').each(function () {
 				$(this).remove();
@@ -32,7 +36,7 @@ class UI {
 			.addClass('Wikiplus-InterBox')
 			.css({
 				'margin-left': clientWidth / 2 - dialogWidth / 2,
-				top: $(document).scrollTop() + clientHeight * 0.2,
+				top: $(document).scrollTop() || 0 + clientHeight * 0.2,
 				display: 'none',
 			})
 			.append($('<div>').addClass('Wikiplus-InterBox-Header').html(title))
@@ -43,18 +47,18 @@ class UI {
 		$('.Wikiplus-InterBox-Close').on('click', function () {
 			$(this)
 				.parent()
-				.fadeOut('fast', function () {
-					window.addEventListener('close', (window.onbeforeunload = undefined)); // 取消页面关闭确认
+				.fadeOut('fast', () => {
+					window.addEventListener('close', (window.onbeforeunload = () => undefined)); // 取消页面关闭确认
 					$(this).remove();
 				});
 		});
-		//拖曳
-		const bindDragging = function (element) {
-			element.mousedown((e) => {
+		// 拖曳
+		const bindDragging = (element: JQuery<HTMLElement>): void => {
+			element.on('mousedown', (e) => {
 				const baseX = e.clientX;
 				const baseY = e.clientY;
-				const baseOffsetX = element.parent().offset().left;
-				const baseOffsetY = element.parent().offset().top;
+				const baseOffsetX = element.parent().offset()?.left || 0;
+				const baseOffsetY = element.parent().offset()?.top || 0;
 				$(document).on('mousemove', (e) => {
 					element.parent().css({
 						'margin-left': baseOffsetX + e.clientX - baseX,
@@ -62,7 +66,7 @@ class UI {
 					});
 				});
 				$(document).on('mouseup', () => {
-					element.unbind('mousedown');
+					element.off('mousedown');
 					$(document).off('mousemove');
 					$(document).off('mouseup');
 					bindDragging(element);
@@ -83,58 +87,26 @@ class UI {
 	 * @param {string} id 按钮id Button id
 	 * @return {JQuery<HTMLElement>} button
 	 */
-	addFunctionButton(text, id) {
-		let button;
-		switch (Constants.skin) {
-			case 'minerva':
-				button = $('<li>')
-					.attr('id', id)
-					.addClass('toggle-list-item')
-					.append(
-						$('<a>')
-							.addClass('mw-ui-icon mw-ui-icon-before toggle-list-item__anchor')
-							.append(
-								$('<span>')
-									.attr('href', 'javascript:void(0);')
-									.addClass('toggle-list-item__label')
-									.text(text)
-							)
-					);
-				break;
-
-			case 'moeskin':
-				button = $('<li>')
-					.addClass('Wikiplus-More-Function-Button')
-					.attr('id', id)
-					.append($('<a>').attr('href', 'javascript:void(0);').text(text));
-				break;
-
-			default:
-				button = $('<li>')
-					.addClass('mw-list-item')
-					.addClass('vector-tab-noicon')
-					.attr('id', id)
-					.append($('<a>').attr('href', 'javascript:void(0);').text(text));
-		}
-		if (Constants.skin === 'minerva' && $('#p-tb').length > 0) {
-			$('#p-tb').append(button);
-			return $(`#${id}`);
-		} else if (Constants.skin === 'moeskin') {
-			$('.more-actions-list').first().append(button);
-			return $(`#${id}`);
-		} else if ($('#p-cactions').length > 0) {
+	addFunctionButton(text: string, id: string): JQuery<HTMLElement> | void {
+		try {
+			const button = $('<li>')
+				.addClass('mw-list-item')
+				.addClass('vector-tab-noicon')
+				.attr('id', id)
+				.append($('<a>').attr('href', 'javascript:void(0);').text(text));
 			$('#p-cactions ul').append(button);
 			return $(`#${id}`);
+		} catch {
+			Log.info(i18n.translate('cant_add_funcbtn'));
 		}
-		Log.info(i18n.translate('cant_add_funcbtn'));
 	}
 
 	/**
 	 * 插入快速重定向按钮
 	 *
-	 * @param {*} onClick
+	 * @param {() => void} onClick
 	 */
-	insertSimpleRedirectButton(onClick = () => {}) {
+	insertSimpleRedirectButton(onClick: () => void = () => {}): void {
 		const button = this.addFunctionButton(i18n.translate('redirect_from'), 'Wikiplus-SR-Intro');
 		if (button) {
 			button.on('click', onClick);
@@ -144,12 +116,15 @@ class UI {
 	/**
 	 * 插入设置面板按钮
 	 *
-	 * @param {*} onClick
+	 * @param {() => void} onClick
 	 */
-	insertSettingsPanelButton(onClick = () => {}) {
+	insertSettingsPanelButton(onClick: () => void = () => {}): void {
 		const button = this.addFunctionButton(i18n.translate('wikiplus_settings'), 'Wikiplus-Settings-Intro');
 		if (button) {
-			button.on('click', onClick);
+			button.on('click', (e) => {
+				e.preventDefault();
+				onClick();
+			});
 		}
 	}
 
@@ -157,26 +132,15 @@ class UI {
 	 * 插入顶部快速编辑按钮
 	 * Insert QuickEdit button besides page edit button.
 	 *
-	 * @param onClick
+	 * @param {OnClick} onClick
 	 */
-	insertTopQuickEditEntry(onClick) {
+	insertTopQuickEditEntry(onClick: OnClick) {
 		const topBtn = $('<li>').attr('id', 'Wikiplus-Edit-TopBtn').attr('class', 'mw-list-item');
 		const topBtnLink = $('<a>')
 			.attr('href', 'javascript:void(0)')
 			.text(`${i18n.translate('quickedit_topbtn')}`);
 		topBtn.append(topBtnLink);
 		switch (Constants.skin) {
-			case 'minerva':
-				topBtn.css({'align-items': 'center', display: 'flex'});
-				topBtn.find('span').addClass('page-actions-menu__list-item');
-				topBtn
-					.find('a')
-					.addClass(
-						'mw-ui-icon mw-ui-icon-element mw-ui-icon-wikimedia-edit-base20 mw-ui-icon-with-label-desktop'
-					)
-					.css('vertical-align', 'middle');
-				break;
-
 			case 'vector-2022':
 				topBtn.addClass('vector-tab-noicon');
 				break;
@@ -194,7 +158,7 @@ class UI {
 			});
 		});
 		if ($('#ca-edit').length > 0 && $('#Wikiplus-Edit-TopBtn').length === 0) {
-			Constants.skin === 'minerva' ? $('#ca-edit').parent().after(topBtn) : $('#ca-edit').after(topBtn);
+			$('#ca-edit').after(topBtn);
 		}
 	}
 
@@ -202,49 +166,39 @@ class UI {
 	 * 插入段落快速编辑按钮
 	 * Insert QuickEdit buttons for each section.
 	 *
-	 * @param onClick
+	 * @param {OnClick} onClick
 	 */
-	insertSectionQuickEditEntries(onClick = () => {}) {
-		const sectionBtn =
-			Constants.skin === 'minerva'
-				? $('<span>').append(
-						$('<a>')
-							.addClass(
-								'Wikiplus-Edit-SectionBtn mw-ui-icon mw-ui-icon-element mw-ui-icon-wikimedia-edit-base20 edit-page mw-ui-icon-flush-right'
-							)
-							.css('margin-left', '0.75em')
-							.attr('href', 'javascript:void(0)')
-							.attr('title', i18n.translate('quickedit_sectionbtn'))
-					)
-				: $('<span>')
-						.append($('<span>').addClass('mw-editsection-divider').text(' | '))
-						.append(
-							$('<a>')
-								.addClass('Wikiplus-Edit-SectionBtn')
-								.attr('href', 'javascript:void(0)')
-								.text(i18n.translate('quickedit_sectionbtn'))
-						);
-		$('.mw-editsection').each(function (i) {
+	insertSectionQuickEditEntries(onClick: OnClick): void {
+		onClick ||= () => {};
+		const sectionBtn = $('<span>')
+			.append($('<span>').addClass('mw-editsection-divider').text(' | '))
+			.append(
+				$('<a>')
+					.addClass('Wikiplus-Edit-SectionBtn')
+					.attr('href', 'javascript:void(0)')
+					.text(i18n.translate('quickedit_sectionbtn'))
+			);
+		$('.mw-editsection').each(function () {
 			try {
-				const editURL = $(this).find("a[href*='action=edit']").first().attr('href');
-				const sectionNumber = editURL
-					.match(/&[ve]*section\=([^&]+)/)[1] // `ve` for visual editor
-					.replace(/T-/gi, ''); // embedded pages use T-series section number
-				const sectionTargetName = decodeURIComponent(editURL.match(/title=(.+?)&/)[1]);
+				const editURL = $(this).find("a[href*='action=edit']").first().attr('href') || '';
+				const parsed = parseEditUrl(editURL, Constants.articlePath);
+				if (!parsed || !parsed.section || !parsed.title) {
+					throw new Error('fail_to_init_quickedit');
+				}
+				const sectionNumber = parsed.section;
+				const sectionTargetName = parsed.title;
 				const cloneNode = $(this).prev().clone();
 				cloneNode.find('.mw-headline-number').remove();
 				const sectionName = cloneNode.text().trim();
 				const _sectionBtn = sectionBtn.clone();
 				_sectionBtn.find('.Wikiplus-Edit-SectionBtn').on('click', () => {
 					onClick({
-						sectionNumber,
+						sectionNumber: Number.parseInt(sectionNumber as string, 10),
 						sectionName,
 						targetPageName: sectionTargetName,
 					});
 				});
-				Constants.skin === 'minerva'
-					? $(this).append(_sectionBtn)
-					: $(this).find('.mw-editsection-bracket').last().before(_sectionBtn);
+				$(this).find('.mw-editsection-bracket').last().before(_sectionBtn);
 			} catch {
 				Log.error('fail_to_init_quickedit');
 			}
@@ -254,13 +208,20 @@ class UI {
 	/**
 	 * 插入任意链接编辑入口
 	 *
-	 * @param {*} onClick
+	 * @param {OnClick} onClick
 	 */
-	insertLinkEditEntries(onClick = () => {}) {
-		$('#mw-content-text a.external').each(function (i) {
-			const url = $(this).attr('href');
-			const params = parseQuery(url);
-			if (params.action === 'edit' && params.title !== undefined && params.section !== 'new') {
+	insertLinkEditEntries(onClick: OnClick): void {
+		onClick ||= () => {};
+		$('#mw-content-text a.external').each(function () {
+			const url = $(this).attr('href') || '';
+			const parsed = parseEditUrl(url, Constants.articlePath);
+			if (
+				parsed &&
+				parsed.origin === location.origin &&
+				parsed['action'] === 'edit' &&
+				parsed['title'] !== undefined &&
+				parsed['section'] !== 'new'
+			) {
 				$(this).after(
 					$('<a>')
 						.attr({
@@ -270,8 +231,8 @@ class UI {
 						.text(`(${i18n.translate('quickedit_sectionbtn')})`)
 						.on('click', () => {
 							onClick({
-								targetPageName: params.title,
-								sectionNumber: params.section ?? -1,
+								targetPageName: parsed['title'] as string,
+								sectionNumber: Number.parseInt(parsed['section'] as string, 10) ?? -1,
 							});
 						})
 				);
@@ -284,23 +245,26 @@ class UI {
 		content = '',
 		summary = '',
 		onBack = () => {},
-		onParse = () => {},
-		onEdit = () => {},
+		onParse = async () => {},
+		onEdit = async () => {},
 		escExit = false,
-	}) {
+	}: {
+		title: string;
+		content: string;
+		summary: string;
+		onBack: () => void;
+		onParse: (wikitext: string) => Promise<string | void>;
+		onEdit: (arg0: {summary: string; content: string; isMinorEdit: boolean}) => Promise<void>;
+		escExit: boolean;
+	}): void {
 		const self = this;
-		this.scrollTop = $(document).scrollTop();
+		this.scrollTop = $(document).scrollTop() || 0;
 		if (this.quickEditPanelVisible) {
 			this.hideQuickEditPanel();
 		}
 		this.quickEditPanelVisible = true;
 		// 防止手滑关闭页面
-		window.addEventListener(
-			'close',
-			(window.onbeforeunload = function () {
-				return `${i18n.translate('onclose_confirm')}`;
-			})
-		);
+		window.addEventListener('close', (window.onbeforeunload = () => `${i18n.translate('onclose_confirm')}`));
 		const isNewPage = $('.noarticletext').length > 0;
 		// DOM 定义开始
 		const backBtn = $('<span>')
@@ -364,7 +328,7 @@ class UI {
 				$('#Wikiplus-Quickedit-Preview-Output').fadeIn(100);
 			});
 			$('html, body').animate({scrollTop: self.scrollTop}, 200); //返回顶部
-			const result = await onParse(wikiText);
+			const result = await onParse(wikiText as string);
 			$('#Wikiplus-Quickedit-Preview-Output').fadeOut('100', () => {
 				$('#Wikiplus-Quickedit-Preview-Output').html(`<hr><div class="mw-body-content">${result}</div><hr>`);
 				$('#Wikiplus-Quickedit-Preview-Output').fadeIn('100');
@@ -378,9 +342,9 @@ class UI {
 				.addClass('Wikiplus-Banner')
 				.text(`${i18n.translate('submitting_edit')}`);
 			const payload = {
-				summary: $('#Wikiplus-Quickedit-Summary-Input').val(),
-				content: $('#Wikiplus-Quickedit').val(),
-				isMinorEdit: $('#Wikiplus-Quickedit-MinorEdit').is(':checked'),
+				summary: $('#Wikiplus-Quickedit-Summary-Input').val() as string,
+				content: $('#Wikiplus-Quickedit').val() as string,
+				isMinorEdit: $('#Wikiplus-Quickedit-MinorEdit').is(':checked') as boolean,
 			};
 			// 准备编辑 禁用按钮 执行动画
 			$('#Wikiplus-Quickedit-Submit,#Wikiplus-Quickedit,#Wikiplus-Quickedit-Preview-Submit').attr(
@@ -401,14 +365,14 @@ class UI {
 				$('#Wikiplus-Quickedit-Preview-Output')
 					.find('.Wikiplus-Banner')
 					.text(`${i18n.translate('edit_success', [useTime.toString()])}`);
-				window.addEventListener('close', (window.onbeforeunload = undefined)); //取消页面关闭确认
+				window.addEventListener('close', (window.onbeforeunload = () => undefined)); // 取消页面关闭确认
 				setTimeout(() => {
 					location.reload();
 				}, 500);
 			} catch (error) {
 				console.log(error);
 				$('.Wikiplus-Banner').css('background', 'rgba(218, 142, 167, 0.65)');
-				$('.Wikiplus-Banner').html(error.message);
+				$('.Wikiplus-Banner').html((error as WikiplusError).message);
 			} finally {
 				$('#Wikiplus-Quickedit-Submit,#Wikiplus-Quickedit,#Wikiplus-Quickedit-Preview-Submit').prop(
 					'disabled',
@@ -416,7 +380,7 @@ class UI {
 				);
 			}
 		});
-		//Ctrl+S提交 Ctrl+Shift+S小编辑
+		// Ctrl+S提交 Ctrl+Shift+S小编辑
 		$('#Wikiplus-Quickedit,#Wikiplus-Quickedit-Summary-Input,#Wikiplus-Quickedit-MinorEdit').on('keydown', (e) => {
 			if (e.ctrlKey && e.which === 83) {
 				if (e.shiftKey) {
@@ -427,7 +391,7 @@ class UI {
 				e.stopPropagation();
 			}
 		});
-		//Esc退出
+		// Esc退出
 		if (escExit) {
 			$(document).on('keydown', (e) => {
 				if (e.which === 27) {
@@ -439,8 +403,8 @@ class UI {
 
 	hideQuickEditPanel() {
 		this.quickEditPanelVisible = false;
-		$('.Wikiplus-InterBox').fadeOut('fast', function () {
-			window.addEventListener('close', (window.onbeforeunload = undefined)); //取消页面关闭确认
+		$('.Wikiplus-InterBox').fadeOut('fast', () => {
+			window.addEventListener('close', (window.onbeforeunload = () => undefined)); // 取消页面关闭确认
 			$(this).remove();
 		});
 	}
@@ -448,11 +412,11 @@ class UI {
 	/**
 	 * 显示快速重定向弹窗
 	 *
-	 * @param root0
-	 * @param root0.onEdit
-	 * @param root0.onSuccess
+	 * @param {Object} param
+	 * @param {OnEdit} param.onEdit
+	 * @param {OnSuccess} param.onSuccess
 	 */
-	showSimpleRedirectPanel({onEdit = () => {}, onSuccess = () => {}} = {}) {
+	showSimpleRedirectPanel({onEdit = async () => {}, onSuccess = () => {}}: {onEdit?: OnEdit; onSuccess?: OnSuccess}) {
 		const input = $('<input>').addClass('Wikiplus-InterBox-Input').attr('id', 'Wikiplus-SR-Title');
 		const summaryInputTitle = $('<p>').text(i18n.translate('redirect_summary_desc'));
 		const summaryInput = $('<input>').addClass('Wikiplus-InterBox-Input').attr('id', 'Wikiplus-SR-Summary');
@@ -474,11 +438,11 @@ class UI {
 			.append(summaryInput)
 			.append($('<hr>'))
 			.append(applyBtn)
-			.append(cancelBtn); //拼接
+			.append(cancelBtn); // 拼接
 		const dialog = this.createDialogBox(i18n.translate('redirect_desc'), content, 600);
 		applyBtn.on('click', async () => {
-			const title = $('#Wikiplus-SR-Title').val();
-			const summary = $('#Wikiplus-SR-Summary').val();
+			const title = $('#Wikiplus-SR-Title').val() as string;
+			const summary = $('#Wikiplus-SR-Summary').val() as string;
 			$('.Wikiplus-InterBox-Content').html(
 				`<div class="Wikiplus-Banner">${i18n.translate('submitting_edit')}</div>`
 			);
@@ -493,8 +457,8 @@ class UI {
 				onSuccess({title});
 			} catch (error) {
 				$('.Wikiplus-Banner').css('background', 'rgba(218, 142, 167, 0.65)');
-				$('.Wikiplus-Banner').text(error.message);
-				if (error.code === 'articleexists') {
+				$('.Wikiplus-Banner').text((error as WikiplusError).message);
+				if ((error as WikiplusError).code === 'articleexists') {
 					$('.Wikiplus-InterBox-Content').append($('<hr>')).append(continueBtn).append(cancelBtn);
 					cancelBtn.on('click', () => {
 						this.hideSimpleRedirectPanel(dialog);
@@ -514,7 +478,7 @@ class UI {
 							onSuccess({title});
 						} catch (error) {
 							$('.Wikiplus-Banner').css('background', 'rgba(218, 142, 167, 0.65)');
-							$('.Wikiplus-Banner').text(error.message);
+							$('.Wikiplus-Banner').text((error as WikiplusError).message);
 						}
 					});
 				}
@@ -528,13 +492,17 @@ class UI {
 	/**
 	 * 隐藏快速重定向弹窗
 	 *
-	 * @param {*} dialog
+	 * @param {JQuery<HTMLElement>} dialog
 	 */
-	hideSimpleRedirectPanel(dialog = $('body')) {
+	hideSimpleRedirectPanel(dialog: JQuery<HTMLElement> = $('body')) {
 		dialog.find('.Wikiplus-InterBox-Close').trigger('click');
 	}
 
-	showSettingsPanel({onSubmit = () => {}} = {}) {
+	showSettingsPanel({
+		onSubmit = () => {},
+	}: {
+		onSubmit?: (arg0: {settings: string}) => void;
+	} = {}) {
 		const input = $('<textarea>').attr('id', 'Wikiplus-Setting-Input').attr('rows', '10');
 		const applyBtn = $('<div>')
 			.addClass('Wikiplus-InterBox-Btn')
@@ -544,13 +512,13 @@ class UI {
 			.addClass('Wikiplus-InterBox-Btn')
 			.attr('id', 'Wikiplus-Setting-Cancel')
 			.text(i18n.translate('cancel'));
-		const content = $('<div>').append(input).append($('<hr>')).append(applyBtn).append(cancelBtn); //拼接
+		const content = $('<div>').append(input).append($('<hr>')).append(applyBtn).append(cancelBtn); // 拼接
 
 		const dialog = this.createDialogBox(i18n.translate('wikiplus_settings_desc'), content, 600, () => {
-			if (localStorage.Wikiplus_Settings) {
-				$('#Wikiplus-Setting-Input').val(localStorage.Wikiplus_Settings);
+			if (localStorage['Wikiplus_Settings']) {
+				$('#Wikiplus-Setting-Input').val(localStorage['Wikiplus_Settings']);
 				try {
-					const settings = JSON.parse(localStorage.Wikiplus_Settings);
+					const settings = JSON.parse(localStorage['Wikiplus_Settings']);
 					$('#Wikiplus-Setting-Input').val(JSON.stringify(settings, null, 2));
 				} catch {
 					// ignore
@@ -561,7 +529,7 @@ class UI {
 		});
 		applyBtn.on('click', async () => {
 			const savedBanner = $('<div>').addClass('Wikiplus-Banner').text(i18n.translate('wikiplus_settings_saved'));
-			const settings = $('#Wikiplus-Setting-Input').val();
+			const settings = $('#Wikiplus-Setting-Input').val() as string;
 			try {
 				onSubmit({settings});
 				$('.Wikiplus-InterBox-Content').html('').append(savedBanner);
@@ -580,12 +548,11 @@ class UI {
 		dialog.find('.Wikiplus-InterBox-Close').trigger('click');
 	}
 
-	bindPreloadEvents(onPreload) {
+	bindPreloadEvents(onPreload: {(arg0: {sectionNumber: number}): void}) {
 		$('#toc')
-			.children('ul')
 			.find('a')
-			.each(function (i) {
-				$(this).on('mouseover', function () {
+			.each((i) => {
+				$(this).on('mouseover', () => {
 					$(this).off('mouseover');
 					onPreload({
 						sectionNumber: i + 1,
