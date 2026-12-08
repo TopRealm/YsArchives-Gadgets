@@ -25,7 +25,6 @@
 
 == browser ==
 * AddSectionPlus[ResourceLoader|actions=view|dependencies=ext.gadget.Util|rights=edit|requiresES6]|AddSectionPlus.js|AddSectionPlus.css
-* AjaxLogin[ResourceLoader|default|dependencies=@wikimedia/codex,ext.gadget.FilterAlteredClicks,ext.gadget.i18n,ext.gadget.Toastify,ext.gadget.Util,mediawiki.api,mediawiki.util,vue|hidden|requiresES6]|AjaxLogin.js|AjaxLogin.css
 * AutoLink[ResourceLoader|dependencies=ext.gadget.Util,mediawiki.util|requiresES6]|AutoLink.js
 * ButtonFlair[ResourceLoader|default|hidden|requiresES6]|ButtonFlair.js|ButtonFlair.css
 * CodeLinks[ResourceLoader|default|dependencies=ext.gadget.Util,mediawiki.util|rights=edit|requiresES6]|CodeLinks.js

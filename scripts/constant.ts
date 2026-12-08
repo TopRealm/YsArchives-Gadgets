@@ -151,7 +151,7 @@ const SITE_MEDIAWIKI_VERSION = '1.47' satisfies string;
  *
  * The maximum concurrency number of requests to the API during deployment, the upper limit is 256
  */
-const MAX_CONCURRENCY = 10 satisfies number;
+const MAX_CONCURRENCY = 5 satisfies number;
 
 /**
  * 部署时是否使用代理，默认为系统代理

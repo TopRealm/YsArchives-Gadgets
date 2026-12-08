@@ -1,4 +1,3 @@
-import * as OPTIONS from '~/AjaxLogin/options.json';
 import {type App as VueApp, createApp} from 'vue';
 import App from '../App.vue';
 import {getMessage} from './i18n';
@@ -32,12 +31,7 @@ const openDialog = (): void => {
 	document.body.append(root);
 	app = createApp(App, {
 		onLogin: (): void => {
-			const $element: JQuery<HTMLAnchorElement> = $(OPTIONS.loginElementSelector);
-			if ($element.length) {
-				$element.trigger('click');
-			} else {
-				location.href = loginURL;
-			}
+			location.href = loginURL;
 		},
 		onRegister: (): void => {
 			location.href = registerURL;

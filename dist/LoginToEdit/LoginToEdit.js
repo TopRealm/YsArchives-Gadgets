@@ -25,8 +25,6 @@
 // dist/LoginToEdit/LoginToEdit.js
 //! src/LoginToEdit/LoginToEdit.ts
 var import_ext_gadget2 = require("ext.gadget.Util");
-//! src/AjaxLogin/options.json
-var loginElementSelector = 'a:has(.ajaxlogin-mount-point),#pt-login>a,.vector-user-menu-login>a,#user-tools>a[href*="Special"],.mainpage-top-menu>li:nth-child(2) a';
 //! src/LoginToEdit/modules/initDialog.ts
 var import_vue3 = require("vue");
 var import_vue = require("vue");
@@ -215,12 +213,7 @@ var openDialog = () => {
   document.body.append(root);
   app = (0, import_vue3.createApp)(App_default2, {
     onLogin: () => {
-      const $element = $(loginElementSelector);
-      if ($element.length) {
-        $element.trigger("click");
-      } else {
-        location.href = loginURL;
-      }
+      location.href = loginURL;
     },
     onRegister: () => {
       location.href = registerURL;
