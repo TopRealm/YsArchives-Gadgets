@@ -182,7 +182,9 @@ const deleteLink = (section: SectionLink): void => {
 
 <style scoped lang="less">
 .gadget-easy_archive__section-id {
-	:global(.skin-citizen) & {
+	// Keep the skin class as a plain ancestor: with :global() Vue's scoped rewrite
+	// would replace the whole selector, leaking these declarations onto <body>.
+	.skin-citizen & {
 		font-size: 0.875rem;
 		margin: 0 0.5rem;
 	}
