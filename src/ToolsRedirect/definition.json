@@ -2,14 +2,15 @@
 	"enable": true,
 	"description": "<span id=\"Gadget-ToolsRedirect\"></span> ToolsRedirect <small>可视化的重定向修复和创建工具</small>",
 	"section": "edit",
+	"excludeSites": ["loginwiki"],
 	"actions": ["view"],
 	"dependencies": [
+		"@wikimedia/codex",
 		"ext.gadget.Util",
-		"jquery.ui",
 		"mediawiki.api",
 		"mediawiki.jqueryMsg",
 		"mediawiki.util",
-		"user.options"
+		"vue"
 	],
 	"rights": ["edit"]
 }

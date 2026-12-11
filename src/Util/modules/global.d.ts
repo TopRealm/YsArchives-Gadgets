@@ -10,6 +10,7 @@ type GenerateSvgDataUrl = import('./generateSvgDataUrl').GenerateSvgDataUrl;
 type GetBody = import('./getBody').GetBody;
 type GetHeadingEditSection = import('./sectionHeading').GetHeadingEditSection;
 type GetHeadingId = import('./sectionHeading').GetHeadingId;
+type GetLegacyParserParams = import('./actionParse').GetLegacyParserParams;
 type GetNearestPrecedingHeading = import('./sectionHeading').GetNearestPrecedingHeading;
 type GetWpSummaryContent = import('./wpSummaryContent').GetWpSummaryContent;
 type GetWpTextbox1Content = import('./wpTextbox1Content').GetWpTextbox1Content;
@@ -37,6 +38,7 @@ declare module 'ext.gadget.Util' {
 	export const getBody: GetBody;
 	export const getHeadingEditSection: GetHeadingEditSection;
 	export const getHeadingId: GetHeadingId;
+	export const getLegacyParserParams: GetLegacyParserParams;
 	export const getNearestPrecedingHeading: GetNearestPrecedingHeading;
 	export const getWpSummaryContent: GetWpSummaryContent;
 	export const getWpTextbox1Content: GetWpTextbox1Content;

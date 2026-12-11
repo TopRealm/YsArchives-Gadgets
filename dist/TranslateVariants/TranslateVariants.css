@@ -19,18 +19,17 @@
  */
 /* <nowiki> */
 
-/* esbuild-css-modules-plugin-ns-css:src/TranslateVariants/TranslateVariants.module.less */
-.TranslateVariants-module__submitAll_Yvm-lW__4100 {
+/* sfc-style:~/src/TranslateVariants/components/TranslateVariantsView.vue?type=style&index=0 */
+.submit-all[data-v-d8df68b9] {
   text-align: right;
 }
-.TranslateVariants-module__noChanges_Yvm-lW__4100,
-.TranslateVariants-module__publishChanges_Yvm-lW__4100 {
+.publish-changes[data-v-d8df68b9],
+.no-changes[data-v-d8df68b9] {
   float: right;
 }
-.TranslateVariants-module__warning_Yvm-lW__4100 {
-  color: red;
+.warning[data-v-d8df68b9] {
+  color: #f00;
 }
 
 /* </nowiki> */
 
-/*# sourceMappingURL=data:application/json;base64,ewogICJ2ZXJzaW9uIjogMywKICAic291cmNlcyI6IFsiZXNidWlsZC1jc3MtbW9kdWxlcy1wbHVnaW4tbnMtY3NzOnNyYy9UcmFuc2xhdGVWYXJpYW50cy9UcmFuc2xhdGVWYXJpYW50cy5tb2R1bGUubGVzcyJdLAogICJzb3VyY2VzQ29udGVudCI6IFsiLyogPHN0ZGluPiAqL1xuLlRyYW5zbGF0ZVZhcmlhbnRzLW1vZHVsZV9fc3VibWl0QWxsX1l2bS1sV19fNDEwMCB7XG4gIHRleHQtYWxpZ246IHJpZ2h0O1xufVxuLlRyYW5zbGF0ZVZhcmlhbnRzLW1vZHVsZV9fbm9DaGFuZ2VzX1l2bS1sV19fNDEwMCxcbi5UcmFuc2xhdGVWYXJpYW50cy1tb2R1bGVfX3B1Ymxpc2hDaGFuZ2VzX1l2bS1sV19fNDEwMCB7XG4gIGZsb2F0OiByaWdodDtcbn1cbi5UcmFuc2xhdGVWYXJpYW50cy1tb2R1bGVfX3dhcm5pbmdfWXZtLWxXX180MTAwIHtcbiAgY29sb3I6IHJlZDtcbn1cbiJdLAogICJtYXBwaW5ncyI6ICI7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7QUFDQSxDQUFDO0FBQ0MsY0FBWTtBQUNkO0FBQ0EsQ0FBQztBQUNELENBQUM7QUFDQyxTQUFPO0FBQ1Q7QUFDQSxDQUFDO0FBQ0MsU0FBTztBQUNUOyIsCiAgIm5hbWVzIjogW10KfQo= */

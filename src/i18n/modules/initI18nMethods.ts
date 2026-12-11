@@ -1,22 +1,23 @@
-import * as OPTIONS from '../options.json';
-import {isValidKey, uniqueArray} from 'ext.gadget.Util';
-import type {I18nCandidates} from './types';
-import {generateDefaultFallbackList} from './util/generateDefaultFallbackList';
+import type {I18nCandidates, I18nMethods} from './types';
+import {isValidKey} from './util/isValidKey';
+import {resolveLocaleChain} from './util/resolveLocaleChain';
 
-const initI18nMethods = (): typeof i18nMethods => {
-	const defaultFallbackList: string[] = generateDefaultFallbackList();
+const initI18nMethods = (): I18nMethods => {
+	const fallbackLists = new Map<string, string[]>();
 
-	const elect = (candidates: I18nCandidates, locale: string): string => {
-		let fallbackList: string[] = defaultFallbackList;
-		for (const key of [locale, ...fallbackList]) {
-			if (isValidKey(OPTIONS.fallbackTable, key)) {
-				fallbackList = OPTIONS.fallbackTable[key];
-				break;
-			}
+	const getFallbackList = (locale: string): string[] => {
+		const cachedFallbackList = fallbackLists.get(locale);
+		if (cachedFallbackList) {
+			return cachedFallbackList;
 		}
 
-		// Replace Set with uniqueArray, avoiding core-js polyfilling
-		for (const key of uniqueArray([locale, ...fallbackList, ...defaultFallbackList])) {
+		const resolvedFallbackList = resolveLocaleChain(locale);
+		fallbackLists.set(locale, resolvedFallbackList);
+		return resolvedFallbackList;
+	};
+
+	const elect = (candidates: I18nCandidates, locale: string): string => {
+		for (const key of getFallbackList(locale)) {
 			if (isValidKey(candidates, key)) {
 				return candidates[key];
 			}
@@ -27,7 +28,7 @@ const initI18nMethods = (): typeof i18nMethods => {
 
 	const {wgContentLanguage, wgUserLanguage, wgUserVariant} = mw.config.get();
 
-	const i18nMethods: typeof import('ext.gadget.i18n') = {
+	const i18nMethods: I18nMethods = {
 		content: (candidates) => {
 			return elect(candidates, wgContentLanguage);
 		},

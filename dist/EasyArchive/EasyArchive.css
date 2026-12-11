@@ -33,18 +33,21 @@
  */
 /* <nowiki> */
 
-/* esbuild-css-modules-plugin-ns-css:src/EasyArchive/modules/components/EasyArchive.module.less */
-.ve-activated .EasyArchive-module__footerNotice_ZRkG1q__4100 {
+/* src/EasyArchive/modules/loadEasyArchive.less */
+.ve-activated .easy-archive-footer-notice {
   display: none;
 }
-.skin-citizen .EasyArchive-module__sectionIdSpan_ZRkG1q__4100 {
-  margin: 0 .5rem;
-  font-size: .875rem;
+
+/* sfc-style:~/src/EasyArchive/modules/App.vue?type=style&index=0 */
+.skin-citizen .gadget-easy_archive__section-id[data-v-4ac3d3d2] {
+  font-size: 0.875rem;
+  margin: 0 0.5rem;
 }
-.EasyArchive-module__sectionIdSpan_ZRkG1q__4100 a {
-  margin: 0 .25rem;
+.gadget-easy_archive__section-id[data-v-4ac3d3d2] .gadget-easy_archive__button {
+  font-size: inherit;
+  margin: 0 0.25em;
+  vertical-align: baseline;
 }
 
 /* </nowiki> */
 
-/*# sourceMappingURL=data:application/json;base64,ewogICJ2ZXJzaW9uIjogMywKICAic291cmNlcyI6IFsiZXNidWlsZC1jc3MtbW9kdWxlcy1wbHVnaW4tbnMtY3NzOnNyYy9FYXN5QXJjaGl2ZS9tb2R1bGVzL2NvbXBvbmVudHMvRWFzeUFyY2hpdmUubW9kdWxlLmxlc3MiXSwKICAic291cmNlc0NvbnRlbnQiOiBbIi8qIDxzdGRpbj4gKi9cbi52ZS1hY3RpdmF0ZWQgLkVhc3lBcmNoaXZlLW1vZHVsZV9fZm9vdGVyTm90aWNlX1pSa0cxcV9fNDEwMCB7XG4gIGRpc3BsYXk6IG5vbmU7XG59XG4uc2tpbi1jaXRpemVuIC5FYXN5QXJjaGl2ZS1tb2R1bGVfX3NlY3Rpb25JZFNwYW5fWlJrRzFxX180MTAwIHtcbiAgbWFyZ2luOiAwIC41cmVtO1xuICBmb250LXNpemU6IC44NzVyZW07XG59XG4uRWFzeUFyY2hpdmUtbW9kdWxlX19zZWN0aW9uSWRTcGFuX1pSa0cxcV9fNDEwMCBhIHtcbiAgbWFyZ2luOiAwIC4yNXJlbTtcbn1cbiJdLAogICJtYXBwaW5ncyI6ICI7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7OztBQUNBLENBQUMsYUFBYSxDQUFDO0FBQ2IsV0FBUztBQUNYO0FBQ0EsQ0FBQyxhQUFhLENBQUM7QUFDYixVQUFRLEVBQUU7QUFDVixhQUFXO0FBQ2I7QUFDQSxDQUplLCtDQUlpQztBQUM5QyxVQUFRLEVBQUU7QUFDWjsiLAogICJuYW1lcyI6IFtdCn0K */

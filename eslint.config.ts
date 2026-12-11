@@ -9,13 +9,7 @@ import unicorn from 'eslint-plugin-unicorn';
 import vueEslintConfigPrettier from '@vue/eslint-config-prettier';
 
 export default defineConfig([
-	globalIgnores([
-		'**/dist/',
-		'**/*.{json,yml,yaml}',
-		'**/select2/select2.js',
-		// Vendored third-party gadgets kept as ES5 .js (@ts-nocheck); not migrated to TS in this fork
-		'**/{DisamAssist,Edittools-refToolbar,HotCat,Navigation_popups,PreviewWithVariant2017,ToolsRedirect,Twinkle,Wikiplus,morebits}/**/*.js',
-	]),
+	globalIgnores(['**/dist/', '**/*.{json,yml,yaml}']),
 	{
 		plugins: {
 			tsEslint,
@@ -405,12 +399,6 @@ export default defineConfig([
 		files: ['**/VariantAllyDialog/**/*.{ts,vue}'],
 		rules: {
 			'sort-imports': 'off',
-		},
-	},
-	{
-		files: ['**/Wikiplus-highlight/**/*.ts'],
-		rules: {
-			'@typescript-eslint/no-namespace': 'off',
 		},
 	},
 ]);

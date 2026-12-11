@@ -4,6 +4,6 @@
 	"section": "edit",
 	"excludeSites": ["loginwiki"],
 	"actions": ["view"],
-	"dependencies": ["ext.gadget.Util", "user.options"],
+	"dependencies": ["ext.gadget.Util", "mediawiki.user", "mediawiki.util", "user.options"],
 	"rights": ["skipcaptcha"]
 }

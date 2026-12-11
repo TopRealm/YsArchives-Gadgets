@@ -4,6 +4,14 @@
 	"section": "edit",
 	"excludeSites": ["loginwiki"],
 	"actions": ["view"],
-	"dependencies": ["@wikimedia/codex", "ext.gadget.Util", "ext.gadget.Wikiplus", "user.options", "vue"],
+	"dependencies": [
+		"@wikimedia/codex",
+		"ext.gadget.Util",
+		"ext.gadget.Wikiplus",
+		"mediawiki.jqueryMsg",
+		"mediawiki.Title",
+		"user.options",
+		"vue"
+	],
 	"rights": ["skipcaptcha"]
 }

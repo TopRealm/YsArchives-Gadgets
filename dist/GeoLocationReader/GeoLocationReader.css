@@ -1,0 +1,57 @@
+/**
+ * SPDX-License-Identifier: CC-BY-SA-4.0
+ * _addText: '{{Gadget Header|title=GeoLocationReader|license=CC-BY-SA-4.0}}'
+ *
+ * @source {@link https://github.com/TopRealm/YsArchives-Gadgets/tree/master/src/GeoLocationReader}
+ * @license CC-BY-SA-4.0 {@link https://youshou.wiki/wiki/H:CC-BY-SA-4.0}
+ */
+/**
+ * +------------------------------------------------------------+
+ * |            === WARNING: GLOBAL GADGET FILE ===             |
+ * +------------------------------------------------------------+
+ * |       All changes should be made in the repository,        |
+ * |                otherwise they will be lost.                |
+ * +------------------------------------------------------------+
+ * |        Changes to this page may affect many users.         |
+ * | Please discuss changes by opening an issue before editing. |
+ * +------------------------------------------------------------+
+ */
+/* <nowiki> */
+
+/* src/GeoLocationReader/GeoLocationReader.less */
+.ve-activated .gadget-geo_location_reader {
+  display: none;
+}
+
+/* sfc-style:~/src/GeoLocationReader/modules/App.vue?type=style&index=0 */
+.gadget-geo_location_reader__badge[data-v-7d9fc70e] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  margin: 0 0.25em !important;
+  padding: 0 0.5em !important;
+  border: 1px solid #e6e6e6;
+  border-radius: 0.25em;
+  font-size: 0.9em;
+  white-space: nowrap;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.mw-footer .gadget-geo_location_reader__badge[data-v-7d9fc70e] {
+  margin-bottom: 0.25em;
+}
+.gadget-geo_location_reader__badge--success[data-v-7d9fc70e] {
+  border-color: #338c60;
+  color: #338c60;
+}
+.gadget-geo_location_reader__badge--warning[data-v-7d9fc70e] {
+  border-color: #a60;
+  color: #a60;
+}
+.gadget-geo_location_reader__icon[data-v-7d9fc70e] {
+  color: inherit;
+}
+
+/* </nowiki> */
+

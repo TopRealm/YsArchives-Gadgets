@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import {ref} from 'vue';
-import {type ValidVariant} from 'ext.gadget.VariantAlly';
+import {VALID_VARIANTS, inferredVariant, shuffleVariant} from '../modules/utils';
+import useI18n, {i18nVariant} from '../composables/useI18n';
 import VAButton from './VAButton.vue';
 import VASelect from './VASelect.vue';
-import useI18n, {i18nVariant} from '../composables/useI18n';
-import useUniqueId from '../composables/useUniqueId';
-import {VALID_VARIANTS, inferredVariant, shuffleVariant} from '../modules/utils';
+import {type ValidVariant} from 'ext.gadget.VariantAlly';
 import messages from '../messages.json';
-import useModelWrapper from '../composables/useModelWrapper';
+import {ref} from 'vue';
 import useDefault from '../composables/useDefault';
+import useModelWrapper from '../composables/useModelWrapper';
+import useUniqueId from '../composables/useUniqueId';
 
 const props = withDefaults(
 	defineProps<{
@@ -59,7 +59,7 @@ function select(variant: ValidVariant) {
 				<h2 :id="titleId" class="va-variant-prompt-mobile__header__title va-title">
 					{{ useI18n('vp.main') }}
 				</h2>
-				<v-a-button
+				<VAButton
 					class="va-variant-prompt-mobile__header__close"
 					weight="quiet"
 					icon="close"
@@ -70,7 +70,7 @@ function select(variant: ValidVariant) {
 				/>
 			</div>
 			<div class="va-variant-prompt-mobile__main">
-				<v-a-select
+				<VASelect
 					v-model="selectedVariant"
 					class="va-variant-prompt-mobile__main__select"
 					:lang="selectedVariant"
@@ -80,14 +80,14 @@ function select(variant: ValidVariant) {
 					<option v-for="variant in VALID_VARIANTS" :key="variant" :value="variant" :lang="variant">
 						{{ messages.variants[variant] }}
 					</option>
-				</v-a-select>
-				<v-a-button
+				</VASelect>
+				<VAButton
 					class="va-variant-prompt-mobile__main__action"
 					action="progressive"
 					icon="arrowNext"
 					:disabled="disabled"
 					@click="select(selectedVariant)"
-					>{{ useI18n('vp.button.ok') }}</v-a-button
+					>{{ useI18n('vp.button.ok') }}</VAButton
 				>
 			</div>
 			<footer class="va-variant-prompt-mobile__footer">

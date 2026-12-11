@@ -1,13 +1,14 @@
 export {addEventListenerWithRemover} from './modules/addEventListenerWithRemover';
 export {changeOpacityWhenMouseEnterOrLeave} from './modules/changeOpacityWhenMouseEnterOrLeave';
 export {checkA11yConfirmKey} from './modules/checkA11yConfirmKey';
-export {checkDependencies} from './modules/checkDependencies.ts';
+export {checkDependencies} from './modules/checkDependencies';
 export {delay} from './modules/delay';
 export {findVariants} from './modules/findVariants';
 export {generateArray} from './modules/generateArray';
 export {generateSvgDataUrl} from './modules/generateSvgDataUrl';
 export {getBody} from './modules/getBody';
 export {getHeadingEditSection, getHeadingId, getNearestPrecedingHeading} from './modules/sectionHeading';
+export {getLegacyParserParams} from './modules/actionParse';
 export {initMwApi} from './modules/initMwApi';
 export {isValidKey} from './modules/isValidKey';
 export {MwUri} from './modules/mwUri';

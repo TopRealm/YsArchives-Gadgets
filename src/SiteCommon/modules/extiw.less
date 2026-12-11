@@ -1,13 +1,20 @@
 /* 非求闻跨站链接以绿色标记 */
-.mw-parser-output a.extiw {
-	&:not([href*='.qiuwenbaike.cn']),
-	&:not([href*='.qiuwen.wiki']),
-	&:not([href*='.qiuwen.net.cn']),
-	&:not([href*='.gongbiquanshu.cn']) {
-		color: #062;
+.mw-parser-output {
+	&,
+	section {
+		a.extiw {
+			&:not(
+				[href*='.gongbiquanshu.cn'],
+				[href*='.qiuwen.wiki'],
+				[href*='.qiuwen.net.cn'],
+				[href*='.qiuwenbaike.cn']
+			) {
+				color: #062;
 
-		&:visited {
-			color: #084;
+				&:visited {
+					color: #084;
+				}
+			}
 		}
 	}
 }

@@ -21,6 +21,10 @@
 
 /* esbuild-css-modules-plugin-ns-css:src/WordCount/components/WordCount.module.less */
 .WordCount-module__tip_HBDn5a__4100 {
+  color: #363636;
+  background: #fbf9ee;
+  border: 1px solid #fcefa1;
+  border-radius: 4px;
   margin: 4px;
   padding: 6px;
   position: fixed;
@@ -33,4 +37,3 @@
 
 /* </nowiki> */
 
-/*# sourceMappingURL=data:application/json;base64,ewogICJ2ZXJzaW9uIjogMywKICAic291cmNlcyI6IFsiZXNidWlsZC1jc3MtbW9kdWxlcy1wbHVnaW4tbnMtY3NzOnNyYy9Xb3JkQ291bnQvY29tcG9uZW50cy9Xb3JkQ291bnQubW9kdWxlLmxlc3MiXSwKICAic291cmNlc0NvbnRlbnQiOiBbIi8qIDxzdGRpbj4gKi9cbi5Xb3JkQ291bnQtbW9kdWxlX190aXBfSEJEbjVhX180MTAwIHtcbiAgbWFyZ2luOiA0cHg7XG4gIHBhZGRpbmc6IDZweDtcbiAgcG9zaXRpb246IGZpeGVkO1xuICBib3R0b206IDA7XG4gIHJpZ2h0OiAwO1xufVxuLnZlLWFjdGl2YXRlZCAuV29yZENvdW50LW1vZHVsZV9fdGlwX0hCRG41YV9fNDEwMCB7XG4gIGRpc3BsYXk6IG5vbmUgIWltcG9ydGFudDtcbn1cbiJdLAogICJtYXBwaW5ncyI6ICI7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7QUFDQSxDQUFDO0FBQ0MsVUFBUTtBQUNSLFdBQVM7QUFDVCxZQUFVO0FBQ1YsVUFBUTtBQUNSLFNBQU87QUFDVDtBQUNBLENBQUMsYUFBYSxDQVBiO0FBUUMsV0FBUztBQUNYOyIsCiAgIm5hbWVzIjogW10KfQo= */

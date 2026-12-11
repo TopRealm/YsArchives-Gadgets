@@ -1,4 +1,4 @@
-import * as OPTIONS from '../../options.json';
+import './generatePortletLink.less';
 import {portletId} from '../initGlobalMethods';
 
 const generatePortletLink = (hash: string): JQuery | undefined => {
@@ -15,7 +15,7 @@ const generatePortletLink = (hash: string): JQuery | undefined => {
 	// The following classes are used here:
 	// * see constant.ts
 	// * for more information
-	const $portletLink: JQuery = $(portletLink).addClass(OPTIONS.portletClass);
+	const $portletLink: JQuery = $(portletLink).addClass('x-noteTA-viewer');
 	const link = $portletLink.find('a').empty()[0];
 	if (!link) {
 		return;
@@ -27,7 +27,7 @@ const generatePortletLink = (hash: string): JQuery | undefined => {
 	];
 	for (const [variant, text] of labels) {
 		const span = document.createElement('span');
-		span.classList.add(`${OPTIONS.portletClass}__label`, `${OPTIONS.portletClass}__label-${variant}`);
+		span.classList.add('x-noteTA-viewer__label', `x-noteTA-viewer__label-${variant}`);
 		span.textContent = text;
 		label.append(span);
 	}

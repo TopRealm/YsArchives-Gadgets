@@ -25,7 +25,11 @@
 #ca-varlang-2 {
   display: none !important;
 }
+#ca-variants-zh,
+#ca-variants-zh-Hans,
+#ca-variants-zh-Hant {
+  display: none !important;
+}
 
 /* </nowiki> */
 
-/*# sourceMappingURL=data:application/json;base64,ewogICJ2ZXJzaW9uIjogMywKICAic291cmNlcyI6IFsiLi4vLi4vc3JjL0hpZGVDb252ZXJzaW9uVGFiL0hpZGVDb252ZXJzaW9uVGFiLmxlc3MiXSwKICAic291cmNlc0NvbnRlbnQiOiBbIi8qIOe5geeugOi9rOaNou+8mum7mOiupOmakOiXj3po44CBemgtaGFuc+WSjHpoLWhhbnTmoIfnrb7vvIzlhYHorrjnlKjmiLflnKjlsI/lt6XlhbfkuK3oh6rooYzlhbPpl63jgIIgKi9cbiNjYS12YXJsYW5nLTAsXG4jY2EtdmFybGFuZy0xLFxuI2NhLXZhcmxhbmctMiB7XG4gIGRpc3BsYXk6IG5vbmUgIWltcG9ydGFudDtcbn1cbiJdLAogICJtYXBwaW5ncyI6ICI7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7QUFDQSxDQUFDO0FBQ0QsQ0FBQztBQUNELENBQUM7QUFDQyxXQUFTO0FBQ1g7IiwKICAibmFtZXMiOiBbXQp9Cg== */

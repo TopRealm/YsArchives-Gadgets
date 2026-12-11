@@ -2,6 +2,7 @@
 	"enable": true,
 	"description": "<sup><abbr title=\"默认为所有用户启用\">D</abbr></sup><span id=\"Gadget-NoteTA\"></span> {{tl|noteTA}}查看器",
 	"section": "compatibility",
+	"excludeSites": ["loginwiki"],
 	"default": true,
 	"dependencies": [
 		"@wikimedia/codex",
@@ -11,6 +12,5 @@
 		"mediawiki.util",
 		"vue"
 	],
-	"hidden": true,
-	"peers": ["NoteTA-pagestyles"]
+	"hidden": true
 }

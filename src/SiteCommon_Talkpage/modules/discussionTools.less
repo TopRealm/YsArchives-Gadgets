@@ -3,11 +3,6 @@
 	display: none;
 }
 
-/* 修复DiscussionTools以链接开头下划线位置错误 */
-span[data-mw-comment-start] {
-	top: 0 !important;
-}
-
 /* 修复DiscussionTools溢出的问题，让该界面成为浮窗 */
 .ext-discussiontools-ui-replyWidget {
 	body & {
@@ -48,11 +43,14 @@ span[data-mw-comment-start] {
 }
 
 body .mw-parser-output {
-	& > dl {
-		.discussiontools-ui-replyWidget-margin-left(10, dl);
-	}
+	&,
+	section {
+		& > dl {
+			.discussiontools-ui-replyWidget-margin-left(10, dl);
+		}
 
-	& > ul {
-		.discussiontools-ui-replyWidget-margin-left(10, ul);
+		& > ul {
+			.discussiontools-ui-replyWidget-margin-left(10, ul);
+		}
 	}
 }

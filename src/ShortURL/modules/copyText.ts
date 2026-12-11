@@ -40,26 +40,15 @@ const copyText = async (text: string): Promise<void> => {
 
 	try {
 		await copy();
-		const $notifyElement: JQuery = $('<span>').append(
-			getMessage('URL copied to clipboard'),
-			'<br>',
-			$('<a>')
-				.attr('href', '#')
-				.on('click', (event: JQuery.ClickEvent): void => {
-					event.preventDefault();
-					event.stopPropagation();
-				})
-				.text(text)
-		);
-		void mw.notify($notifyElement, {
-			tag: 'shortURL',
-			type: 'info',
+		void mw.notify(getMessage('URL copied to clipboard') + text, {
+			type: 'success',
+			tag: 'ShortURL',
 		});
 	} catch (error) {
 		console.error('[ShortURL] Failed to copy text:', error);
 		void mw.notify(getMessage('Copy failed'), {
 			type: 'error',
-			tag: 'shortURL',
+			tag: 'ShortURL',
 		});
 	}
 };

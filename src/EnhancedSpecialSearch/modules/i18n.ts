@@ -22,11 +22,10 @@ const getI18nMessages = () => {
 			ja: 'Google',
 			zh: '谷歌',
 		}),
-		YsArchives: localize({
-			en: 'Youshou Archives',
-			ja: '有兽档案馆',
-			'zh-hans': '有兽档案馆',
-			'zh-hant': '有獸檔案館',
+		'In-site search': localize({
+			en: 'In-site search',
+			'zh-hans': '站内搜索',
+			'zh-hant': '站內檢索',
 		}),
 		Sogou: localize({
 			en: 'Sogou',

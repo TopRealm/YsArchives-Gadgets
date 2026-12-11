@@ -1,8 +1,8 @@
+import './addHeaderLink.less';
 import {addEventListenerWithRemover} from 'ext.gadget.Util';
 import {copyText} from './copyText';
 import {getMessage} from './i18n';
 import {getShortDomains} from './util/getShortDomains';
-import {tippy} from 'ext.gadget.Tippy';
 
 const {wgUserName} = mw.config.get();
 const domains = getShortDomains();
@@ -21,19 +21,8 @@ const addHeaderLink = (link: string, permaLink: string): void => {
 			wgUserName ? getMessage('Short URL') : getMessage('Share URL for the page')
 		);
 		const icon = document.createElement('span');
-		// The following classes are used here:
-		// * see ShortURL-pagestyles
-		// * for more information
-		icon.className = 'gadget-short-link__icon';
-		icon.textContent = wgUserName ? getMessage('Short URL') : getMessage('Share URL for the page');
+		icon.className = 'short-url-link-icon';
 		headerLink.append(icon);
-
-		tippy(headerLink, {
-			arrow: true,
-			content: wgUserName ? getMessage('Short URL') : getMessage('Share URL for the page'),
-			placement: 'bottom',
-		});
-
 		const headerElement = document.createElement('div');
 		headerElement.className = 'mw-indicator';
 		headerElement.id = 'mw-indicator-shortURL';
@@ -41,11 +30,9 @@ const addHeaderLink = (link: string, permaLink: string): void => {
 		document.querySelector('.mw-indicators')?.prepend(headerElement);
 	}
 
-	const fullLink: string = wgUserName ? `https://${domains[0]}${link}` : `https://${location.host}${permaLink}`;
-
 	const headerLinkClickListener = (event: MouseEvent): void => {
 		event.preventDefault();
-		void copyText(fullLink);
+		copyText(wgUserName ? `https://${domains[0]}${link}` : `https://${location.host}${permaLink}`);
 	};
 
 	headerLinkEventListener.remove();
