@@ -34,12 +34,20 @@ const libSummary = async () => {
 		const page = pageKey ? pages[pageKey] : undefined;
 		let extract: string;
 		if (page) {
-			const allPTag = page.extract ? page.extract.match(/<p>[\s\S]*?<\/p>/g) : [];
-			const matchCharacters = allPTag && allPTag.length ? allPTag.at(-1) : '';
-			extract =
-				page && page.extract
-					? page.extract.replace(matchCharacters || '', summaryUrlHtml).replace(/…$/g, '')
-					: '';
+			const vNode = document.createElement('div') as HTMLElement;
+			vNode.innerHTML = page.extract || '';
+			const section = vNode.querySelector('section');
+			let dataDom = vNode;
+			if (section) {
+				dataDom = section;
+			}
+			const pList = dataDom.querySelectorAll('p');
+			const lastP = pList[pList.length - 1];
+			if (lastP) {
+				lastP.remove();
+			}
+
+			extract = dataDom.innerHTML + summaryUrlHtml;
 		} else {
 			extract = '加载失败QWQ，刷新试试吧';
 		}
