@@ -1,0 +1,129 @@
+/**
+ * SPDX-License-Identifier: CC-BY-SA-4.0
+ * _addText: '{{Gadget Header|license=CC-BY-SA-4.0}}'
+ *
+ * @base {@link https://www.mediawiki.org/wiki/MediaWiki:Gadget-whoisactive.css}
+ * @base {@link https://github.com/TopRealm/YsArchives-Gadgets/tree/master/src/GeoLocationReader}
+ * @license CC-BY-SA-4.0 {@link https://youshou.wiki/wiki/H:CC-BY-SA-4.0}
+ */
+
+/**
+ * SPDX-License-Identifier: MIT
+ *
+ * - The "check" icon from @wikimedia/codex-icons
+ * - The "eyeClosed" icon from @wikimedia/codex-icons
+ * - The "globe" icon from @wikimedia/codex-icons
+ * - The "heart" icon from @wikimedia/codex-icons
+ * - The "home" icon from @wikimedia/codex-icons
+ * - The "key" icon from @wikimedia/codex-icons
+ * - The "layout" icon from @wikimedia/codex-icons
+ * - The "message" icon from @wikimedia/codex-icons
+ * - The "recentChanges" icon from @wikimedia/codex-icons
+ * - The "robot" icon from @wikimedia/codex-icons
+ * - The "search" icon from @wikimedia/codex-icons
+ * - The "settings" icon from @wikimedia/codex-icons
+ * - The "star" icon from @wikimedia/codex-icons
+ * - The "success" icon from @wikimedia/codex-icons
+ * - The "templateAdd" icon from @wikimedia/codex-icons
+ * - The "unLock" icon from @wikimedia/codex-icons
+ * - The "update" icon from @wikimedia/codex-icons
+ * - The "userRights" icon from @wikimedia/codex-icons
+ *
+ * @license MIT
+ */
+
+/**
+ * Copyright (c) 2011-2022 Wikimedia Design & OOUI team and other contributors.
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining
+ * a copy of this software and associated documentation files (the
+ * "Software"), to deal in the Software without restriction, including
+ * without limitation the rights to use, copy, modify, merge, publish,
+ * distribute, sublicense, and/or sell copies of the Software, and to
+ * permit persons to whom the Software is furnished to do so, subject to
+ * the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ * EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+ * MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+ * NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+ * LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+ * OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+ * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+/**
+ * +------------------------------------------------------------+
+ * |            === WARNING: GLOBAL GADGET FILE ===             |
+ * +------------------------------------------------------------+
+ * |       All changes should be made in the repository,        |
+ * |                otherwise they will be lost.                |
+ * +------------------------------------------------------------+
+ * |        Changes to this page may affect many users.         |
+ * | Please discuss changes by opening an issue before editing. |
+ * +------------------------------------------------------------+
+ */
+/* <nowiki> */
+
+/* src/MarkRights-Userpage/MarkRights-Userpage.less */
+.ve-activated .gadget-markrights_userpage {
+  display: none;
+}
+
+/* sfc-style:~/src/MarkRights-Userpage/modules/App.vue?type=style&index=0 */
+.gadget-markrights_userpage__badge[data-v-3a157625] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  margin: 0 0.25em !important;
+  padding: 0 0.5em !important;
+  border: 1px solid #e6e6e6;
+  font-size: 0.9em;
+  white-space: nowrap;
+  border-radius: 0.25em;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.mw-footer .gadget-markrights_userpage__badge[data-v-3a157625] {
+  margin-bottom: 0.25em;
+}
+.gadget-markrights_userpage__badge--steward[data-v-3a157625] {
+  border-color: #800080;
+  color: #800080;
+}
+.gadget-markrights_userpage__badge--honorary-maintainer[data-v-3a157625] {
+  border-color: #f28500;
+  color: #f28500;
+}
+.gadget-markrights_userpage__badge--sysop[data-v-3a157625] {
+  border-color: #c71590;
+  color: #c71590;
+}
+.gadget-markrights_userpage__badge--patroller[data-v-3a157625] {
+  border-color: #a60;
+  color: #a60;
+}
+.gadget-markrights_userpage__badge--editor[data-v-3a157625] {
+  border-color: #36c;
+  color: #36c;
+}
+.gadget-markrights_userpage__badge--confirmed[data-v-3a157625] {
+  border-color: #338c60;
+  color: #338c60;
+}
+.gadget-markrights_userpage__icon[data-v-3a157625] {
+  width: 1em;
+  height: 1em;
+  color: inherit;
+}
+.gadget-markrights_userpage__icon[data-v-3a157625] svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+/* </nowiki> */
+

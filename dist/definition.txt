@@ -128,8 +128,7 @@
 * MarkBlocked[ResourceLoader|dependencies=ext.gadget.i18n,ext.gadget.Util,mediawiki.api,mediawiki.util|requiresES6]|MarkBlocked.js|MarkBlocked.css
 * MarkRights[ResourceLoader|dependencies=ext.gadget.i18n,ext.gadget.Util,mediawiki.api,mediawiki.util|peers=MarkRights-pagestyles|requiresES6]|MarkRights.js
 * MarkRights-pagestyles[ResourceLoader|hidden|requiresES6]|MarkRights-pagestyles.css
-* MarkRights-Userpage[ResourceLoader|dependencies=ext.gadget.i18n,ext.gadget.JSX,ext.gadget.MarkRights,ext.gadget.Util,mediawiki.api,mediawiki.Title,mediawiki.util|namespaces=2,3|peers=MarkRights-Userpage-pagestyles|requiresES6]|MarkRights-Userpage.js
-* MarkRights-Userpage-pagestyles[ResourceLoader|hidden|requiresES6]|MarkRights-Userpage-pagestyles.css
+* MarkRights-Userpage[ResourceLoader|dependencies=@wikimedia/codex,ext.gadget.i18n,ext.gadget.MarkRights,ext.gadget.Util,mediawiki.Title,mediawiki.util,vue|namespaces=2,3|requiresES6]|MarkRights-Userpage.js|MarkRights-Userpage.css
 * OnlineAdmins[ResourceLoader|dependencies=ext.gadget.i18n,ext.gadget.Util,mediawiki.api,mediawiki.util|requiresES6]|OnlineAdmins.js|OnlineAdmins.css
 * PagePatroller[ResourceLoader|actions=history,view|default|dependencies=ext.gadget.i18n,ext.gadget.Util,mediawiki.api,mediawiki.storage,mediawiki.util|rights=autopatrol,patrol|requiresES6]|PagePatroller.js
 * QuickPatrol[ResourceLoader|dependencies=ext.gadget.i18n,ext.gadget.Util,mediawiki.api|namespaces=-1|rights=patrol|requiresES6]|QuickPatrol.js
