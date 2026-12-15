@@ -72,7 +72,7 @@ const cdxIconClose = {
 	padding: 0 0.5em;
 	border: 1px solid @const-color-gray;
 	box-shadow: 0 0.5px 0 @background-color-primary;
-	background-color: @background-color-white--light;
+	background-color: @background-color-white--darker;
 	color: @const-color-primary;
 	line-height: 1;
 	overflow-y: hidden;
