@@ -100,12 +100,12 @@ span[rel="mw:referencedBy"] > a::before {
 .mw-collapsible-leftside-toggle .gadget-collapsible-toggler {
   float: left;
 }
-.mw-parser-output a.extiw:not([href*=".gongbiquanshu.cn"]):not([href*=".qiuwen.wiki"]):not([href*=".qiuwen.net.cn"]):not([href*=".qiuwenbaike.cn"]),
-.mw-parser-output section a.extiw:not([href*=".gongbiquanshu.cn"]):not([href*=".qiuwen.wiki"]):not([href*=".qiuwen.net.cn"]):not([href*=".qiuwenbaike.cn"]) {
+.mw-parser-output a.extiw:not([href*=".youshou.wiki"]):not([href*=".ysymh.cc"]):not(),
+.mw-parser-output section a.extiw:not([href*=".youshou.wiki"]):not([href*=".ysymh.cc"]):not() {
   color: #062;
 }
-.mw-parser-output a.extiw:not([href*=".gongbiquanshu.cn"]):not([href*=".qiuwen.wiki"]):not([href*=".qiuwen.net.cn"]):not([href*=".qiuwenbaike.cn"]):visited,
-.mw-parser-output section a.extiw:not([href*=".gongbiquanshu.cn"]):not([href*=".qiuwen.wiki"]):not([href*=".qiuwen.net.cn"]):not([href*=".qiuwenbaike.cn"]):visited {
+.mw-parser-output a.extiw:not([href*=".youshou.wiki"]):not([href*=".ysymh.cc"]):not():visited,
+.mw-parser-output section a.extiw:not([href*=".youshou.wiki"]):not([href*=".ysymh.cc"]):not():visited {
   color: #084;
 }
 :root {
