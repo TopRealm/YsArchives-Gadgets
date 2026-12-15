@@ -9,18 +9,12 @@ void getBody().then(function inPageEditLoader(): void {
 		return;
 	}
 
-	/**!
-	 * SPDX-License-Identifier: MIT
-	 *
-	 * @name InPageEdit NEXT
-	 * @source {@link https://git.qiuwen.net.cn/InterfaceAdmin/inpageedit-next/src/branch/master}
-	 * @author 机智的小鱼君 Dragon-Fish <dragon-fish@qq.com>
-	 * @license MIT {@link https://git.qiuwen.net.cn/InterfaceAdmin/inpageedit-next/src/branch/master/LICENSE}
-	 */
 	// InPageEdit NEXT
+	// Pinned to an upstream commit: the immutable URL is both the version marker and the cache key,
+	// so bumping it is the only step needed to pick up a new upstream build.
 	document.body.append(
 		Object.assign(document.createElement('script'), {
-			src: 'https://gitcdn.qiuwen.net.cn/InterfaceAdmin/inpageedit-next/raw/branch/master/packages/core/dist/index.js?ver=20261117',
+			src: 'https://gitcdn.qiuwen.net.cn/InterfaceAdmin/inpageedit-next/raw/commit/d471b7fb/packages/core/dist/index.js',
 			type: 'module',
 		})
 	);

@@ -1,15 +1,19 @@
 import './InPageEdit-v2.less';
+import {getBody} from 'ext.gadget.Util';
 
-(function inPageEditLoader(): void {
-	/**!
-	 * SPDX-License-Identifier: GPL-3.0-or-later
-	 *
-	 * @name InPageEdit
-	 * @source {@link https://git.qiuwen.net.cn/InterfaceAdmin/inpageedit-v2/src/branch/master}
-	 * @author 机智的小鱼君 Dragon-Fish <dragon-fish@qq.com>
-	 * @license GPL-3.0-or-later {@link https://git.qiuwen.net.cn/InterfaceAdmin/inpageedit-v2/src/branch/master/LICENSE}
-	 */
+void getBody().then(function inPageEditLoader(): void {
+	const {wgNamespaceNumber} = mw.config.get();
+
+	// Special pages (namespace -1) are read-only lists: InPageEdit cannot edit them, but injecting it
+	// would pull CodeMirror, Codex and Vue (several MB) and decorate every link on the page.
+	if (wgNamespaceNumber < 0) {
+		return;
+	}
+
+	// InPageEdit v2
+	// Pinned to an upstream commit: the immutable URL is both the version marker and the cache key,
+	// so bumping it is the only step needed to pick up a new upstream build.
 	mw.loader.load(
-		'https://gitcdn.qiuwen.net.cn/InterfaceAdmin/inpageedit-v2/raw/branch/master/dist/InPageEdit.min.js?ver=20261117'
+		'https://gitcdn.qiuwen.net.cn/InterfaceAdmin/inpageedit-v2/raw/commit/0a86a79d/dist/InPageEdit.min.js'
 	);
-})();
+});

@@ -489,8 +489,8 @@ html.client-darkmode .page-Template_同人主页 .home-card img {
   box-sizing: border-box;
   position: relative;
 }
-.page-有兽档案馆_首页 .mw-parser-output section,
-.page-Template_首页 .mw-parser-output section {
+.page-有兽档案馆_首页 .mw-parser-output > section,
+.page-Template_首页 .mw-parser-output > section {
   display: flex;
 }
 .page-有兽档案馆_首页 .mw-parser-output::after,
@@ -573,8 +573,8 @@ html.client-darkmode .page-Template_同人主页 .home-card img {
 @media screen and (max-width: 768px) {
   .page-有兽档案馆_首页 .mw-parser-output,
   .page-Template_首页 .mw-parser-output,
-  .page-有兽档案馆_首页 .mw-parser-output section,
-  .page-Template_首页 .mw-parser-output section {
+  .page-有兽档案馆_首页 .mw-parser-output > section,
+  .page-Template_首页 .mw-parser-output > section {
     flex-direction: column-reverse;
     margin: 0;
     border-radius: 0;
