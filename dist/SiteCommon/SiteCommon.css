@@ -100,6 +100,7 @@ span[rel="mw:referencedBy"] > a::before {
 .mw-collapsible-leftside-toggle .gadget-collapsible-toggler {
   float: left;
 }
+
 .mw-parser-output a.extiw:not([href*=".youshou.wiki"]):not([href*=".ysymh.cc"]),
 .mw-parser-output section a.extiw:not([href*=".youshou.wiki"]):not([href*=".ysymh.cc"]) {
   color: #062;

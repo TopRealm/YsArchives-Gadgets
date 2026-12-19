@@ -69,6 +69,13 @@
 .wikiEditor-ui-text {
   background-color: #fff;
 }
+.skin-citizen .wikiEditor-ui-toolbar .tabs {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+.skin-citizen .wikiEditor-ui-toolbar .group {
+  height: auto;
+}
 
 /* </nowiki> */
 

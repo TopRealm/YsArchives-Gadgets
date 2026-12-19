@@ -67,3 +67,18 @@
 .wikiEditor-ui-text {
 	background-color: @const-color-white;
 }
+
+/* 修复 Citizen 皮肤下 WikiEditor 工具栏换行时图标重叠、溢出问题 */
+.skin-citizen {
+	.wikiEditor-ui-toolbar {
+		.tabs {
+			flex-wrap: wrap;
+			overflow: visible;
+		}
+
+		.group {
+			// Citizen 下工具按钮高度为 42px，而默认组高度按 em 计算约为 36px，换行时会导致图标重叠
+			height: auto;
+		}
+	}
+}
