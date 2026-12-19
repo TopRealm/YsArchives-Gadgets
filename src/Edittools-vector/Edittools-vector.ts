@@ -1,6 +1,8 @@
 import boldItalicA from './images/Toolbaricon_bolditalic_A.png';
-import chineseConversion from './images/Chinese_conversion.png';
+import chineseConversionSvg from './images/Chinese_conversion.svg';
 import {customizeToolbar} from 'ext.gadget.Edittools-customizeToolbar';
+
+const chineseConversion = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(chineseConversionSvg)}`;
 
 customizeToolbar(function (this: JQuery): void {
 	const self = this as JQuery & {wikiEditor: (method: string, options: Record<string, unknown>) => void};
