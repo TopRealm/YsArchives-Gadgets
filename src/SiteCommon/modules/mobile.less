@@ -14,6 +14,32 @@
 			overflow: auto hidden;
 		}
 
+		/* 可视化编辑器创建的无 class 表格：改为纵向排列，避免固定宽度图片将表格撑出屏幕 */
+		table:not([class]) {
+			display: block;
+			width: 100% !important;
+			max-width: 100% !important;
+
+			> tbody,
+			> tbody > tr,
+			> tbody > tr > td,
+			> tbody > tr > th {
+				display: block;
+				width: auto !important;
+				box-sizing: border-box;
+			}
+
+			figure {
+				max-width: 100%;
+
+				/* 覆盖 Citizen 皮肤对表格内图片设置的 max-width: none */
+				img {
+					max-width: 100% !important;
+					height: auto;
+				}
+			}
+		}
+
 		.thumb {
 			margin: 0.5em auto;
 			clear: none;

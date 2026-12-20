@@ -100,7 +100,6 @@ span[rel="mw:referencedBy"] > a::before {
 .mw-collapsible-leftside-toggle .gadget-collapsible-toggler {
   float: left;
 }
-
 .mw-parser-output a.extiw:not([href*=".youshou.wiki"]):not([href*=".ysymh.cc"]),
 .mw-parser-output section a.extiw:not([href*=".youshou.wiki"]):not([href*=".ysymh.cc"]) {
   color: #062;
@@ -292,6 +291,26 @@ ol.sslist {
     overflow-x: auto;
     overflow-y: hidden;
     overflow: auto hidden;
+  }
+  .mw-body-content table:not([class]) {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .mw-body-content table:not([class]) > tbody,
+  .mw-body-content table:not([class]) > tbody > tr,
+  .mw-body-content table:not([class]) > tbody > tr > td,
+  .mw-body-content table:not([class]) > tbody > tr > th {
+    display: block;
+    width: auto !important;
+    box-sizing: border-box;
+  }
+  .mw-body-content table:not([class]) figure {
+    max-width: 100%;
+  }
+  .mw-body-content table:not([class]) figure img {
+    max-width: 100% !important;
+    height: auto;
   }
   .mw-body-content .thumb {
     margin: 0.5em auto;
