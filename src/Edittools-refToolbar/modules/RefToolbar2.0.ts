@@ -52,7 +52,7 @@ const refToolbar2 = ($body: JQuery<HTMLBodyElement>): void => {
 			dialogobj[`cite-dialog-${sform}`] = {
 				resizeme: false,
 
-				title: mw.message(`cite-dialog-${sform}`).parse(),
+				title: mw.message(`cite-dialog-${sform}`),
 				id: `citetoolbar-${sform}`,
 				init: (): void => {},
 				html: tem.getInitial(),
@@ -159,7 +159,7 @@ const refToolbar2 = ($body: JQuery<HTMLBodyElement>): void => {
 
 		const defaultdialogs = {
 			'cite-toolbar-namedrefs': {
-				title: mw.message('cite-named-refs-title').parse(),
+				title: mw.message('cite-named-refs-title'),
 				resizeme: false,
 				id: 'citetoolbar-namedrefs',
 				html: `<div id="cite-namedref-loading"> <img src="${ajaxLoader}" /> &nbsp;${getMessage(
