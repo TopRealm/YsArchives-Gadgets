@@ -292,23 +292,23 @@ ol.sslist {
     overflow-y: hidden;
     overflow: auto hidden;
   }
-  .mw-body-content table:not([class]) {
+  .mw-body-content .mw-parser-output section table:not([class]):not(section div table) {
     display: block;
     width: 100% !important;
     max-width: 100% !important;
   }
-  .mw-body-content table:not([class]) > tbody,
-  .mw-body-content table:not([class]) > tbody > tr,
-  .mw-body-content table:not([class]) > tbody > tr > td,
-  .mw-body-content table:not([class]) > tbody > tr > th {
+  .mw-body-content .mw-parser-output section table:not([class]):not(section div table) > tbody,
+  .mw-body-content .mw-parser-output section table:not([class]):not(section div table) > tbody > tr,
+  .mw-body-content .mw-parser-output section table:not([class]):not(section div table) > tbody > tr > td,
+  .mw-body-content .mw-parser-output section table:not([class]):not(section div table) > tbody > tr > th {
     display: block;
     width: auto !important;
     box-sizing: border-box;
   }
-  .mw-body-content table:not([class]) figure {
+  .mw-body-content .mw-parser-output section table:not([class]):not(section div table) figure {
     max-width: 100%;
   }
-  .mw-body-content table:not([class]) figure img {
+  .mw-body-content .mw-parser-output section table:not([class]):not(section div table) figure img {
     max-width: 100% !important;
     height: auto;
   }

@@ -14,8 +14,9 @@
 			overflow: auto hidden;
 		}
 
-		/* 可视化编辑器创建的无 class 表格：改为纵向排列，避免固定宽度图片将表格撑出屏幕 */
-		table:not([class]) {
+		/* 可视化编辑器创建的无 class 表格：改为纵向排列，避免固定宽度图片将表格撑出屏幕。
+		   仅匹配不属于 div 模板容器的无 class 表格，避免影响导航表等模板输出的结构。 */
+		.mw-parser-output section table:not([class], section div table) {
 			display: block;
 			width: 100% !important;
 			max-width: 100% !important;
