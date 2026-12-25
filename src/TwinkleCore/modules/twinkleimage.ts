@@ -45,7 +45,7 @@ twinkleimage.callback = () => {
 		footerLinks: footerLinks(
 			'image',
 			uls('图权设置', '圖權設定'),
-			[{text: uls('快速删除方针', '快速刪除方針'), href: mw.util.getUrl('LIB:CSD')}],
+			[{text: uls('快速删除条例', '快速刪除方針'), href: mw.util.getUrl('LIB:CSD')}],
 			true
 		),
 	});

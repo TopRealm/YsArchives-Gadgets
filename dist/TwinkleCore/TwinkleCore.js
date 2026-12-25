@@ -994,7 +994,7 @@ twinklewarn.messages = {
       }
     }
   }, {
-    category: uls("非能接受且违反方针的单方面行为或操作", "非能接受且違反方針的單方面行為或操作"),
+    category: uls("非能接受且违反条例的单方面行为或操作", "非能接受且違反方針的單方面行為或操作"),
     list: {
       "uw-afd": {
         level1: {
@@ -1430,7 +1430,7 @@ twinkleblock.callback = () => {
       blockLogId,
       currentBlockInfo,
       footerLinks: footerLinks("block", uls("封禁设置", "封鎖設定"), [{
-        text: uls("封禁方针", "封鎖方針"),
+        text: uls("封禁条例", "封鎖方針"),
         href: mw.util.getUrl("LIB:BLOCK")
       }]),
       onBlock64Changed: (checked) => {
@@ -1682,7 +1682,7 @@ twinkleblock.blockPresetsInfo = {
     expiry: "infinity",
     forRegisteredOnly: true,
     reason: `{{uw-ublock}}<!-- ${uls("不当用户名、软封禁", "不當使用者名稱")} -->`,
-    summary: uls("封禁通知：您的用户名违反[[LIB:U|用户名方针]]", "封鎖通知：您的使用者名稱違反[[LIB:U|使用者名稱方針]]")
+    summary: uls("封禁通知：您的用户名违反[[LIB:U|用户名条例]]", "封鎖通知：您的使用者名稱違反[[LIB:U|使用者名稱方針]]")
   },
   "uw-ublock-illegal": {
     autoblock: true,
@@ -1690,7 +1690,7 @@ twinkleblock.blockPresetsInfo = {
     forRegisteredOnly: true,
     nocreate: true,
     reason: `{{uw-ublock-illegal}}<!-- ${uls("不合规的用户名", "不合規的使用者名稱")} -->`,
-    summary: uls("封禁通知：您的用户名违反[[LIB:U|用户名方针]]", "封鎖通知：您的使用者名稱違反[[LIB:U|使用者名稱方針]]")
+    summary: uls("封禁通知：您的用户名违反[[LIB:U|用户名条例]]", "封鎖通知：您的使用者名稱違反[[LIB:U|使用者名稱方針]]")
   },
   "uw-ublock-suggestive": {
     autoblock: true,
@@ -1698,7 +1698,7 @@ twinkleblock.blockPresetsInfo = {
     forRegisteredOnly: true,
     nocreate: true,
     reason: `{{uw-ublock-suggestive}}<!-- ${uls("误导、混淆性用户名", "誤導、混淆性使用者名稱")} -->`,
-    summary: uls("封禁通知：您的用户名违反[[LIB:U|用户名方针]]", "封鎖通知：您的使用者名稱違反[[LIB:U|使用者名稱方針]]")
+    summary: uls("封禁通知：您的用户名违反[[LIB:U|用户名条例]]", "封鎖通知：您的使用者名稱違反[[LIB:U|使用者名稱方針]]")
   },
   "uw-ublock-spam": {
     autoblock: true,
@@ -1706,7 +1706,7 @@ twinkleblock.blockPresetsInfo = {
     forRegisteredOnly: true,
     nocreate: true,
     reason: `{{uw-ublock-spam}}<!-- ${uls("宣传性用户名或宣传性编辑", "宣傳性使用者名稱或宣傳性編輯")} -->`,
-    summary: uls("封禁通知：您的用户名违反[[LIB:U|用户名方针]]", "封鎖通知：您的使用者名稱違反[[LIB:U|使用者名稱方針]]")
+    summary: uls("封禁通知：您的用户名违反[[LIB:U|用户名条例]]", "封鎖通知：您的使用者名稱違反[[LIB:U|使用者名稱方針]]")
   },
   // other block templates
   "range block": {
@@ -1764,8 +1764,8 @@ twinkleblock.blockPresetsInfo = {
     expiry: "1 day",
     nocreate: true,
     pageParam: true,
-    reason: uls("违反生者传记方针", "違反生者傳記方針"),
-    summary: uls("封禁通知：违反生者传记方针", "封鎖通知：違反生者傳記方針"),
+    reason: uls("违反生者传记条例", "違反生者傳記方針"),
+    summary: uls("封禁通知：违反生者传记条例", "封鎖通知：違反生者傳記方針"),
     templateName: "uw-vblock"
   },
   ucblock: {
@@ -1928,7 +1928,7 @@ twinkleblock.blockGroups = [{
     },
     // other block reasons
     {
-      label: uls("违反生者传记方针", "違反生者傳記方針"),
+      label: uls("违反生者传记条例", "違反生者傳記方針"),
       value: "bioblock"
     },
     {
@@ -1962,7 +1962,7 @@ twinkleblock.blockGroups = [{
 }, {
   label: uls("用户名封禁", "使用者名稱封鎖"),
   list: [{
-    label: uls("违反用户名方针", "違反使用者名稱方針"),
+    label: uls("违反用户名条例", "違反使用者名稱方針"),
     value: "uw-ublock"
   }, {
     label: uls("不合规的用户名", "不合規的使用者名稱"),
@@ -2113,7 +2113,7 @@ twinklespeedy.callback = () => {
     generalList: twinklespeedy.generalList,
     redirectList: twinklespeedy.redirectList,
     footerLinks: footerLinks("speedy", uls("速删设置", "速刪設定"), [{
-      text: uls("快速删除方针", "快速刪除方針"),
+      text: uls("快速删除条例", "快速刪除方針"),
       href: mw.util.getUrl("LIB:CSD")
     }])
   });
@@ -2165,7 +2165,7 @@ twinklespeedy.customRationale = [{
   }
 }];
 twinklespeedy.fileList = [{
-  label: "F1：明显不符合本站著作权方针的文件",
+  label: "F1：明显不符合本站著作权条例的文件",
   value: "f1",
   tooltip: "包括以下情况：1.上传后3天内仍然来源不明、著作权不明的文件。2.上传者宣称拥有，而在其他来源找到的文件。3.文件宣称由某作者依据某自由著作权协议发布，但找不到该自由协议的声明。4.其他明显侵权的文件，可附加侵权理由。"
 }, {
@@ -2509,7 +2509,7 @@ twinkleimage.callback = () => {
     title: uls("文件快速删除候选", "檔案快速刪除候選"),
     initialNotify: Twinkle.getPref("notifyUserOnDeli"),
     footerLinks: footerLinks("image", uls("图权设置", "圖權設定"), [{
-      text: uls("快速删除方针", "快速刪除方針"),
+      text: uls("快速删除条例", "快速刪除方針"),
       href: mw.util.getUrl("LIB:CSD")
     }], true)
   });
@@ -2546,7 +2546,7 @@ twinkleprotect.callback = () => {
     protectionInfo: info,
     title: window.Morebits.userIsSysop ? uls("施行或请求保护页面", "施行或請求保護頁面") : uls("请求保护页面", "請求保護頁面"),
     footerLinks: footerLinks("protect", uls("保护设置", "保護設定"), [{
-      text: uls("保护方针", "保護方針"),
+      text: uls("保护条例", "保護方針"),
       href: mw.util.getUrl("LIB:PROT")
     }]),
     protectionLevels: twinkleprotect.protectionLevels,
@@ -2712,7 +2712,7 @@ twinkleprotect.protectionTypesAdmin = [{
     label: uls("持续破坏（半）", "持續破壞（半）"),
     value: "pp-semi-vandalism"
   }, {
-    label: uls("违反生者传记方针（半）", "違反生者傳記方針（半）"),
+    label: uls("违反生者传记条例（半）", "違反生者傳記方針（半）"),
     value: "pp-semi-blp"
   }, {
     label: uls("傀儡破坏（半）", "傀儡破壞（半）"),
@@ -2800,7 +2800,7 @@ twinkleprotect.protectionPresetsInfo = {
   },
   "pp-semi-blp": {
     edit: "autoconfirmed",
-    reason: uls("新用户违反生者传记方针", "新使用者違反生者傳記方針")
+    reason: uls("新用户违反生者传记条例", "新使用者違反生者傳記方針")
   },
   "pp-semi-usertalk": {
     edit: "autoconfirmed",
@@ -3218,7 +3218,7 @@ var articleTagList = [{
       description: uls("内容可能是从某个来源处拷贝后粘贴", "內容可能是從某個來源處拷貝後貼上")
     }, {
       tag: "External links",
-      description: uls("使用外部链接的方式可能不符合有兽档案馆的方针", "使用外部連結的方式可能不符合求聞百科的方針")
+      description: uls("使用外部链接的方式可能不符合有兽档案馆的条例", "使用外部連結的方式可能不符合求聞百科的方針")
     }, {
       tag: "Non-free",
       description: uls("可能过多或不当地使用了受著作权保护的文字、图像或多媒体文件", "可能過多或不當地使用了受版權保護的文字、圖像或多媒體檔案")
@@ -3355,7 +3355,7 @@ var articleTagList = [{
     key: uls("可供查证和来源", "可供查證和來源"),
     value: [{
       tag: "BLPdispute",
-      description: uls("可能违反了有兽档案馆关于生者传记的方针", "可能違反了求聞百科關於生者傳記的方針")
+      description: uls("可能违反了有兽档案馆关于生者传记的条例", "可能違反了求聞百科關於生者傳記的方針")
     }, {
       tag: "BLPsources",
       description: uls("生者传记需要补充更多可供查证的来源", "生者傳記需要補充更多可供查證的來源")
@@ -3592,7 +3592,7 @@ var fileList = [{
     label: `{{Watermark}}：${uls("图像包含了水印", "圖像包含了浮水印")}`,
     value: "Watermark"
   }, {
-    label: `{{Rename media}}：${uls("文件应该根据文件使用方针重新命名", "檔案應該根據檔案使用方針重新命名")}`,
+    label: `{{Rename media}}：${uls("文件应该根据文件使用条例重新命名", "檔案應該根據檔案使用方針重新命名")}`,
     value: "Rename media",
     subgroup: [{
       type: "input",
@@ -4833,7 +4833,7 @@ twinklebatchprotect.callback = () => {
     lengths: (_Twinkle$protect$prot3 = (_Twinkle$protect3 = Twinkle.protect) === null || _Twinkle$protect3 === void 0 ? void 0 : _Twinkle$protect3.protectionLengths) !== null && _Twinkle$protect$prot3 !== void 0 ? _Twinkle$protect$prot3 : [],
     list: listData,
     footerLinks: [{
-      text: "保护方针",
+      text: "保护条例",
       href: mw.util.getUrl("LIB:PROT")
     }, {
       text: uls("帮助文档", "幫助文檔"),

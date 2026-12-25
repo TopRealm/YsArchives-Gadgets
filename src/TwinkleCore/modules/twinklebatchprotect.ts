@@ -66,7 +66,7 @@ twinklebatchprotect.callback = () => {
 		lengths: Twinkle.protect?.protectionLengths ?? [],
 		list: listData,
 		footerLinks: [
-			{text: '保护方针', href: mw.util.getUrl('LIB:PROT')},
+			{text: '保护条例', href: mw.util.getUrl('LIB:PROT')},
 			{text: uls('帮助文档', '幫助文檔'), href: mw.util.getUrl('H:TW/DOC#保护')},
 			{text: uls('问题反馈', '問題反饋'), href: mw.util.getUrl('HT:TW')},
 		],

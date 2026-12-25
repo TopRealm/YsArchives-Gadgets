@@ -115,7 +115,7 @@ twinkleprotect.callback = (): void => {
 			? uls('施行或请求保护页面', '施行或請求保護頁面')
 			: uls('请求保护页面', '請求保護頁面'),
 		footerLinks: footerLinks('protect', uls('保护设置', '保護設定'), [
-			{text: uls('保护方针', '保護方針'), href: mw.util.getUrl('LIB:PROT')},
+			{text: uls('保护条例', '保護方針'), href: mw.util.getUrl('LIB:PROT')},
 		]),
 		protectionLevels: twinkleprotect.protectionLevels,
 		protectionLengths: twinkleprotect.protectionLengths,
@@ -328,7 +328,7 @@ twinkleprotect.protectionTypesAdmin = [
 				value: 'pp-semi-vandalism',
 			},
 			{
-				label: uls('违反生者传记方针（半）', '違反生者傳記方針（半）'),
+				label: uls('违反生者传记条例（半）', '違反生者傳記方針（半）'),
 				value: 'pp-semi-blp',
 			},
 			{
@@ -442,7 +442,7 @@ twinkleprotect.protectionPresetsInfo = {
 	},
 	'pp-semi-blp': {
 		edit: 'autoconfirmed',
-		reason: uls('新用户违反生者传记方针', '新使用者違反生者傳記方針'),
+		reason: uls('新用户违反生者传记条例', '新使用者違反生者傳記方針'),
 	},
 	'pp-semi-usertalk': {
 		edit: 'autoconfirmed',

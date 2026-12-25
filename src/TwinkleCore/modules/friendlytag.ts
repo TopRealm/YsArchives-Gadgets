@@ -427,7 +427,7 @@ const articleTagList: ArticleTagGroup[] = [
 					{
 						tag: 'External links',
 						description: uls(
-							'使用外部链接的方式可能不符合有兽档案馆的方针',
+							'使用外部链接的方式可能不符合有兽档案馆的条例',
 							'使用外部連結的方式可能不符合求聞百科的方針'
 						),
 					},
@@ -638,7 +638,7 @@ const articleTagList: ArticleTagGroup[] = [
 					{
 						tag: 'BLPdispute',
 						description: uls(
-							'可能违反了有兽档案馆关于生者传记的方针',
+							'可能违反了有兽档案馆关于生者传记的条例',
 							'可能違反了求聞百科關於生者傳記的方針'
 						),
 					},
@@ -1001,7 +1001,7 @@ const fileList: FileTagGroup[] = [
 			},
 			{
 				label: `{{Rename media}}：${uls(
-					'文件应该根据文件使用方针重新命名',
+					'文件应该根据文件使用条例重新命名',
 					'檔案應該根據檔案使用方針重新命名'
 				)}`,
 				value: 'Rename media',
