@@ -88,7 +88,7 @@ var messages = {
   pendingEditCounter: "已保存$1个，已编辑$2个",
   pendingEditBox: "DisamAssist正在储存您的编辑（$1）。",
   pendingEditBoxTimeEstimation: "$1；剩余时间：$2",
-  pendingEditBoxLimited: "在所有更改保存前，请不要关闭页面；你可以在另一个页面编辑求闻百科，但是请勿同时使用多个DisamAssist。",
+  pendingEditBoxLimited: "在所有更改保存前，请不要关闭页面；你可以在另一个页面编辑有兽档案馆，但是请勿同时使用多个DisamAssist。",
   error: "错误：$1",
   fetchRedirectsError: '获取重定向失败："$1".',
   getBacklinksError: '下载反向链接失败："$1".',
