@@ -1,7 +1,7 @@
 import i18n from './i18n';
 
 class WikiplusError extends Error {
-	code: string | null;
+	code: string;
 	constructor(message: string, code: string) {
 		super(message);
 		this.code = code;
@@ -9,13 +9,13 @@ class WikiplusError extends Error {
 }
 
 const Log = {
-	debug(message = '') {
+	debug(message = ''): void {
 		console.debug(`[Wikiplus-DEBUG] ${message}`);
 	},
-	info(message = '') {
+	info(message = ''): void {
 		console.info(`[Wikiplus-INFO] ${message}`);
 	},
-	error(errorCode: string, payloads: string[] = []) {
+	error(errorCode: string, payloads: string[] = []): never {
 		let template = i18n.translate(errorCode);
 		if (payloads.length > 0) {
 			// Fill

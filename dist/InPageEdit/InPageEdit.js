@@ -43,7 +43,7 @@ void (0, import_ext_gadget.getBody)().then(function inPageEditLoader() {
     return;
   }
   document.body.append(Object.assign(document.createElement("script"), {
-    src: "https://gitcdn.qiuwen.net.cn/InterfaceAdmin/inpageedit-next/raw/commit/d471b7fb/packages/core/dist/index.js",
+    src: "https://gitcdn.qiuwen.net.cn/InterfaceAdmin/inpageedit-next/raw/commit/11f4e9e7/packages/core/dist/index.js",
     type: "module"
   }));
 });

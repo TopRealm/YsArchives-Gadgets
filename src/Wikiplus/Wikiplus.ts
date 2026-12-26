@@ -16,7 +16,7 @@ void getBody().then(async function Wikiplus($body: JQuery<HTMLBodyElement>): Pro
 	}
 
 	// import main function
-	await import('./modules/index');
+	await import('./src/index');
 
 	// resize Wikiplus window
 	resizeWikiplus($body);

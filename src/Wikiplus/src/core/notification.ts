@@ -1,12 +1,14 @@
 /* eslint-disable class-methods-use-this */
+type NotificationCallback = (ele: JQuery<HTMLElement>) => void;
+
 class Notification {
 	constructor() {
 		this.init();
 	}
-	init() {
+	init(): void {
 		$('body').append('<div id="MoeNotification"></div>');
 	}
-	display(text = '喵~', type = 'success', callback: (ele?: JQuery<HTMLElement>) => void = () => {}): void {
+	display(text = '喵~', type = 'success', callback: NotificationCallback = () => {}): void {
 		$('#MoeNotification').append(
 			$('<div>')
 				.addClass('MoeNotification-notice')
@@ -26,16 +28,16 @@ class Notification {
 			self.slideLeft($(this));
 		});
 	}
-	success(text: string, callback?: () => void) {
+	success(text: string, callback?: NotificationCallback): void {
 		this.display(text, 'success', callback);
 	}
-	warning(text: string, callback?: () => void) {
+	warning(text: string, callback?: NotificationCallback): void {
 		this.display(text, 'warning', callback);
 	}
-	error(text: string, callback?: () => void) {
+	error(text: string, callback?: NotificationCallback): void {
 		this.display(text, 'error', callback);
 	}
-	clear() {
+	clear(): void {
 		if ($('.MoeNotification-notice').length >= 10) {
 			$('#MoeNotification')
 				.children()
@@ -46,7 +48,7 @@ class Notification {
 			setTimeout(this.clear, 300);
 		}
 	}
-	empty(f?: (ele: JQuery<HTMLElement>) => void) {
+	empty(f?: NotificationCallback): void {
 		$('.MoeNotification-notice').each(function (i) {
 			if (f && typeof f === 'function') {
 				const ele = $(this);
@@ -62,7 +64,7 @@ class Notification {
 			}
 		});
 	}
-	slideLeft(ele: JQuery<HTMLElement>, speed = 150) {
+	slideLeft(ele: JQuery<HTMLElement>, speed = 150): void {
 		ele.css('position', 'relative');
 		ele.animate(
 			{
