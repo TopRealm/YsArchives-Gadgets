@@ -1,10 +1,24 @@
-// 本文件由 Navigation_popups 原版 core.js 的 selpop.js 段落拆分而来，保留原有实现。
-import {mouseOverWikiLink2, newNavpopup, prepPreviewmaker} from './actions';
-import {Title} from './titles';
-import {getValueOf} from './options';
-import {pg} from './pg';
-import {popTipsSoonFn} from './htmloutput';
-import {runStopPopupTimer} from './mouseout';
+// 编辑框选区预览（原 selpop.js）：以 Vue 组件挂载到 #selectionPreview。
+import {type App as VueApp, createApp, h, reactive} from 'vue';
+import type {SelectionPreviewState} from '../../Navigation_popups/modules/popupState';
+import type {Title} from '../../Navigation_popups/modules/titles';
+import {prepPreviewmaker} from './previewmaker';
+import {runtime} from 'ext.gadget.Navigation_popups';
+
+const {
+	getValueOf,
+	mouseOverWikiLink2,
+	newNavpopup,
+	pg,
+	PopupPreview,
+	runStopPopupTimer,
+	setupTooltips,
+	Title: TitleClass,
+} = runtime;
+
+let selectionApp: VueApp<Element> | null = null;
+let selectionState: SelectionPreviewState | null = null;
+let selectionRoot: HTMLElement | null = null;
 
 const getEditboxSelection = () => {
 	let editbox: HTMLTextAreaElement | undefined;
@@ -31,7 +45,7 @@ const doSelectionPopup = () => {
 	if ((pipe !== -1 && open > pipe) || (close !== -1 && open > close)) {
 		return;
 	}
-	const article = new Title(sel.substring(open + 2, pipe < 0 ? close : pipe));
+	const article = new TitleClass(sel.substring(open + 2, pipe < 0 ? close : pipe));
 	if (getValueOf('popupOnEditSelection') === 'boxpreview') {
 		return doSeparateSelectionPopup(sel, article);
 	}
@@ -65,11 +79,18 @@ const doSeparateSelectionPopup = (str: string, article: Title) => {
 	}
 	const p = prepPreviewmaker(str, article, newNavpopup(document.createElement('a'), article));
 	p.makePreview();
-	if (p.html) {
-		div.innerHTML = p.html;
+	if (!selectionApp || !selectionState || selectionRoot !== div || !div.isConnected) {
+		selectionState = reactive<SelectionPreviewState>({blocks: null});
+		selectionApp = createApp({
+			setup: () => {
+				return () => h(PopupPreview, {blocks: selectionState?.blocks ?? null});
+			},
+		});
+		selectionApp.mount(div);
+		selectionRoot = div;
+		setupTooltips(div);
 	}
-	div.ranSetupTooltipsAlready = false;
-	popTipsSoonFn('selectionPreview')();
+	selectionState.blocks = p.html ? [{kind: 'html', htmlContent: p.html}] : null;
 };
 
 export {doSelectionPopup, doSeparateSelectionPopup, getEditboxSelection};

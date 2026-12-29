@@ -1,7 +1,8 @@
 // 本文件由 Navigation_popups 原版 core.js 的 run.js 段落拆分而来，保留原有实现。
 import {Navpopup} from './navpopup';
-import {autoEdit} from './autoedit';
+import {autoEdit} from './lazy';
 import {pg} from './pg';
+import {popupString} from './strings';
 import {posCheckerHook} from './mouseout';
 import {setupPopups} from './init';
 import {setupTooltips} from './actions';
@@ -14,11 +15,18 @@ const popups = (): void => {
 	}
 	/* Export to global context */
 	window.pg = pg;
+	const start = (): void => {
+		setupPopups((): void => {
+			if (mw.util.getParamValue('autoimpl') === popupString('autoedit_version')) {
+				autoEdit();
+			}
+		});
+	};
 	if (document.readyState === 'complete') {
-		autoEdit();
+		start();
 	} else {
 		// will setup popups
-		$(window).on('load', autoEdit);
+		$(window).on('load', start);
 	}
 	(() => {
 		let once = true;

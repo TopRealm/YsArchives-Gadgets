@@ -1,13 +1,12 @@
-// 本文件由 Navigation_popups 原版 core.js 的 links.js 段落拆分而来，保留原有实现。
+// 链接模型生成（原 links.js）：输出 Vue 可直接渲染的 PopupLinkModel，而非 HTML 字符串。
 import type {Dow, WikiParams} from './types';
+import type {NavNode, PopupLinkModel} from './popupState';
 import {Title, parseParams, safeDecodeURI} from './titles';
 import {abortAllDownloads, startDownload} from './downloader';
-import {anyChild, getJsObj, simplePrintf} from './tools';
+import {anyChild, autoClickToken, decodeEntities, getJsObj, simplePrintf} from './tools';
 import {getMwApi, setupCache} from './init';
 import {popupString, tprintf} from './strings';
 import type {Navpopup} from './navpopup';
-import {addPopupShortcut} from './shortcutkeys';
-import {autoClickToken} from './autoedit';
 import {getValueOf} from './options';
 import type {navlinkTag} from './navlinks';
 import {pg} from './pg';
@@ -23,7 +22,6 @@ interface WikiLinkArgs {
 	rcid?: string | null | undefined;
 	newWin?: boolean | null | undefined;
 	noPopup?: number | null | undefined;
-	onclick?: string | null | undefined;
 }
 interface TitledWikiLinkArgs {
 	article: Title;
@@ -35,7 +33,6 @@ interface TitledWikiLinkArgs {
 	className?: string | null | undefined;
 	newWin?: boolean | null | undefined;
 	noPopup?: number | null | undefined;
-	onclick?: string | null | undefined;
 }
 interface TitledDiffLinkArgs {
 	article: Title;
@@ -47,13 +44,13 @@ interface TitledDiffLinkArgs {
 	noPopup?: number | null | undefined;
 }
 interface GeneralLinkArgs {
-	url?: string;
+	url?: string | undefined;
 	text?: string | null | undefined;
 	title?: string | null | undefined;
 	className?: string | null | undefined;
 	newWin?: boolean | null | undefined;
 	noPopup?: number | null | undefined;
-	onclick?: string | null | undefined;
+	action?: (() => void | Promise<void>) | undefined;
 }
 interface SpecialLinkArgs {
 	article: Title;
@@ -103,7 +100,6 @@ export interface NavlinkPrintArgs {
 	rcid?: string | null | undefined;
 	newWin?: boolean | null | undefined;
 	noPopup?: number | null | undefined;
-	onclick?: string | null | undefined;
 	title?: string | undefined;
 	actionName?: string | undefined;
 	className?: string | null | undefined;
@@ -127,7 +123,19 @@ interface HistoryStuff {
 	newWin: Window | null;
 }
 
-const titledDiffLink = (l: TitledDiffLinkArgs) => {
+const applyPopupShortcut = (link: PopupLinkModel, key: string): PopupLinkModel => {
+	if (!getValueOf('popupShortcutKeys')) {
+		return link;
+	}
+	const keyLabel = key === ' ' ? popupString('spacebar') : key;
+	return {
+		...link,
+		shortcut: key,
+		title: link.title ? `${link.title} [${keyLabel}]` : link.title,
+	};
+};
+
+const titledDiffLink = (l: TitledDiffLinkArgs): PopupLinkModel | null => {
 	return titledWikiLink({
 		article: l.article,
 		action: `${l.to}&oldid=${l.from}`,
@@ -139,7 +147,7 @@ const titledDiffLink = (l: TitledDiffLinkArgs) => {
 		actionName: 'diff',
 	});
 };
-const wikiLink = (l: WikiLinkArgs) => {
+const wikiLink = (l: WikiLinkArgs): PopupLinkModel | null => {
 	// {article:article, action:action, text:text, oldid, newid}) {
 	if (!(typeof l.article === 'object' && typeof l.action === 'string' && typeof l.text === 'string')) {
 		return null;
@@ -148,7 +156,7 @@ const wikiLink = (l: WikiLinkArgs) => {
 		l.oldid = null;
 	}
 	const savedOldid = l.oldid;
-	if (!/^(edit|view|revert|render)$|^raw/.test(l.action)) {
+	if (!/^(edit|view|revert)$/.test(l.action)) {
 		l.oldid = null;
 	}
 	let hint = popupString(`${l.action}Hint`); // revertHint etc etc etc
@@ -168,9 +176,6 @@ const wikiLink = (l: WikiLinkArgs) => {
 			}
 			hint = popupString('undoHint');
 			break;
-		case 'raw&ctype=text/css':
-			hint = popupString('rawHint');
-			break;
 		case 'revert': {
 			const p = parseParams(pg.current.link!.href);
 			l.action = `edit&autoclick=wpSave&actoken=${autoClickToken()}&autoimpl=${popupString(
@@ -189,14 +194,6 @@ const wikiLink = (l: WikiLinkArgs) => {
 			log(`revisionString is now ${revisionString}`);
 			break;
 		}
-		case 'nullEdit':
-			l.action = `edit&autoclick=wpSave&actoken=${autoClickToken()}&autoimpl=${popupString(
-				'autoedit_version'
-			)}&autosummary=null`;
-			break;
-		case 'historyfeed':
-			l.action = 'history&feed=rss';
-			break;
 		case 'markpatrolled':
 			l.action = `markpatrolled&rcid=${l.rcid}`;
 	}
@@ -213,7 +210,6 @@ const wikiLink = (l: WikiLinkArgs) => {
 		title: hint,
 		oldid: l.oldid,
 		noPopup: l.noPopup,
-		onclick: l.onclick,
 	});
 };
 const revertSummary = (oldid: string | null, diff?: string | null) => {
@@ -221,7 +217,7 @@ const revertSummary = (oldid: string | null, diff?: string | null) => {
 	ret = diff === 'prev' ? getValueOf('popupQueriedRevertToPreviousSummary') : getValueOf('popupQueriedRevertSummary');
 	return `${ret}&autorv=${oldid}`;
 };
-const titledWikiLink = (l: TitledWikiLinkArgs) => {
+const titledWikiLink = (l: TitledWikiLinkArgs): PopupLinkModel | null => {
 	// possible properties of argument:
 	// article, action, text, title, oldid, actionName, className, noPopup
 	// oldid = null is fine here
@@ -253,7 +249,6 @@ const titledWikiLink = (l: TitledWikiLinkArgs) => {
 		text: l.text === undefined ? null : l.text,
 		className: cssClass,
 		noPopup: l.noPopup,
-		onclick: l.onclick,
 	});
 };
 pg.fn.getLastContrib = (wikipage: string, newWin: Window | null) => {
@@ -324,16 +319,18 @@ pg.fn.purgePopups = () => {
 };
 const processAllPopups = (nullify: boolean, banish?: boolean) => {
 	for (let i = 0; pg.current.links && i < pg.current.links.length; ++i) {
-		if (!pg.current.links[i]!.navpopup) {
+		const link = pg.current.links[i]!;
+		if (!link.navpopup) {
 			continue;
 		}
-		if (nullify || banish) {
-			pg.current.links[i]!.navpopup.banish();
-		}
-		pg.current.links[i]!.simpleNoMore = false;
+		const navpop = link.navpopup;
 		if (nullify) {
-			pg.current.links[i]!.navpopup = null as unknown as Navpopup;
+			navpop.destroy();
+			link.navpopup = null as unknown as Navpopup;
+		} else if (banish) {
+			navpop.banish();
 		}
+		link.simpleNoMore = false;
 	}
 };
 pg.fn.disablePopups = () => {
@@ -345,18 +342,19 @@ pg.fn.togglePreviews = () => {
 	pg.option.simplePopups = !pg.option.simplePopups;
 	abortAllDownloads();
 };
-const magicWatchLink = function magicWatchLink(this: navlinkTag, l: WikiLinkArgs) {
-	// Yuck!! Would require a thorough redesign to add this as a click event though ...
-	l.onclick = simplePrintf("pg.fn.modifyWatchlist('%s','%s');return false;", [
-		l.article
-			.toString(true)
-			.split('\\')
-			.join('\\\\')
-			.split("'")
-			.join(String.raw`\'`),
-		this.id,
-	]);
-	return wikiLink(l);
+const magicWatchLink = function magicWatchLink(this: navlinkTag, l: WikiLinkArgs): PopupLinkModel | null {
+	const link = wikiLink(l);
+	if (!link) {
+		return null;
+	}
+	const title = l.article.toString(true);
+	const action = this.id;
+	return {
+		...link,
+		action: (): void => {
+			void pg.fn.modifyWatchlist(title, action ?? '');
+		},
+	};
 };
 pg.fn.modifyWatchlist = async (title: string, action: string) => {
 	const reqData: WikiParams = {
@@ -384,69 +382,67 @@ pg.fn.modifyWatchlist = async (title: string, action: string) => {
 	// 原版先 parseDom 再交给 notify 渲染，直接传 Message 由 notify 渲染，效果一致
 	void mw.notify(mw.message(messageName, title), {tag: 'popups'});
 };
-const magicHistoryLink = (l: HistoryLinkArgs) => {
+const magicHistoryLink = (l: HistoryLinkArgs): PopupLinkModel | null => {
 	let title = '';
-	let onClick = '';
+	let action: (() => void) | undefined;
+	const wikipage = l.article.toString(true);
 	switch (l.id) {
 		case 'lastContrib':
-			onClick = simplePrintf("pg.fn.getLastContrib('%s',%s)", [
-				l.article
-					.toString(true)
-					.split('\\')
-					.join('\\\\')
-					.split("'")
-					.join(String.raw`\'`),
-				l.newWin,
-			]);
+			action = () => {
+				pg.fn.getLastContrib(wikipage, l.newWin ? window : null);
+			};
 			title = popupString('lastContribHint');
 			break;
 		case 'sinceMe':
-			onClick = simplePrintf("pg.fn.getDiffSinceMyEdit('%s',%s)", [
-				l.article
-					.toString(true)
-					.split('\\')
-					.join('\\\\')
-					.split("'")
-					.join(String.raw`\'`),
-				l.newWin,
-			]);
+			action = () => {
+				pg.fn.getDiffSinceMyEdit(wikipage, l.newWin ? window : null);
+			};
 			title = popupString('sinceMeHint');
 			break;
 	}
-	onClick += ';return false;';
 	return generalNavLink({
 		newWin: false,
 		title,
 		text: l.text,
 		noPopup: l.noPopup,
-		onclick: onClick,
+		action,
 	});
 };
-const popupMenuLink = (l: MenuLinkArgs) => {
+const popupMenuLink = (l: MenuLinkArgs): PopupLinkModel | null => {
 	const title = popupString(simplePrintf('%sHint', [l.id]));
-	const onClick = simplePrintf('pg.fn.%s();return false;', [l.id]);
+	const actions: Record<string, () => void> = {
+		togglePreviews: () => {
+			pg.fn.togglePreviews();
+		},
+		disablePopups: () => {
+			pg.fn.disablePopups();
+		},
+		purgePopups: () => {
+			pg.fn.purgePopups();
+		},
+	};
 	return generalNavLink({
 		newWin: false,
 		title,
 		text: l.text,
 		noPopup: l.noPopup,
-		onclick: onClick,
+		action: actions[l.id],
 	});
 };
-const specialLink = (l: SpecialLinkArgs) => {
+const specialLink = (l: SpecialLinkArgs): PopupLinkModel | null => {
 	// properties: article, specialpage, text, sep
 	if (l.specialpage === undefined || !l.specialpage) {
 		return null;
 	}
 	const base = `${pg.wiki.titlebase + mw.config.get('wgFormattedNamespaces')[pg.nsSpecialId!]}:${l.specialpage}`;
-	l.sep ??= '&target=';
+	const sep = l.sep ?? '&target=';
 	let article = l.article.urlString({
 		keepSpaces: l.specialpage === 'Search',
 	});
 	let hint = popupString(`${l.specialpage}Hint`);
 	switch (l.specialpage) {
 		case 'Log':
-			switch (l.sep) {
+			switch (sep) {
 				case '&user=':
 					hint = popupString('userLogHint');
 					break;
@@ -463,7 +459,7 @@ const specialLink = (l: SpecialLinkArgs) => {
 					hint = popupString('deleteLogHint');
 					break;
 				default:
-					log(`Unknown log type, sep=${l.sep}`);
+					log(`Unknown log type, sep=${sep}`);
 					hint = 'Missing hint (FIXME)';
 			}
 			break;
@@ -474,7 +470,7 @@ const specialLink = (l: SpecialLinkArgs) => {
 	hint = hint
 		? simplePrintf(hint, [safeDecodeURI(l.article.toString())])
 		: safeDecodeURI(`${l.specialpage}:${l.article}`);
-	const url = base + l.sep + article;
+	const url = base + sep + article;
 	return generalNavLink({
 		url,
 		title: hint,
@@ -483,59 +479,30 @@ const specialLink = (l: SpecialLinkArgs) => {
 		noPopup: l.noPopup,
 	});
 };
-const generalLink = (l: GeneralLinkArgs) => {
-	// l.url, l.text, l.title, l.newWin, l.className, l.noPopup, l.onclick
-	let ret = '<a';
+const generalLink = (l: GeneralLinkArgs): PopupLinkModel => {
+	// l.url, l.text, l.title, l.newWin, l.className, l.noPopup, l.action
+	let newWin: boolean | null | undefined = l.newWin;
+	newWin ??= getValueOf('popupNewWindows');
+	const model: PopupLinkModel = {
+		label: decodeEntities(l.text ?? ''),
+		newWindow: Boolean(newWin),
+		noPopup: Boolean(l.noPopup),
+	};
 	if (l.url) {
-		// only quotation marks in the url can screw us up now... I think
-		const url = l.url.split('"').join('%22');
-		ret += ` href="${url}"`;
+		model.href = l.url;
 	}
-	if (l.title !== undefined && l.title) {
-		ret += ` title="${pg.escapeQuotesHTML(l.title)}"`;
+	if (l.title) {
+		model.title = l.title;
 	}
-	if (l.onclick !== undefined && l.onclick) {
-		ret += ` onclick="${pg.escapeQuotesHTML(l.onclick)}"`;
+	if (l.className) {
+		model.className = l.className;
 	}
-	if (l.noPopup) {
-		ret += ' noPopup=1';
+	if (l.action) {
+		model.action = l.action;
 	}
-	let newWin: boolean | null | undefined;
-	if (l.newWin === undefined || l.newWin === null) {
-		newWin = getValueOf('popupNewWindows');
-	} else {
-		({newWin} = l);
-	}
-	if (newWin) {
-		ret += ' rel="noopener" target="_blank"';
-	}
-	if (l.className !== undefined && l.className) {
-		ret += ` class="${l.className}"`;
-	}
-	ret += '>';
-	if (typeof l.text === 'string') {
-		// We need to HTML-escape this to avoid XSS, but we also want to
-		// display any existing HTML entities correctly, so unescape it first.
-		// For example, the display text of the user page menu item is defined
-		// as "user&nbsp;page", so we need to unescape first to avoid it being
-		// escaped to "user&amp;nbsp;page".
-		ret += pg.escapeQuotesHTML(pg.unescapeQuotesHTML(l.text));
-	}
-	ret += '</a>';
-	return ret;
+	return model;
 };
-const appendParamsToLink = (linkstr: string, params: string) => {
-	const sp = linkstr.split(/(href="[^"]+?)"/i);
-	if (sp.length < 2) {
-		return null;
-	}
-	// sp.length >= 2 保证两次 shift 均为 string
-	let ret = sp.shift()! + sp.shift()!;
-	ret += `&${params}"`;
-	ret += sp.join('');
-	return ret;
-};
-const changeLinkTargetLink = (x: ChangeLinkTargetArgs) => {
+const changeLinkTargetLink = (x: ChangeLinkTargetArgs): PopupLinkModel | null => {
 	// newTarget, text, hint, summary, clickButton, minor, title (optional), alsoChangeLabel {
 	if (x.newTarget) {
 		log(`changeLinkTargetLink: newTarget=${x.newTarget}`);
@@ -571,6 +538,9 @@ const changeLinkTargetLink = (x: ChangeLinkTargetArgs) => {
 		title: x.hint,
 		className: 'popup_change_title_link',
 	});
+	if (!lk?.href) {
+		return null;
+	}
 	let cmd = '';
 	if (x.newTarget) {
 		// escape '&' and other nasties
@@ -597,63 +567,71 @@ const changeLinkTargetLink = (x: ChangeLinkTargetArgs) => {
 	cmd += x.watch === null ? '' : `&autowatch=${encodeURIComponent(String(x.watch))}`;
 	cmd += `&autosummary=${encodeURIComponent(x.summary)}`;
 	cmd += `&autoimpl=${encodeURIComponent(popupString('autoedit_version'))}`;
-	return appendParamsToLink(lk!, cmd);
+	return {
+		...lk,
+		href: `${lk.href}&${cmd}`,
+	};
 };
-const redirLink = (redirMatch: string, article: Title) => {
+const redirLink = (redirMatch: string, article: Title): NavNode[] => {
 	// NB redirMatch is in wikiText
-	let ret = '';
+	const nodes: NavNode[] = [];
 	if (getValueOf('popupAppendRedirNavLinks') && getValueOf('popupNavLinks')) {
-		ret += '<hr>';
+		nodes.push({type: 'hr'});
 		if (getValueOf('popupFixRedirs')) {
-			ret += popupString('Redirects to: (Fix ');
+			nodes.push({type: 'text', text: popupString('Redirects to: (Fix ')});
 			log(`redirLink: newTarget=${redirMatch}`);
-			ret += addPopupShortcut(
-				// appendParamsToLink 失败返回 null 时与原版一样会在下游崩溃
-				changeLinkTargetLink({
-					newTarget: redirMatch,
-					text: popupString('target'),
-					hint: popupString('Fix this redirect, changing just the link target'),
-					summary: simplePrintf(getValueOf('popupFixRedirsSummary'), [article.toString(), redirMatch]),
-					oldTarget: article.toString(),
-					clickButton: getValueOf('popupRedirAutoClick'),
-					minor: true,
-					watch: getValueOf('popupWatchRedirredPages'),
-				})!,
-				'R'
-			);
-			ret += popupString(' or ');
-			ret += addPopupShortcut(
-				changeLinkTargetLink({
-					newTarget: redirMatch,
-					text: popupString('target & label'),
-					hint: popupString('Fix this redirect, changing the link target and label'),
-					summary: simplePrintf(getValueOf('popupFixRedirsSummary'), [article.toString(), redirMatch]),
-					oldTarget: article.toString(),
-					clickButton: getValueOf('popupRedirAutoClick'),
-					minor: true,
-					watch: getValueOf('popupWatchRedirredPages'),
-					alsoChangeLabel: true,
-				})!,
-				'R'
-			);
-			ret += popupString(')');
+			const targetLink = changeLinkTargetLink({
+				newTarget: redirMatch,
+				text: popupString('target'),
+				hint: popupString('Fix this redirect, changing just the link target'),
+				summary: simplePrintf(getValueOf('popupFixRedirsSummary'), [article.toString(), redirMatch]),
+				oldTarget: article.toString(),
+				clickButton: getValueOf('popupRedirAutoClick'),
+				minor: true,
+				watch: getValueOf('popupWatchRedirredPages'),
+			});
+			if (targetLink) {
+				nodes.push({type: 'link', link: applyPopupShortcut(targetLink, 'R')});
+			}
+			nodes.push({type: 'text', text: popupString(' or ')});
+			const targetLabelLink = changeLinkTargetLink({
+				newTarget: redirMatch,
+				text: popupString('target & label'),
+				hint: popupString('Fix this redirect, changing the link target and label'),
+				summary: simplePrintf(getValueOf('popupFixRedirsSummary'), [article.toString(), redirMatch]),
+				oldTarget: article.toString(),
+				clickButton: getValueOf('popupRedirAutoClick'),
+				minor: true,
+				watch: getValueOf('popupWatchRedirredPages'),
+				alsoChangeLabel: true,
+			});
+			if (targetLabelLink) {
+				nodes.push({type: 'link', link: applyPopupShortcut(targetLabelLink, 'R')});
+			}
+			nodes.push({type: 'text', text: popupString(')')});
 		} else {
-			ret += popupString('Redirects') + popupString(' to ');
+			nodes.push({type: 'text', text: popupString('Redirects') + popupString(' to ')});
 		}
-		return ret;
+		return nodes;
 	}
-	return `<br> ${popupString('Redirects')}${popupString(' to ')}${titledWikiLink({
+	nodes.push({type: 'break'});
+	nodes.push({type: 'text', text: ` ${popupString('Redirects')}${popupString(' to ')}`});
+	const link = titledWikiLink({
 		article: new Title().fromWikiText(redirMatch),
 		action: 'view' /* FIXME: newWin */,
 		text: safeDecodeURI(redirMatch),
 		title: popupString('Bypass redirect'),
-	})}`;
+	});
+	if (link) {
+		nodes.push({type: 'link', link});
+	}
+	return nodes;
 };
-const arinLink = (l: ArticleLinkArgs) => {
+const arinLink = (l: ArticleLinkArgs): PopupLinkModel | null => {
 	if (!saneLinkCheck(l)) {
 		return null;
 	}
-	if (!l.article.isIpUser() || !pg.wiki.qiuwen) {
+	if (!l.article.isIpUser() || !pg.wiki.wikimedia) {
 		return null;
 	}
 	const uN = l.article.userName();
@@ -679,11 +657,11 @@ const saneLinkCheck = (l: ArticleLinkArgs): l is ArticleLinkArgs => {
 	}
 	return true;
 };
-const editCounterLink = (l: ArticleLinkArgs) => {
+const editCounterLink = (l: ArticleLinkArgs): PopupLinkModel | null => {
 	if (!saneLinkCheck(l)) {
 		return null;
 	}
-	if (!pg.wiki.qiuwen) {
+	if (!pg.wiki.wikimedia) {
 		return null;
 	}
 	const uN = l.article.userName();
@@ -707,7 +685,7 @@ const editCounterLink = (l: ArticleLinkArgs) => {
 		noPopup: 1,
 	});
 };
-const editorListLink = (l: ArticleLinkArgs) => {
+const editorListLink = (l: ArticleLinkArgs): PopupLinkModel | null => {
 	if (!saneLinkCheck(l)) {
 		return null;
 	}
@@ -723,8 +701,8 @@ const editorListLink = (l: ArticleLinkArgs) => {
 		noPopup: 1,
 	});
 };
-const generalNavLink = (l: GeneralLinkArgs) => {
-	l.className = l.className === null ? 'popupNavLink' : l.className;
+const generalNavLink = (l: GeneralLinkArgs): PopupLinkModel => {
+	l.className ??= 'popupNavLink';
 	return generalLink(l);
 };
 const getHistoryInfo = (wikipage: string, whatNext?: (info: HistoryInfo) => void) => {
@@ -789,7 +767,7 @@ const finishProcessHistory = (edits: HistoryEdit[], userName?: string | null) =>
 };
 
 export {
-	appendParamsToLink,
+	applyPopupShortcut,
 	arinLink,
 	changeLinkTargetLink,
 	displayUrl,

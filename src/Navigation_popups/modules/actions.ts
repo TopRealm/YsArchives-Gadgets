@@ -1,26 +1,44 @@
-// 本文件由 Navigation_popups 原版 core.js 的 actions.js 段落拆分而来，保留原有实现。
+// 弹窗交互与内容加载（原 actions.js）：状态写入 Vue 响应式对象，弹窗内容由 Vue + Codex 渲染。
 import type {Dow, PopData} from './types';
 import {Title, anchorContainsImage, isPopupLink, parseParams} from './titles';
 import {addPopupShortcuts, rmPopupShortcuts} from './shortcutkeys';
-import {checkPopupPosition, mouseOutWikiLink} from './mouseout';
-import {entify, joinPath, literalizeRegex, simplePrintf} from './tools';
-import {fillEmptySpans, popupHTML, setPopupHTML, setPopupTrailer} from './htmloutput';
+import {doSelectionPopup, loadAPIPreview, loadDiff, withLazy} from './lazy';
 import {getValidImageFromWikiText, loadImage} from './images';
 import {getValueOf, setDefault} from './options';
-import {makeFixDabs, popupRedlinkHTML} from './dab';
+import {makeFixDabs, popupRedlinkModel} from './dab';
+import {registerPopupState, resetPopupState} from './popupState';
 import {Navpopup} from './navpopup';
-import {Previewmaker} from './previewmaker';
-import {abortAllDownloads} from './downloader';
-import {doSelectionPopup} from './selpop';
+import {entify} from './tools';
+import {fillPopupSections} from './htmloutput';
 import {getPageInfo} from './pageinfo';
-import {loadAPIPreview} from './querypreview';
-import {loadDiff} from './diffpreview';
+import {mouseOutWikiLink} from './mouseout';
 import {pg} from './pg';
 import {popupString} from './strings';
 import {redirLink} from './links';
 
-const setupTooltips = (container?: Element | Document | null, remove?: boolean, force?: boolean, popData?: PopData) => {
+let popupsDisabled = false;
+const tooltipContainers = new Set<Element | Document>();
+let delegatedListeners: {
+	container: HTMLElement;
+	mouseover: (event: MouseEvent) => void;
+	mouseout: (event: MouseEvent) => void;
+	mousedown: (event: MouseEvent) => void;
+} | null = null;
+
+const setupTooltips = (container?: Element | Document | null, remove?: boolean, force?: boolean): void => {
 	log(`setupTooltips, container=${container}, remove=${remove}`);
+	if (remove) {
+		popupsDisabled = true;
+		removeDelegatedTooltips();
+		if (container) {
+			container.querySelectorAll<HTMLAnchorElement>('a').forEach(removeTooltip);
+			container.ranSetupTooltipsAlready = false;
+		}
+		return;
+	}
+	if (popupsDisabled) {
+		return;
+	}
 	if (!container) {
 		// the main initial call
 		if (getValueOf('popupOnEditSelection') && document && document.editform && document.editform.wpTextbox1) {
@@ -29,19 +47,13 @@ const setupTooltips = (container?: Element | Document | null, remove?: boolean, 
 		// article/content is a structure-dependent thing
 		container = defaultPopupsContainer();
 	}
-	if (!remove && !force && container.ranSetupTooltipsAlready) {
+	if (!force && container.ranSetupTooltipsAlready) {
 		return;
 	}
-	container.ranSetupTooltipsAlready = !remove;
-	if (popData) {
-		// Links inside a popup have to carry the owner popup, so those few anchors are still marked one by one.
-		const anchors = container.querySelectorAll('a');
-		setupTooltipsLoop(anchors, 0, 250, 100, remove, popData);
-		return;
-	}
-	if (!remove) {
-		installDelegatedTooltips();
-	}
+	container.ranSetupTooltipsAlready = true;
+	tooltipContainers.add(container);
+	installDelegatedTooltips();
+	pg.flag.finishedLoading = true;
 };
 const defaultPopupsContainer = () => {
 	if (getValueOf('popupOnlyArticleLinks')) {
@@ -55,69 +67,8 @@ const defaultPopupsContainer = () => {
 	}
 	return document;
 };
-const setupTooltipsLoop = function setupTooltipsLoop(
-	anchors: NodeListOf<HTMLAnchorElement>,
-	begin: number,
-	howmany: number,
-	sleep: number,
-	remove?: boolean,
-	popData?: PopData,
-	...args: unknown[]
-) {
-	log(simplePrintf('setupTooltipsLoop(%s,%s,%s,%s,%s)', [anchors, begin, howmany, sleep, remove, popData, ...args]));
-	const finish = begin + howmany;
-	const loopend = Math.min(finish, anchors.length);
-	let j = loopend - begin;
-	log(
-		`setupTooltips: anchors.length=${anchors.length}, begin=${begin}, howmany=${howmany}, loopend=${loopend}, remove=${remove}`
-	);
-	const doTooltip: (a: HTMLAnchorElement, data?: PopData) => void = remove ? removeTooltip : addTooltip;
-	// try a faster (?) loop construct
-	if (j > 0) {
-		do {
-			const a = anchors[loopend - j];
-			if (a === undefined || !a || !a.href) {
-				log(`got null anchor at index ${loopend - j}`);
-				continue;
-			}
-			doTooltip(a, popData);
-		} while (--j);
-	}
-	if (finish < anchors.length) {
-		setTimeout(() => {
-			setupTooltipsLoop(anchors, finish, howmany, sleep, remove, popData);
-		}, sleep);
-	} else {
-		if (!remove && !getValueOf('popupTocLinks')) {
-			rmTocTooltips();
-		}
-		pg.flag.finishedLoading = true;
-	}
-};
-const rmTocTooltips = () => {
-	const toc = document.querySelector('#toc');
-	if (toc) {
-		const tocLinks = toc.querySelectorAll('a');
-		const tocLen = tocLinks.length;
-		for (let j = 0; j < tocLen; ++j) {
-			removeTooltip(tocLinks[j]!);
-		}
-	}
-};
-const addTooltip = (a: HTMLAnchorElement, popData?: PopData) => {
-	if (!isPopupLink(a)) {
-		return;
-	}
-	// Handlers are delegated to the content container (see `installDelegatedTooltips`), so a link only
-	// has to remember that it has a popup and which popup owns it.
-	a.hasPopup = true;
-	a.popData = popData;
-};
 const removeTooltip = (a: HTMLAnchorElement) => {
-	if (!a.hasPopup) {
-		return;
-	}
-	if (a.originalTitle) {
+	if (a.originalTitle && !a.title) {
 		a.title = a.originalTitle;
 	}
 	a.hasPopup = false;
@@ -134,14 +85,7 @@ const restoreTitle = (a: HTMLAnchorElement) => {
 	a.title = a.originalTitle;
 };
 const registerHooks = (np: Navpopup) => {
-	const popupMaxWidth = getValueOf('popupMaxWidth');
-	if (typeof popupMaxWidth === 'number') {
-		const setMaxWidth = () => {
-			np.mainDiv.style.maxWidth = `${popupMaxWidth}px`;
-			np.maxWidth = popupMaxWidth;
-		};
-		np.addHook(setMaxWidth, 'unhide', 'before');
-	}
+	np.mainDiv.setAttribute('aria-label', np.article.toString());
 	np.addHook(addPopupShortcuts, 'unhide', 'after');
 	np.addHook(rmPopupShortcuts, 'hide', 'before');
 };
@@ -154,22 +98,21 @@ const removeModifierKeyListener = (a?: HTMLAnchorElement | null) => {
 	document.removeEventListener('keydown', listener, false);
 	document.removeEventListener('keyup', listener, false);
 };
-const mouseOverWikiLink = function mouseOverWikiLink(this: GlobalEventHandlers, evt?: MouseEvent) {
+const mouseOverWikiLink = function mouseOverWikiLink(this: GlobalEventHandlers, evt?: MouseEvent, popData?: PopData) {
 	// if the modifier is needed, listen for it,
 	// we will remove the listener when we mouseout of this link or kill popup.
+	const self = this as HTMLAnchorElement;
 	if (getValueOf('popupModifier')) {
 		// if popupModifierAction = enable, we should popup when the modifier is pressed
 		// if popupModifierAction = disable, we should popup unless the modifier is pressed
 		const action = getValueOf('popupModifierAction');
 		const key = action === 'disable' ? 'keyup' : 'keydown';
-		// 实际由内容容器上的委托监听调用，`this` 为事件所在的 <a>，此处收窄以访问扩展属性
-		const self = this as HTMLAnchorElement;
-		self.modifierKeyListener = (evt: Event) => {
-			mouseOverWikiLink2(self, evt);
+		self.modifierKeyListener = (event: Event) => {
+			mouseOverWikiLink2(self, event, popData);
 		};
 		document.addEventListener(key, self.modifierKeyListener, false);
 	}
-	return mouseOverWikiLink2(this as HTMLAnchorElement, evt);
+	return mouseOverWikiLink2(self, evt, popData);
 };
 const footnoteTarget = (a: HTMLAnchorElement) => {
 	const aTitle = Title.fromAnchor(a);
@@ -198,7 +141,8 @@ const footnoteTarget = (a: HTMLAnchorElement) => {
 	return false;
 };
 const footnotePreview = (x: HTMLElement, navpop: Navpopup) => {
-	setPopupHTML(`<hr>${x.innerHTML}`, 'popupPreview', navpop.idNumber);
+	navpop.ui.prePreviewSep = false;
+	navpop.ui.preview = [{kind: 'html', htmlContent: x.innerHTML, hrBefore: true}];
 };
 const modifierPressed = (evt?: Event) => {
 	const mod = getValueOf('popupModifier');
@@ -217,14 +161,14 @@ const isCorrectModifier = (_a: HTMLAnchorElement, evt?: Event) => {
 	const action = getValueOf('popupModifierAction');
 	return (action === 'enable' && modifierPressed(evt)) || (action === 'disable' && !modifierPressed(evt));
 };
-const mouseOverWikiLink2 = (a: HTMLAnchorElement, evt?: Event) => {
+const mouseOverWikiLink2 = (a: HTMLAnchorElement, evt?: Event, popData?: PopData) => {
 	if (!isCorrectModifier(a, evt)) {
 		return;
 	}
 	if (getValueOf('removeTitles')) {
 		removeTitle(a);
 	}
-	if (a === pg.current.link && a.navpopup && a.navpopup.isVisible()) {
+	if (a.navpopup?.isVisible() && (a === pg.current.link || a.navpopup.ui.pinned)) {
 		return;
 	}
 	pg.current.link = a;
@@ -236,30 +180,25 @@ const mouseOverWikiLink2 = (a: HTMLAnchorElement, evt?: Event) => {
 	// set global variable (ugh) to hold article (wikipage)
 	pg.current.article = article;
 	if (!a.navpopup) {
-		a.navpopup = newNavpopup(a, article);
+		a.navpopup = newNavpopup(a, article, popData?.owner ?? a.popData?.owner);
 		pg.current.linksHash[a.href] = a.navpopup;
 		pg.current.links.push(a);
 	}
-	if (a.navpopup.pending === null || a.navpopup.pending !== 0) {
-		// either fresh popups or those with unfinshed business are redone from scratch
+	if (a.navpopup.pending !== 0 || a.navpopup.ui.failed) {
+		a.navpopup.article = article;
 		simplePopupContent(a, article);
 	}
 	a.navpopup.showSoonIfStable(a.navpopup.delay!);
-	clearInterval(pg.timer.checkPopupPosition ?? undefined);
-	pg.timer.checkPopupPosition = setInterval(checkPopupPosition, 600);
 	if (getValueOf('simplePopups') && getValueOf('popupPreviewButton') && !a.simpleNoMore) {
-		const d = document.createElement('div');
-		d.className = 'popupPreviewButtonDiv';
-		const s = document.createElement('span');
-		d.append(s);
-		s.className = 'popupPreviewButton';
-		(s as unknown as Record<string, () => void>)[`on${getValueOf('popupPreviewButtonEvent')}`] = () => {
-			a.simpleNoMore = true;
-			d.style.display = 'none';
-			nonsimplePopupContent(a, article);
+		const navpop = a.navpopup;
+		navpop.ui.previewButton = {
+			label: popupString('show preview'),
+			action: () => {
+				a.simpleNoMore = true;
+				navpop.ui.previewButton = null;
+				nonsimplePopupContent(a, article);
+			},
 		};
-		s.innerHTML = popupString('show preview');
-		setPopupHTML(d, 'popupPreview', a.navpopup.idNumber);
 	}
 	if (a.navpopup.pending !== 0) {
 		nonsimplePopupContent(a, article);
@@ -267,39 +206,50 @@ const mouseOverWikiLink2 = (a: HTMLAnchorElement, evt?: Event) => {
 };
 const simplePopupContent = (a: HTMLAnchorElement, article: Title) => {
 	/* FIXME hack */
-	a.navpopup.hasPopupMenu = false;
-	a.navpopup.setInnerHTML(popupHTML(a));
-	fillEmptySpans({
-		navpopup: a.navpopup,
+	const navpopup = a.navpopup;
+	navpopup.hasPopupMenu = false;
+	navpopup.pending = null;
+	navpopup.redir = 0;
+	resetPopupState(navpopup.ui);
+	fillPopupSections({
+		navpopup,
 	});
 	if (getValueOf('popupDraggable')) {
-		let dragHandle = getValueOf('popupDragHandle') || null;
+		let dragHandle: string | null = getValueOf('popupDragHandle') || null;
 		if (dragHandle && dragHandle !== 'all') {
-			dragHandle += a.navpopup.idNumber;
+			dragHandle += navpopup.idNumber;
 		}
 		setTimeout(() => {
-			a.navpopup.makeDraggable(dragHandle);
+			navpopup.makeDraggable(dragHandle ?? undefined);
 		}, 150);
 	}
 	if (getValueOf('popupRedlinkRemoval') && a.className === 'new') {
-		setPopupHTML(`<br>${popupRedlinkHTML(article)}`, 'popupRedlink', a.navpopup.idNumber);
+		const link = popupRedlinkModel(article);
+		navpopup.ui.redlink = link ? [{type: 'break'}, {type: 'link', link}] : null;
 	}
 };
 const debugData = (navpopup: Navpopup) => {
 	if (getValueOf('popupDebugging') && navpopup.idNumber) {
-		setPopupHTML(`idNumber=${navpopup.idNumber}, pending=${navpopup.pending}`, 'popupError', navpopup.idNumber);
+		navpopup.ui.debug = `idNumber=${navpopup.idNumber}, pending=${navpopup.pending}`;
 	}
 };
-const newNavpopup = (a: HTMLAnchorElement, article: Title) => {
+const newNavpopup = (a: HTMLAnchorElement, article: Title, parent?: Navpopup | undefined) => {
 	const navpopup = new Navpopup();
 	navpopup.fuzz = 5;
 	navpopup.delay = getValueOf('popupDelay') * 1000;
 	// increment global counter now
 	pg.idNumber = (pg.idNumber ?? 0) + 1;
 	navpopup.idNumber = pg.idNumber;
+	registerPopupState(navpopup.idNumber, navpopup.ui);
 	navpopup.parentAnchor = a;
-	if (a.popData?.owner) {
-		navpopup.parentPopup = a.popData.owner;
+	navpopup.retry = () => {
+		navpopup.abortDownloads();
+		navpopup.article = new Title().fromAnchor(a);
+		simplePopupContent(a, navpopup.article);
+		nonsimplePopupContent(a, navpopup.article);
+	};
+	if (parent) {
+		navpopup.parentPopup = parent;
 	}
 	navpopup.article = article;
 	registerHooks(navpopup);
@@ -364,11 +314,13 @@ const pendingNavpopTask = (navpop: Navpopup) => {
 		navpop.pending = 0;
 	}
 	navpop.pending = (navpop.pending ?? 0) + 1;
+	navpop.ui.loading = true;
 	debugData(navpop);
 };
 const completedNavpopTask = (navpop: Navpopup) => {
 	if (navpop && navpop.pending) {
 		--navpop.pending;
+		navpop.ui.loading = navpop.pending > 0;
 	}
 	debugData(navpop);
 };
@@ -394,10 +346,10 @@ const loadPreviewFromRedir = (redirMatch: RegExpExecArray, navpop: Navpopup) => 
 	navpop.redir++;
 	navpop.redirTarget = target;
 	// 原版传入重定向目标的 wikiText 字符串（内部分支会再次 fromWikiText/safeDecodeURI）
-	const warnRedir = redirLink(redirMatch[2]!, navpop.article);
-	setPopupHTML(warnRedir, 'popupWarnRedir', navpop.idNumber);
+	navpop.ui.redirActive = true;
+	navpop.ui.redir.warn = redirLink(redirMatch[2]!, navpop.article);
 	navpop.article = target;
-	fillEmptySpans({
+	fillPopupSections({
 		redir: true,
 		redirTarget: target,
 		navpopup: navpop,
@@ -430,7 +382,7 @@ const insertPreview = (download: Dow) => {
 	}
 	if (isApiResponseJSON(download.data)) {
 		errlog('Refusing to render a raw API response as the preview');
-		setPopupHTML(popupString('Revision preview failed :('), 'popupPreview', download.owner.idNumber);
+		download.owner.previewFailed();
 		return;
 	}
 	const redirMatch = pg.re.redirect.exec(download.data!);
@@ -460,11 +412,10 @@ const insertPreviewNow = (download: Dow) => {
 	// download.data 由 HTTP 回调填充，运行时恒为 string（空响应为 ''）
 	const wikiText = download.data ?? '';
 	const navpop = download.owner;
-	const art = navpop.redirTarget || navpop.originalArticle;
+	const art = navpop.redir ? navpop.redirTarget : navpop.originalArticle;
 	makeFixDabs(wikiText, navpop);
 	if (getValueOf('popupSummaryData')) {
-		getPageInfo(wikiText, download);
-		setPopupTrailer(getPageInfo(wikiText, download), navpop.idNumber);
+		navpop.ui.htmlData = getPageInfo(wikiText, download);
 	}
 	// getValidImageFromWikiText 无有效图名时返回 null，下方 truthy 守卫与原版一致
 	let imagePage: string | null = '';
@@ -478,56 +429,17 @@ const insertPreviewNow = (download: Dow) => {
 };
 const insertArticlePreview = (download: Dow, art: Title, navpop: Navpopup) => {
 	if (download && typeof download.data === 'string') {
+		const data = download.data;
 		if (art.namespaceId() === pg.nsTemplateId && getValueOf('popupPreviewRawTemplates')) {
 			// FIXME compare/consolidate with diff escaping code for wikitext
-			const h = `<hr><span style="font-family: monospace;">${entify(download.data)
-				.split(String.raw`\n`)
-				.join(String.raw`<br>\n`)}</span>`;
-			setPopupHTML(h, 'popupPreview', navpop.idNumber);
+			const htmlContent = `<span class="popup-template-source">${entify(data).split('\n').join('<br>')}</span>`;
+			navpop.ui.preview = [{kind: 'html', htmlContent, hrBefore: true}];
 		} else {
-			const p = prepPreviewmaker(download.data, art, navpop);
-			p.showPreview();
+			void withLazy(({prepPreviewmaker}) => {
+				prepPreviewmaker(data, art, navpop).showPreview();
+			}, navpop);
 		}
 	}
-};
-const prepPreviewmaker = (data: string, article: Title, navpop: Navpopup) => {
-	// deal with tricksy anchors
-	const d = anchorize(data, article.anchorString());
-	const urlBase = joinPath([pg.wiki.articlebase, article.urlString()]);
-	const p = new Previewmaker(d, urlBase, navpop);
-	return p;
-};
-const anchorize = (d: string, anch: string) => {
-	if (!anch) {
-		return d;
-	}
-	const anchRe = new RegExp(
-		`(?:=+\\s*${literalizeRegex(anch).replace(/[ _]/g, '[_ ]')}\\s*=+|\\{\\{\\s*${getValueOf(
-			'popupAnchorRegexp'
-		)}\\s*(?:\\|[^|}]*)*?\\s*${literalizeRegex(anch)}\\s*(?:\\|[^}]*)?}})`
-	);
-	const match = d.match(anchRe);
-	if (match && match.length > 0 && match[0]) {
-		return d.slice(Math.max(0, d.indexOf(match[0])));
-	}
-	// now try to deal with === foo [[bar|baz]] boom === -> #foo_baz_boom
-	const lines = d.split('\n');
-	for (let i = 0; i < lines.length; ++i) {
-		const line = lines[i]!;
-		const cleaned = line
-			.replace(/\[{2}([^\]|]*?\|)?(.*?)]{2}/g, '$2')
-			.replace(/'''([^'])/g, '$1')
-			.replace(/''([^'])/g, '$1');
-		lines[i] = cleaned;
-		if (anchRe.test(cleaned)) {
-			return d
-				.split('\n')
-				.slice(i)
-				.join('\n')
-				.replace(/^[^=]*/, '');
-		}
-	}
-	return d;
 };
 // this 声明为 GlobalEventHandlers | undefined：兼容委托的 mousedown 绑定与 shortcutkeys 的裸调用
 const killPopup = function killPopup(this: GlobalEventHandlers | undefined) {
@@ -538,24 +450,19 @@ const killPopup = function killPopup(this: GlobalEventHandlers | undefined) {
 	if (!pg) {
 		return;
 	}
-	if (pg.current.link && pg.current.link.navpopup) {
-		pg.current.link.navpopup.banish();
+	const popup = pg.current.link?.navpopup;
+	if (popup && (!this || !popup.ui.pinned)) {
+		popup.banish();
 	}
 	pg.current.link = null;
-	abortAllDownloads();
-	if (pg.timer.checkPopupPosition) {
-		clearInterval(pg.timer.checkPopupPosition);
-		pg.timer.checkPopupPosition = null;
-	}
 	return true; // preserve default action
 };
 
 /**
  * Anchors that belong to navigation/list chrome rather than to article content: previews on them are
- * rarely useful and would cost one listener per link on list pages (Special:RecentChanges, …).
+ * rarely useful.
  */
 const NAVIGATION_LINK_SELECTOR: string = [
-	'#toc',
 	'.catlinks',
 	'.mw-changeslist',
 	'.mw-editsection',
@@ -568,9 +475,7 @@ const NAVIGATION_LINK_SELECTOR: string = [
 	'.printfooter',
 ].join(', ');
 
-let delegatedTooltipsInstalled = false;
-
-const selectDelegatedAnchor = (event: Event): HTMLAnchorElement | null => {
+const selectDelegatedAnchor = (event: Event): {anchor: HTMLAnchorElement; popData?: PopData} | null => {
 	const {target} = event;
 	if (!(target instanceof Element)) {
 		return null;
@@ -581,51 +486,87 @@ const selectDelegatedAnchor = (event: Event): HTMLAnchorElement | null => {
 		return null;
 	}
 
+	if (anchor.getAttribute('nopopup') || anchor.getAttribute('data-nopopup')) {
+		return null;
+	}
+
 	if (anchor.closest(NAVIGATION_LINK_SELECTOR)) {
 		return null;
 	}
 
-	return isPopupLink(anchor) ? anchor : null;
+	if (!getValueOf('popupTocLinks') && anchor.closest('#toc')) {
+		return null;
+	}
+
+	if (!isPopupLink(anchor)) {
+		return null;
+	}
+
+	const popupElement = anchor.closest<HTMLElement>('.navpopup');
+	if (!popupElement) {
+		let isWithinContainer = false;
+		for (const container of tooltipContainers) {
+			if (container.contains(anchor)) {
+				isWithinContainer = true;
+				break;
+			}
+		}
+		if (!isWithinContainer) {
+			return null;
+		}
+	}
+	const owner = popupElement?.navpopup;
+	return owner ? {anchor, popData: {owner}} : {anchor};
 };
 
 /**
- * Install the three popup listeners once, on the content container, instead of one set of DOM0
- * handlers per anchor (6,412 anchors × 3 handlers on the analysed Special:RecentChanges page).
+ * Install the three popup listeners once on `document.body`; anchors inside popups resolve their
+ * owner from the closest `.navpopup` container so subpopups work with the same delegated path.
  */
 const installDelegatedTooltips = (): void => {
-	if (delegatedTooltipsInstalled) {
+	if (delegatedListeners || popupsDisabled) {
 		return;
 	}
-
-	const container = document.getElementById('mw-content-text') ?? document.body;
+	const container = document.body;
 	if (!container) {
 		return;
 	}
+	const mouseover = (event: MouseEvent): void => {
+		const selected = selectDelegatedAnchor(event);
+		if (selected && !(event.relatedTarget instanceof Node && selected.anchor.contains(event.relatedTarget))) {
+			mouseOverWikiLink.call(selected.anchor, event, selected.popData);
+		}
+	};
+	const mouseout = (event: MouseEvent): void => {
+		const selected = selectDelegatedAnchor(event);
+		if (selected && !(event.relatedTarget instanceof Node && selected.anchor.contains(event.relatedTarget))) {
+			mouseOutWikiLink.call(selected.anchor);
+		}
+	};
+	const mousedown = (event: MouseEvent): void => {
+		const selected = selectDelegatedAnchor(event);
+		if (selected) {
+			killPopup.call(selected.anchor);
+		}
+	};
+	container.addEventListener('mouseover', mouseover);
+	container.addEventListener('mouseout', mouseout);
+	container.addEventListener('mousedown', mousedown);
+	delegatedListeners = {container, mouseover, mouseout, mousedown};
+};
 
-	delegatedTooltipsInstalled = true;
-	container.addEventListener('mouseover', (event: MouseEvent): void => {
-		const anchor = selectDelegatedAnchor(event);
-		if (anchor) {
-			mouseOverWikiLink.call(anchor, event);
-		}
-	});
-	container.addEventListener('mouseout', (event: MouseEvent): void => {
-		const anchor = selectDelegatedAnchor(event);
-		if (anchor) {
-			mouseOutWikiLink.call(anchor);
-		}
-	});
-	container.addEventListener('mousedown', (event: MouseEvent): void => {
-		const anchor = selectDelegatedAnchor(event);
-		if (anchor) {
-			killPopup.call(anchor);
-		}
-	});
+const removeDelegatedTooltips = (): void => {
+	if (!delegatedListeners) {
+		return;
+	}
+	const {container, mouseover, mouseout, mousedown} = delegatedListeners;
+	container.removeEventListener('mouseover', mouseover);
+	container.removeEventListener('mouseout', mouseout);
+	container.removeEventListener('mousedown', mousedown);
+	delegatedListeners = null;
 };
 
 export {
-	addTooltip,
-	anchorize,
 	completedNavpopTask,
 	debugData,
 	defaultPopupsContainer,
@@ -644,15 +585,12 @@ export {
 	newNavpopup,
 	nonsimplePopupContent,
 	pendingNavpopTask,
-	prepPreviewmaker,
 	registerHooks,
 	removeModifierKeyListener,
 	removeTitle,
 	removeTooltip,
 	restoreTitle,
-	rmTocTooltips,
 	setupTooltips,
-	setupTooltipsLoop,
 	shouldShow,
 	shouldShowNonSimple,
 	simplePopupContent,

@@ -1,5 +1,7 @@
 // 本文件由 Navigation_popups 原版 core.js 的 diff.js 段落拆分而来，保留原有实现。
-import {entify} from './tools';
+import {runtime} from 'ext.gadget.Navigation_popups';
+
+const {entify} = runtime;
 
 // diff 算法中的行元素：初始为字符串，配对成功后原地替换为配对对象
 export type PairedRow = {text: string; row: number; paired: boolean};

@@ -1,10 +1,8 @@
 // 本文件由 Navigation_popups 原版 core.js 的 autoedit.js 段落拆分而来，保留原有实现。
-import {anyChild, getJsObj, simplePrintf} from './tools';
-import {popupString, tprintf} from './strings';
-import type {Dow} from './types';
-import {pg} from './pg';
-import {setupPopups} from './init';
-import {startDownload} from './downloader';
+import type {Dow} from '../../Navigation_popups/modules/types';
+import {runtime} from 'ext.gadget.Navigation_popups';
+
+const {anyChild, autoClickToken, getJsObj, pg, popupString, simplePrintf, startDownload, tprintf} = runtime;
 
 // autoedit 命令（parseSubstitute 产物）：action 处理器 + 解析出的参数 + 剩余待解析串
 type AutoEditCmd = {
@@ -144,44 +142,38 @@ const setCheckbox = (param: string, box: HTMLInputElement) => {
 };
 let autoEditAlreadyRan = false;
 const autoEdit = function autoEdit(): void {
-	setupPopups((): boolean | undefined => {
-		if (mw.util.getParamValue('autoimpl') !== popupString('autoedit_version')) {
-			return false;
+	if (mw.util.getParamValue('autoimpl') !== popupString('autoedit_version')) {
+		return;
+	}
+	if (mw.util.getParamValue('autowatchlist') && mw.util.getParamValue('actoken') === autoClickToken()) {
+		pg.fn.modifyWatchlist(mw.util.getParamValue('title') ?? '', mw.util.getParamValue('action') ?? '');
+	}
+	if (!document.editform || autoEditAlreadyRan) {
+		return;
+	}
+	autoEditAlreadyRan = true;
+	const cmdString = mw.util.getParamValue('autoedit');
+	if (cmdString) {
+		try {
+			const editbox = document.editform.wpTextbox1!;
+			const cmdList = parseCmd(cmdString);
+			const input = editbox.value;
+			// cmdList 为 false（首字符非 's'）时运行时抛错，由本 try/catch 兜底（原版语义）
+			const output = execCmds(input, cmdList as AutoEditCmdList);
+			editbox.value = output;
+		} catch {
+			return;
 		}
-		if (mw.util.getParamValue('autowatchlist') && mw.util.getParamValue('actoken') === autoClickToken()) {
-			pg.fn.modifyWatchlist(mw.util.getParamValue('title') ?? '', mw.util.getParamValue('action') ?? '');
-		}
-		if (!document.editform) {
-			return false;
-		}
-		if (autoEditAlreadyRan) {
-			return false;
-		}
-		autoEditAlreadyRan = true;
-		const cmdString = mw.util.getParamValue('autoedit');
-		if (cmdString) {
-			try {
-				const editbox = document.editform.wpTextbox1!;
-				const cmdList = parseCmd(cmdString);
-				const input = editbox.value;
-				// cmdList 为 false（首字符非 's'）时运行时抛错，由本 try/catch 兜底（原版语义）
-				const output = execCmds(input, cmdList as AutoEditCmdList);
-				editbox.value = output;
-			} catch {
-				return false;
-			}
-		}
-		setCheckbox('autominor', document.editform.wpMinoredit!);
-		setCheckbox('autowatch', document.editform.wpWatchthis!);
-		const rvid = mw.util.getParamValue('autorv');
-		if (rvid) {
-			const url = `${pg.wiki.apiwikibase}?action=query&format=json&formatversion=2&prop=revisions&revids=${rvid}`;
-			startDownload(url, null, autoEdit2);
-		} else {
-			autoEdit2();
-		}
-		return false;
-	});
+	}
+	setCheckbox('autominor', document.editform.wpMinoredit!);
+	setCheckbox('autowatch', document.editform.wpWatchthis!);
+	const rvid = mw.util.getParamValue('autorv');
+	if (rvid) {
+		const url = `${pg.wiki.apiwikibase}?action=query&format=json&formatversion=2&prop=revisions&revids=${rvid}`;
+		startDownload(url, null, autoEdit2);
+	} else {
+		autoEdit2();
+	}
 };
 const autoEdit2 = (d?: Dow) => {
 	// 原版 summary 可为 null 并在后续传入 simplePrintf 抛错，此处兜底为空串
@@ -213,9 +205,6 @@ const autoEdit2 = (d?: Dow) => {
 	// Attempt to avoid possible premature clicking of the save button
 	// (maybe delays in updates to the DOM are to blame?? or a red herring)
 	setTimeout(autoEdit3, 100);
-};
-const autoClickToken = () => {
-	return mw.user.sessionId();
 };
 const autoEdit3 = () => {
 	if (mw.util.getParamValue('actoken') !== autoClickToken()) {
@@ -263,7 +252,6 @@ const getRvSummary = (template: string, json: string) => {
 };
 
 export {
-	autoClickToken,
 	autoEdit,
 	autoEdit2,
 	autoEdit3,

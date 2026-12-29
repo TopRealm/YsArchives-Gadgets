@@ -10,18 +10,27 @@ import {upcaseFirst} from './tools';
 type PopupFilter = (data: string, download: Dow, article: Title) => string;
 
 const popupFilterPageSize = (data: string) => {
-	return formatBytes(data.length);
+	return formatBytes(new TextEncoder().encode(data).length);
 };
 const popupFilterCountLinks = (data: string) => {
 	const num = countLinks(data);
+	if (!num) {
+		return '';
+	}
 	return `${String(num)}&nbsp;${num === 1 ? popupString('wikiLink') : popupString('wikiLinks')}`;
 };
 const popupFilterCountImages = (data: string) => {
 	const num = countImages(data);
+	if (!num) {
+		return '';
+	}
 	return `${String(num)}&nbsp;${num === 1 ? popupString('image') : popupString('images')}`;
 };
 const popupFilterCountCategories = (data: string) => {
 	const num = countCategories(data);
+	if (!num) {
+		return '';
+	}
 	return `${String(num)}&nbsp;${num === 1 ? popupString('category') : popupString('categories')}`;
 };
 const popupFilterLastModified = (_data: string, download: Dow) => {
@@ -102,7 +111,7 @@ const getPageInfo = (data: string, download: Dow) => {
 	const popupFilters = getValueOf('popupFilters') || [];
 	const extraPopupFilters = getValueOf('extraPopupFilters') || [];
 	const pageInfoArray = runPopupFilters([...popupFilters, ...extraPopupFilters], data, download);
-	let pageInfo = pageInfoArray.join(', ');
+	let pageInfo = pageInfoArray.join(' · ');
 	if (pageInfo !== '') {
 		pageInfo = upcaseFirst(pageInfo) ?? pageInfo;
 	}

@@ -1,5 +1,6 @@
 // Navigation popups 的共享类型定义
 import type {Downloader} from './downloader';
+import type {NavNode} from './popupState';
 import type {Navpopup} from './navpopup';
 import type {RevisionLike} from './revisionContent';
 import type {Title} from './titles';
@@ -198,7 +199,7 @@ export interface PgString {
 	[key: string]: string;
 }
 
-// fillEmptySpans 组装的上下文对象，传入各结构的 span 生成函数
+// 弹窗结构生成函数的上下文对象
 export interface PgStructureArgs {
 	article: Title;
 	hint?: string | undefined;
@@ -207,20 +208,19 @@ export interface PgStructureArgs {
 	navpop: Navpopup;
 	params: WikiParams;
 }
-// 结构：布局/重定向 span 列表 + 按 span 名注册的生成函数（单参或带 shorter 第二参）或静态 HTML 串
+export type PgStructureSpanFn = (x: PgStructureArgs, shorter?: boolean) => NavNode[] | null;
+// 结构：布局/重定向 span 列表 + 按 span 名注册的 NavNode 生成函数
 // 显式列出实际使用的 span 生成键（结构成员以点访问注册）
 export interface PgStructure {
 	popupLayout?: () => LayoutItem[];
 	popupRedirSpans?: () => string[];
-	popupTitle?: ((x: PgStructureArgs, shorter?: boolean) => string) | string | undefined;
-	popupTopLinks?: ((x: PgStructureArgs, shorter?: boolean) => string) | string | undefined;
-	popupImage?: ((x: PgStructureArgs, shorter?: boolean) => string) | string | undefined;
-	popupOtherLinks?: ((x: PgStructureArgs, shorter?: boolean) => string) | string | undefined;
-	popupRedirTitle?: ((x: PgStructureArgs, shorter?: boolean) => string) | string | undefined;
-	popupRedirTopLinks?: ((x: PgStructureArgs, shorter?: boolean) => string) | string | undefined;
-	popupRedirOtherLinks?: ((x: PgStructureArgs, shorter?: boolean) => string) | string | undefined;
-	[span: string]:
-		((x: PgStructureArgs, shorter?: boolean) => string) | (() => LayoutItem[] | string[]) | string | undefined;
+	popupTitle?: PgStructureSpanFn;
+	popupTopLinks?: PgStructureSpanFn;
+	popupOtherLinks?: PgStructureSpanFn;
+	popupRedirTitle?: PgStructureSpanFn;
+	popupRedirTopLinks?: PgStructureSpanFn;
+	popupRedirOtherLinks?: PgStructureSpanFn;
+	[span: string]: PgStructureSpanFn | (() => LayoutItem[] | string[]) | undefined;
 }
 export interface PgStructures {
 	fancy: PgStructure;
@@ -253,14 +253,13 @@ export interface PgWiki {
 	commons: string | null;
 	commonsbase: string;
 	hostname: string;
-	// namespaces.ts 填充：qiuwen 站点为 'zh|mnc'，否则 null
 	interwiki: string | null;
 	lang: string;
 	sitebase: string;
 	specialpagealiases: {realname: string; aliases: string[]}[];
 	titlebase: string;
 	wikibase: string;
-	qiuwen: boolean;
+	wikimedia: boolean;
 }
 
 declare global {

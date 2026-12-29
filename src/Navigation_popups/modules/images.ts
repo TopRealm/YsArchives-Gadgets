@@ -1,14 +1,21 @@
-// 本文件由 Navigation_popups 原版 core.js 的 images.js 段落拆分而来，保留原有实现。
+// 图片缩略图预览（原 images.js）：把结果写入 PopupUIState，由 Vue 组件渲染。
 import {type Title, isValidImageName} from './titles';
 import {anyChild, getJsObj, upcaseFirst} from './tools';
+import {completedNavpopTask, pendingNavpopTask} from './actions';
 import type {Dow} from './types';
 import type {Navpopup} from './navpopup';
+import type {PopupImageState} from './popupState';
 import {getPageWithCaching} from './getpage';
 import {getValueOf} from './options';
-import {pendingNavpopTask} from './actions';
 import {pg} from './pg';
-import {popTipsSoonFn} from './htmloutput';
 import {popupString} from './strings';
+
+interface ImageInfo {
+	descriptionurl?: string;
+	mime?: string;
+	thumburl?: string;
+	url?: string;
+}
 
 const loadImage = (image: Title, navpop: Navpopup): boolean | undefined => {
 	if (typeof image.stripNamespace !== 'function') {
@@ -27,7 +34,8 @@ const loadImage = (image: Title, navpop: Navpopup): boolean | undefined => {
 	url += `&titles=${art}`;
 	pendingNavpopTask(navpop);
 	const callback = (d: Dow) => {
-		popupsInsertImage(navpop.idNumber!, navpop, d);
+		completedNavpopTask(navpop);
+		popupsInsertImage(navpop, d);
 	};
 	const go = () => {
 		getPageWithCaching(url, callback, navpop);
@@ -40,73 +48,66 @@ const loadImage = (image: Title, navpop: Navpopup): boolean | undefined => {
 	}
 	return false;
 };
-const popupsInsertImage = (id: number, _navpop: Navpopup, download: Dow): null | undefined => {
+const popupsInsertImage = (navpop: Navpopup, download: Dow): null | undefined => {
 	log('popupsInsertImage');
-	let imageinfo;
+	let imageinfo: ImageInfo | undefined;
 	try {
 		const jsObj = getJsObj(download.data!);
 		const imagepage = anyChild(jsObj.query.pages);
-		if (imagepage.imageinfo === undefined) {
+		if (!imagepage || imagepage.imageinfo === undefined) {
 			return;
 		}
-		[imageinfo] = imagepage.imageinfo;
+		[imageinfo] = imagepage.imageinfo as ImageInfo[];
 	} catch {
 		log('popupsInsertImage failed :(');
 		return;
 	}
-	const popupImage = document.querySelector<HTMLImageElement>(`#popupImg${id}`);
-	if (!popupImage) {
-		log('could not find insertion point for image');
+	if (!imageinfo) {
 		return;
 	}
-	popupImage.width = getValueOf('popupImageSize');
-	popupImage.style.display = 'inline';
-	// Set the source for the image.
+	let imageUrl = '';
 	if (imageinfo.thumburl) {
-		popupImage.src = imageinfo.thumburl;
-	} else if (imageinfo.mime.indexOf('image') === 0) {
-		popupImage.src = imageinfo.url;
+		imageUrl = imageinfo.thumburl;
+	} else if (imageinfo.mime && imageinfo.mime.indexOf('image') === 0 && imageinfo.url) {
+		imageUrl = imageinfo.url;
 		log('a thumb could not be found, using original image');
 	} else {
 		log("fullsize imagethumb, but not sure if it's an image");
 	}
-	const a = document.querySelector<HTMLAnchorElement>(`#popupImageLink${id}`);
-	if (a === null) {
+	if (!imageUrl) {
 		return null;
 	}
-	// Determine the action of the surrouding imagelink.
+	const state: PopupImageState = {
+		url: imageUrl,
+		width: Number(getValueOf('popupImageSize')),
+	};
+	// Determine the action of the surrounding imagelink.
 	const thumbAction = getValueOf('popupThumbAction');
-	if (thumbAction === 'imagepage' && pg.current.article.namespaceId() !== pg.nsImageId) {
-		a.href = imageinfo.descriptionurl;
-		// FIXME: unreliable pg.idNumber
-		popTipsSoonFn(`popupImage${id}`)();
-		return null;
+	const isCurrentPageImage = navpop.article.namespaceId() === pg.nsImageId;
+	state.title = navpop.article.toString();
+	if (thumbAction === 'imagepage' && !isCurrentPageImage) {
+		if (imageinfo.descriptionurl) {
+			state.href = imageinfo.descriptionurl;
+		}
+	} else {
+		switch (thumbAction) {
+			case 'imagepage':
+			case 'sizetoggle':
+				state.togglable = true;
+				state.title = popupString('Toggle image size');
+				break;
+			case 'linkfull':
+				if (imageinfo.url) {
+					state.href = imageinfo.url;
+				}
+				state.title = popupString('Open full-size image');
+				break;
+			default:
+				break;
+		}
 	}
-	switch (thumbAction) {
-		case 'imagepage':
-		case 'sizetoggle':
-			a.onclick = toggleSize;
-			a.title = popupString('Toggle image size');
-			return;
-		case 'linkfull':
-			a.href = imageinfo.url;
-			a.title = popupString('Open full-size image');
-	}
+	navpop.ui.image = state;
 	return null;
-};
-const toggleSize = function toggleSize(this: GlobalEventHandlers) {
-	// 实际绑定于缩略图外层锚点（见 popupsInsertImage 的 a.onclick）
-	const self = this as HTMLElement;
-	if (!self) {
-		void mw.notify('self is null :/', {tag: 'popups', type: 'error'});
-		return;
-	}
-	const img = self.firstChild as HTMLElement;
-	if (!img) {
-		void mw.notify('img is null :/', {tag: 'popups', type: 'error'});
-		return;
-	}
-	img.style.width = !img.style.width || img.style.width === '' ? '100%' : '';
 };
 const getValidImageFromWikiText = (wikiText: string) => {
 	// nb in pg.re.image we're interested in the second bracketed expression
@@ -143,4 +144,4 @@ const removeMatchesUnless = (str: string, re1: RegExp, parencount: number, re2: 
 	return split.join('');
 };
 
-export {getValidImageFromWikiText, loadImage, popupsInsertImage, removeMatchesUnless, toggleSize};
+export {getValidImageFromWikiText, loadImage, popupsInsertImage, removeMatchesUnless};

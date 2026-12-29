@@ -101,7 +101,7 @@
 * HotCat[ResourceLoader|actions=submit,view|default|dependencies=ext.gadget.Util,mediawiki.api,mediawiki.jqueryMsg,mediawiki.storage,mediawiki.user|rights=skipcaptcha|requiresES6]|HotCat.js|HotCat.css
 * InPageEdit[ResourceLoader|dependencies=ext.gadget.Util|rights=skipcaptcha|requiresES6]|InPageEdit.js
 * InPageEdit-v2[ResourceLoader|dependencies=ext.gadget.Util|rights=skipcaptcha|requiresES6]|InPageEdit-v2.js|InPageEdit-v2.css
-* Navigation_popups[ResourceLoader|actions=edit,history,view|dependencies=ext.gadget.i18n,ext.gadget.Util,mediawiki.api,mediawiki.jqueryMsg,mediawiki.Title,mediawiki.user,mediawiki.util,user.options|requiresES6]|Navigation_popups.js|Navigation_popups.css
+* Navigation_popups[ResourceLoader|actions=edit,history,view|dependencies=@wikimedia/codex,ext.gadget.i18n,ext.gadget.Util,mediawiki.api,mediawiki.jqueryMsg,mediawiki.storage,mediawiki.Title,mediawiki.user,mediawiki.util,user.options,vue|requiresES6]|Navigation_popups.js|Navigation_popups.css
 * PreviewWithVariant[ResourceLoader|default|dependencies=@wikimedia/codex,ext.gadget.i18n,ext.gadget.Util,mediawiki.util,user.options,vue|rights=edit|requiresES6]|PreviewWithVariant.js|PreviewWithVariant.css
 * PreviewWithVariant2017[ResourceLoader|default|dependencies=@wikimedia/codex,ext.gadget.i18n,ext.gadget.Util,mediawiki.jqueryMsg,vue|rights=edit|requiresES6]|PreviewWithVariant2017.js|PreviewWithVariant2017.css
 * QuickImport[ResourceLoader|actions=view|dependencies=ext.gadget.Toastify,ext.gadget.Util,mediawiki.api,mediawiki.util|rights=import|requiresES6]|QuickImport.js
@@ -112,6 +112,7 @@
 * ToolsRedirect-opt-bolds[ResourceLoader|actions=view|dependencies=ext.gadget.ToolsRedirect,ext.gadget.Util,mediawiki.api,user.options|rights=edit|requiresES6]|ToolsRedirect-opt-bolds.js
 * Wikiplus[ResourceLoader|actions=view|dependencies=ext.gadget.Util,mediawiki.user,mediawiki.util,user.options|rights=skipcaptcha|requiresES6]|Wikiplus.js|Wikiplus.css
 * Wikiplus-highlight[ResourceLoader|actions=view|dependencies=@wikimedia/codex,ext.gadget.Util,ext.gadget.Wikiplus,mediawiki.jqueryMsg,mediawiki.Title,user.options,vue|rights=skipcaptcha|requiresES6]|Wikiplus-highlight.js|Wikiplus-highlight.css
+* Navigation_popupsLazy[ResourceLoader|dependencies=ext.gadget.Navigation_popups,vue|hidden|requiresES6]|Navigation_popupsLazy.js
 
 == skin ==
 * Mainpage_CSS[ResourceLoader|default|hidden|skins=citizen|requiresES6]|Mainpage_CSS-Mainpage.css

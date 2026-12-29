@@ -77,6 +77,17 @@ const entify = (str: string): string => {
 const removeNulls = (val: unknown) => {
 	return val !== null;
 };
+const decodeEntities = (text: string): string => {
+	if (!text.includes('&')) {
+		return text;
+	}
+	const textarea = document.createElement('textarea');
+	textarea.innerHTML = text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+	return textarea.value;
+};
+const autoClickToken = (): string => {
+	return mw.user.sessionId();
+};
 const joinPath = (list: unknown[]) => {
 	return list.filter(removeNulls).join('/');
 };
@@ -171,6 +182,8 @@ const map_object = <T, R>(f: (value: T) => R, o: Record<string, T>): Record<stri
 };
 export {
 	anyChild,
+	autoClickToken,
+	decodeEntities,
 	entify,
 	findInArray,
 	getJsObj,

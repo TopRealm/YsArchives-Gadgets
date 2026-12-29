@@ -7,12 +7,14 @@ import {Navpopup} from './navpopup';
 import {api} from './api';
 import {pg} from './pg';
 import {setupDebugging} from './debug';
-import {setupLivePreview} from './livepreview';
 import {setupTooltips} from './actions';
 
 const setSiteInfo = () => {
 	pg.wiki.hostname = location.hostname; // use in preference to location.hostname for flexibility (?)
-	pg.wiki.qiuwen = /\.qiuwenbaike\.cn|\.qiuwen\.wiki/.test(pg.wiki.hostname);
+	pg.wiki.wikimedia =
+		/(?:^|\.)(?:wiki(?:media|pedia|source|books|news|quote|versity|species|voyage|data)|wiktionary|mediawiki)\.org$/i.test(
+			pg.wiki.hostname
+		);
 	// This fork hosts its own files; there is no shared image repository, so point
 	// the (unused) shared-repository base at the site itself
 	pg.wiki.commons = pg.wiki.hostname;
@@ -213,7 +215,6 @@ const setupPopups = function setupPopups(callback: () => void) {
 		setRedirs();
 		// other stuff
 		setMisc();
-		setupLivePreview();
 		// main deal here
 		setupTooltips();
 		log('In setupPopups(), just called setupTooltips()');

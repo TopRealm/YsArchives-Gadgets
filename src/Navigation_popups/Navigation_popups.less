@@ -1,174 +1,89 @@
-@import (reference) '../variables.less';
-
-.popupMoreLink {
-	display: block;
-	cursor: pointer;
-	text-align: right;
-}
-
-.popupDiff {
-	ins& {
-		background: #afe;
+#selectionPreview,
+.navpopup {
+	.client-darkmode & {
+		--background-color-base: #202122;
+		--background-color-interactive: #404244;
+		--background-color-neutral-subtle: #27292d;
+		--background-color-progressive-subtle: #23364d;
+		--background-color-success-subtle: #153e35;
+		--background-color-destructive-subtle: #612419;
+		--border-color-subtle: #54595d;
+		--border-color-base: #72777d;
+		--color-base: #eaecf0;
+		--color-emphasized: #fff;
+		--color-subtle: #c8ccd1;
+		--color-progressive: #88a3e8;
+		--color-success: #80cdb3;
+		--color-destructive: #ff9d92;
 	}
+	box-sizing: border-box;
+	border: 1px solid var(--border-color-subtle, #dadde3);
+	border-radius: 8px;
+	background-color: var(--background-color-base, #fff);
+	color: var(--color-base, #202122);
+	font-size: 0.875rem;
+	line-height: 1.65;
+	overflow-wrap: anywhere;
 
-	del& {
-		background: #ffe6e6;
+	hr {
+		height: 1px;
+		border: 0;
+		margin: 10px 0;
+		background-color: var(--border-color-subtle, #dadde3);
 	}
 }
 
 #selectionPreview {
-	padding: 6px;
-	border: 2px solid #ddd;
-	background-color: #eef;
+	padding: 12px;
 }
 
 .navpopup {
-	padding: 10px;
-	padding-bottom: 5px;
-	border: 1px solid #bbb;
-	background-color: @const-color-white;
-	box-shadow: 0 3px 8px rgba(50, 50, 50, 0.35);
-	font-size: 0.785em;
-	word-wrap: break-word;
+	max-width: calc(100vw - 16px);
+	box-shadow: var(--box-shadow-large, 0 4px 18px rgba(0, 0, 0, 0.16));
 
-	hr {
-		background-color: #aaa !important;
-		color: #aaa !important;
-	}
-}
-
-.popupDrag {
-	height: 5px;
-	margin-top: -5px;
-	margin-bottom: 5px;
-	background-color: #ffbe20;
-
-	&Handle {
-		position: relative;
+	.popupDragHandle {
 		cursor: move;
 	}
-}
 
-.popup_menu {
-	position: absolute;
-	z-index: 2;
-	top: 0;
-	left: 0;
-	display: none;
-	width: 10em;
-	padding: 0 !important;
-	border: 1px solid #888;
-	border-width: 1px 1px 1px 6px;
-	margin: 0;
-	margin-top: 1.4em;
-	margin-left: -6px;
-	background: @const-color-white;
-	line-height: 1.25em;
-
-	li {
-		padding: 0;
-		margin: 0;
-		list-style: none;
-	}
-
-	a {
-		display: block;
-		padding: 3px;
-		color: #555;
-
-		&:hover {
-			background: #888;
-			color: @const-color-white;
-			text-decoration: none;
-		}
-	}
-
-	&_row {
-		color: #aaa;
+	.popup_mainlink {
+		font-size: 1.22em;
+		font-weight: bold;
 
 		a {
-			display: inline-block;
-		}
-	}
-}
-
-.popup_drop {
-	position: relative;
-	display: inline;
-
-	a,
-	a:visited {
-		padding: 3px;
-		margin: 0;
-		color: #0645ad;
-		font-weight: bold;
-	}
-
-	&:hover .popup_menu,
-	.popup_menu:hover {
-		display: inline;
-		padding: 2px;
-		background: @const-color-white;
-		color: #555;
-	}
-
-	&:hover {
-		background: #ccf;
-		color: #44f;
-	}
-}
-
-.popup_mainlink {
-	font-size: 140%;
-	font-weight: bold;
-
-	a {
-		color: @const-color-black;
-	}
-}
-
-a.popup_change_title_link {
-	color: #152;
-}
-
-.popup_diff_dates {
-	background: none;
-	font-style: italic;
-}
-
-.popup_menu_item a {
-	display: block;
-}
-
-.popup_history {
-	&_row_even {
-		background: #eee;
-	}
-
-	&_date {
-		font-size: 120%;
-		font-weight: bold;
-	}
-}
-
-.popupPreview {
-	a {
-		&.extiw {
-			&,
-			&:active {
-				padding: 0;
-				background: none;
-				color: #36b;
-			}
-		}
-
-		.external {
-			color: #36b;
+			color: var(--color-emphasized, #101418);
 		}
 	}
 
-	.plainlinks a {
-		padding: 0 !important;
-		background: none !important;
+	a.popup_change_title_link {
+		color: var(--color-success, #14866d);
+	}
+
+	.popupPreview p {
+		margin: 0 0 0.6em;
+
+		&:last-child {
+			margin-bottom: 0;
+		}
+	}
+
+	.popup-modern .popupRedir {
+		padding: 6px 10px;
+		border-radius: 6px;
+		margin-bottom: 10px;
+		background-color: var(--background-color-progressive-subtle, #eaf3ff);
+
+		.popupWarnRedir,
+		.popupRedirTopLinks {
+			display: inline;
+		}
+
+		.popup_mainlink {
+			font-size: inherit;
+		}
+
+		hr,
+		br {
+			display: none;
+		}
 	}
 }

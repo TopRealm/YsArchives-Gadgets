@@ -1,17 +1,20 @@
 {
 	"enable": true,
-	"description": "<span id=\"Gadget-Navigation_popups\"></span> 导航Popup <small>光标悬停于链接时可弹出标签，有预览条目及多种维护功能</small>",
+	"description": "<span id=\"Gadget-Navigation_popups\"></span> 导航Popup <small>悬停于链接可预览条目、历史与版本差异，或执行维护操作。默认布局支持固定弹窗，并可在预览设置中切换紧凑布局和页面统计。</small>",
 	"section": "edit",
 	"excludeSites": ["loginwiki"],
 	"actions": ["edit", "history", "view"],
 	"dependencies": [
+		"@wikimedia/codex",
 		"ext.gadget.i18n",
 		"ext.gadget.Util",
 		"mediawiki.api",
 		"mediawiki.jqueryMsg",
+		"mediawiki.storage",
 		"mediawiki.Title",
 		"mediawiki.user",
 		"mediawiki.util",
-		"user.options"
+		"user.options",
+		"vue"
 	]
 }

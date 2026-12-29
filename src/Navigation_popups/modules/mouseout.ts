@@ -2,26 +2,18 @@
 import {removeModifierKeyListener, restoreTitle} from './actions';
 import {Navpopup} from './navpopup';
 import {getValueOf} from './options';
-import {pg} from './pg';
 
 const fuzzyCursorOffMenus = (_x: number | undefined, _y: number | undefined, _fuzz: number, parent: HTMLElement) => {
 	if (!parent) {
 		return null;
 	}
-	const uls = parent.querySelectorAll('ul');
-	for (const ul of uls) {
-		if (ul.className === 'popup_menu' && ul.offsetWidth > 0) {
+	const menus = parent.querySelectorAll<HTMLElement>('.popup-menu');
+	for (const menu of menus) {
+		if (menu.offsetWidth > 0) {
 			return false;
-		} // else { document.title+='.'; }
+		}
 	}
 	return true;
-};
-const checkPopupPosition = () => {
-	// stop the popup running off the right of the screen
-	// FIXME avoid pg.current.link
-	if (pg.current.link && pg.current.link.navpopup) {
-		pg.current.link.navpopup.limitHorizontalPosition();
-	}
 };
 const mouseOutWikiLink = function mouseOutWikiLink(this: GlobalEventHandlers) {
 	// console ('mouseOutWikiLink');
@@ -42,6 +34,10 @@ const posCheckerHook = (navpop: Navpopup) => {
 	return () => {
 		if (!navpop.isVisible()) {
 			return true; /* remove this hook */
+		}
+		if (navpop.ui.pinned || navpop.mainDiv.querySelector(':focus-visible')) {
+			navpop.mouseLeavingTime = null;
+			return false;
 		}
 		if (Navpopup.tracker.dirty) {
 			return false;
@@ -99,4 +95,4 @@ const runStopPopupTimer = (navpop: Navpopup) => {
 	}
 };
 
-export {checkPopupPosition, fuzzyCursorOffMenus, mouseOutWikiLink, posCheckerHook, runStopPopupTimer};
+export {fuzzyCursorOffMenus, mouseOutWikiLink, posCheckerHook, runStopPopupTimer};

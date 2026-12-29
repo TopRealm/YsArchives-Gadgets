@@ -55,13 +55,8 @@ const setRedirs = () => {
 	pg.re.redirect = new RegExp(`^\\s*[#](${redirList.join('|')}).*?\\[{2}([^\\|\\]]*)(|[^\\]]*)?\\]{2}\\s*(.*)`, 'i');
 };
 const setInterwiki = () => {
-	if (pg.wiki.qiuwen) {
-		pg.wiki.interwiki = 'zh|mnc';
-		pg.re.interwiki = new RegExp(`^${pg.wiki.interwiki}:`);
-	} else {
-		pg.wiki.interwiki = null;
-		pg.re.interwiki = /^$/;
-	}
+	pg.wiki.interwiki = null;
+	pg.re.interwiki = /^$/;
 };
 const nsRe = (namespaceId: number | undefined) => {
 	const imageNamespaceVariants = [];

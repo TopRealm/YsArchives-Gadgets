@@ -188,14 +188,20 @@ const newDownload = function newDownload(
 	onfailure ||= 2;
 	const f = function f(this: XMLHttpRequest) {
 		if (d.getReadyState() === 4) {
-			// 原版 this 指向 xhr（无 id 字段），此 delete 实为无害 no-op，保持等价
-			delete pg.misc.downloadsInProgress[(this as unknown as {id?: string | number | null}).id ?? ''];
+			if (d.id !== null && pg.misc.downloadsInProgress[d.id] === d) {
+				delete pg.misc.downloadsInProgress[d.id];
+			}
+			if (d.aborted) {
+				return;
+			}
 			try {
 				if (d.getStatus() === 200) {
 					// d.http 恒存在，getData 的 null 分支不可达
 					d.data = d.getData() ?? undefined;
 					d.lastModified = d.getLastModifiedDate();
 					callback?.(d);
+				} else if (d.owner) {
+					d.owner.previewFailed();
 				} else if (typeof onfailure === 'number') {
 					if (onfailure > 0) {
 						// retry
@@ -205,7 +211,7 @@ const newDownload = function newDownload(
 					onfailure(d, url, id ?? null, callback);
 				}
 			} catch {
-				/* ignore it */
+				d.owner?.previewFailed();
 			}
 		}
 	};

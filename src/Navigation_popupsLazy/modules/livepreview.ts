@@ -1,12 +1,14 @@
 // 本文件由 Navigation_popups 原版 core.js 的 livepreview.js 段落拆分而来，保留原有实现。
-import {pg} from './pg';
+import {runtime} from 'ext.gadget.Navigation_popups';
+
+const {pg} = runtime;
 
 // Insta（内嵌 wiki→HTML 转换器）的配置
 interface InstaConf {
 	baseUrl: string;
 	user: {name: string; signature: string};
 	wiki: {lang: string; interwiki: string | null; default_thumb_width: number};
-	paths: {articles: string; math: string; images: string; images_fallback: string};
+	paths: {articles: string; math: string; images: string};
 	locale: {user: string | undefined; image: string | undefined; category: string | undefined; months: string[]};
 }
 interface InstaLib {
@@ -32,7 +34,6 @@ const setupLivePreview = () => {
 			// Only used for Insta previews with images. (not in popups)
 			math: '/math/',
 			images: 'https://image.youshou.wiki/',
-			images_fallback: '//wm.zhongwen.wiki/commons/',
 		},
 		locale: {
 			user: mw.config.get('wgFormattedNamespaces')[pg.nsUserId!],
@@ -43,7 +44,7 @@ const setupLivePreview = () => {
 		},
 	};
 	// options with default values or backreferences
-	Insta.conf.user.name ||= 'Qiuwen Baike contributors';
+	Insta.conf.user.name ||= 'YsArchives contributors';
 	Insta.conf.user.signature = `[[${Insta.conf.locale.user}:${Insta.conf.user.name}|${Insta.conf.user.name}]]`;
 	// define constants
 	Insta.BLOCK_IMAGE = new RegExp(

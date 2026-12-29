@@ -1,0 +1,8 @@
+{
+	"enable": true,
+	"description": "<span id=\"Gadget-Navigation_popupsLazy\"></span> 导航Popup 按需加载模块（预览、差异、自动编辑与选区预览）",
+	"section": "edit",
+	"excludeSites": ["loginwiki"],
+	"dependencies": ["ext.gadget.Navigation_popups", "vue"],
+	"hidden": true
+}

@@ -1,7 +1,12 @@
 // 本文件由 Navigation_popups 原版 core.js 的 navpopup.js 段落拆分而来，保留原有实现。
 import type {DiffData, Dow} from './types';
+import {type PopupUIState, createPopupState} from './popupState';
+import {type App as VueApp, createApp} from 'vue';
 import {Drag} from './domdrag';
+import PopupApp from './PopupApp.vue';
 import type {Title} from './titles';
+import {getValueOf} from './options';
+import {pg} from './pg';
 
 type MousetrackerHook = (x?: number, y?: number) => boolean | void;
 
@@ -212,12 +217,15 @@ class Navpopup {
 	width: number;
 	height: number;
 	mainDiv: HTMLDivElement;
+	ui: PopupUIState;
+	app: VueApp<Element> | null;
 
 	/* 由外部代码动态附加的属性 */
 	left?: number;
 	top?: number;
-	tooWide?: boolean;
-	maxWidth?: number;
+	private anchorY: number | null = null;
+	private observer?: ResizeObserver;
+	retry?: () => void;
 	stable_x?: number;
 	stable_y?: number;
 	showSoonStableTimer?: ReturnType<typeof setInterval>;
@@ -301,7 +309,7 @@ class Navpopup {
 		 */
 		this.fuzz = 5;
 		/**
-		 * Flag to toggle running {@source #limitHorizontalPosition} to regulate the popup's position.
+		 * Limit the popup to the viewport.
 		 *
 		 * @type boolean
 		 */
@@ -326,6 +334,8 @@ class Navpopup {
 		 * @type HTMLDivElement
 		 */
 		this.mainDiv = null as unknown as HTMLDivElement;
+		this.ui = createPopupState();
+		this.app = null;
 		this.createMainDiv();
 		//	if (!init || typeof init.popups_draggable=='undefined' || init.popups_draggable) {
 		//		this.makeDraggable(true);
@@ -345,7 +355,7 @@ class Navpopup {
 	 * @private
 	 * @param {integer} x x-coordinate (px)
 	 * @param {integer} y y-coordinate (px)
-	 * @param {boolean} noLimitHor Don't call {@source #limitHorizontalPosition}
+	 * @param {boolean} noLimitHor Skip viewport adjustment for final coordinates.
 	 */
 	reposition(x?: number | null, y?: number | null, noLimitHor?: boolean) {
 		log(`reposition(${x},${y},${noLimitHor})`);
@@ -360,52 +370,47 @@ class Navpopup {
 			this.mainDiv.style.top = `${this.top}px`;
 		}
 		if (!noLimitHor) {
-			this.limitHorizontalPosition();
+			this.fitViewport();
 		}
 	}
-	/**
-	 * Prevents popups from being in silly locations. Hopefully.
-	 * Should not be run if {@source #constrained} is true.
-	 *
-	 * @private
-	 */
-	limitHorizontalPosition() {
-		if (!this.constrained || this.tooWide) {
+	fitViewport = (): void => {
+		if (!this.visible || !this.constrained) {
 			return;
 		}
+		const wide = this.ui.preview?.some(({kind}) => kind === 'history' || kind === 'diff');
+		const width = getValueOf(wide ? 'popupWideWidth' : 'popupMaxWidth');
+		const {clientWidth, clientHeight} = document.documentElement;
+		const margin = 8;
+		const {style} = this.mainDiv;
+		style.width = `${Math.min(Number(width) || 408, clientWidth - 2 * margin)}px`;
+		const originX = this.ui.pinned ? 0 : window.scrollX;
+		const originY = this.ui.pinned ? 0 : window.scrollY;
+		const anchor = this.anchorY === null ? null : this.anchorY - originY;
+		const above = anchor !== null && anchor > clientHeight / 2;
+		const space = anchor === null ? clientHeight : above ? anchor : clientHeight - anchor;
+		style.setProperty('--popup-space', `${Math.floor(space - margin - 6)}px`);
 		this.updateDimensions();
-		const x = this.left!;
-		const w = this.width;
-		const cWidth = document.querySelector('body')!.clientWidth;
-		//	log('limitHorizontalPosition: x='+x+
-		//			', this.left=' + this.left +
-		//			', this.width=' + this.width +
-		//			', cWidth=' + cWidth);
-		if (
-			x + w >= cWidth ||
-			(x > 0 &&
-				this.maxWidth &&
-				this.width < this.maxWidth &&
-				this.height > this.width &&
-				x > cWidth - this.maxWidth)
-		) {
-			// This is a very nasty hack. There has to be a better way!
-			// We find the "natural" width of the div by positioning it at the far left
-			// then reset it so that it should be flush right (well, nearly)
-			this.mainDiv.style.left = '-10000px';
-			this.mainDiv.style.width = `${this.maxWidth}px`;
-			const naturalWidth = this.mainDiv.offsetWidth;
-			let newLeft = cWidth - naturalWidth - 1;
-			if (newLeft < 0) {
-				newLeft = 0;
-				this.tooWide = true;
-			} // still unstable for really wide popups?
-			log(
-				`limitHorizontalPosition: moving to (${newLeft},${this.top});` +
-					` naturalWidth=${naturalWidth}, clientWidth=${cWidth}`
-			);
-			this.reposition(newLeft, null, true);
-		}
+		const x = (this.left ?? originX) - originX;
+		const y = anchor === null ? (this.top ?? originY) - originY : above ? anchor - this.height - 4 : anchor + 4;
+		this.reposition(
+			originX + Math.max(margin, Math.min(x, clientWidth - this.width - margin)),
+			originY + Math.max(margin, Math.min(y, clientHeight - this.height - margin)),
+			true
+		);
+	};
+	togglePin() {
+		const {left, top} = this.mainDiv.getBoundingClientRect();
+		this.anchorY = null;
+		this.ui.pinned = !this.ui.pinned;
+		this.mainDiv.style.position = this.ui.pinned ? 'fixed' : 'absolute';
+		this.reposition(left + (this.ui.pinned ? 0 : window.scrollX), top + (this.ui.pinned ? 0 : window.scrollY));
+		this.raise();
+	}
+	previewFailed() {
+		this.ui.loading = false;
+		this.ui.failed = true;
+		const urls = new Set(this.downloads.map(({url}) => url));
+		pg.cache.pages = pg.cache.pages.filter(({url}) => !urls.has(url));
 	}
 	/**
 	 * Brings popup to the top of the z-order.
@@ -459,9 +464,9 @@ class Navpopup {
 			if (dx * dx <= fuzz2 && dy * dy <= fuzz2) {
 				log('mouse is stable');
 				clearInterval(self.showSoonStableTimer);
-				self.reposition(new_x + 2, new_y + 2);
+				self.anchorY = new_y;
+				self.reposition(new_x + 2, new_y);
 				self.show();
-				self.limitHorizontalPosition();
 				return;
 			}
 			self.stable_x = new_x;
@@ -551,20 +556,18 @@ class Navpopup {
 		}
 		this.runHooks('create', 'before');
 		const mainDiv = document.createElement('div');
-		const self = this;
-		mainDiv.onclick = () => {
-			self.onclickListener();
-		};
 		mainDiv.className = this.className ?? 'navpopup_maindiv';
 		mainDiv.id = mainDiv.className + this.uid;
 		mainDiv.style.position = 'absolute';
-		mainDiv.style.minWidth = '350px';
+		mainDiv.setAttribute('role', 'region');
 		mainDiv.style.display = 'none';
 		mainDiv.className = 'navpopup';
 		// easy access to javascript object through DOM functions
 		mainDiv.navpopup = this;
 		this.mainDiv = mainDiv;
 		document.querySelector('body')!.append(mainDiv);
+		this.app = createApp(PopupApp, {popup: this});
+		this.app.mount(mainDiv);
 		this.runHooks('create', 'after');
 	}
 	/**
@@ -606,6 +609,7 @@ class Navpopup {
 		const self = this;
 		drag.endHook = (x: number, y: number) => {
 			Navpopup.tracker.dirty = true;
+			self.anchorY = null;
 			self.reposition(x, y);
 		};
 		drag.init(dragHandle, this.mainDiv);
@@ -621,7 +625,12 @@ class Navpopup {
 		this.runHooks('hide', 'before');
 		this.abortDownloads();
 		if (this.visible !== undefined && this.visible) {
+			window.removeEventListener('resize', this.fitViewport);
+			this.observer?.disconnect();
+			this.mainDiv.dispatchEvent(new Event('popup-hide'));
 			this.mainDiv.style.display = 'none';
+			this.mainDiv.style.position = 'absolute';
+			this.ui.pinned = false;
 			this.visible = false;
 		}
 		this.runHooks('hide', 'after');
@@ -635,18 +644,16 @@ class Navpopup {
 	unhide() {
 		this.runHooks('unhide', 'before');
 		if (this.visible !== undefined && !this.visible) {
-			this.mainDiv.style.display = 'inline';
+			this.mainDiv.style.display = 'block';
 			this.visible = true;
+			this.fitViewport();
+			window.addEventListener('resize', this.fitViewport);
+			if (typeof ResizeObserver !== 'undefined') {
+				this.observer ??= new ResizeObserver(this.fitViewport);
+				this.observer.observe(this.mainDiv);
+			}
 		}
 		this.runHooks('unhide', 'after');
-	}
-	/**
-	 * Sets the <code>innerHTML</code> attribute of the main div containing the popup content.
-	 *
-	 * @param {string} html The HTML to set.
-	 */
-	setInnerHTML(html: string) {
-		this.mainDiv.innerHTML = html;
 	}
 	/**
 	 * Updates the {@source #width} and {@source #height} attributes with the CSS properties.
@@ -704,6 +711,21 @@ class Navpopup {
 			}
 		}
 		this.downloads = [];
+	}
+	/**
+	 * Unmounts the Vue app and removes the popup DOM node (used when purging popups).
+	 */
+	destroy() {
+		this.banish();
+		const app = this.app;
+		const mainDiv = this.mainDiv;
+		this.app = null;
+		queueMicrotask(() => {
+			if (app) {
+				app.unmount();
+			}
+			mainDiv?.remove();
+		});
 	}
 }
 export {Mousetracker, Navpopup};

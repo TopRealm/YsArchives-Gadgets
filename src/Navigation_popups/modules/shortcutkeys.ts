@@ -1,8 +1,6 @@
-// 本文件由 Navigation_popups 原版 core.js 的 shortcutkeys.js 段落拆分而来，保留原有实现。
-import {getValueOf} from './options';
+// 快捷键导航（原 shortcutkeys.js）：在 Vue 渲染的弹窗锚点上依据 data-popupkey 聚焦。
 import {killPopup} from './actions';
 import {pg} from './pg';
-import {popupString} from './strings';
 
 let lastPopupLinkSelected: HTMLAnchorElement | null = null;
 const popupHandleKeypress = function popupHandleKeypress(evt: KeyboardEvent) {
@@ -16,7 +14,7 @@ const popupHandleKeypress = function popupHandleKeypress(evt: KeyboardEvent) {
 		return false; // swallow keypress
 	}
 	const letter = String.fromCodePoint(keyCode);
-	const links = pg.current.link.navpopup.mainDiv.querySelectorAll<HTMLAnchorElement>('A');
+	const links = pg.current.link.navpopup.mainDiv.querySelectorAll<HTMLAnchorElement>('a');
 	let startLink = 0;
 	let i;
 	let j;
@@ -29,7 +27,7 @@ const popupHandleKeypress = function popupHandleKeypress(evt: KeyboardEvent) {
 	}
 	for (j = 0; j < links.length; ++j) {
 		i = (startLink + j + 1) % links.length;
-		if (links[i]!.getAttribute('popupkey') === letter) {
+		if (links[i]!.getAttribute('data-popupkey') === letter) {
 			if (evt && evt.preventDefault) {
 				evt.preventDefault();
 			}
@@ -59,24 +57,5 @@ const rmPopupShortcuts = () => {
 	}
 	document.onkeypress = document.oldPopupOnkeypress ?? null;
 };
-const addLinkProperty = (html: string, property: string) => {
-	// take "<a href=...>...</a> and add a property
-	// not sophisticated at all, easily broken
-	const i = html.indexOf('>');
-	if (i === -1) {
-		return html;
-	}
-	return `${html.slice(0, Math.max(0, i))} ${property}${html.slice(Math.max(0, i))}`;
-};
-const addPopupShortcut = (html: string, key: string) => {
-	if (!getValueOf('popupShortcutKeys')) {
-		return html;
-	}
-	const ret = addLinkProperty(html, `popupkey="${key}"`);
-	if (key === ' ') {
-		key = popupString('spacebar');
-	}
-	return ret.replace(/^(.*?)(title=")(.*?)(".*)$/i, `$1$2$3 [${key}]$4`);
-};
 
-export {addLinkProperty, addPopupShortcut, addPopupShortcuts, popupHandleKeypress, rmPopupShortcuts};
+export {addPopupShortcuts, popupHandleKeypress, rmPopupShortcuts};

@@ -48,7 +48,8 @@ const setOptions = () => {
 	newOption('popupHistoricalLinks', true);
 	newOption('popupOnlyArticleLinks', true);
 	newOption('removeTitles', true);
-	newOption('popupMaxWidth', 350);
+	newOption('popupMaxWidth', 408);
+	newOption('popupWideWidth', (window as unknown as Record<string, unknown>)['popupMaxWidth'] ?? 560);
 	newOption('popupSimplifyMainLink', true);
 	newOption('popupAppendRedirNavLinks', true);
 	newOption('popupTocLinks', false);
@@ -90,7 +91,7 @@ const setOptions = () => {
 	newOption('popupNeverGetThumbs', false);
 	// newOption('popupImagesToggleSize',       true);
 	newOption('popupThumbAction', 'imagepage'); // 'sizetoggle');
-	newOption('popupImageSize', 60);
+	newOption('popupImageSize', 88);
 	newOption('popupImageSizeLarge', 200);
 	// redirs, dabs, reversion
 	newOption('popupFixRedirs', false);

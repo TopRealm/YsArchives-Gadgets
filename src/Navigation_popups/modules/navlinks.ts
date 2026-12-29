@@ -1,6 +1,8 @@
-// 本文件由 Navigation_popups 原版 core.js 的 navlinks.js 段落拆分而来，保留原有实现。
+// 导航链接解析（原 navlinks.js）：把导航链接模板解析为 NavNode 树，由 Vue 组件渲染。
+import type {NavMenuItem, NavNode, PopupLinkModel} from './popupState';
 import {
 	type NavlinkPrintArgs,
+	applyPopupShortcut,
 	arinLink,
 	editCounterLink,
 	editorListLink,
@@ -13,13 +15,13 @@ import {
 	wikiLink,
 } from './links';
 import {Title, isInStrippableNamespace, safeDecodeURI} from './titles';
+import {autoClickToken, decodeEntities, entify} from './tools';
 import {popupString, tprintf} from './strings';
 import type {WikiParams} from './types';
-import {addPopupShortcut} from './shortcutkeys';
-import {autoClickToken} from './autoedit';
-import {entify} from './tools';
 import {getValueOf} from './options';
 import {pg} from './pg';
+
+type NavlinkPrintFn = (tag: NavlinkPrintArgs) => PopupLinkModel | string | null;
 
 const defaultNavlinkSpec = () => {
 	let str = '';
@@ -57,11 +59,8 @@ const defaultNavlinkSpec = () => {
 		'<<undelete|undeleteShort>>|<<delete|shortcut=d>>|<<deletelog|log>>}';
 	return str;
 };
-const navLinksHTML = (article: Title, _hint?: string, params: WikiParams = {}) => {
-	// oldid, rcid) {
-	const str = `<span class="popupNavLinks">${defaultNavlinkSpec()}</span>`;
-	// BAM
-	return navlinkStringToHTML(str, article, params);
+const navLinksModel = (article: Title, _hint?: string, params: WikiParams = {}): NavNode[] => {
+	return navlinkStringToModel(defaultNavlinkSpec(), article, params);
 };
 const expandConditionalNavlinkString = function expandConditionalNavlinkString(
 	s: string,
@@ -112,8 +111,8 @@ const expandConditionalNavlinkString = function expandConditionalNavlinkString(
 			case 'ipuser':
 				testResult = !!article.isIpUser();
 				break;
-			case 'qiuwen':
-				testResult = !!pg.wiki.qiuwen;
+			case 'wikimedia':
+				testResult = pg.wiki.wikimedia;
 				break;
 			case 'diff':
 				testResult = !!(diff !== undefined && diff);
@@ -138,111 +137,186 @@ const expandConditionalNavlinkString = function expandConditionalNavlinkString(
 	}
 	return ret;
 };
-const navlinkStringToArray = (s: string, article: Title, params: WikiParams) => {
-	s = expandConditionalNavlinkString(s, article, params);
-	const splitted = s.split(/<<(.*?)>>/);
-	const ret: (navlinkTag | string)[] = [];
-	for (const [i, element] of splitted.entries()) {
-		if (i % 2) {
-			// i odd, so s is a tag
-			const t = new navlinkTag();
-			const ss = element.split('|');
-			[t.id] = ss;
-			for (let j = 1; j < ss.length; ++j) {
-				const sss = ss[j]!.split('=');
-				if (sss.length > 1) {
-					[, t[sss[0] as string]] = sss;
-				} else {
-					// no assignment (no "="), so treat this as a title (overwriting the last one)
-					t.text = popupString(sss[0] as string);
-				}
-			}
-			t.article = article;
-			const {oldid} = params;
-			const {rcid} = params;
-			const {diff} = params;
-			if (oldid !== undefined && oldid !== null) {
-				t.oldid = oldid;
-			}
-			if (rcid !== undefined && rcid !== null) {
-				t.rcid = rcid;
-			}
-			if (diff !== undefined && diff !== null) {
-				t.diff = diff;
-			}
-			if (!t.text && t.id !== 'mainlink') {
-				t.text = popupString(t.id!);
-			}
-			ret.push(t);
+const buildNavlinkTag = (element: string, article: Title, params: WikiParams): navlinkTag => {
+	const t = new navlinkTag();
+	const ss = element.split('|');
+	[t.id] = ss;
+	for (let j = 1; j < ss.length; ++j) {
+		const sss = ss[j]!.split('=');
+		if (sss.length > 1) {
+			[, t[sss[0] as string]] = sss;
 		} else {
-			// plain HTML
-			ret.push(element);
+			// no assignment (no "="), so treat this as a title (overwriting the last one)
+			t.text = popupString(sss[0] as string);
 		}
 	}
-	return ret;
+	t.article = article;
+	const {oldid} = params;
+	const {rcid} = params;
+	const {diff} = params;
+	if (oldid !== undefined && oldid !== null) {
+		t.oldid = oldid;
+	}
+	if (rcid !== undefined && rcid !== null) {
+		t.rcid = rcid;
+	}
+	if (diff !== undefined && diff !== null) {
+		t.diff = diff;
+	}
+	if (!t.text && t.id !== 'mainlink') {
+		t.text = popupString(t.id!);
+	}
+	return t;
 };
-const navlinkSubstituteHTML = (s: string) => {
-	return s
-		.split('*')
-		.join(getValueOf('popupNavLinkSeparator'))
-		.split('<menurow>')
-		.join('<li class="popup_menu_row">')
-		.split('</menurow>')
-		.join('</li>')
-		.split('<menu>')
-		.join('<ul class="popup_menu">')
-		.split('</menu>')
-		.join('</ul>');
+
+type MenuParseState = {
+	title?: string | undefined;
+	items: NavMenuItem[];
+	currentRow: NavNode[] | null;
 };
-const navlinkDepth = (magic: string, s: string) => {
-	return s.split(`<${magic}>`).length - s.split(`</${magic}>`).length;
-};
-const navlinkStringToHTML = (s: string, article: Title, params: WikiParams) => {
-	// limitAlert(navlinkStringToHTML, 5, 'navlinkStringToHTML\n' + article + '\n' + (typeof article));
-	const p = navlinkStringToArray(s, article, params);
-	let html = '';
-	let menudepth = 0; // nested menus not currently allowed, but doesn't do any harm to code for it
-	let menurowdepth = 0;
-	for (const element of p) {
-		if (typeof element === 'string') {
-			html += navlinkSubstituteHTML(element);
-			menudepth += navlinkDepth('menu', element);
-			menurowdepth += navlinkDepth('menurow', element);
-			//			if (menudepth === 0) {
-			//				tagType='span';
-			//			} else if (menurowdepth === 0) {
-			//				tagType='li';
-			//			} else {
-			//				tagType = null;
-			//			}
-		} else if (element instanceof navlinkTag) {
-			html +=
-				menudepth > 0 && menurowdepth === 0
-					? `<li class="popup_menu_item">${element.html()}</li>`
-					: element.html();
+
+const navlinkStringToModel = (s: string, article: Title, params: WikiParams): NavNode[] => {
+	const expanded = expandConditionalNavlinkString(s, article, params);
+	const nodes: NavNode[] = [];
+	let menu: MenuParseState | null = null;
+	let pendingTitle: string | undefined;
+	let boldDepth = 0;
+
+	const pushMenuNode = (node: NavNode): void => {
+		if (!menu) {
+			nodes.push(node);
+			return;
+		}
+		if (menu.currentRow) {
+			menu.currentRow.push(node);
+			return;
+		}
+		menu.items.push({type: 'row', inline: false, nodes: [node]});
+	};
+
+	const pushNode = (node: NavNode): void => {
+		if (node.type === 'link' && boldDepth > 0) {
+			node.bold = true;
+		}
+		if (menu) {
+			pushMenuNode(node);
+			return;
+		}
+		nodes.push(node);
+	};
+
+	const pushText = (raw: string): void => {
+		if (!raw) {
+			return;
+		}
+		const text = decodeEntities(raw);
+		const bold = boldDepth > 0;
+		if (menu) {
+			if (menu.currentRow) {
+				menu.currentRow.push(bold ? {type: 'text', text, bold: true} : {type: 'text', text});
+			} else if (text.trim()) {
+				menu.items.push({
+					type: 'row',
+					inline: false,
+					nodes: [bold ? {type: 'text', text, bold: true} : {type: 'text', text}],
+				});
+			}
+			return;
+		}
+		const previous = nodes.at(-1);
+		if (previous?.type === 'text' && Boolean(previous.bold) === bold) {
+			previous.text += text;
+			return;
+		}
+		nodes.push(bold ? {type: 'text', text, bold: true} : {type: 'text', text});
+	};
+
+	const tokenRe = /<<(.*?)>>|<menutitle>(.*?)<\/menutitle>|<(\/?menurow|\/?menu|hr|br|\/?b)>|\*/g;
+	let lastIndex = 0;
+	for (const match of expanded.matchAll(tokenRe)) {
+		const matchIndex = match.index ?? 0;
+		if (matchIndex > lastIndex) {
+			pushText(expanded.slice(lastIndex, matchIndex));
+		}
+		lastIndex = matchIndex + match[0].length;
+		if (match[0].startsWith('<<')) {
+			const tag = buildNavlinkTag(match[1] ?? '', article, params);
+			const node = tag.getNode();
+			if (node) {
+				pushNode(node);
+			}
+			continue;
+		}
+		if (match[0].startsWith('<menutitle>')) {
+			pendingTitle = decodeEntities(match[2] ?? '');
+			continue;
+		}
+		const tagName = match[3] ?? '';
+		switch (tagName) {
+			case 'menu':
+				menu = {title: pendingTitle, items: [], currentRow: null};
+				pendingTitle = undefined;
+				break;
+			case '/menu':
+				if (menu) {
+					const menuNode: NavNode = {type: 'menu', title: menu.title, items: menu.items};
+					menu = null;
+					pushNode(menuNode);
+				}
+				break;
+			case 'menurow':
+				if (menu && !menu.currentRow) {
+					menu.currentRow = [];
+				}
+				break;
+			case '/menurow':
+				if (menu && menu.currentRow) {
+					menu.items.push({type: 'row', inline: true, nodes: menu.currentRow});
+					menu.currentRow = null;
+				}
+				break;
+			case 'hr':
+				if (menu) {
+					menu.items.push({type: 'hr'});
+				} else {
+					nodes.push({type: 'hr'});
+				}
+				break;
+			case 'br':
+				if (menu) {
+					pushMenuNode({type: 'break'});
+				} else {
+					nodes.push({type: 'break'});
+				}
+				break;
+			case 'b':
+				++boldDepth;
+				break;
+			case '/b':
+				boldDepth = Math.max(0, boldDepth - 1);
+				break;
+			case '':
+				// `*` separator
+				pushText(decodeEntities(getValueOf('popupNavLinkSeparator')));
+				break;
 		}
 	}
-	return html;
+	if (lastIndex < expanded.length) {
+		pushText(expanded.slice(lastIndex));
+	}
+	return nodes;
 };
+
 class navlinkTag {
 	// 动态属性桶：navlink 字符串按 '|' 分隔解析时写入任意键（如 shortcut/text/title）
-	[key: string]:
-		| string
-		| number
-		| boolean
-		| null
-		| undefined
-		| Title
-		| ((tag: NavlinkPrintArgs) => string | null | (() => string))
-		| (() => void);
+	[key: string]: string | number | boolean | null | undefined | Title | NavlinkPrintFn | (() => void);
 	type?: string;
 	id?: string | undefined;
 	text?: string | undefined;
 	title?: string | undefined;
 	shortcut?: string;
 	article?: Title | null | undefined;
-	// print 回调以 NavlinkPrintArgs（links.ts 的字段视图）为签名，各 print 函数可直接赋入
-	print?: (tag: NavlinkPrintArgs) => string | null | (() => string);
+	print?: NavlinkPrintFn;
 	specialpage?: string;
 	sep?: string;
 	action?: string;
@@ -255,36 +329,31 @@ class navlinkTag {
 	to?: string | null | undefined;
 	actionName?: string;
 	className?: string | null;
-	onclick?: string | null | undefined;
 	constructor() {
 		this.type = 'navlinkTag';
 	}
-	html() {
+	getNode(): NavNode | null {
 		this.getNewWin();
 		this.getPrintFunction();
-		let html = '';
-		let opening: string;
-		let closing: string;
-		const tagType = 'span';
-		if (tagType) {
-			opening = `<${tagType} class="popup_${this.id}">`;
-			closing = `</${tagType}>`;
-		} else {
-			opening = '';
-			closing = '';
-		}
-		if (typeof this.print === 'function') {
-			// print 调用点 tag 的相应字段已由 linkTypes 分支赋值齐备
-			const printed = this.print(this as NavlinkPrintArgs);
-			if (typeof printed === 'string') {
-				html = this.shortcut === undefined ? printed : addPopupShortcut(printed, this.shortcut);
-			} else {
-				html = '';
-			}
-		} else {
+		if (typeof this.print !== 'function') {
 			errlog(`Oh dear - invalid print function for a navlinkTag, id=${this.id}`);
+			return null;
 		}
-		return opening + html + closing;
+		const printed = this.print(this as NavlinkPrintArgs);
+		if (typeof printed === 'string') {
+			return {type: 'text', text: decodeEntities(printed)};
+		}
+		if (!printed) {
+			return null;
+		}
+		let link: PopupLinkModel = {...printed};
+		if (this.id) {
+			link.wrapperClass = `popup_${this.id}`;
+		}
+		if (this.shortcut !== undefined) {
+			link = applyPopupShortcut(link, this.shortcut);
+		}
+		return {type: 'link', link};
 	}
 	getNewWin() {
 		getValueOf('popupLinksNewWindow');
@@ -431,7 +500,6 @@ class navlinkTag {
 				)}&actoken=${autoClickToken()}`;
 				break;
 			case 'history':
-			case 'historyfeed':
 			case 'unprotect':
 			case 'protect':
 				this.print = wikiLink;
@@ -454,13 +522,8 @@ class navlinkTag {
 				break;
 			case 'view':
 			case 'purge':
-			case 'render':
 				this.print = wikiLink;
 				this.action = this.id;
-				break;
-			case 'raw':
-				this.print = wikiLink;
-				this.action = 'raw';
 				break;
 			case 'new':
 				this.print = wikiLink;
@@ -492,9 +555,7 @@ class navlinkTag {
 			case 'article':
 			case 'editArticle':
 				delete this.oldid;
-				// mw.notify(`${this.id}\n${this.article}\n${typeof this.article}`, {tag: 'popups', type: 'warn'});
 				this.article = this.article!.articleFromTalkOrArticle();
-				// mw.notify(`${this.id}\n${this.article}\n${typeof this.article}`, {tag: 'popups', type: 'warn'});
 				this.print = wikiLink;
 				this.action = this.id.indexOf('edit') === 0 ? 'edit' : 'view';
 				break;
@@ -538,10 +599,6 @@ class navlinkTag {
 				this.print = wikiLink;
 				this.action = 'revert';
 				break;
-			case 'nullEdit':
-				this.print = wikiLink;
-				this.action = 'nullEdit';
-				break;
 			case 'diffCur':
 				this.print = titledDiffLink;
 				this.title = tprintf('Show changes since revision %s', [this.oldid]);
@@ -579,13 +636,4 @@ class navlinkTag {
 	}
 }
 
-export {
-	defaultNavlinkSpec,
-	expandConditionalNavlinkString,
-	navLinksHTML,
-	navlinkDepth,
-	navlinkStringToArray,
-	navlinkStringToHTML,
-	navlinkSubstituteHTML,
-	navlinkTag,
-};
+export {defaultNavlinkSpec, expandConditionalNavlinkString, navLinksModel, navlinkStringToModel, navlinkTag};

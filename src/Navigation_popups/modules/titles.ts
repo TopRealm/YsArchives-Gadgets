@@ -538,7 +538,7 @@ const isPopupLink = (a: HTMLAnchorElement) => {
 		return false;
 	}
 	// FIXME is this faster inline?
-	if (a.onmousedown || a.getAttribute('nopopup')) {
+	if (a.onmousedown || a.getAttribute('nopopup') || a.getAttribute('data-nopopup')) {
 		return false;
 	}
 	const h = a.href;

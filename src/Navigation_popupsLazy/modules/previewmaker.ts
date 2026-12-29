@@ -1,12 +1,11 @@
 // 本文件由 Navigation_popups 原版 core.js 的 previewmaker.js 段落拆分而来，保留原有实现。
 import {Insta, wiki2html} from './livepreview';
-import {isRegExp, isString, literalizeRegex} from './tools';
-import {setPopupHTML, setPopupTipsAndHTML} from './htmloutput';
-import type {Navpopup} from './navpopup';
-import {Title} from './titles';
-import {getValueOf} from './options';
-import {pg} from './pg';
-import {popupString} from './strings';
+import type {Navpopup} from '../../Navigation_popups/modules/navpopup';
+import type {PopupButtonModel} from '../../Navigation_popups/modules/popupState';
+import type {Title} from '../../Navigation_popups/modules/titles';
+import {runtime} from 'ext.gadget.Navigation_popups';
+
+const {getValueOf, isRegExp, isString, joinPath, literalizeRegex, pg, popupString} = runtime;
 
 class Previewmaker {
 	originalData: string;
@@ -403,7 +402,7 @@ class Previewmaker {
 			if (postfix.length > 0) {
 				end = `: ${end}${Previewmaker.esWiki2HtmlPart(postfix)}`;
 			}
-			const t = new Title().fromURL(this.baseUrl);
+			const t = new runtime.Title().fromURL(this.baseUrl);
 			t.anchorFromUtf(section!);
 			const sectionLink = `${
 				Insta.conf.paths.articles + pg.escapeQuotesHTML(t.toString(true))
@@ -443,28 +442,27 @@ class Previewmaker {
 		if (/^\s*$/.test(this.html)) {
 			return;
 		}
-		setPopupHTML('<hr>', 'popupPrePreviewSep', this.owner!.idNumber);
-		setPopupTipsAndHTML(this.html, 'popupPreview', this.owner!.idNumber, {
-			owner: this.owner!,
-		});
-		const more = this.fullLength! > this.data.length ? this.moreLink() : '';
-		setPopupHTML(more, 'popupPreviewMore', this.owner!.idNumber);
+		const owner = this.owner;
+		if (!owner) {
+			return;
+		}
+		owner.ui.prePreviewSep = true;
+		owner.ui.preview = [{kind: 'html', htmlContent: this.html}];
+		owner.ui.previewMore = this.fullLength! > this.data.length ? this.moreLink() : null;
 	}
 	/**
 	 * @private
 	 */
-	moreLink() {
-		const a = document.createElement('a');
-		a.className = 'popupMoreLink';
-		a.innerHTML = popupString('more...');
-		const self = this;
-		a.onclick = () => {
-			self.maxCharacters += 2000;
-			self.maxSentences += 20;
-			self.setData();
-			self.showPreview();
+	moreLink(): PopupButtonModel {
+		return {
+			label: popupString('more...'),
+			action: () => {
+				this.maxCharacters += 2000;
+				this.maxSentences += 20;
+				this.setData();
+				this.showPreview();
+			},
 		};
-		return a;
 	}
 	/**
 	 * @private
@@ -484,4 +482,44 @@ class Previewmaker {
 	}
 }
 
-export {Previewmaker};
+const anchorize = (d: string, anch: string): string => {
+	if (!anch) {
+		return d;
+	}
+	const anchRe = new RegExp(
+		`(?:=+\\s*${literalizeRegex(anch).replace(/[ _]/g, '[_ ]')}\\s*=+|\\{\\{\\s*${getValueOf(
+			'popupAnchorRegexp'
+		)}\\s*(?:\\|[^|}]*)*?\\s*${literalizeRegex(anch)}\\s*(?:\\|[^}]*)?}})`
+	);
+	const match = d.match(anchRe);
+	if (match && match.length > 0 && match[0]) {
+		return d.slice(Math.max(0, d.indexOf(match[0])));
+	}
+	// now try to deal with === foo [[bar|baz]] boom === -> #foo_baz_boom
+	const lines = d.split('\n');
+	for (let i = 0; i < lines.length; ++i) {
+		const line = lines[i]!;
+		const cleaned = line
+			.replace(/\[{2}([^\]|]*?\|)?(.*?)]{2}/g, '$2')
+			.replace(/'''([^'])/g, '$1')
+			.replace(/''([^'])/g, '$1');
+		lines[i] = cleaned;
+		if (anchRe.test(cleaned)) {
+			return d
+				.split('\n')
+				.slice(i)
+				.join('\n')
+				.replace(/^[^=]*/, '');
+		}
+	}
+	return d;
+};
+const prepPreviewmaker = (data: string, article: Title, navpop: Navpopup): Previewmaker => {
+	// deal with tricksy anchors
+	const d = anchorize(data, article.anchorString());
+	const urlBase = joinPath([pg.wiki.articlebase, article.urlString()]);
+	const p = new Previewmaker(d, urlBase, navpop);
+	return p;
+};
+
+export {Previewmaker, anchorize, prepPreviewmaker};
