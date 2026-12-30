@@ -27,10 +27,6 @@
   border-radius: 10px;
   padding: 4px;
 }
-#p-personal #pt-notifications-alert,
-#p-personal #pt-notifications-notice {
-  margin-top: 0.8em;
-}
 a[title=查看头像] {
   vertical-align: bottom;
 }

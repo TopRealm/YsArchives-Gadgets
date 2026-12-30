@@ -16,10 +16,10 @@
 * NospzGothic[ResourceLoader|default|requiresES6]|NospzGothic.css
 * PinyinTyping[ResourceLoader|default|dependencies=ext.gadget.PinyinTyping-pagestyles,ext.gadget.Util,mediawiki.api|requiresES6]|PinyinTyping.js
 * PinyinTyping-pagestyles[ResourceLoader|default|hidden|requiresES6]|PinyinTyping-pagestyles.css
-* ShowAvatar[ResourceLoader|default|requiresES6]|ShowAvatar.js|ShowAvatar.css
+* ShowAvatar[ResourceLoader|default|dependencies=mediawiki.util|namespaces=2|requiresES6]|ShowAvatar.js|ShowAvatar.css
 * StickyTableHeaders[ResourceLoader|dependencies=ext.gadget.Util|skins=gongbi,vector,vector-2022|requiresES6]|StickyTableHeaders.js|StickyTableHeaders.css
 * TOC3-gongbi[ResourceLoader|skins=gongbi|requiresES6]|TOC3-gongbi.css
-* UserLinkAvatar[ResourceLoader|default|dependencies=user.options|requiresES6]|UserLinkAvatar.js|UserLinkAvatar.css
+* UserLinkAvatar[ResourceLoader|default|requiresES6]|UserLinkAvatar.js|UserLinkAvatar.css
 * VariantAlly[ResourceLoader|default|dependencies=mediawiki.storage,user.options|requiresES6]|VariantAlly.js
 * VariantAllyDialog[ResourceLoader|dependencies=ext.gadget.VariantAlly,vue|hidden|requiresES6]|VariantAllyDialog.js|VariantAllyDialog.css
 

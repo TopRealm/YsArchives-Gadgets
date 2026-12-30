@@ -21,18 +21,17 @@
 "use strict";
 
 // dist/NavbarAvatar/NavbarAvatar.js
+//! src/ShowAvatar/modules/getAvatarUrl.ts
+var avatarEndpoint = `${mw.config.get("wgScriptPath")}/extensions/MW-Avatar-Next/avatar.php`;
+var getAvatarUrl = (userName) => {
+  return `${avatarEndpoint}?user=${encodeURIComponent(userName)}&res=64`;
+};
 //! src/NavbarAvatar/NavbarAvatar.ts
 var username = mw.user.getName();
-var imgsrc = "";
-if (username) {
-  username = username.replace(" ", "_");
-  imgsrc = `${mw.config.get("wgServer")}/extensions/Avatar/avatar.php?user=${username}`;
-} else {
-  imgsrc = "https://image.youshou.wiki/avatars/default/default.gif";
-}
+var imgsrc = username ? getAvatarUrl(username) : "https://image.youshou.wiki/avatars/default/default.gif";
 var $body = $("body");
 $body.find(".citizen-ui-icon.mw-ui-icon-userAvatar.mw-ui-icon-wikimedia-userAvatar").css({
-  background: `url(${imgsrc}) center / 100% no-repeat`
+  background: `url("${imgsrc}") center / 100% no-repeat`
 });
 
 })();

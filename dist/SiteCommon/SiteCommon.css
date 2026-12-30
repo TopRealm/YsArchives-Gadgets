@@ -805,6 +805,10 @@ body:not(.heimu_toggle_on) .new:hover .heimu.off {
 #multiboilerplateform {
   display: none !important;
 }
+#p-personal #pt-notifications-alert,
+#p-personal #pt-notifications-notice {
+  margin-top: 0.8em;
+}
 
 /* </nowiki> */
 

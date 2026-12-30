@@ -23,21 +23,26 @@
 "use strict";
 
 // dist/ShowAvatar/ShowAvatar.js
+//! src/ShowAvatar/modules/getAvatarUrl.ts
+var avatarEndpoint = `${mw.config.get("wgScriptPath")}/extensions/MW-Avatar-Next/avatar.php`;
+var getAvatarUrl = (userName) => {
+  return `${avatarEndpoint}?user=${encodeURIComponent(userName)}&res=64`;
+};
 //! src/ShowAvatar/ShowAvatar.ts
-var $body = $("body");
-var header = $body.find("#citizen-page-header .citizen-page-header-inner .citizen-page-heading .firstHeading-container");
-var avatarUrl = new URL("https://youshou.wiki/");
-avatarUrl.searchParams.set("user", mw.config.get("wgPageName").replace(/^user:/i, ""));
-avatarUrl.pathname = "/extensions/Avatar/avatar.php";
-if (mw.config.get("wgNamespaceNumber") === 2 && !mw.config.get("wgPageName").includes("/")) {
-  const hrefUrl = new URL(avatarUrl.toString());
-  hrefUrl.pathname = "/wiki/Special:Viewavatar";
-  const srcUrl = new URL(avatarUrl.toString());
+var {
+  wgNamespaceNumber,
+  wgTitle
+} = mw.config.get();
+if (wgNamespaceNumber === 2 && !wgTitle.includes("/")) {
+  const $body = $("body");
+  const header = $body.find("#citizen-page-header .citizen-page-header-inner .citizen-page-heading .firstHeading-container");
   header.prepend($("<a/>").attr({
-    href: hrefUrl,
+    href: mw.util.getUrl("Special:ViewAvatar", {
+      user: wgTitle
+    }),
     title: "查看头像"
   }).prepend($("<img/>").attr({
-    src: srcUrl,
+    src: getAvatarUrl(wgTitle),
     id: "user-rootpage-avatar"
   }).css({
     width: "2.2em",
