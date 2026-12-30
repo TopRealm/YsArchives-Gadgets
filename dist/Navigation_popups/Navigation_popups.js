@@ -236,34 +236,88 @@ var Drag = class Drag2 {
 };
 var import_vue24 = require("vue");
 var import_codex3 = require("@wikimedia/codex");
+var F = '<path d="M2 0h16v20H2zm2 2v16h12V2zm2 2h3v1H6zm0 2h3v1H6zm0 2h3v1H6zm0 3h8v1H6zm0 2h8v1H6zm0 2h8v1H6zm4-11h4v5h-4z"/>';
+var b = '<path d="M18 0v20H2V0zM4 2v16h12V6.799l-5.341 6.97h-1.3l-3.767-3.141 1.28-1.536 2.967 2.471L16 3.508V2z"/>';
+var E = '<path d="M10 1a9 9 0 110 18 9 9 0 010-18M5 9v2h10V9z"/>';
+var z1 = '<path d="M3 17h16v2H1V1h2z"/><path d="M7 15H5v-4h2zm4 0H9V5h2zm4 0h-2V9h2zm4 0h-2V3h2z"/>';
 var M1 = '<path d="M18.154 3.837 8 16.8H6.65l-4.8-3.6 1.2-1.6 4.02 3.015 9.517-12.02z"/>';
 var m1 = '<path d="M10 1a9 9 0 110 18 9 9 0 010-18m0 2a7 7 0 100 14 7 7 0 000-14m1 7h3v2H9V5h2z"/>';
 var g1 = '<path d="M16.707 4.707 11.414 10l5.293 5.293-1.414 1.414L10 11.414l-5.293 5.293-1.414-1.414L8.586 10 3.293 4.707l1.414-1.414L10 8.586l5.293-5.293z"/>';
 var Z1 = '<path d="m15.4.4 4.2 4.2-3.2 3.2-4.2-4.2zM10.8 5 15 9.2l-8.6 8.6-4.5 1.5-1.2-1.2 1.5-4.5z"/>';
+var D1 = '<path d="m11.76 12.463-5.213 5.216a1 1 0 01-.394.242L1.91 19.335.64 18.076l1.413-4.243c.049-.146.133-.28.242-.39l5.222-5.222zM14.124 1.5l-3 3H14a6 6 0 016 6V14h-2v-3.5a4 4 0 00-4-4h-2.876l3 3-1.414 1.414-4.707-4.707V4.793L12.71.086z"/>';
+var W1 = '<path d="m15.024 9.2-8.477 8.479a1 1 0 01-.394.242L1.91 19.335.64 18.076l.702-2.11 3.716.024 8.373-8.375zm-3.027-4.407v1.414L7.29 10.914 5.876 9.5l3-3H6a4 4 0 00-4 4V14H0v-3.5a6 6 0 016-6h2.876l-3-3L7.29.086zm7.626-.193-3.184 3.185-4.255-4.23L15.38.359l4.243 4.243Z"/>';
 var N1 = '<path d="m16.7 8-6 6H9.3l-6-6 1.4-1.4 5.3 5.3 5.3-5.3z"/>';
+var G1 = '<path d="M5.05 5.036a7 7 0 019.9 0l4.257 4.257v1.415l-4.258 4.256a7 7 0 01-9.9 0L.794 10.708V9.293zm8.485 1.414a5 5 0 00-7.07 0L2.915 10l3.55 3.55a5 5 0 007.07 0l3.55-3.55z"/><circle cx="10" cy="10" r="2.5"/>';
+var t0 = '<path d="M10 1a9 9 0 110 18 9 9 0 010-18M8.028 11c.1 1.846.473 3.431.97 4.552.295.661.594 1.073.824 1.292.081.077.14.117.178.138a1 1 0 00.178-.138c.23-.22.529-.63.823-1.292.498-1.12.87-2.706.97-4.552zm-4.956 0a7 7 0 004.122 5.413C6.557 15.001 6.13 13.11 6.025 11zm10.903 0c-.104 2.11-.533 4-1.17 5.413A7 7 0 0016.928 11zm-6.78-7.414A7 7 0 003.071 9h2.953c.104-2.11.531-4.001 1.17-5.414ZM10 3.016a1 1 0 00-.178.14c-.23.22-.53.63-.823 1.292-.498 1.12-.87 2.706-.97 4.552h3.943c-.101-1.846-.473-3.431-.971-4.552-.294-.661-.593-1.073-.823-1.292a1 1 0 00-.178-.14m2.805.57c.638 1.413 1.066 3.303 1.17 5.414h2.953a7 7 0 00-4.123-5.414"/>';
+var s0 = '<path d="M11.039 3.656c2.158-2.332 5.937-2.179 7.893.318a4.99 4.99 0 01-.272 6.487L10.757 19H9.243L1.34 10.461a4.99 4.99 0 01-.272-6.487c1.956-2.497 5.735-2.65 7.893-.318L10 4.776z"/>';
 var H0 = '<path d="M10 1a9 9 0 110 18v-2a7 7 0 10-4-1.257V13h2.001L8 18l-1 1H2v-2l2.346-.001A8.97 8.97 0 011 10a9 9 0 019-9"/><path d="M11 10h3v2H9V5h2z"/>';
 var $0 = '<path d="M5.862 7.453a4.353 4.353 0 016.167-.01l.707.706-1.414 1.414-.707-.707a2.355 2.355 0 00-3.335.005L4.354 11.81a2.725 2.725 0 003.842 3.868l.046-.046.715-.7 1.4 1.43-.715.698-.046.046A4.727 4.727 0 012.934 10.4z"/><path d="M10.405 2.894a4.726 4.726 0 016.662 6.707l-2.928 2.947a4.354 4.354 0 01-6.167.01l-.707-.707 1.414-1.415.707.707c.921.921 2.416.92 3.334-.004l2.928-2.948a2.727 2.727 0 00-3.843-3.868l-.761.746-1.4-1.428.713-.7z"/>';
+var t2 = '<path d="M1 3h2v2H1zm0 6h2v2H1zm0 6h2v2H1zM5 3h14v2H5zm0 6h14v2H5zm0 6h14v2H5z"/>';
+var s2 = '<path d="M11 15H9v-3h2z"/><path d="M10 1a4 4 0 014 4v3h3v11H3V8h3V5a4 4 0 014-4M5 17h10v-7H5zm5-14a2 2 0 00-2 2v3h4V5a2 2 0 00-2-2"/>';
+var W2 = '<path d="M20 17H0V3h20zm-10-4.212-8-6.5V15h16V6.288zm0-2.577L16.414 5H3.586z"/>';
 var E2 = '<path d="M13 3.5V4h-2v5h5V7h.5l3 3-3 3H16v-2h-5v5h2v.5l-3 3-3-3V16h2v-5H4v2h-.5l-3-3 3-3H4v2h5V4H7v-.5l3-3z"/>';
+var r4 = '<path d="M9 0h2v11H9zm4 2.5a9 9 0 11-6 0v2a7 7 0 106 0z"/>';
 var V4 = '<path d="M16 2h-2v4.764l3 5.936V14h-6v6H9v-6H3v-1.3l3-5.936V2H4V0h12zM8 7.236 5.618 12h8.764L12 7.236V2H8z"/>';
 var m4 = '<path d="m16.594 12.402-5.376 5.376-.096.04-1.768.706-.65-.65.707-1.768.04-.095 5.375-5.376zM7 17.01 1 17v-2l6 .01zM12 11H1V9h11zm7.422-1.426-1.414 1.414-1.768-1.767 1.414-1.414zM19 5H1V3h18z"/>';
 var g4 = '<path d="m8.162 12.403-5.376 5.375-.096.04-1.767.706-.65-.65.706-1.768.04-.095 5.376-5.376zM19 17H9v-2h10zm0-6h-6V9h6zm-8.01-1.426-1.414 1.414L7.81 9.221l1.414-1.414zM19 5H1V3h18z"/>';
+var A4 = '<path d="M10 1a8.98 8.98 0 016.999 3.343L17 2h2v5l-1 1h-5l-.001-2h2.746a7 7 0 101.184 5h2.016A9 9 0 1110 1"/>';
+var y4 = '<path d="M18 3h-2.347A8.97 8.97 0 0119 10a9 9 0 11-18 0 9 9 0 018-8.945V3.07A7.002 7.002 0 0010 17a7 7 0 004-12.744V7h-2.001L12 2l1-1h5z"/>';
+var C4 = '<path d="m19.254 17.84-1.414 1.414-1.84-1.84V20H4V6H2V4h.586L.87 2.285 2.285.871zM6 18h8v-2.586l-8-8zm4-18a3 3 0 013 3v1h5v2h-2v5.758l-2-2V6h-3.758L7.01 2.768A3 3 0 0110 0m0 2a1 1 0 00-1 1v1h2V3a1 1 0 00-1-1"/>';
+var f4 = '<path d="M8 1a7 7 0 015.605 11.191l5.102 5.102-1.414 1.414-5.102-5.102A7 7 0 118 1m0 2a5 5 0 100 10A5 5 0 008 3"/>';
 var T4 = '<path d="M11.835 3.505a6.7 6.7 0 011.46.603l2.362-1.18 1.414 1.415-1.18 2.361a6.7 6.7 0 01.603 1.46L19 9v2l-2.506.835a6.7 6.7 0 01-.603 1.46l1.18 2.362-1.414 1.414-2.362-1.18a6.7 6.7 0 01-1.46.603L11 19H9l-.836-2.506a6.7 6.7 0 01-1.46-.603l-2.361 1.18-1.414-1.414 1.18-2.362a6.7 6.7 0 01-.604-1.46L1 11V9l2.505-.836a6.7 6.7 0 01.603-1.46l-1.18-2.361 1.415-1.414 2.361 1.18a6.7 6.7 0 011.46-.604L9 1h2zM10 7a3 3 0 100 6 3 3 0 000-6"/>';
 var N4 = '<path d="M19 16H7.352l-3.75 3H1V1h18zm-16 .918 3.375-2.7.274-.218H17V3H3z"/>';
 var G4 = '<path d="M11 7h3v2h-3v3H9V9H6V7h3V4h2z"/><path d="M19 16H7.352l-3.75 3H1V1h18zm-16 .918 3.375-2.7.274-.218H17V3H3z"/>';
+var J4 = '<path d="M12.9 7H19v1.588l-4.593 3.589L16.5 19h-2L10 15.5 5.5 19h-2l2.092-6.823L1 8.587V7h6.1l1.945-5.995h1.91zM8.6 9H4.5l3.415 2.435-1.289 4.17L10 13l3.373 2.605-1.288-4.17L15.5 9h-4.05L10 4.687z"/>';
 var y3 = '<path d="M10 0a3 3 0 013 3v1h5v2h-2v14H4V6H2V4h5V3a3 3 0 013-3M6 18h8V6H6zm4-16a1 1 0 00-1 1v1h2V3a1 1 0 00-1-1"/>';
+var F3 = '<path d="m19.254 17.84-1.414 1.414-2.224-2.224A9 9 0 012.97 4.383L.87 2.285 2.285.871zM4.394 5.808a7 7 0 009.798 9.798L9.585 11H5V9h2.586zM10 1a9 9 0 018.122 12.88l-1.528-1.528a7 7 0 00-8.946-8.946l-1.529-1.53A9 9 0 0110 1.001Z"/><path d="M15 10.758 13.242 9H15z"/>';
+var q3 = '<path d="M11 15H9v-3h2z"/><path d="M10 1a4 4 0 014 4v3h3v11H3V8h9V5a2 2 0 10-4 0v.5H6V5a4 4 0 014-4M5 17h10v-7H5z"/>';
+var B3 = '<path d="M12.9 7H19v1.588l-4.593 3.589L16.5 19h-2L10 15.5 5.5 19h-2l2.092-6.823L1 8.587V7h6.1l1.945-5.995h1.91z"/>';
+var U3 = '<path d="m9.124 4-3 3H11a6 6 0 016 6v5h-2v-5a4 4 0 00-4-4H6.124l3 3-1.414 1.414-4.707-4.707V7.293L7.71 2.586z"/>';
+var E3 = '<path d="M12 11a6 6 0 016 6v2H2v-2a6 6 0 016-6z"/><circle cx="10" cy="5" r="4"/>';
+var N3 = '<path d="m19.254 17.84-1.414 1.414-2.224-2.224A9 9 0 012.97 4.383L.87 2.285 2.285.871zM4.394 5.808a7 7 0 009.798 9.798L12.585 14H6v-1.125c0-1.487 1.173-2.702 2.658-2.803zM10 1a9 9 0 018.122 12.88l-1.528-1.528a7 7 0 00-8.946-8.946l-1.529-1.53A9 9 0 0110 1.001Z"/><path d="M10 5c1.105 0 2 .881 2 1.969 0 .235-.044.459-.121.668l-2.53-2.53Q9.659 5.002 10 5"/>';
+var Q3 = '<path d="M1 3h18v2H1zm0 6h10v2H1zm0 6h8v2H1zm10 2v-1a3 3 0 013-3h2a3 3 0 013 3v1z"/><circle cx="15" cy="10" r="2"/>';
+var K3 = '<path d="M7 10c.91 0 1.764.244 2.5.67A5 5 0 0112 10h3a5 5 0 015 5v2H0v-2a5 5 0 015-5zm5 2q-.473.002-.901.138c.567.81.901 1.797.901 2.862h6a3 3 0 00-3-3zm1.5-9a3 3 0 110 6 3 3 0 010-6m0 2a1 1 0 100 2 1 1 0 000-2"/><circle cx="6" cy="6" r="3"/>';
+var Y3 = '<path d="M15 20H1V4h14zM3 18h1v-1.125c0-1.553 1.28-2.813 2.857-2.813h2.286c1.577 0 2.857 1.26 2.857 2.813V18h1V6H3z"/><path d="M19 16h-2V2H5V0h14z"/><circle cx="8" cy="11" r="2"/>';
+var j3 = '<path d="M15 9c-.82 2.33-2.39 3-5 3s-4.18-.67-5-3z"/><path d="M19 16H7.352l-3.75 3H1V1h18zm-16 .918 3.375-2.7.274-.218H17V3H3z"/><circle cx="6.5" cy="6.5" r="1.5"/><circle cx="13.5" cy="6.5" r="1.5"/>';
+var o5 = '<path d="M2.5 2.5h3v3h-3zm0 6h3v3h-3zm0 6h3v3h-3zm6-12h3v3h-3zm0 6h3v3h-3zm0 6h3v3h-3zm6-12h3v3h-3zm0 6h3v3h-3zm0 6h3v3h-3z"/>';
+var I5 = {
+  ltr: F,
+  shouldFlip: true
+};
+var y5 = b;
+var w5 = E;
+var X5 = z1;
 var c6 = M1;
 var a6 = m1;
 var o6 = g1;
 var L6 = Z1;
+var u6 = {
+  ltr: D1,
+  rtl: W1
+};
 var F6 = N1;
+var k6 = G1;
+var W6 = t0;
+var O6 = s0;
 var X6 = H0;
 var F7 = $0;
+var f7 = {
+  ltr: t2,
+  shouldFlip: true
+};
+var B7 = s2;
+var r8 = W2;
 var M8 = E2;
+var W8 = r4;
 var P8 = V4;
 var G8 = {
   ltr: m4,
   rtl: g4
 };
+var X8 = A4;
+var j8 = y4;
+var _8 = C4;
+var t9 = f4;
 var s9 = T4;
 var i9 = {
   ltr: N4,
@@ -273,7 +327,34 @@ var p9 = {
   ltr: G4,
   shouldFlip: true
 };
+var L9 = J4;
 var X9 = y3;
+var _9 = F3;
+var tc = q3;
+var ac = B3;
+var lc = {
+  ltr: U3,
+  shouldFlip: true
+};
+var rc = E3;
+var Vc = N3;
+var ic = {
+  ltr: Q3,
+  shouldFlip: true
+};
+var pc = {
+  ltr: K3,
+  shouldFlip: true
+};
+var gc = {
+  ltr: Y3,
+  shouldFlip: true
+};
+var xc = {
+  ltr: j3,
+  shouldFlip: true
+};
+var Fc = o5;
 var import_vue25 = require("vue");
 var import_vue22 = require("vue");
 var import_vue21 = require("vue");
@@ -514,15 +595,53 @@ var togglePreference = (key) => {
 //! src/Navigation_popups/modules/icons.ts
 var menuIcons = {
   popup_edit: L6,
+  popup_editOld: X6,
+  popup_revert: u6.ltr,
+  popup_undo: lc.ltr,
+  popup_markpatrolled: y5,
+  popup_new: p9.ltr,
   popup_history: X6,
+  popup_editors: pc.ltr,
   popup_lastEdit: a6,
-  popup_whatLinksHere: F7,
+  popup_thank: O6,
+  popup_lastContrib: ic.ltr,
+  popup_sinceMe: G8.ltr,
   popup_move: M8,
+  popup_whatLinksHere: F7,
   popup_relatedChanges: G8.ltr,
+  popup_purge: X8,
+  popup_search: t9,
+  popup_view: k6,
+  popup_unwatch: ac,
+  popup_watch: L9,
+  popup_unprotect: tc,
+  popup_protect: B7,
+  popup_protectlog: f7.ltr,
+  popup_undelete: _8,
+  popup_delete: X9,
+  popup_deletelog: f7.ltr,
+  popup_article: I5.ltr,
+  popup_editArticle: L6,
   popup_talk: i9.ltr,
   popup_editTalk: L6,
   popup_newTalk: p9.ltr,
-  popup_delete: X9
+  popup_userPage: rc,
+  popup_userSpace: gc.ltr,
+  popup_userTalk: xc.ltr,
+  popup_editUserTalk: L6,
+  popup_newUserTalk: p9.ltr,
+  popup_email: r8,
+  popup_arin: W6,
+  popup_contribs: ic.ltr,
+  popup_deletedContribs: X9,
+  popup_userlog: f7.ltr,
+  popup_count: X5,
+  popup_unblock: _9,
+  popup_block: w5,
+  popup_blocklog: Vc,
+  popup_togglePreviews: k6,
+  popup_purgePopups: j8,
+  popup_disablePopups: W8
 };
 //! src/Navigation_popups/modules/string.ts
 var import_ext_gadget = require("ext.gadget.i18n");
@@ -927,10 +1046,12 @@ var PopupMenu_default = /* @__PURE__ */ (0, import_vue10.defineComponent)({
     const label = (0, import_vue11.computed)(() => settings.value ? popupString("popupSettings") : props.menu.title);
     const options = [{
       key: "compact",
-      label: popupString("compactLayout")
+      label: popupString("compactLayout"),
+      icon: Fc
     }, {
       key: "statistics",
-      label: popupString("showStatistics")
+      label: popupString("showStatistics"),
+      icon: X5
     }];
     const root = (0, import_vue11.ref)();
     const list = (0, import_vue11.ref)();
@@ -981,7 +1102,7 @@ var PopupMenu_default = /* @__PURE__ */ (0, import_vue10.defineComponent)({
       if (!value) {
         return;
       }
-      place();
+      void (0, import_vue11.nextTick)(place);
       const popup = (_root$value3 = root.value) === null || _root$value3 === void 0 ? void 0 : _root$value3.closest(".navpopup");
       popup === null || popup === void 0 || popup.addEventListener("popup-hide", close);
       document.addEventListener("keydown", dismiss);
@@ -1118,11 +1239,6 @@ var _hoisted_32 = {
 };
 var _hoisted_42 = {
   key: 1,
-  role: "none",
-  class: "popup-menu__row"
-};
-var _hoisted_52 = {
-  key: 1,
   "aria-hidden": "true"
 };
 function render4(_ctx, _cache, $props, $setup, $data, $options) {
@@ -1190,12 +1306,16 @@ function render4(_ctx, _cache, $props, $setup, $data, $options) {
             role: "menuitemcheckbox",
             "aria-checked": $setup.preferences[option.key],
             onClick: ($event) => $setup.togglePreference(option.key)
-          }, [(0, import_vue12.createTextVNode)(
-            (0, import_vue12.toDisplayString)(option.label),
+          }, [(0, import_vue12.createVNode)($setup["CdxIcon"], {
+            icon: option.icon,
+            size: "small"
+          }, null, 8, ["icon"]), (0, import_vue12.createTextVNode)(
+            " " + (0, import_vue12.toDisplayString)(option.label) + " ",
             1
             /* TEXT */
           ), $setup.preferences[option.key] ? ((0, import_vue12.openBlock)(), (0, import_vue12.createBlock)($setup["CdxIcon"], {
             key: 0,
+            class: "popup-menu__check",
             icon: $setup.cdxIconCheck,
             size: "small"
           }, null, 8, ["icon"])) : (0, import_vue12.createCommentVNode)("v-if", true)], 8, _hoisted_22)]);
@@ -1222,44 +1342,56 @@ function render4(_ctx, _cache, $props, $setup, $data, $options) {
           {
             key: index
           },
-          [item.type === "hr" ? ((0, import_vue12.openBlock)(), (0, import_vue12.createElementBlock)("li", _hoisted_32)) : ((0, import_vue12.openBlock)(), (0, import_vue12.createElementBlock)("li", _hoisted_42, [((0, import_vue12.openBlock)(true), (0, import_vue12.createElementBlock)(
-            import_vue12.Fragment,
-            null,
-            (0, import_vue12.renderList)(item.nodes, (node, i) => {
-              return (0, import_vue12.openBlock)(), (0, import_vue12.createElementBlock)(
-                import_vue12.Fragment,
-                {
-                  key: i
-                },
-                [node.type === "link" ? ((0, import_vue12.openBlock)(), (0, import_vue12.createBlock)($setup["PopupLink"], {
-                  key: 0,
-                  link: node.link,
-                  "menu-item": ""
-                }, {
-                  default: (0, import_vue12.withCtx)(() => {
-                    var _node$link$wrapperCla, _node$link$wrapperCla2;
-                    return [$setup.menuIcons[(_node$link$wrapperCla = node.link.wrapperClass) !== null && _node$link$wrapperCla !== void 0 ? _node$link$wrapperCla : ""] ? ((0, import_vue12.openBlock)(), (0, import_vue12.createBlock)($setup["CdxIcon"], {
-                      key: 0,
-                      icon: $setup.menuIcons[(_node$link$wrapperCla2 = node.link.wrapperClass) !== null && _node$link$wrapperCla2 !== void 0 ? _node$link$wrapperCla2 : ""],
-                      size: "small"
-                    }, null, 8, ["icon"])) : (0, import_vue12.createCommentVNode)("v-if", true)];
-                  }),
-                  _: 2
-                  /* DYNAMIC */
-                }, 1032, ["link"])) : node.type === "text" ? ((0, import_vue12.openBlock)(), (0, import_vue12.createElementBlock)(
-                  "span",
-                  _hoisted_52,
-                  (0, import_vue12.toDisplayString)(node.text),
-                  1
-                  /* TEXT */
-                )) : (0, import_vue12.createCommentVNode)("v-if", true)],
-                64
-                /* STABLE_FRAGMENT */
-              );
-            }),
-            128
-            /* KEYED_FRAGMENT */
-          ))]))],
+          [item.type === "hr" ? ((0, import_vue12.openBlock)(), (0, import_vue12.createElementBlock)("li", _hoisted_32)) : ((0, import_vue12.openBlock)(), (0, import_vue12.createElementBlock)(
+            "li",
+            {
+              key: 1,
+              role: "none",
+              class: (0, import_vue12.normalizeClass)(["popup-menu__row", {
+                "popup-menu__row--group": item.inline && item.nodes.length > 1
+              }])
+            },
+            [((0, import_vue12.openBlock)(true), (0, import_vue12.createElementBlock)(
+              import_vue12.Fragment,
+              null,
+              (0, import_vue12.renderList)(item.nodes, (node, i) => {
+                return (0, import_vue12.openBlock)(), (0, import_vue12.createElementBlock)(
+                  import_vue12.Fragment,
+                  {
+                    key: i
+                  },
+                  [node.type === "link" ? ((0, import_vue12.openBlock)(), (0, import_vue12.createBlock)($setup["PopupLink"], {
+                    key: 0,
+                    link: node.link,
+                    "menu-item": ""
+                  }, {
+                    default: (0, import_vue12.withCtx)(() => {
+                      var _node$link$wrapperCla, _node$link$wrapperCla2;
+                      return [$setup.menuIcons[(_node$link$wrapperCla = node.link.wrapperClass) !== null && _node$link$wrapperCla !== void 0 ? _node$link$wrapperCla : ""] ? ((0, import_vue12.openBlock)(), (0, import_vue12.createBlock)($setup["CdxIcon"], {
+                        key: 0,
+                        icon: $setup.menuIcons[(_node$link$wrapperCla2 = node.link.wrapperClass) !== null && _node$link$wrapperCla2 !== void 0 ? _node$link$wrapperCla2 : ""],
+                        size: "small"
+                      }, null, 8, ["icon"])) : (0, import_vue12.createCommentVNode)("v-if", true)];
+                    }),
+                    _: 2
+                    /* DYNAMIC */
+                  }, 1032, ["link"])) : node.type === "text" && node.text !== "|" ? ((0, import_vue12.openBlock)(), (0, import_vue12.createElementBlock)(
+                    "span",
+                    _hoisted_42,
+                    (0, import_vue12.toDisplayString)(node.text),
+                    1
+                    /* TEXT */
+                  )) : (0, import_vue12.createCommentVNode)("v-if", true)],
+                  64
+                  /* STABLE_FRAGMENT */
+                );
+              }),
+              128
+              /* KEYED_FRAGMENT */
+            ))],
+            2
+            /* CLASS */
+          ))],
           64
           /* STABLE_FRAGMENT */
         );
@@ -1490,7 +1622,7 @@ var _hoisted_34 = {
 var _hoisted_44 = {
   class: "popup-history-meta"
 };
-var _hoisted_53 = {
+var _hoisted_52 = {
   key: 0
 };
 var _hoisted_6 = {
@@ -1527,7 +1659,7 @@ function render6(_ctx, _cache, $props, $setup, $data, $options) {
             key: row.index
           }, [(0, import_vue19.createElementVNode)("td", _hoisted_34, [(0, import_vue19.createVNode)($setup["PopupLink"], {
             link: row.time
-          }, null, 8, ["link"])]), (0, import_vue19.createElementVNode)("td", null, [(0, import_vue19.createElementVNode)("div", _hoisted_44, [(0, import_vue19.createElementVNode)("span", null, [row.minorCol3 ? ((0, import_vue19.openBlock)(), (0, import_vue19.createElementBlock)("b", _hoisted_53, "m ")) : (0, import_vue19.createCommentVNode)("v-if", true), (0, import_vue19.createVNode)($setup["PopupLink"], {
+          }, null, 8, ["link"])]), (0, import_vue19.createElementVNode)("td", null, [(0, import_vue19.createElementVNode)("div", _hoisted_44, [(0, import_vue19.createElementVNode)("span", null, [row.minorCol3 ? ((0, import_vue19.openBlock)(), (0, import_vue19.createElementBlock)("b", _hoisted_52, "m ")) : (0, import_vue19.createCommentVNode)("v-if", true), (0, import_vue19.createVNode)($setup["PopupLink"], {
             link: row.editor
           }, null, 8, ["link"])]), (0, import_vue19.createElementVNode)("span", _hoisted_6, [((0, import_vue19.openBlock)(true), (0, import_vue19.createElementBlock)(
             import_vue19.Fragment,
@@ -2847,7 +2979,7 @@ var _hoisted_45 = {
   class: "popup-status",
   role: "alert"
 };
-var _hoisted_54 = {
+var _hoisted_53 = {
   key: 1,
   class: "popup-status"
 };
@@ -2924,7 +3056,7 @@ function render8(_ctx, _cache, $props, $setup, $data, $options) {
     )]),
     _: 1
     /* STABLE */
-  })])) : $setup.ui.missing ? ((0, import_vue26.openBlock)(), (0, import_vue26.createElementBlock)("div", _hoisted_54, [(0, import_vue26.createTextVNode)(
+  })])) : $setup.ui.missing ? ((0, import_vue26.openBlock)(), (0, import_vue26.createElementBlock)("div", _hoisted_53, [(0, import_vue26.createTextVNode)(
     (0, import_vue26.toDisplayString)($setup.popupString("missingPage")) + " ",
     1
     /* TEXT */

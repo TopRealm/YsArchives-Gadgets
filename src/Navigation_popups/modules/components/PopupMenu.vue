@@ -1,6 +1,12 @@
 <script setup lang="ts">
 import {CdxButton, CdxIcon} from '@wikimedia/codex';
-import {cdxIconCheck, cdxIconExpand, cdxIconSettings} from '@wikimedia/codex-icons';
+import {
+	cdxIconChartBar,
+	cdxIconCheck,
+	cdxIconExpand,
+	cdxIconSettings,
+	cdxIconViewCompact,
+} from '@wikimedia/codex-icons';
 import {computed, nextTick, ref, watch} from 'vue';
 import {preferences, togglePreference} from '../preferences';
 import type {NavMenuNode} from '../popupState';
@@ -12,8 +18,8 @@ const props = defineProps<{menu: NavMenuNode}>();
 const settings = computed(() => props.menu.title === popupString('popupsMenu'));
 const label = computed(() => (settings.value ? popupString('popupSettings') : props.menu.title));
 const options = [
-	{key: 'compact', label: popupString('compactLayout')},
-	{key: 'statistics', label: popupString('showStatistics')},
+	{key: 'compact', label: popupString('compactLayout'), icon: cdxIconViewCompact},
+	{key: 'statistics', label: popupString('showStatistics'), icon: cdxIconChartBar},
 ] as const;
 const root = ref<HTMLElement>();
 const list = ref<HTMLElement>();
@@ -58,7 +64,8 @@ watch(
 		if (!value) {
 			return;
 		}
-		place();
+		// v-show 解除 display: none 后才能测出菜单的实际宽高。
+		void nextTick(place);
 		const popup = root.value?.closest('.navpopup');
 		popup?.addEventListener('popup-hide', close);
 		document.addEventListener('keydown', dismiss);
@@ -156,14 +163,26 @@ const onSelect = (event: MouseEvent): void => {
 						:aria-checked="preferences[option.key]"
 						@click="togglePreference(option.key)"
 					>
-						{{ option.label }}<CdxIcon v-if="preferences[option.key]" :icon="cdxIconCheck" size="small" />
+						<CdxIcon :icon="option.icon" size="small" />
+						{{ option.label }}
+						<CdxIcon
+							v-if="preferences[option.key]"
+							class="popup-menu__check"
+							:icon="cdxIconCheck"
+							size="small"
+						/>
 					</button>
 				</li>
 				<li role="separator"></li>
 			</template>
 			<template v-for="(item, index) in menu.items" :key="index">
 				<li v-if="item.type === 'hr'" role="separator"></li>
-				<li v-else role="none" class="popup-menu__row">
+				<li
+					v-else
+					role="none"
+					class="popup-menu__row"
+					:class="{'popup-menu__row--group': item.inline && item.nodes.length > 1}"
+				>
 					<template v-for="(node, i) in item.nodes" :key="i">
 						<PopupLink v-if="node.type === 'link'" :link="node.link" menu-item>
 							<CdxIcon
@@ -172,7 +191,9 @@ const onSelect = (event: MouseEvent): void => {
 								size="small"
 							/>
 						</PopupLink>
-						<span v-else-if="node.type === 'text'" aria-hidden="true">{{ node.text }}</span>
+						<span v-else-if="node.type === 'text' && node.text !== '|'" aria-hidden="true">{{
+							node.text
+						}}</span>
 					</template>
 				</li>
 			</template>
@@ -197,8 +218,8 @@ const onSelect = (event: MouseEvent): void => {
 	overflow: auto;
 	box-sizing: border-box;
 	width: max-content;
-	min-width: min(180px, 95vw);
-	max-width: calc(100vw - 16px);
+	min-width: min(208px, calc(100% - 16px));
+	max-width: calc(100% - 16px);
 	padding: 4px;
 	border: 1px solid var(--border-color-subtle, #dadde3);
 	border-radius: 8px;
@@ -238,20 +259,36 @@ const onSelect = (event: MouseEvent): void => {
 			text-decoration: none;
 		}
 	}
-	button {
-		justify-content: space-between;
+	.popup-menu__check {
+		margin-inline-start: auto;
+	}
+	:deep(.cdx-icon) {
+		flex-shrink: 0;
+		color: inherit;
 	}
 	:deep(.popup_delete a),
 	:deep(.popup_block a) {
 		color: var(--color-destructive, #b32424);
 	}
 }
-.popup-menu__row {
-	display: flex;
-	align-items: center;
-	color: var(--border-color-base, #a2a9b1);
+.popup-menu__row--group {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(0, 1fr);
+	gap: 4px;
+	padding-block: 2px;
+
 	:deep(.popup-link-wrapper) {
-		flex: 1 1 auto;
+		border-radius: 4px;
+		background: var(--background-color-neutral-subtle, #f8f9fa);
+	}
+
+	:deep(.popup-link) {
+		height: 100%;
+		justify-content: center;
+		padding-inline: 6px;
+		gap: 4px;
+		text-align: center;
 	}
 }
 </style>

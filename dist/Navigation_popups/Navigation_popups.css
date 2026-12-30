@@ -184,8 +184,8 @@
   box-sizing: border-box;
   width: -moz-max-content;
   width: max-content;
-  min-width: min(180px, 95vw);
-  max-width: calc(100vw - 16px);
+  min-width: min(208px, calc(100% - 16px));
+  max-width: calc(100% - 16px);
   padding: 4px;
   border: 1px solid #dadde3;
   border: 1px solid var(--border-color-subtle, #dadde3);
@@ -236,22 +236,39 @@
   -webkit-text-decoration: none;
   text-decoration: none;
 }
-.popup-menu button[data-v-40ab75e9] {
-  justify-content: space-between;
+.popup-menu .popup-menu__check[data-v-40ab75e9] {
+  margin-left: auto;
+}
+.popup-menu[data-v-40ab75e9] .cdx-icon {
+  flex-shrink: 0;
+  color: inherit;
 }
 .popup-menu[data-v-40ab75e9] .popup_delete a,
 .popup-menu[data-v-40ab75e9] .popup_block a {
   color: #b32424;
   color: var(--color-destructive, #b32424);
 }
-.popup-menu__row[data-v-40ab75e9] {
-  display: flex;
-  align-items: center;
-  color: #a2a9b1;
-  color: var(--border-color-base, #a2a9b1);
+.popup-menu__row--group[data-v-40ab75e9] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-gap: 4px;
+  gap: 4px;
+  padding-top: 2px;
+  padding-bottom: 2px;
 }
-.popup-menu__row[data-v-40ab75e9] .popup-link-wrapper {
-  flex: 1 1 auto;
+.popup-menu__row--group[data-v-40ab75e9] .popup-link-wrapper {
+  border-radius: 4px;
+  background: #f8f9fa;
+  background: var(--background-color-neutral-subtle, #f8f9fa);
+}
+.popup-menu__row--group[data-v-40ab75e9] .popup-link {
+  height: 100%;
+  justify-content: center;
+  padding-left: 6px;
+  padding-right: 6px;
+  gap: 4px;
+  text-align: center;
 }
 
 /* sfc-style:~/src/Navigation_popups/modules/components/PopupDiff.vue?type=style&index=0 */
