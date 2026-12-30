@@ -54,7 +54,7 @@ test('近期更改仅在链接接近视口时插入头像，刷新只处理新�
 	assert.equal(body.querySelectorAll('img').length, 1);
 	assert.equal(
 		link.querySelector('img')!.getAttribute('src'),
-		'/w/extensions/MW-Avatar-Next/avatar.php?user=%E7%94%B2%20%2B%20B%26C&res=64'
+		'/w/extensions/MW-Avatar-Next/avatar.php?user=%E7%94%B2%20%2B%20B%26C'
 	);
 
 	const next = window.document.createElement('a');

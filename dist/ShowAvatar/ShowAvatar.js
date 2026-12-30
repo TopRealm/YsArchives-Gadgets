@@ -26,7 +26,7 @@
 //! src/ShowAvatar/modules/getAvatarUrl.ts
 var avatarEndpoint = `${mw.config.get("wgScriptPath")}/extensions/MW-Avatar-Next/avatar.php`;
 var getAvatarUrl = (userName) => {
-  return `${avatarEndpoint}?user=${encodeURIComponent(userName)}&res=64`;
+  return `${avatarEndpoint}?user=${encodeURIComponent(userName)}`;
 };
 //! src/ShowAvatar/ShowAvatar.ts
 var {
